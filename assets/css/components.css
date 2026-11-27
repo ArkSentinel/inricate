@@ -126,13 +126,14 @@
     top: var(--header-height);
     left: 0;
     right: 0;
+    z-index: 99;
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
     padding: 16px 24px 20px;
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
   }
   .site-nav.is-open {
     display: flex;
@@ -213,25 +214,23 @@
   margin-top: 28px;
 }
 
-/* Product Header (Archivum) */
+/* Product Header (Archivum / DateOrigin) */
 .product-hero {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 28px;
-  align-items: center;
+  align-items: start;
 }
 
 .app-icon {
   width: 96px;
   height: 96px;
-  border-radius: 22px;
   flex-shrink: 0;
 }
 
 .app-icon--sm {
   width: 64px;
   height: 64px;
-  border-radius: 15px;
 }
 
 .product-meta {
@@ -261,14 +260,22 @@
 }
 
 @media (max-width: 600px) {
+  .hero {
+    padding-block: 44px 36px;
+  }
   .product-hero {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
   .app-icon {
-    width: 76px;
-    height: 76px;
-    border-radius: 18px;
+    width: 72px;
+    height: 72px;
+  }
+  .product-card__links .btn:first-child {
+    width: 100%;
+  }
+  .product-card__links .btn:not(:first-child) {
+    flex: 1 1 0;
   }
 }
 
@@ -340,6 +347,10 @@
   margin-top: 28px;
 }
 
+.product-card + .product-card {
+  margin-top: 24px;
+}
+
 .product-card__head {
   display: flex;
   align-items: center;
@@ -348,11 +359,11 @@
 }
 
 .product-card__title {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
 }
 
 .product-card__subtitle {
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin: 2px 0 0;
 }
@@ -361,7 +372,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: 22px;
 }
 
@@ -430,6 +441,8 @@
 
 /* Screenshot Gallery */
 .gallery-stage {
+  max-width: 880px;
+  margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -454,7 +467,8 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  max-width: 880px;
+  margin: 16px auto 0;
 }
 
 .gallery-thumb {
