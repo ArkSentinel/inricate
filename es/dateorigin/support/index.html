@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soporte de DateOrigin — Guía rápida, Google Takeout y preguntas frecuentes | Inricate</title>
+  <meta name="description" content="Soporte oficial para DateOrigin en macOS: guía rápida, permisos de carpeta en App Sandbox, archivos JSON de Google Takeout, deshacer y contacto.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/es/dateorigin/support/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/support/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/support/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Soporte de DateOrigin — Inricate">
+  <meta property="og:description" content="Guía rápida, permisos de carpeta en App Sandbox, preguntas frecuentes y contacto para DateOrigin.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/es/dateorigin/support/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/icons/dateorigin-icon-256.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../archivum/">Archivum</a></li>
+          <li><a href="../">DateOrigin</a></li>
+          <li><a href="./" aria-current="page">Soporte</a></li>
+          <li><a href="../privacy/">Privacidad</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../dateorigin/support/" lang="en" hreflang="en" aria-label="Switch language to English">
+          <span>EN</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Soporte</li>
+          </ol>
+        </nav>
+
+        <h1>Soporte de DateOrigin</h1>
+        <p class="hero-lead">
+          Guía rápida, instrucciones de permisos de carpeta, preguntas frecuentes y contacto directo con el desarrollador de DateOrigin para macOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Contacto del desarrollador</p>
+          <p>
+            <strong>Desarrollador:</strong> Inricate<br>
+            <strong>Correo de soporte:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+          </p>
+        </div>
+
+        <h2>Cómo se usa</h2>
+        <ol>
+          <li>Pulsa <strong>Agregar carpetas…</strong> (<kbd>⌘⇧O</kbd>) o <strong>Agregar archivos…</strong> (<kbd>⌘O</kbd>), o arrastra fotos y carpetas a la ventana.</li>
+          <li>Revisa la tabla: para cada archivo verás la fecha que se aplicará, de dónde sale y sus fechas actuales.</li>
+          <li>Elige <strong>Corregir en el lugar</strong> o <strong>Copiar a carpeta de salida</strong>.</li>
+          <li>Pulsa <strong>Corregir fechas</strong> (<kbd>⌘↩</kbd>) y confirma. Nada cambia hasta que confirmas.</li>
+        </ol>
+
+        <h2>Preguntas frecuentes</h2>
+
+        <h3>¿Se puede deshacer?</h3>
+        <p>
+          Sí. <strong>Edición &gt; Deshacer</strong> (<kbd>⌘Z</kbd>) devuelve los archivos a su fecha anterior o, si copiaste, borra las copias creadas. Funciona también después de cerrar y volver a abrir la app. Se guardan las últimas 20 operaciones.
+        </p>
+
+        <h3>¿Cambia mis fotos o vídeos?</h3>
+        <p>
+          No. DateOrigin solo cambia la fecha de creación y la de modificación de cada archivo. El contenido queda igual, byte a byte.
+        </p>
+
+        <h3>Agregué fotos de Google Takeout una a una y salen «Sin fecha detectable».</h3>
+        <p>
+          La fecha de esas fotos está en el archivo JSON que las acompaña. Por seguridad del App Sandbox, macOS solo deja a DateOrigin abrir lo que eliges. Pulsa <strong>Dar acceso a la carpeta…</strong> en la barra lateral y confirma la carpeta para que DateOrigin pueda leer los JSON, o agrega la carpeta entera en lugar de las fotos sueltas.
+        </p>
+
+        <h3>Un archivo dice «Sin fecha detectable» o «Se omite».</h3>
+        <p>
+          No tiene una fecha fiable en sus metadatos, así que DateOrigin no lo toca. Si su nombre lleva la fecha (por ejemplo, <code>IMG_20240501_102030.jpg</code>), activa <strong>Usar la fecha del nombre si no hay metadatos</strong>.
+        </p>
+
+        <h3>Un archivo dice «No se pudo cambiar…».</h3>
+        <p>
+          Suele pasar si el archivo está bloqueado (Finder &gt; Obtener información &gt; Bloqueado) o si el disco es de solo lectura. Desbloquéalo y vuelve a corregir. El resto de archivos se corrige igualmente.
+        </p>
+
+        <h3>¿Qué formatos lee?</h3>
+        <p>
+          Fotos JPG, HEIC/HEIF, PNG, TIFF y WebP; vídeos MOV, MP4, M4V y 3GP. Las fechas salen del EXIF, del XMP, de la fecha guardada en el vídeo o del JSON de Google Takeout.
+        </p>
+
+        <h3>¿Necesita internet o una cuenta?</h3>
+        <p>
+          No. DateOrigin funciona sin conexión y no recopila datos. Ver la <a href="../privacy/">política de privacidad</a>.
+        </p>
+
+        <h2>Contacto</h2>
+        <p>
+          Escribe a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> con la versión de macOS y, si puedes, una captura de la ventana.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Estudio independiente de software para macOS.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Productos</p>
+          <ul class="footer-links">
+            <li><a href="../../archivum/">Archivum – File Manager</a></li>
+            <li><a href="../">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Recursos de DateOrigin</p>
+          <ul class="footer-links">
+            <li><a href="./">Soporte</a></li>
+            <li><a href="../privacy/">Política de privacidad</a></li>
+            <li><a href="../../../dateorigin/support/" lang="en">English (US)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>Sin cookies de seguimiento. Sitio estático alojado en GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/catalog.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -57,4 +57,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/archivum/privacy/"/>
     <lastmod>2026-11-27</lastmod>
   </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/dateorigin/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/es/dateorigin/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/dateorigin/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/support/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/es/dateorigin/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/support/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/dateorigin/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/privacy/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://arksentinel.github.io/inricate/es/dateorigin/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/dateorigin/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/dateorigin/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/dateorigin/privacy/"/>
+    <lastmod>2026-11-27</lastmod>
+  </url>
 </urlset>

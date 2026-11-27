@@ -336,6 +336,10 @@
   border-radius: var(--radius-xl);
 }
 
+.product-card + .product-card {
+  margin-top: 28px;
+}
+
 .product-card__head {
   display: flex;
   align-items: center;

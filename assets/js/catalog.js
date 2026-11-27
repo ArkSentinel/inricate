@@ -25,5 +25,25 @@ window.INRICATE_CATALOG = [
       es: 'es/archivum/privacy/'
     },
     icon: 'assets/icons/archivum-icon.webp'
+  },
+  {
+    id: 'dateorigin',
+    name: 'DateOrigin',
+    commercialName: 'DateOrigin',
+    platform: 'macOS 26.0+',
+    status: 'pending-store',
+    url: {
+      en: 'dateorigin/',
+      es: 'es/dateorigin/'
+    },
+    supportUrl: {
+      en: 'dateorigin/support/',
+      es: 'es/dateorigin/support/'
+    },
+    privacyUrl: {
+      en: 'dateorigin/privacy/',
+      es: 'es/dateorigin/privacy/'
+    },
+    icon: 'assets/icons/dateorigin-icon-256.png'
   }
 ];
