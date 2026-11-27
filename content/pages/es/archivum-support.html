@@ -1,0 +1,116 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Soporte</li>
+          </ol>
+        </nav>
+
+        <h1>Soporte de Archivum</h1>
+        <p class="hero-lead">
+          Documentación, instrucciones de permisos de carpetas y contacto directo con el desarrollador de Archivum – File Manager para macOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Contacto del desarrollador</p>
+          <p>
+            <strong>Desarrollador:</strong> Inricate<br>
+            <strong>Correo electrónico de soporte:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+          </p>
+        </div>
+
+        <h2>Guía de inicio rápido</h2>
+        <ol>
+          <li><strong>Primer arranque:</strong> Archivum muestra una bienvenida de tres pasos sobre workspaces, cambio rápido de proyecto y permisos de carpetas. Puedes reabrirla desde <strong>Ayuda &gt; Bienvenida a Archivum</strong>.</li>
+          <li><strong>Navegar carpetas:</strong> Haz clic en la barra de ruta o pulsa <kbd>⌘L</kbd> (o escribe <kbd>/</kbd> o <kbd>~</kbd> en la lista) para escribir una ruta directamente. Usa <kbd>Tab</kbd> para autocompletar nombres de carpetas y <kbd>Return</kbd> para ir a ella.</li>
+          <li><strong>Pestañas y vista previa:</strong> Abre pestañas nuevas con <kbd>⌘T</kbd>, cambia con <kbd>⌃⇥</kbd> y pulsa <kbd>Espacio</kbd> para previsualizar archivos con Quick Look.</li>
+          <li><strong>Activar el modo pro (opcional):</strong> En <strong>Ajustes &gt; General</strong>, activa <strong>Activar modo pro</strong> para habilitar la paleta de comandos (<kbd>⌘K</kbd>) y los paneles en mosaico (<kbd>⌃⌥V</kbd> / <kbd>⌃⌥H</kbd>).</li>
+        </ol>
+
+        <h2>Conceder acceso a carpetas (App Sandbox)</h2>
+        <p>
+          La edición de Archivum en la Mac App Store se ejecuta dentro del App Sandbox de macOS. Por diseño de seguridad de Apple, la aplicación solo puede leer y modificar las carpetas que tú autorices explícitamente.
+        </p>
+        <ol>
+          <li>Al abrir por primera vez una carpeta protegida, macOS muestra un cuadro de diálogo del sistema solicitando permiso.</li>
+          <li>Selecciona la carpeta (o una carpeta superior, como tu carpeta de inicio o la raíz de tus proyectos) y pulsa <strong>Permitir</strong>.</li>
+          <li>Archivum guarda localmente un marcador de seguridad (security-scoped bookmark) para no volver a pedirte permiso en futuros inicios.</li>
+          <li>También puedes revisar los permisos del sistema en <strong>Ajustes del Sistema &gt; Privacidad y seguridad &gt; Archivos y carpetas</strong>.</li>
+        </ol>
+
+        <h2>Gestión de espacios de trabajo (Workspaces)</h2>
+        <p>
+          Un workspace agrupa las carpetas de un proyecto —por ejemplo, código, diseño y documentos— junto con su propio color e historial de navegación.
+        </p>
+        <ul>
+          <li><strong>Crear un workspace:</strong> Abre el menú <strong>Workspaces</strong> y elige <strong>Nuevo workspace</strong>, o selecciona <strong>Crear workspace…</strong> en el selector de la barra superior.</li>
+          <li><strong>Añadir la carpeta actual:</strong> Elige <strong>Workspaces &gt; Añadir carpeta actual</strong>.</li>
+          <li><strong>Cambiar entre workspaces:</strong> Usa el selector de la barra superior o pulsa <kbd>⌘1</kbd> a <kbd>⌘9</kbd>.</li>
+          <li><strong>Disposición en modo pro:</strong> Con el modo pro activo, cada workspace recuerda su propia distribución de paneles en mosaico.</li>
+        </ul>
+
+        <h2>Solución de problemas frecuentes</h2>
+        <ul>
+          <li><strong>Una carpeta aparece vacía o vuelve a pedir permiso:</strong> Si la carpeta se movió o renombró fuera de Archivum, vuelve a seleccionarla cuando el sistema lo solicite para renovar el marcador de seguridad.</li>
+          <li><strong>No aparecen los atajos o paneles del modo pro:</strong> El modo pro viene apagado por defecto. Actívalo en <strong>Ajustes &gt; General &gt; Activar modo pro</strong>.</li>
+          <li><strong>Las animaciones están desactivadas:</strong> Archivum respeta la opción de accesibilidad <strong>Reducir movimiento</strong> de macOS y desactiva las animaciones automáticamente cuando está activa.</li>
+          <li><strong>Respaldar o restaurar la configuración:</strong> Puedes exportar e importar tus preferencias y workspaces en un archivo <code>.audeconfig</code> desde el menú de la aplicación.</li>
+        </ul>
+
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Archivum requiere conexión a internet o cuenta de usuario?</summary>
+            <div class="faq-item__body">
+              <p>No. Archivum funciona al 100 % sin conexión en tu Mac y no utiliza cuentas, sincronización en la nube ni telemetría.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué Archivum pide permiso para acceder a mis carpetas?</summary>
+            <div class="faq-item__body">
+              <p>Las aplicaciones de la Mac App Store operan dentro del App Sandbox. macOS exige tu confirmación explícita antes de permitir la lectura o escritura en carpetas seleccionadas por el usuario.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo personalizar los atajos de teclado?</summary>
+            <div class="faq-item__body">
+              <p>Sí. Ve a <strong>Ajustes &gt; Atajos de teclado</strong> para consultar y modificar los atajos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo deshacer movimientos, renombrados o envíos a la Papelera?</summary>
+            <div class="faq-item__body">
+              <p>Sí. Archivum permite Deshacer (<kbd>⌘Z</kbd>) y Rehacer (<kbd>⇧⌘Z</kbd>) al mover, copiar, crear, renombrar, enviar a la Papelera y crear enlaces. Eliminar permanentemente (<kbd>⇧⌫</kbd>) solicita confirmación y no se puede deshacer.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2>Cómo reportar errores</h2>
+        <p>
+          Si encuentras un problema, escribe a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> indicando:
+        </p>
+        <ul>
+          <li>Tu versión de macOS (por ejemplo, macOS 14.5) y procesador (Apple Silicon o Intel).</li>
+          <li>La versión de Archivum (en <strong>Archivum &gt; Acerca de Archivum</strong>).</li>
+          <li>Los pasos para reproducir el problema y el comportamiento esperado.</li>
+          <li>Capturas de pantalla relevantes (evita incluir nombres de archivos confidenciales o datos personales).</li>
+        </ul>
+
+        <h2>Requisitos de compatibilidad</h2>
+        <ul>
+          <li><strong>Sistema operativo:</strong> macOS 14.0 (Sonoma) o posterior.</li>
+          <li><strong>Procesadores:</strong> Mac con Apple Silicon e Intel.</li>
+        </ul>
+      </div>
+    </section>

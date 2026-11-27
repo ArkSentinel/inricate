@@ -23,31 +23,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify required files and internal links
+      - name: Build static pages and verify internal links
         run: |
+          python3 scripts/build.py
           python3 - <<'PY'
-          import os, re, sys
+          import json, os, sys
           from html.parser import HTMLParser
 
-          required = [
-              "index.html",
-              "es/index.html",
-              "archivum/index.html",
-              "archivum/support/index.html",
-              "archivum/privacy/index.html",
-              "es/archivum/index.html",
-              "es/archivum/support/index.html",
-              "es/archivum/privacy/index.html",
-              "dateorigin/index.html",
-              "dateorigin/support/index.html",
-              "dateorigin/privacy/index.html",
-              "es/dateorigin/index.html",
-              "es/dateorigin/support/index.html",
-              "es/dateorigin/privacy/index.html",
-              "404.html",
-              "robots.txt",
-              "sitemap.xml",
-          ]
+          manifest = json.load(open("content/manifest.json", encoding="utf-8"))
+          required = [os.path.join(p["route"], "index.html") if p["route"] else "index.html" for p in manifest]
+          required += ["404.html", "robots.txt", "sitemap.xml"]
           missing = [p for p in required if not os.path.isfile(p)]
           if missing:
               print("Missing required files:", missing)
@@ -65,7 +50,7 @@ jobs:
 
           errors = []
           for root, _, files in os.walk("."):
-              if "/.git" in root or "/.github" in root:
+              if "/.git" in root or "/.github" in root or "/content" in root:
                   continue
               for name in files:
                   if not name.endswith(".html"):
@@ -89,7 +74,7 @@ jobs:
           if errors:
               print("\n".join(errors))
               sys.exit(1)
-          print("All required files and internal references verified.")
+          print(f"Verified {len(required)} required files and all internal references.")
           PY
 
   deploy:

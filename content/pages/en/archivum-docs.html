@@ -1,0 +1,122 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Documentation</li>
+          </ol>
+        </nav>
+
+        <h1>Archivum Documentation</h1>
+        <p class="hero-lead">
+          Complete user manual, keyboard shortcut reference, Pro Mode tiled panes, and configuration details for Archivum – File Manager.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-toc" aria-label="On this page">
+          <p class="docs-toc__title">Contents</p>
+          <ul class="docs-toc__list">
+            <li><a href="#workspaces">Workspaces</a></li>
+            <li><a href="#navigation">Navigation &amp; Path Bar</a></li>
+            <li><a href="#files">File Operations &amp; Undo</a></li>
+            <li><a href="#views-search">Views, Quick Look &amp; Search</a></li>
+            <li><a href="#pro-mode">Pro Mode &amp; Tiled Panes</a></li>
+            <li><a href="#customization">Scripts, Icons &amp; Backups</a></li>
+            <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <h2 id="workspaces">Workspaces</h2>
+          <p>
+            A workspace groups the folders belonging to a project—such as code, design assets, and documents—together with its own accent color and independent navigation history.
+          </p>
+          <ul>
+            <li>Switch workspaces from the toolbar selector or with <kbd>⌘1</kbd> through <kbd>⌘9</kbd>.</li>
+            <li>Use the <strong>Workspaces</strong> menu to create, rename, recolor, add or remove folders, or delete a workspace.</li>
+            <li>Click the <strong>Workspaces</strong> header in the sidebar to open the management view.</li>
+            <li>When Pro Mode is enabled, each workspace remembers its own tiled pane layout and active folders.</li>
+          </ul>
+
+          <h2 id="navigation">Navigation &amp; Path Bar</h2>
+          <p>
+            The path bar displays the current folder as plain text. Click it, press <kbd>⌘L</kbd>, or type <kbd>/</kbd> or <kbd>~</kbd> in the file list to edit the path directly.
+          </p>
+          <ul>
+            <li>Supports absolute paths, relative paths, and <code>~</code> home shortcuts.</li>
+            <li>Press <kbd>Tab</kbd> to autocomplete folder names, <kbd>Return</kbd> to navigate, and <kbd>Escape</kbd> to discard changes.</li>
+            <li>Right-click the path bar for <strong>Copy Path</strong>.</li>
+            <li><strong>Native tabs:</strong> Open a new tab with <kbd>⌘T</kbd> (each tab keeps its own history) and switch with <kbd>⌃⇥</kbd> / <kbd>⌃⇧⇥</kbd>.</li>
+            <li><strong>Virtual locations:</strong> <em>This Mac</em> (mounted drives and used space), <em>Recents</em> (files modified in the last 30 days), <em>Starred</em>, and <em>Trash</em>.</li>
+          </ul>
+
+          <h2 id="files">File Operations &amp; Undo</h2>
+          <p>
+            Copy, move, compress, and extract run in the background with a progress bar and cancel button. If a destination item already exists, Archivum asks whether to <strong>Replace</strong>, <strong>Keep Both</strong>, <strong>Skip</strong>, or <strong>Cancel</strong>, with an <strong>Apply to All</strong> option.
+          </p>
+          <ul>
+            <li><strong>Undo &amp; Redo:</strong> <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> cover moving, copying, creating folders, renaming, moving to Trash, and creating symbolic links.</li>
+            <li><strong>Batch Rename:</strong> Select multiple items and choose <strong>Batch Rename</strong> to number them sequentially in a single undoable step.</li>
+            <li><strong>ZIP Archives:</strong> Compress selected items to ZIP (with ZIP64 support) or extract ZIP archives. Archives containing paths escaping the destination folder are rejected.</li>
+          </ul>
+
+          <h2 id="views-search">Views, Quick Look &amp; Search</h2>
+          <ul>
+            <li><strong>List &amp; Icon Views:</strong> Switch from the toolbar or View menu (<kbd>⌥⌘1</kbd>–<kbd>⌥⌘4</kbd>), zoom with <kbd>⌘=</kbd> / <kbd>⌘−</kbd>, and toggle hidden files with <kbd>⇧⌘.</kbd>.</li>
+            <li><strong>Quick Look:</strong> Select any file and press <kbd>Space</kbd> for an instant system preview.</li>
+            <li><strong>Search:</strong> Press <kbd>⌘F</kbd> to search by name inside the current folder and its subfolders (case- and accent-insensitive).</li>
+          </ul>
+
+          <h2 id="pro-mode">Pro Mode &amp; Tiled Panes</h2>
+          <p>
+            <strong>Pro Mode</strong> is off by default. Enable it in <strong>Settings &gt; General &gt; Enable Pro Mode</strong> to unlock the Command Palette (<kbd>⌘K</kbd>) and the <strong>Panes</strong> menu with up to six tiled panes.
+          </p>
+          <ul>
+            <li>The path bar, search, Back, and Forward act on the active pane (marked with a colored border).</li>
+            <li>Animations follow an easeOutQuint curve and are automatically disabled if macOS <strong>Reduce motion</strong> is enabled.</li>
+          </ul>
+
+          <h2 id="customization">Scripts, Icons &amp; Backups</h2>
+          <ul>
+            <li><strong>Scripts:</strong> Executable scripts placed in the scripts folder appear under <strong>Actions &gt; Scripts</strong> and receive the current selection as arguments.</li>
+            <li><strong>Icon Packs:</strong> Choose an icon pack and customize category colors in <strong>Settings</strong> (with automatic contrast warnings).</li>
+            <li><strong>Export / Import Configuration:</strong> Save or restore preferences and workspaces using <code>.audeconfig</code> files from the <strong>File</strong> menu.</li>
+          </ul>
+
+          <h2 id="shortcuts">Keyboard Shortcuts</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Shortcut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Switch workspace 1–9</td><td><kbd>⌘1</kbd> – <kbd>⌘9</kbd></td></tr>
+              <tr><td>Focus path bar</td><td><kbd>⌘L</kbd></td></tr>
+              <tr><td>New tab / Switch tabs</td><td><kbd>⌘T</kbd> / <kbd>⌃⇥</kbd></td></tr>
+              <tr><td>Enclosing folder</td><td><kbd>⌘↑</kbd></td></tr>
+              <tr><td>Back / Forward</td><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td></tr>
+              <tr><td>Copy / Cut / Paste</td><td><kbd>⌘C</kbd> / <kbd>⌘X</kbd> / <kbd>⌘V</kbd></td></tr>
+              <tr><td>Undo / Redo</td><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td></tr>
+              <tr><td>New folder / Rename</td><td><kbd>⇧⌘N</kbd> / <kbd>F2</kbd></td></tr>
+              <tr><td>Move to Trash / Delete Permanently</td><td><kbd>⌘⌫</kbd> / <kbd>⇧⌫</kbd></td></tr>
+              <tr><td>Add to Bookmarks / Toggle Sidebar</td><td><kbd>⌘D</kbd> / <kbd>⌃⌘S</kbd></td></tr>
+              <tr><td>Search / Toggle hidden files</td><td><kbd>⌘F</kbd> / <kbd>⇧⌘.</kbd></td></tr>
+              <tr><td>Command Palette (Pro Mode)</td><td><kbd>⌘K</kbd></td></tr>
+              <tr><td>Split pane right / down (Pro Mode)</td><td><kbd>⌃⌥V</kbd> / <kbd>⌃⌥H</kbd></td></tr>
+              <tr><td>Close pane / close others (Pro Mode)</td><td><kbd>⌃⌥W</kbd> / <kbd>⌃⌥⇧W</kbd></td></tr>
+              <tr><td>Move focus / swap / resize pane (Pro Mode)</td><td><kbd>⌃⌥</kbd> + arrow (+ <kbd>⇧</kbd> / <kbd>⌘</kbd>)</td></tr>
+              <tr><td>Zoom active pane (Pro Mode)</td><td><kbd>⌃⌥F</kbd></td></tr>
+              <tr><td>Move / copy selection to next pane (Pro Mode)</td><td><kbd>⌃⌥M</kbd> / <kbd>⌃⌥C</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

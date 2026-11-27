@@ -1,0 +1,116 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Support</li>
+          </ol>
+        </nav>
+
+        <h1>Archivum Support</h1>
+        <p class="hero-lead">
+          Documentation, folder permission instructions, and direct developer support for Archivum – File Manager on macOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Developer Contact</p>
+          <p>
+            <strong>Developer:</strong> Inricate<br>
+            <strong>Support Email:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+          </p>
+        </div>
+
+        <h2>Quick Start Guide</h2>
+        <ol>
+          <li><strong>First launch:</strong> Archivum opens a three-step welcome guide explaining workspaces, keyboard switching, and folder permissions. You can reopen it anytime from <strong>Help &gt; Welcome to Archivum</strong>.</li>
+          <li><strong>Navigate folders:</strong> Click the path bar or press <kbd>⌘L</kbd> (or type <kbd>/</kbd> or <kbd>~</kbd> in the file list) to type a path directly. Press <kbd>Tab</kbd> to autocomplete folder names and <kbd>Return</kbd> to navigate.</li>
+          <li><strong>Open tabs and preview files:</strong> Use <kbd>⌘T</kbd> for a new tab, <kbd>⌃⇥</kbd> to switch tabs, and <kbd>Space</kbd> for Quick Look previews.</li>
+          <li><strong>Enable Pro Mode (optional):</strong> Open <strong>Settings &gt; General</strong> and turn on <strong>Pro Mode</strong> to access the Command Palette (<kbd>⌘K</kbd>) and tiled panes (<kbd>⌃⌥V</kbd> / <kbd>⌃⌥H</kbd>).</li>
+        </ol>
+
+        <h2>Granting Folder Access (App Sandbox)</h2>
+        <p>
+          The Mac App Store edition of Archivum runs inside the macOS App Sandbox. By Apple's security design, the app can only read and modify folders you explicitly authorize.
+        </p>
+        <ol>
+          <li>When you open a protected folder for the first time, macOS displays a system open panel asking you to confirm access.</li>
+          <li>Select the folder (or a parent folder such as your home directory or a project root) and click <strong>Allow</strong>.</li>
+          <li>Archivum stores a local security-scoped bookmark for that folder so you will not be asked again on future launches.</li>
+          <li>You can also review system-level permissions in <strong>System Settings &gt; Privacy &amp; Security &gt; Files and Folders</strong>.</li>
+        </ol>
+
+        <h2>Managing Workspaces</h2>
+        <p>
+          A workspace groups the folders belonging to a project—such as code, design assets, and documents—together with its own color and navigation history.
+        </p>
+        <ul>
+          <li><strong>Create a workspace:</strong> Open the <strong>Workspaces</strong> menu and choose <strong>New Workspace</strong>, or select <strong>Create Workspace…</strong> from the toolbar selector.</li>
+          <li><strong>Add the current folder:</strong> Choose <strong>Workspaces &gt; Add Current Folder</strong>.</li>
+          <li><strong>Switch workspaces:</strong> Use the toolbar selector or press <kbd>⌘1</kbd> through <kbd>⌘9</kbd>.</li>
+          <li><strong>Pro Mode layouts:</strong> When Pro Mode is enabled, each workspace remembers its own tiled pane layout.</li>
+        </ul>
+
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>A folder appears empty or asks for permission again:</strong> If a folder was moved or renamed outside Archivum, re-select it when prompted to refresh its security-scoped bookmark.</li>
+          <li><strong>Pro Mode shortcuts or panes are not visible:</strong> Pro Mode is off by default. Turn it on in <strong>Settings &gt; General &gt; Enable Pro Mode</strong>.</li>
+          <li><strong>Animations are disabled:</strong> Archivum respects macOS <strong>Reduce motion</strong> accessibility settings and disables animations automatically when enabled.</li>
+          <li><strong>Resetting or backing up configuration:</strong> You can export and import your preferences and workspaces as a <code>.audeconfig</code> file from the application menu.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does Archivum require an internet connection or an account?</summary>
+            <div class="faq-item__body">
+              <p>No. Archivum operates 100% offline on your Mac and does not use user accounts, cloud sync, or telemetry.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Archivum ask for permission to access my folders?</summary>
+            <div class="faq-item__body">
+              <p>Mac App Store applications run inside the App Sandbox. macOS requires your explicit confirmation before an app can read or write user-selected folders.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I customize keyboard shortcuts?</summary>
+            <div class="faq-item__body">
+              <p>Yes. Go to <strong>Settings &gt; Keyboard Shortcuts</strong> to view and remap shortcuts.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I undo file moves, renames, or Trash actions?</summary>
+            <div class="faq-item__body">
+              <p>Yes. Archivum supports Undo (<kbd>⌘Z</kbd>) and Redo (<kbd>⇧⌘Z</kbd>) for moving, copying, creating, renaming, moving to Trash, and creating links. Permanent deletion (<kbd>⇧⌫</kbd>) asks for confirmation and cannot be undone.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2>Reporting a Bug</h2>
+        <p>
+          If you encounter an issue, email <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> with:
+        </p>
+        <ul>
+          <li>Your macOS version (for example, macOS 14.5) and Mac chip (Apple Silicon or Intel).</li>
+          <li>Your Archivum version (available in <strong>Archivum &gt; About Archivum</strong>).</li>
+          <li>Steps to reproduce the issue and what you expected to happen.</li>
+          <li>Any relevant screenshots (please avoid sharing sensitive file names or personal data).</li>
+        </ul>
+
+        <h2>Compatibility Requirements</h2>
+        <ul>
+          <li><strong>Operating System:</strong> macOS 14.0 (Sonoma) or later.</li>
+          <li><strong>Processors:</strong> Apple Silicon and Intel Macs.</li>
+        </ul>
+      </div>
+    </section>

@@ -1,0 +1,122 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Documentación</li>
+          </ol>
+        </nav>
+
+        <h1>Documentación de Archivum</h1>
+        <p class="hero-lead">
+          Manual de usuario completo, referencia de atajos de teclado, paneles en mosaico del modo pro y detalles de configuración de Archivum – File Manager.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-toc" aria-label="En esta página">
+          <p class="docs-toc__title">Contenido</p>
+          <ul class="docs-toc__list">
+            <li><a href="#workspaces">Workspaces</a></li>
+            <li><a href="#navigation">Navegación y barra de ruta</a></li>
+            <li><a href="#files">Archivos y deshacer</a></li>
+            <li><a href="#views-search">Vistas, Quick Look y búsqueda</a></li>
+            <li><a href="#pro-mode">Modo pro y paneles</a></li>
+            <li><a href="#customization">Scripts, iconos y copias</a></li>
+            <li><a href="#shortcuts">Atajos de teclado</a></li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <h2 id="workspaces">Workspaces</h2>
+          <p>
+            Un workspace agrupa las carpetas de un proyecto —por ejemplo código, diseño y documentos— junto con su propio color e historial independiente.
+          </p>
+          <ul>
+            <li>Cambia de workspace desde el selector de la barra superior o con <kbd>⌘1</kbd> a <kbd>⌘9</kbd>.</li>
+            <li>Usa el menú <strong>Workspaces</strong> para crear, renombrar, cambiar de color, añadir o quitar carpetas y eliminar.</li>
+            <li>Pulsa el encabezado <strong>Workspaces</strong> en la barra lateral para abrir la vista de gestión.</li>
+            <li>Con el modo pro activado, cada workspace recuerda su propia disposición de paneles y carpetas abiertas.</li>
+          </ul>
+
+          <h2 id="navigation">Navegación y barra de ruta</h2>
+          <p>
+            La barra de ruta muestra siempre la carpeta actual como texto. Haz clic en ella, pulsa <kbd>⌘L</kbd> o escribe <kbd>/</kbd> o <kbd>~</kbd> en la lista para escribir una ruta directamente.
+          </p>
+          <ul>
+            <li>Admite rutas absolutas, relativas y el atajo <code>~</code> para la carpeta personal.</li>
+            <li>Pulsa <kbd>Tab</kbd> para autocompletar nombres de carpetas, <kbd>Return</kbd> para navegar y <kbd>Escape</kbd> para descartar cambios.</li>
+            <li>Haz clic derecho en la barra de ruta para usar <strong>Copiar ruta</strong>.</li>
+            <li><strong>Pestañas nativas:</strong> abre una pestaña nueva con <kbd>⌘T</kbd> (cada una conserva su propio historial) y alterna con <kbd>⌃⇥</kbd> / <kbd>⌃⇧⇥</kbd>.</li>
+            <li><strong>Ubicaciones virtuales:</strong> <em>Este Mac</em> (discos montados y espacio usado), <em>Recientes</em> (archivos de los últimos 30 días), <em>Destacados</em> y <em>Papelera</em>.</li>
+          </ul>
+
+          <h2 id="files">Archivos y deshacer</h2>
+          <p>
+            Copiar, mover, comprimir y extraer se ejecutan en segundo plano con barra de progreso y botón para cancelar. Si existe un conflicto de nombre en el destino, Archivum pregunta si deseas <strong>Reemplazar</strong>, <strong>Conservar ambos</strong>, <strong>Omitir</strong> o <strong>Cancelar</strong>, con la opción <strong>Aplicar a todos</strong>.
+          </p>
+          <ul>
+            <li><strong>Deshacer y rehacer:</strong> <kbd>⌘Z</kbd> y <kbd>⇧⌘Z</kbd> cubren mover, copiar, crear carpetas, renombrar, enviar a la Papelera y crear enlaces simbólicos.</li>
+            <li><strong>Renombrar en lote:</strong> selecciona varios elementos y elige <strong>Renombrar en lote</strong> para numerarlos en un único paso reversible.</li>
+            <li><strong>Archivos ZIP:</strong> comprime elementos en ZIP (con soporte ZIP64) o extrae archivos ZIP. Por seguridad se rechazan archivos con rutas fuera de la carpeta de destino.</li>
+          </ul>
+
+          <h2 id="views-search">Vistas, Quick Look y búsqueda</h2>
+          <ul>
+            <li><strong>Vista de lista e iconos:</strong> alterna desde la barra superior o el menú Visualización (<kbd>⌥⌘1</kbd>–<kbd>⌥⌘4</kbd>), ajusta el zoom (<kbd>⌘=</kbd> / <kbd>⌘−</kbd>) y muestra archivos ocultos con <kbd>⇧⌘.</kbd>.</li>
+            <li><strong>Quick Look:</strong> selecciona cualquier archivo y pulsa <kbd>Espacio</kbd> para obtener una vista previa rápida.</li>
+            <li><strong>Búsqueda:</strong> pulsa <kbd>⌘F</kbd> para buscar por nombre en la carpeta actual y sus subcarpetas (sin distinguir mayúsculas ni tildes).</li>
+          </ul>
+
+          <h2 id="pro-mode">Modo pro y paneles</h2>
+          <p>
+            El <strong>modo pro</strong> viene desactivado por defecto. Actívalo en <strong>Ajustes &gt; General &gt; Activar modo pro</strong> para habilitar la paleta de comandos (<kbd>⌘K</kbd>) y el menú <strong>Paneles</strong> con hasta seis paneles en mosaico.
+          </p>
+          <ul>
+            <li>La barra de ruta, la búsqueda, Atrás y Adelante actúan sobre el panel activo (marcado con un borde de color).</li>
+            <li>Las animaciones utilizan curva easeOutQuint y se desactivan automáticamente si <strong>Reducir movimiento</strong> está activo en macOS.</li>
+          </ul>
+
+          <h2 id="customization">Scripts, iconos y copias de configuración</h2>
+          <ul>
+            <li><strong>Scripts:</strong> los ejecutables en la carpeta de scripts aparecen en <strong>Acciones &gt; Scripts</strong> y reciben la selección actual como argumentos.</li>
+            <li><strong>Paquetes de iconos:</strong> elige un paquete de iconos y personaliza los colores por categoría en <strong>Ajustes</strong> (con avisos automáticos de contraste).</li>
+            <li><strong>Exportar / Importar configuración:</strong> guarda o restaura preferencias y workspaces mediante archivos <code>.audeconfig</code> desde el menú <strong>Archivo</strong>.</li>
+          </ul>
+
+          <h2 id="shortcuts">Atajos de teclado</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Acción</th>
+                <th>Atajo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cambiar de workspace 1–9</td><td><kbd>⌘1</kbd> – <kbd>⌘9</kbd></td></tr>
+              <tr><td>Enfocar barra de ruta</td><td><kbd>⌘L</kbd></td></tr>
+              <tr><td>Nueva pestaña / Cambiar pestaña</td><td><kbd>⌘T</kbd> / <kbd>⌃⇥</kbd></td></tr>
+              <tr><td>Subir a la carpeta contenedora</td><td><kbd>⌘↑</kbd></td></tr>
+              <tr><td>Atrás / Adelante</td><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td></tr>
+              <tr><td>Copiar / Cortar / Pegar</td><td><kbd>⌘C</kbd> / <kbd>⌘X</kbd> / <kbd>⌘V</kbd></td></tr>
+              <tr><td>Deshacer / Rehacer</td><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td></tr>
+              <tr><td>Nueva carpeta / Renombrar</td><td><kbd>⇧⌘N</kbd> / <kbd>F2</kbd></td></tr>
+              <tr><td>Mover a la Papelera / Eliminar permanentemente</td><td><kbd>⌘⌫</kbd> / <kbd>⇧⌫</kbd></td></tr>
+              <tr><td>Añadir a Marcadores / Ocultar barra lateral</td><td><kbd>⌘D</kbd> / <kbd>⌃⌘S</kbd></td></tr>
+              <tr><td>Buscar / Mostrar archivos ocultos</td><td><kbd>⌘F</kbd> / <kbd>⇧⌘.</kbd></td></tr>
+              <tr><td>Paleta de comandos (Modo pro)</td><td><kbd>⌘K</kbd></td></tr>
+              <tr><td>Dividir panel a la derecha / abajo (Modo pro)</td><td><kbd>⌃⌥V</kbd> / <kbd>⌃⌥H</kbd></td></tr>
+              <tr><td>Cerrar panel / cerrar los demás (Modo pro)</td><td><kbd>⌃⌥W</kbd> / <kbd>⌃⌥⇧W</kbd></td></tr>
+              <tr><td>Mover foco / intercambiar / redimensionar (Modo pro)</td><td><kbd>⌃⌥</kbd> + flecha (+ <kbd>⇧</kbd> / <kbd>⌘</kbd>)</td></tr>
+              <tr><td>Ampliar panel activo (Modo pro)</td><td><kbd>⌃⌥F</kbd></td></tr>
+              <tr><td>Mover / copiar selección al siguiente panel (Modo pro)</td><td><kbd>⌃⌥M</kbd> / <kbd>⌃⌥C</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

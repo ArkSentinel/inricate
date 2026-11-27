@@ -1,0 +1,80 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Support</li>
+          </ol>
+        </nav>
+
+        <h1>DateOrigin Support</h1>
+        <p class="hero-lead">
+          Quick start guide, App Sandbox folder access instructions, FAQ, and direct developer support for DateOrigin on macOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Developer Contact</p>
+          <p>
+            <strong>Developer:</strong> Inricate<br>
+            <strong>Support Email:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+          </p>
+        </div>
+
+        <h2>Quick Start Guide</h2>
+        <ol>
+          <li>Click <strong>Add Folders…</strong> (<kbd>⌘⇧O</kbd>) or <strong>Add Files…</strong> (<kbd>⌘O</kbd>), or drag photos and folders into the window.</li>
+          <li>Review the table: each row shows the date that will be applied, where it came from, and the file's current dates.</li>
+          <li>Choose <strong>Fix in Place</strong> or <strong>Copy to Output Folder</strong>.</li>
+          <li>Click <strong>Fix Dates</strong> (<kbd>⌘↩</kbd>) and confirm. Nothing changes until you confirm.</li>
+        </ol>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Can I undo changes?</h3>
+        <p>
+          Yes. <strong>Edit &gt; Undo</strong> (<kbd>⌘Z</kbd>) restores files to their previous timestamps or, in copy mode, deletes the created copies. Undo keeps the last 20 operations and works even after closing and reopening DateOrigin.
+        </p>
+
+        <h3>Does it change my photos or videos?</h3>
+        <p>
+          No. DateOrigin only updates the file system creation and modification dates. The media content remains identical byte for byte.
+        </p>
+
+        <h3>I added Google Takeout photos individually and they show "No detectable date".</h3>
+        <p>
+          The capture date for those photos is stored in the accompanying JSON sidecar file. Under macOS App Sandbox, DateOrigin can only read files you explicitly select. Click <strong>Grant Folder Access…</strong> in the sidebar and confirm the folder so DateOrigin can read the JSON files, or add the entire folder instead of individual photos.
+        </p>
+
+        <h3>A file says "No detectable date" or "Skipped".</h3>
+        <p>
+          The file has no reliable date in its metadata, so DateOrigin leaves it untouched. If its filename contains the date (for example, <code>IMG_20240501_102030.jpg</code>), enable <strong>Use filename date if no metadata</strong>.
+        </p>
+
+        <h3>A file says "Could not change…".</h3>
+        <p>
+          This usually happens if the file is locked (Finder &gt; Get Info &gt; Locked) or on a read-only volume. Unlock it and run again; other files are still updated normally.
+        </p>
+
+        <h3>Which formats are supported?</h3>
+        <p>
+          Photos: JPG, HEIC/HEIF, PNG, TIFF, and WebP. Videos: MOV, MP4, M4V, and 3GP. Dates are read from EXIF, XMP, video creation metadata, or Google Takeout JSON sidecars.
+        </p>
+
+        <h3>Does it require an internet connection or an account?</h3>
+        <p>
+          No. DateOrigin works 100% offline and collects no data. See the <a href="../privacy/">Privacy Policy</a>.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Write to <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> with your macOS version and, if possible, a screenshot of the window.
+        </p>
+      </div>
+    </section>

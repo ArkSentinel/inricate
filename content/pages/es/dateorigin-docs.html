@@ -1,0 +1,99 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Documentación</li>
+          </ol>
+        </nav>
+
+        <h1>Documentación de DateOrigin</h1>
+        <p class="hero-lead">
+          Guía sobre formatos de foto y vídeo compatibles, orden de prioridad de metadatos, modos de trabajo e historial de deshacer.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-toc" aria-label="En esta página">
+          <p class="docs-toc__title">Contenido</p>
+          <ul class="docs-toc__list">
+            <li><a href="#overview">Cómo funciona</a></li>
+            <li><a href="#formats">Formatos compatibles</a></li>
+            <li><a href="#priority">Orden de prioridad</a></li>
+            <li><a href="#modes">Modos de trabajo</a></li>
+            <li><a href="#undo">Historial de deshacer</a></li>
+            <li><a href="#limitations">Limitaciones conocidas</a></li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <h2 id="overview">Cómo funciona</h2>
+          <p>
+            Al descargar fotos o vídeos desde la nube o copiarlos entre dispositivos, macOS suele asignar la fecha de descarga en lugar de la fecha original de captura. DateOrigin lee los metadatos internos de cada archivo, muestra una tabla previa completa y actualiza únicamente las fechas del sistema de archivos tras tu confirmación.
+          </p>
+          <ul>
+            <li>El contenido multimedia nunca se recodifica ni se altera byte a byte.</li>
+            <li>Nunca utiliza la fecha de modificación actual del archivo como origen.</li>
+            <li>Si el metadato no incluye zona horaria, se aplica la hora local del equipo y se indica en la vista previa.</li>
+          </ul>
+
+          <h2 id="formats">Formatos compatibles</h2>
+          <ul>
+            <li><strong>Fotos:</strong> JPG, JPEG, HEIC/HEIF, PNG, TIFF y WebP.</li>
+            <li><strong>Vídeos:</strong> MOV, MP4, M4V y 3GP.</li>
+            <li><strong>Archivos auxiliares:</strong> archivos JSON de metadatos de Google Takeout junto a fotos y vídeos exportados.</li>
+          </ul>
+
+          <h2 id="priority">Orden de prioridad de metadatos</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Orden de búsqueda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fotos</td>
+                <td>Fecha de captura EXIF (con zona horaria si existe) &rarr; metadatos XMP &rarr; JSON de Google Takeout &rarr; nombre de archivo*</td>
+              </tr>
+              <tr>
+                <td>Vídeos</td>
+                <td><code>com.apple.quicktime.creationdate</code> &rarr; fecha de grabación (<code>&copy;day</code>) &rarr; átomo <code>mvhd</code> &rarr; JSON de Google Takeout &rarr; nombre de archivo*</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            * El análisis de fecha en el nombre del archivo (por ejemplo <code>IMG_20240501_102030.jpg</code>) viene desactivado por defecto y solo se usa si activas <strong>Usar la fecha del nombre si no hay metadatos</strong>.
+          </p>
+
+          <h2 id="modes">Modos de trabajo</h2>
+          <ul>
+            <li><strong>Corregir en el lugar (por defecto):</strong> actualiza directamente las fechas de creación y modificación de los archivos originales seleccionados.</li>
+            <li><strong>Copiar a carpeta de salida:</strong> copia los archivos (conservando la estructura de subcarpetas) en la carpeta de destino elegida y aplica las fechas corregidas solo a las copias.</li>
+          </ul>
+
+          <h2 id="undo">Historial de deshacer</h2>
+          <p>
+            Cada corrección queda registrada localmente para que <strong>Edición &gt; Deshacer</strong> (<kbd>⌘Z</kbd>) pueda revertirla incluso después de cerrar y volver a abrir DateOrigin:
+          </p>
+          <ul>
+            <li>En modo <strong>Corregir en el lugar</strong>, restaura las fechas anteriores de creación y modificación de cada archivo.</li>
+            <li>En modo <strong>Copiar a carpeta de salida</strong>, elimina las copias creadas en esa operación.</li>
+            <li>Conserva las últimas 20 operaciones. Si ocurre un fallo a mitad de una operación, DateOrigin revierte la fecha modificada de inmediato.</li>
+          </ul>
+
+          <h2 id="limitations">Limitaciones conocidas</h2>
+          <ul>
+            <li>Los archivos sin metadatos EXIF/XMP y sin fecha en el nombre aparecen como <em>Sin fecha detectable</em> y no se modifican.</li>
+            <li>Los archivos ocultos de macOS (<code>._*</code>) se omiten automáticamente.</li>
+            <li>Contenedores como AVI o MKV solo pueden fecharse mediante el patrón opcional en el nombre del archivo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>

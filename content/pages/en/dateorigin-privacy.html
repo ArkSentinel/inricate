@@ -1,0 +1,86 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Privacy Policy</li>
+          </ol>
+        </nav>
+
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          Effective Date: November 27, 2026 &middot; Applies to <strong>DateOrigin</strong> (macOS) and the Inricate website.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Summary</p>
+          <p>
+            <strong>DateOrigin does not collect, send, or share any personal data.</strong> It works entirely offline on your Mac, with no user accounts, no analytics, and no network requests.
+          </p>
+        </div>
+
+        <h2>Part 1: DateOrigin (macOS Application)</h2>
+
+        <h3>1. Data Collected</h3>
+        <p>
+          <strong>None.</strong> DateOrigin does not collect your name, email, location, contacts, device identifiers, usage data, crash logs, or the contents of your photos and videos.
+        </p>
+
+        <h3>2. What DateOrigin Does With Your Files</h3>
+        <ul>
+          <li>It only opens the photos, videos, and folders you explicitly choose in the file picker or drag into its window.</li>
+          <li>It reads their local metadata (EXIF, XMP, video creation timestamps, and accompanying Google Takeout JSON files if present) to determine when they were captured.</li>
+          <li>It only updates the file system creation and modification dates, never the media content. In copy mode, it writes copies into the output folder you choose.</li>
+        </ul>
+
+        <h3>3. App Sandbox &amp; Local Storage</h3>
+        <p>
+          DateOrigin runs inside the macOS App Sandbox (<code>com.apple.security.app-sandbox</code>) with user-selected read/write access (<code>com.apple.security.files.user-selected.read-write</code>) and app-scoped security bookmarks (<code>com.apple.security.files.bookmarks.app-scope</code>).
+        </p>
+        <p>
+          Inside its local app container on your Mac, DateOrigin stores only:
+        </p>
+        <ul>
+          <li><strong>Undo history:</strong> file paths and previous timestamps (or created copy paths) for the last 20 operations so you can undo changes.</li>
+          <li><strong>Folder permissions:</strong> security-scoped bookmarks for folders and files you chose, allowing undo to work after relaunching the app.</li>
+        </ul>
+
+        <h3>4. Network Communications &amp; Third-Party Services</h3>
+        <p>
+          <strong>None.</strong> DateOrigin contains no networking code, no analytics SDKs, and no advertising or third-party tracking services.
+        </p>
+
+        <h3>5. Children's Privacy</h3>
+        <p>
+          DateOrigin does not collect data from anyone, including children.
+        </p>
+
+        <h3>6. Data Deletion</h3>
+        <p>
+          Because all undo history and folder bookmarks stay locally inside the app container on your Mac, uninstalling DateOrigin removes all stored data.
+        </p>
+
+        <h2>Part 2: Inricate Website</h2>
+        <p>
+          This website (<code>arksentinel.github.io/inricate/</code>) is a static site made of HTML, CSS, and JavaScript.
+        </p>
+        <ul>
+          <li><strong>Cookies &amp; Analytics:</strong> This website sets no tracking cookies and runs no analytics, telemetry, or third-party scripts.</li>
+          <li><strong>Hosting:</strong> The site is hosted on GitHub Pages, whose servers may process standard HTTP connection metadata to deliver static files.</li>
+          <li><strong>Email Support:</strong> If you email <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>, your email address and message are used solely to respond to your request.</li>
+        </ul>
+
+        <h2>Contact &amp; Policy Updates</h2>
+        <p>
+          <strong>Developer:</strong> Inricate<br>
+          <strong>Email:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </p>
+      </div>
+    </section>

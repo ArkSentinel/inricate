@@ -1,0 +1,80 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Soporte</li>
+          </ol>
+        </nav>
+
+        <h1>Soporte de DateOrigin</h1>
+        <p class="hero-lead">
+          Guía rápida, instrucciones de permisos de carpeta, preguntas frecuentes y contacto directo con el desarrollador de DateOrigin para macOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Contacto del desarrollador</p>
+          <p>
+            <strong>Desarrollador:</strong> Inricate<br>
+            <strong>Correo de soporte:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+          </p>
+        </div>
+
+        <h2>Cómo se usa</h2>
+        <ol>
+          <li>Pulsa <strong>Agregar carpetas…</strong> (<kbd>⌘⇧O</kbd>) o <strong>Agregar archivos…</strong> (<kbd>⌘O</kbd>), o arrastra fotos y carpetas a la ventana.</li>
+          <li>Revisa la tabla: para cada archivo verás la fecha que se aplicará, de dónde sale y sus fechas actuales.</li>
+          <li>Elige <strong>Corregir en el lugar</strong> o <strong>Copiar a carpeta de salida</strong>.</li>
+          <li>Pulsa <strong>Corregir fechas</strong> (<kbd>⌘↩</kbd>) y confirma. Nada cambia hasta que confirmas.</li>
+        </ol>
+
+        <h2>Preguntas frecuentes</h2>
+
+        <h3>¿Se puede deshacer?</h3>
+        <p>
+          Sí. <strong>Edición &gt; Deshacer</strong> (<kbd>⌘Z</kbd>) devuelve los archivos a su fecha anterior o, si copiaste, borra las copias creadas. Funciona también después de cerrar y volver a abrir la app. Se guardan las últimas 20 operaciones.
+        </p>
+
+        <h3>¿Cambia mis fotos o vídeos?</h3>
+        <p>
+          No. DateOrigin solo cambia la fecha de creación y la de modificación de cada archivo. El contenido queda igual, byte a byte.
+        </p>
+
+        <h3>Agregué fotos de Google Takeout una a una y salen «Sin fecha detectable».</h3>
+        <p>
+          La fecha de esas fotos está en el archivo JSON que las acompaña. Por seguridad del App Sandbox, macOS solo deja a DateOrigin abrir lo que eliges. Pulsa <strong>Dar acceso a la carpeta…</strong> en la barra lateral y confirma la carpeta para que DateOrigin pueda leer los JSON, o agrega la carpeta entera en lugar de las fotos sueltas.
+        </p>
+
+        <h3>Un archivo dice «Sin fecha detectable» o «Se omite».</h3>
+        <p>
+          No tiene una fecha fiable en sus metadatos, así que DateOrigin no lo toca. Si su nombre lleva la fecha (por ejemplo, <code>IMG_20240501_102030.jpg</code>), activa <strong>Usar la fecha del nombre si no hay metadatos</strong>.
+        </p>
+
+        <h3>Un archivo dice «No se pudo cambiar…».</h3>
+        <p>
+          Suele pasar si el archivo está bloqueado (Finder &gt; Obtener información &gt; Bloqueado) o si el disco es de solo lectura. Desbloquéalo y vuelve a corregir. El resto de archivos se corrige igualmente.
+        </p>
+
+        <h3>¿Qué formatos lee?</h3>
+        <p>
+          Fotos JPG, HEIC/HEIF, PNG, TIFF y WebP; vídeos MOV, MP4, M4V y 3GP. Las fechas salen del EXIF, del XMP, de la fecha guardada en el vídeo o del JSON de Google Takeout.
+        </p>
+
+        <h3>¿Necesita internet o una cuenta?</h3>
+        <p>
+          No. DateOrigin funciona sin conexión y no recopila datos. Ver la <a href="../privacy/">política de privacidad</a>.
+        </p>
+
+        <h2>Contacto</h2>
+        <p>
+          Escribe a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> con la versión de macOS y, si puedes, una captura de la ventana.
+        </p>
+      </div>
+    </section>

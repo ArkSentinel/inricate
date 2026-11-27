@@ -1,0 +1,98 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Política de privacidad</li>
+          </ol>
+        </nav>
+
+        <h1>Política de privacidad</h1>
+        <p class="hero-lead">
+          Fecha de entrada en vigor: 27 de noviembre de 2026 &middot; Aplicable a <strong>Archivum – File Manager</strong> (macOS) y al sitio web de Inricate.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Alcance de esta política</p>
+          <p>
+            Esta política distingue entre el tratamiento de datos en la <strong>aplicación Archivum para macOS</strong> y el tratamiento en <strong>este sitio web</strong>.
+          </p>
+        </div>
+
+        <h2>Parte 1: Archivum – File Manager (Aplicación para macOS)</h2>
+
+        <h3>1. Datos recopilados</h3>
+        <p>
+          <strong>Ninguno.</strong> Tras auditar el código fuente, los entitlements y el manifiesto <code>PrivacyInfo.xcprivacy</code>, confirmamos que Archivum no recopila, transmite, vende ni comparte datos personales, datos de uso, registros de fallos ni identificadores de dispositivo. Su manifiesto declara <code>NSPrivacyTracking = false</code> y una lista <code>NSPrivacyCollectedDataTypes</code> vacía.
+        </p>
+
+        <h3>2. Procesamiento local de archivos</h3>
+        <p>
+          Toda la exploración de carpetas, lectura de directorios, búsqueda por nombre, generación de miniaturas con Quick Look y compresión/extracción ZIP se ejecutan exclusivamente en tu Mac. Tus archivos y contenidos nunca se suben ni se envían a ningún servidor.
+        </p>
+
+        <h3>3. Permisos de acceso al sistema de archivos y App Sandbox</h3>
+        <p>
+          La versión de la Mac App Store opera dentro del App Sandbox de macOS (<code>com.apple.security.app-sandbox</code>) con acceso de lectura y escritura seleccionado por el usuario (<code>com.apple.security.files.user-selected.read-write</code>). Archivum solo lee y modifica archivos en las carpetas y unidades que tú eliges explícitamente.
+        </p>
+
+        <h3>4. Security-scoped bookmarks</h3>
+        <p>
+          Cuando autorizas el acceso a una carpeta dentro del App Sandbox, macOS genera un marcador de seguridad con ámbito de aplicación (<code>com.apple.security.files.bookmarks.app-scope</code>). Archivum guarda estos marcadores localmente en <code>NSUserDefaults</code> (bajo la clave <code>folderBookmarks</code>) para conservar el acceso entre sesiones. Estos marcadores nunca salen de tu equipo.
+        </p>
+
+        <h3>5. Almacenamiento de preferencias</h3>
+        <p>
+          Archivum guarda tu configuración localmente en tu Mac, dentro de su contenedor de sandbox o en <code>~/Library/Application Support/Archivum</code> y <code>NSUserDefaults</code>:
+        </p>
+        <ul>
+          <li>Workspaces, disposición de paneles, marcadores, elementos destacados, preferencias de vista y atajos de teclado personalizados.</li>
+          <li>Marcadores de seguridad de carpetas (en la edición de la Mac App Store).</li>
+          <li>Scripts y paquetes de iconos añadidos manualmente por ti.</li>
+        </ul>
+        <p>
+          En <code>PrivacyInfo.xcprivacy</code>, Archivum declara únicamente las APIs del sistema necesarias para su funcionamiento local: marcas de tiempo de archivos (<code>DDA9.1</code>), espacio en disco (<code>E174.1</code>) y preferencias de usuario (<code>CA92.1</code>).
+        </p>
+
+        <h3>6. Comunicaciones de red</h3>
+        <p>
+          <strong>Ninguna.</strong> Archivum no contiene clientes de red, comprobaciones automáticas de actualizaciones ni conexiones remotas. No se conecta a internet.
+        </p>
+
+        <h3>7. Telemetría y servicios de terceros</h3>
+        <p>
+          <strong>Ninguno.</strong> Archivum no incluye SDKs de analítica, seguimiento de fallos ni publicidad. Se apoya en marcos del sistema de Apple (AppKit, Foundation, QuartzCore, QuickLookUI, QuickLookThumbnailing, CoreServices), zlib e iconos Lucide empaquetados localmente. Si abres un archivo en otra aplicación o lanzas Terminal desde Archivum, esa aplicación externa se rige por su propia política de privacidad.
+        </p>
+
+        <h3>8. Conservación y eliminación de datos</h3>
+        <p>
+          Al almacenarse todos los datos localmente en tu Mac, conservas el control total sobre ellos. Puedes eliminarlos en cualquier momento desinstalando Archivum y borrando su contenedor o carpeta en Application Support.
+        </p>
+
+        <h2>Parte 2: Sitio web de Inricate</h2>
+        <p>
+          Este sitio web (<code>arksentinel.github.io/inricate/</code>) es un sitio estático compuesto por HTML, CSS y JavaScript.
+        </p>
+        <ul>
+          <li><strong>Cookies y analítica:</strong> Este sitio no utiliza cookies de seguimiento ni ejecuta scripts de analítica, telemetría o terceros.</li>
+          <li><strong>Alojamiento:</strong> El sitio está alojado en GitHub Pages. Al cargar una página, los servidores de GitHub pueden procesar metadatos estándar de conexión HTTP (como la dirección IP y el agente de usuario del navegador) para entregar los archivos estáticos, conforme a la Declaración de Privacidad de GitHub.</li>
+          <li><strong>Soporte por correo:</strong> Si escribes a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>, tu dirección de correo y el contenido del mensaje se utilizan únicamente para responder a tu consulta de soporte.</li>
+        </ul>
+
+        <h2>Contacto y cambios en esta política</h2>
+        <p>
+          <strong>Desarrollador:</strong> Inricate<br>
+          <strong>Correo electrónico:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </p>
+        <p>
+          Si esta política se actualiza en el futuro, la versión revisada y su nueva fecha de entrada en vigor se publicarán en esta misma página.
+        </p>
+      </div>
+    </section>

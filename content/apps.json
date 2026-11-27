@@ -1,0 +1,40 @@
+[
+  {
+    "id": "archivum",
+    "name": "Archivum",
+    "commercialName": "Archivum – File Manager",
+    "platform": "macOS 14.0+",
+    "arch": {
+      "en": "Apple Silicon & Intel",
+      "es": "Apple Silicon e Intel"
+    },
+    "icon": "assets/icons/archivum-icon.webp",
+    "status": {
+      "en": "Mac App Store (Pending Release)",
+      "es": "Mac App Store (Publicación pendiente)"
+    },
+    "summary": {
+      "en": "Native file manager for macOS organized around project workspaces, editable path bar, native tabs, and an optional Pro Mode with tiled panes and command palette.",
+      "es": "Explorador de archivos nativo para macOS organizado por workspaces de proyecto, barra de ruta editable, pestañas nativas y modo pro opcional con paneles en mosaico y paleta de comandos."
+    }
+  },
+  {
+    "id": "dateorigin",
+    "name": "DateOrigin",
+    "commercialName": "DateOrigin",
+    "platform": "macOS 26.0+",
+    "arch": {
+      "en": "Apple Silicon & Intel",
+      "es": "Apple Silicon e Intel"
+    },
+    "icon": "assets/icons/dateorigin-icon-256.png",
+    "status": {
+      "en": "Mac App Store (Pending Release)",
+      "es": "Mac App Store (Publicación pendiente)"
+    },
+    "summary": {
+      "en": "Restore the real creation and modification timestamps of photos and videos on macOS from EXIF, XMP, video metadata, and Google Takeout JSON sidecars.",
+      "es": "Recupera las fechas reales de creación y modificación de fotos y vídeos en macOS desde EXIF, XMP, metadatos de vídeo y archivos JSON de Google Takeout."
+    }
+  }
+]

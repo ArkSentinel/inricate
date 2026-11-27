@@ -1,0 +1,99 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">DateOrigin</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Documentation</li>
+          </ol>
+        </nav>
+
+        <h1>DateOrigin Documentation</h1>
+        <p class="hero-lead">
+          Guide to supported photo and video formats, metadata priority order, work modes, undo history, and keyboard shortcuts.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-toc" aria-label="On this page">
+          <p class="docs-toc__title">Contents</p>
+          <ul class="docs-toc__list">
+            <li><a href="#overview">How It Works</a></li>
+            <li><a href="#formats">Supported Formats</a></li>
+            <li><a href="#priority">Metadata Priority Order</a></li>
+            <li><a href="#modes">Work Modes</a></li>
+            <li><a href="#undo">Undo History</a></li>
+            <li><a href="#limitations">Known Limitations</a></li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <h2 id="overview">How It Works</h2>
+          <p>
+            When photos or videos are downloaded from cloud services or copied across devices, macOS often sets their file creation and modification dates to the download date instead of the original capture date. DateOrigin inspects each file's embedded metadata, shows a full preview table, and updates only the file system timestamps once you confirm.
+          </p>
+          <ul>
+            <li>Media content is never re-encoded or altered byte for byte.</li>
+            <li>Existing file modification dates are never used as a capture-date source.</li>
+            <li>If a timestamp lacks a time zone offset, your Mac's local time zone is used and clearly indicated in the preview table.</li>
+          </ul>
+
+          <h2 id="formats">Supported Formats</h2>
+          <ul>
+            <li><strong>Photos:</strong> JPG, JPEG, HEIC/HEIF, PNG, TIFF, and WebP.</li>
+            <li><strong>Videos:</strong> MOV, MP4, M4V, and 3GP.</li>
+            <li><strong>Sidecars:</strong> Google Takeout JSON metadata files alongside exported photos and videos.</li>
+          </ul>
+
+          <h2 id="priority">Metadata Priority Order</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Media Type</th>
+                <th>Lookup Order</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Photos</td>
+                <td>EXIF capture date (with time zone if present) &rarr; XMP metadata &rarr; Google Takeout JSON sidecar &rarr; filename pattern*</td>
+              </tr>
+              <tr>
+                <td>Videos</td>
+                <td><code>com.apple.quicktime.creationdate</code> &rarr; recording date (<code>&copy;day</code>) &rarr; <code>mvhd</code> atom &rarr; Google Takeout JSON &rarr; filename pattern*</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            * Filename date parsing (such as <code>IMG_20240501_102030.jpg</code>) is disabled by default and only used when <strong>Use filename date if no metadata</strong> is enabled.
+          </p>
+
+          <h2 id="modes">Work Modes</h2>
+          <ul>
+            <li><strong>Fix in Place (default):</strong> Updates the creation and modification timestamps of the selected original files directly.</li>
+            <li><strong>Copy to Output Folder:</strong> Copies files (preserving folder structure) into a destination folder you choose and applies the corrected dates only to the copies, leaving originals untouched.</li>
+          </ul>
+
+          <h2 id="undo">Undo History</h2>
+          <p>
+            Every run is recorded locally so <strong>Edit &gt; Undo</strong> (<kbd>⌘Z</kbd>) can revert the operation—even after closing and reopening DateOrigin:
+          </p>
+          <ul>
+            <li>In <strong>Fix in Place</strong> mode, restores each file's previous creation and modification timestamps.</li>
+            <li>In <strong>Copy to Output Folder</strong> mode, deletes the copies created by that operation.</li>
+            <li>Keeps the last 20 operations. If an error occurs midway through updating a file, DateOrigin rolls back that file's modification date immediately.</li>
+          </ul>
+
+          <h2 id="limitations">Known Limitations</h2>
+          <ul>
+            <li>Files stripped of metadata (for example, re-saved images without EXIF) and without a filename date appear as <em>No detectable date</em> and are left untouched.</li>
+            <li>Hidden macOS resource files (<code>._*</code>) are ignored automatically.</li>
+            <li>Container formats such as AVI or MKV can only be dated using the optional filename date pattern.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
