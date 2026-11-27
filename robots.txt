@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arksentinel.github.io/inricate/sitemap.xml

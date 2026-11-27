@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad de Archivum | Inricate</title>
+  <meta name="description" content="Política de privacidad de Archivum – File Manager para macOS y del sitio web de Inricate. Cero recopilación de datos, procesamiento local, App Sandbox y marcadores de seguridad.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/es/archivum/privacy/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/archivum/privacy/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/archivum/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/archivum/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Política de privacidad de Archivum — Inricate">
+  <meta property="og:description" content="Prácticas de privacidad verificadas de Archivum – File Manager para macOS y del sitio web estático de Inricate.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/es/archivum/privacy/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/icons/archivum-icon-256.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../">Archivum</a></li>
+          <li><a href="../support/">Soporte</a></li>
+          <li><a href="./" aria-current="page">Privacidad</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../archivum/privacy/" lang="en" hreflang="en" aria-label="Switch language to English">
+          <span>EN</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Archivum</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Política de privacidad</li>
+          </ol>
+        </nav>
+
+        <h1>Política de privacidad</h1>
+        <p class="hero-lead">
+          Fecha de entrada en vigor: 27 de noviembre de 2026 &middot; Aplicable a <strong>Archivum – File Manager</strong> (macOS) y al sitio web de Inricate.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Alcance de esta política</p>
+          <p>
+            Esta política distingue entre el tratamiento de datos en la <strong>aplicación Archivum para macOS</strong> y el tratamiento en <strong>este sitio web</strong>.
+          </p>
+        </div>
+
+        <h2>Parte 1: Archivum – File Manager (Aplicación para macOS)</h2>
+
+        <h3>1. Datos recopilados</h3>
+        <p>
+          <strong>Ninguno.</strong> Tras auditar el código fuente, los entitlements y el manifiesto <code>PrivacyInfo.xcprivacy</code>, confirmamos que Archivum no recopila, transmite, vende ni comparte datos personales, datos de uso, registros de fallos ni identificadores de dispositivo. Su manifiesto declara <code>NSPrivacyTracking = false</code> y una lista <code>NSPrivacyCollectedDataTypes</code> vacía.
+        </p>
+
+        <h3>2. Procesamiento local de archivos</h3>
+        <p>
+          Toda la exploración de carpetas, lectura de directorios, búsqueda por nombre, generación de miniaturas con Quick Look y compresión/extracción ZIP se ejecutan exclusivamente en tu Mac. Tus archivos y contenidos nunca se suben ni se envían a ningún servidor.
+        </p>
+
+        <h3>3. Permisos de acceso al sistema de archivos y App Sandbox</h3>
+        <p>
+          La versión de la Mac App Store opera dentro del App Sandbox de macOS (<code>com.apple.security.app-sandbox</code>) con acceso de lectura y escritura seleccionado por el usuario (<code>com.apple.security.files.user-selected.read-write</code>). Archivum solo lee y modifica archivos en las carpetas y unidades que tú eliges explícitamente.
+        </p>
+
+        <h3>4. Security-scoped bookmarks</h3>
+        <p>
+          Cuando autorizas el acceso a una carpeta dentro del App Sandbox, macOS genera un marcador de seguridad con ámbito de aplicación (<code>com.apple.security.files.bookmarks.app-scope</code>). Archivum guarda estos marcadores localmente en <code>NSUserDefaults</code> (bajo la clave <code>folderBookmarks</code>) para conservar el acceso entre sesiones. Estos marcadores nunca salen de tu equipo.
+        </p>
+
+        <h3>5. Almacenamiento de preferencias</h3>
+        <p>
+          Archivum guarda tu configuración localmente en tu Mac, dentro de su contenedor de sandbox o en <code>~/Library/Application Support/Archivum</code> y <code>NSUserDefaults</code>:
+        </p>
+        <ul>
+          <li>Workspaces, disposición de paneles, marcadores, elementos destacados, preferencias de vista y atajos de teclado personalizados.</li>
+          <li>Marcadores de seguridad de carpetas (en la edición de la Mac App Store).</li>
+          <li>Scripts y paquetes de iconos añadidos manualmente por ti.</li>
+        </ul>
+        <p>
+          En <code>PrivacyInfo.xcprivacy</code>, Archivum declara únicamente las APIs del sistema necesarias para su funcionamiento local: marcas de tiempo de archivos (<code>DDA9.1</code>), espacio en disco (<code>E174.1</code>) y preferencias de usuario (<code>CA92.1</code>).
+        </p>
+
+        <h3>6. Comunicaciones de red</h3>
+        <p>
+          <strong>Ninguna.</strong> Archivum no contiene clientes de red, comprobaciones automáticas de actualizaciones ni conexiones remotas. No se conecta a internet.
+        </p>
+
+        <h3>7. Telemetría y servicios de terceros</h3>
+        <p>
+          <strong>Ninguno.</strong> Archivum no incluye SDKs de analítica, seguimiento de fallos ni publicidad. Se apoya en marcos del sistema de Apple (AppKit, Foundation, QuartzCore, QuickLookUI, QuickLookThumbnailing, CoreServices), zlib e iconos Lucide empaquetados localmente. Si abres un archivo en otra aplicación o lanzas Terminal desde Archivum, esa aplicación externa se rige por su propia política de privacidad.
+        </p>
+
+        <h3>8. Conservación y eliminación de datos</h3>
+        <p>
+          Al almacenarse todos los datos localmente en tu Mac, conservas el control total sobre ellos. Puedes eliminarlos en cualquier momento desinstalando Archivum y borrando su contenedor o carpeta en Application Support.
+        </p>
+
+        <h2>Parte 2: Sitio web de Inricate</h2>
+        <p>
+          Este sitio web (<code>arksentinel.github.io/inricate/</code>) es un sitio estático compuesto por HTML, CSS y JavaScript.
+        </p>
+        <ul>
+          <li><strong>Cookies y analítica:</strong> Este sitio no utiliza cookies de seguimiento ni ejecuta scripts de analítica, telemetría o terceros.</li>
+          <li><strong>Alojamiento:</strong> El sitio está alojado en GitHub Pages. Al cargar una página, los servidores de GitHub pueden procesar metadatos estándar de conexión HTTP (como la dirección IP y el agente de usuario del navegador) para entregar los archivos estáticos, conforme a la Declaración de Privacidad de GitHub.</li>
+          <li><strong>Soporte por correo:</strong> Si escribes a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>, tu dirección de correo y el contenido del mensaje se utilizan únicamente para responder a tu consulta de soporte.</li>
+        </ul>
+
+        <h2>Contacto y cambios en esta política</h2>
+        <p>
+          <strong>Desarrollador:</strong> Nicolás Galleguillos Cortés (Inricate)<br>
+          <strong>Correo electrónico:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </p>
+        <p>
+          Si esta política se actualiza en el futuro, la versión revisada y su nueva fecha de entrada en vigor se publicarán en esta misma página.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Estudio independiente de software para macOS de Nicolás Galleguillos Cortés.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Archivum</p>
+          <ul class="footer-links">
+            <li><a href="../">Descripción</a></li>
+            <li><a href="../support/">Soporte</a></li>
+            <li><a href="./" aria-current="page">Política de privacidad</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Idioma</p>
+          <ul class="footer-links">
+            <li><a href="../../../archivum/privacy/" lang="en">English (US)</a></li>
+            <li><a href="./" aria-current="page">Español</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate &mdash; Nicolás Galleguillos Cortés.</span>
+        <span>Sin cookies de seguimiento. Sitio estático alojado en GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+name: Validate and Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify required files and internal links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from html.parser import HTMLParser
+
+          required = [
+              "index.html",
+              "es/index.html",
+              "archivum/index.html",
+              "archivum/support/index.html",
+              "archivum/privacy/index.html",
+              "es/archivum/index.html",
+              "es/archivum/support/index.html",
+              "es/archivum/privacy/index.html",
+              "404.html",
+              "robots.txt",
+              "sitemap.xml",
+          ]
+          missing = [p for p in required if not os.path.isfile(p)]
+          if missing:
+              print("Missing required files:", missing)
+              sys.exit(1)
+
+          class RefParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  d = dict(attrs)
+                  for attr in ("href", "src"):
+                      if attr in d:
+                          self.refs.append(d[attr])
+
+          errors = []
+          for root, _, files in os.walk("."):
+              if "/.git" in root or "/.github" in root:
+                  continue
+              for name in files:
+                  if not name.endswith(".html"):
+                      continue
+                  path = os.path.normpath(os.path.join(root, name))
+                  with open(path, "r", encoding="utf-8") as f:
+                      content = f.read()
+                  p = RefParser()
+                  p.feed(content)
+                  base_dir = os.path.dirname(path)
+                  for ref in p.refs:
+                      if ref.startswith(("http://", "https://", "mailto:", "#", "/inricate/")):
+                          continue
+                      clean = ref.split("#")[0].split("?")[0]
+                      target = os.path.normpath(os.path.join(base_dir, clean))
+                      if ref.endswith("/") or os.path.isdir(target):
+                          target = os.path.join(target, "index.html")
+                      if not os.path.exists(target):
+                          errors.append(f"{path}: broken reference '{ref}' -> '{target}'")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All required files and internal references verified.")
+          PY
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

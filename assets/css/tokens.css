@@ -1,0 +1,88 @@
+/* Inricate Design Tokens — Light & Dark Mode (WCAG 2.2 AA) */
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Surfaces (Light) */
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.84);
+  --bg-code: #f2f2f5;
+
+  /* Text (Light) — high contrast >= 4.5:1 */
+  --text: #141416;
+  --text-secondary: #52525b;
+  --text-muted: #63636e;
+
+  /* Borders & Dividers */
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Brand Accent (Archivum Blue, adjusted for AA contrast) */
+  --accent: #1d53c2;
+  --accent-hover: #1643a3;
+  --accent-subtle: rgba(29, 83, 194, 0.08);
+  --accent-text: #ffffff;
+
+  /* Status */
+  --status-success: #166534;
+  --status-success-bg: rgba(22, 101, 52, 0.08);
+  --status-neutral: #52525b;
+  --status-neutral-bg: rgba(82, 82, 91, 0.08);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* Layout */
+  --container-max: 1040px;
+  --prose-max: 720px;
+  --header-height: 60px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0c0e;
+    --bg-subtle: #141417;
+    --bg-elevated: #18181b;
+    --bg-nav: rgba(12, 12, 14, 0.84);
+    --bg-code: #1f1f24;
+
+    --text: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #8e8e98;
+
+    --border: #27272a;
+    --border-strong: #3f3f46;
+
+    --accent: #5b93ff;
+    --accent-hover: #7aa8ff;
+    --accent-subtle: rgba(91, 147, 255, 0.14);
+    --accent-text: #090b10;
+
+    --status-success: #4ade80;
+    --status-success-bg: rgba(74, 222, 128, 0.12);
+    --status-neutral: #a1a1aa;
+    --status-neutral-bg: rgba(161, 161, 170, 0.12);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.6);
+  }
+}
