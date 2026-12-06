@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Technical Reference — Inricate BI Studio | Inricate</title>
+  <meta name="description" content="Searchable reference catalog for 352 Ravel DAX functions, 93 M subset built-ins, 37 ETL operations, 27 visuals, CLI commands, MCP tools, error codes, and formats.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/products/bi-studio/reference/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/products/bi-studio/reference/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/products/bi-studio/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/products/bi-studio/reference/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Interactive Technical Reference — Inricate BI Studio | Inricate">
+  <meta property="og:description" content="Searchable reference catalog for 352 Ravel DAX functions, 93 M subset built-ins, 37 ETL operations, 27 visuals, CLI commands, MCP tools, error codes, and formats.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/products/bi-studio/reference/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/icons/archivum-icon-256.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+  <link rel="stylesheet" href="../../../assets/css/bi-portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../../">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../../../">Home</a></li>
+          <li><a href="../../../#products-heading" aria-current="page">Apps</a></li>
+          <li><a href="../../../docs/">Docs</a></li>
+          <li><a href="../../../support/">Support</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../es/products/bi-studio/reference/" lang="es" hreflang="es" aria-label="ES — Cambiar idioma a Español">
+          <span>ES</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <nav class="product-subnav" aria-label="Inricate BI Studio">
+    <div class="container product-subnav__inner">
+      <a class="product-subnav__title" href="../../../products/bi-studio/">
+        <img src="../../../assets/icons/bi-studio-mark.svg" alt="" width="20" height="20">
+        <span>Inricate BI Studio</span>
+      </a>
+      <ul class="product-subnav__links">
+          <li><a href="../../../products/bi-studio/">Overview</a></li>
+          <li><a href="../../../products/bi-studio/features/">Capabilities</a></li>
+          <li><a href="./" aria-current="page">Technical Reference</a></li>
+          <li><a href="../../../products/bi-studio/licensing/">Licensing</a></li>
+          <li><a href="../../../products/bi-studio/download/">Download</a></li>
+          <li><a href="../../../docs/bi/en/">Documentation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">BI Studio</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Technical Reference</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Inricate BI Studio (Codename Prisma) &middot; Catalogs</p>
+        <h1>Interactive Technical Reference Browser</h1>
+        <p class="hero-lead">
+          Query verified JSON inventories extracted directly from the Ravel, ETL, and Prisma repositories: 352 DAX/extension functions, 93 M subset built-ins, 37 ETL operations, 27 visualization primitives, CLI commands, MCP tools, error codes, and format matrices.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="browser-heading">
+      <div class="container container--wide">
+        <h2 id="browser-heading" class="sr-only">Catalog Filter Controls</h2>
+
+        <div id="ref-browser" data-base="../../../assets/data/" data-docs-base="../../../docs/bi/en/">
+          <div class="ref-controls">
+            <div>
+              <label for="ref-catalog" class="sr-only">Catalog</label>
+              <select id="ref-catalog" class="ref-select">
+                <option value="dax">Ravel DAX &amp; Extension Functions (352)</option>
+                <option value="m">Power Query M Subset Built-ins (93)</option>
+                <option value="etl">ETL TransformOp IR (37)</option>
+                <option value="visuals">Visualizations (27)</option>
+                <option value="cli">CLI Binaries &amp; Commands</option>
+                <option value="mcp">MCP Tools (prisma-mcp)</option>
+                <option value="errors">Ravel &amp; Runtime Error Codes</option>
+                <option value="formats">Interoperability Formats</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ref-search" class="sr-only">Search</label>
+              <input id="ref-search" class="ref-input" type="search" placeholder="Filter by name, family, or signature...">
+            </div>
+
+            <div>
+              <label for="ref-family" class="sr-only">Family or Category</label>
+              <select id="ref-family" class="ref-select">
+                <option value="">All families</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ref-status" class="sr-only">Compatibility or Status</label>
+              <select id="ref-status" class="ref-select">
+                <option value="">All statuses</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="ref-summary" class="ref-summary">Loading catalog...</p>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead id="ref-thead"></thead>
+              <tbody id="ref-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-top:24px;">
+          <strong>Note on Catalog Scope:</strong> Displayed tables cap at 250 visible rows per filter pass; narrow results using the search box, family selector, or status filter. Ravel compatibility statuses marked <code>SUPPORTED_VERIFIED</code> represent documented-tier local verification and do not claim live Power BI or SSAS differential certification. Complete narrative documentation is published in the <a href="../../../docs/bi/en/">Prisma &amp; Ravel Docs Portal</a> (including the local-only draft <code>.obid</code> specification).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Independent macOS software studio.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Products</p>
+          <ul class="footer-links">
+            <li><a href="../../../products/bi-studio/">Inricate BI Studio (Codename Prisma)</a></li>
+            <li><a href="../../../archivum/">Archivum – File Manager</a></li>
+            <li><a href="../../../dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Resources</p>
+          <ul class="footer-links">
+            <li><a href="../../../docs/">Documentation</a></li>
+            <li><a href="../../../support/">Support Center</a></li>
+            <li><a href="../../../es/products/bi-studio/reference/" lang="es">Español</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>No tracking cookies. Static site hosted on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/reference-browser.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

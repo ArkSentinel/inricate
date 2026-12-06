@@ -1,5 +1,43 @@
 [
   {
+    "id": "bi-studio",
+    "route_base": "products/bi-studio",
+    "name": "Inricate BI Studio",
+    "commercialName": "Inricate BI Studio (Codename Prisma)",
+    "platform": "macOS 14.0+",
+    "arch": {
+      "en": "Apple Silicon (arm64)",
+      "es": "Apple Silicon (arm64)"
+    },
+    "icon": "assets/icons/bi-studio-mark.svg",
+    "status": {
+      "en": "Release Candidate (Pending Notarization)",
+      "es": "Candidato de lanzamiento (Pendiente de notarización)"
+    },
+    "summary": {
+      "en": "Local-first Business Intelligence for macOS with a clean-room DAX engine (Ravel), Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",
+      "es": "Business Intelligence local-first para macOS con motor DAX clean-room (Ravel), preparación ETL sobre Arrow/DataFusion, 27 visualizaciones y almacenamiento cifrado."
+    },
+    "subnav": {
+      "en": [
+        { "key": "overview", "label": "Overview", "suffix": "" },
+        { "key": "features", "label": "Capabilities", "suffix": "features/" },
+        { "key": "reference", "label": "Technical Reference", "suffix": "reference/" },
+        { "key": "licensing", "label": "Licensing", "suffix": "licensing/" },
+        { "key": "download", "label": "Download", "suffix": "download/" },
+        { "key": "docs", "label": "Documentation", "suffix": "EXT:docs/bi/en/" }
+      ],
+      "es": [
+        { "key": "overview", "label": "Descripción", "suffix": "" },
+        { "key": "features", "label": "Capacidades", "suffix": "features/" },
+        { "key": "reference", "label": "Referencia técnica", "suffix": "reference/" },
+        { "key": "licensing", "label": "Licenciamiento", "suffix": "licensing/" },
+        { "key": "download", "label": "Descarga", "suffix": "download/" },
+        { "key": "docs", "label": "Documentación", "suffix": "EXT:docs/bi/es/" }
+      ]
+    }
+  },
+  {
     "id": "archivum",
     "name": "Archivum",
     "commercialName": "Archivum – File Manager",

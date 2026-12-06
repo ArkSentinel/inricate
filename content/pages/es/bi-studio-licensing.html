@@ -1,0 +1,144 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">{{BI_SHORT_NAME}}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Licenciamiento</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
+        <h1>Modelo de licenciamiento y distribución</h1>
+        <p class="hero-lead">
+          Licenciamiento sin conexión mediante Ed25519 y Mac App Store StoreKit 2 diseñado sin llamadas de red, sin telemetría y con garantía permanente de acceso en modo <code>ReadAndExportOnly</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="programs-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:32px;">
+          <strong>Estado de precios y disponibilidad:</strong> {{BI_PRICING_NOTE}} {{BI_AVAILABILITY_NOTE}}
+        </div>
+
+        <div class="section-header">
+          <h2 id="programs-heading">Programas de licencia (<code>LicenseProgramKind</code>)</h2>
+          <p>
+            Implementados en <code>Libraries/Licensing</code> (<code>inricate-licensing</code>) y verificados localmente sin claves privadas incrustadas ni servidores remotos de activación.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Programa</th>
+                <th scope="col">Vigencia y estado de precio</th>
+                <th scope="col">Canal de verificación</th>
+                <th scope="col">Política de puestos</th>
+                <th scope="col">Comportamiento tras expiración o cambio de versión</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Comercial perpetua (<code>CommercialPerpetual</code>)</th>
+                <td>Adquisición única para la versión mayor <code>APP_MAJOR</code> cubierta (precio pendiente de aprobación definitiva)</td>
+                <td><code>Ed25519</code> sin conexión (<code>DirectOffline</code> / <code>EnterpriseVolume</code>)</td>
+                <td><code>Individual</code> u <code>OrganizationSite</code></td>
+                <td>Permanece activa indefinidamente para la versión mayor cubierta; versiones mayores posteriores sin actualización pasan a <code>ReadAndExportOnly</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Académica individual (<code>AcademicIndividual</code>)</th>
+                <td>{{BI_ACADEMIC_PRICE}} (<code>PROPOSED_ACADEMIC_TERM_DAYS = 365</code> por defecto en ingeniería)</td>
+                <td><code>Ed25519</code> sin conexión con <code>not_before_unix</code>, <code>expires_at_unix</code> y <code>eligibility_hash</code> SHA-256</td>
+                <td><code>Individual</code> (uso académico no comercial)</td>
+                <td>Transiciona automáticamente a <code>ReadAndExportOnly</code> al expirar; renovable sin modificar los archivos de proyecto.</td>
+              </tr>
+              <tr>
+                <th scope="row">Institucional (<code>Institutional</code>)</th>
+                <td>Acuerdo institucional temporal (precio pendiente de aprobación definitiva)</td>
+                <td><code>Ed25519</code> sin conexión con <code>organization_id</code> y <code>seat_policy</code></td>
+                <td><code>TeachingLab</code>, <code>Department</code> u <code>OrganizationSite</code> (con <code>max_seats</code>)</td>
+                <td>Transiciona automáticamente a <code>ReadAndExportOnly</code> al expirar.</td>
+              </tr>
+              <tr>
+                <th scope="row">Mac App Store (<code>MacAppStore</code>)</th>
+                <td>Regida por el recibo de transacción de App Store</td>
+                <td>Apple <strong>StoreKit 2</strong> (característica <code>mas-storekit</code>)</td>
+                <td>App Store / Apple Business o School Manager</td>
+                <td>Evaluación de derechos StoreKit 2 (<code>Verified</code>, <code>Restored</code>, <code>OfflineCached</code>); los archivos locales siguen legibles en disco.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="channels-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="channels-heading">Ed25519 sin conexión frente a Mac App Store <code>mas-storekit</code></h2>
+            <p>
+              <code>inricate-licensing</code> impone una separación en tiempo de compilación entre distribuciones directas o empresariales y distribuciones del Mac App Store:
+            </p>
+            <ul>
+              <li><strong>Compilaciones directas y empresariales (<code>offline-license</code>, por defecto):</strong> Verifican localmente artefactos JSON v3 firmados mediante <code>ed25519-dalek</code> frente a claves públicas incrustadas. La verificación no requiere conexión a internet, valida <code>MAX_LICENSE_JSON_BYTES</code>, almacena únicamente resúmenes SHA-256 (sin PII en texto plano) y aplica una tolerancia de 300 segundos ante desfase horario.</li>
+              <li><strong>Compilaciones Mac App Store (<code>mas-storekit</code>):</strong> Deshabilitan en compilación la verificación Ed25519 sin conexión (<code>LicenseError::DisabledInStoreKit</code>) y delegan la validación JWS exclusivamente a Apple StoreKit 2 desde la capa Swift, admitiendo arranques en estado <code>OfflineCached</code>.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 id="readexport-heading" style="margin-bottom:12px;">Garantía post-expiración <code>ReadAndExportOnly</code></h2>
+            <p>
+              Las licencias temporales y los límites de versión mayor nunca bloquean el acceso a los modelos analíticos ni a los datos del usuario. Cuando <code>evaluate_license_access</code> pasa a <code>LicenseAccessMode::ReadAndExportOnly</code>:
+            </p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>can_open_projects</code></th>
+                    <td><code>true</code> &mdash; Permite abrir cualquier directorio o archivo <code>.prisma</code> existente.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>can_view</code></th>
+                    <td><code>true</code> &mdash; Permite inspeccionar tablas, cuadrículas de datos, modelos semánticos e informes.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>can_export_user_data</code></th>
+                    <td><code>true</code> &mdash; Permite exportar a CSV, XLSX, PNG, PDF, PDF vectorial, PPTX, OBID, PBIP o TMDL.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Indicadores de edición</th>
+                    <td><code>false</code> &mdash; La creación o edición comercial/académica queda suspendida hasta renovar o actualizar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="migration-heading">
+      <div class="container container--wide">
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h2 id="migration-heading" style="margin-bottom:12px;">Migración sin conversión de archivos</h2>
+            <p>
+              Los directorios y archivos <code>.prisma</code> no incrustan bloqueos de licencia ni marcas de agua académicas. Pasar de <code>AcademicIndividual</code> a <code>CommercialPerpetual</code> no exige convertir ni modificar los proyectos existentes.
+            </p>
+          </div>
+          <div class="feature-block">
+            <h2 style="margin-bottom:12px;">Política de actualizaciones</h2>
+            <p>
+              La versión V1.0 no incluye ningún demonio de actualización automática en segundo plano ni realiza comprobaciones remotas de versión. Las actualizaciones se aplican sustituyendo el paquete instalado en macOS. Los proyectos mantienen compatibilidad entre versiones menores, mientras que la apertura de archivos con un <code>schema_version</code> superior no soportado se rechaza de forma explícita.
+            </p>
+            <p><a href="../../../../docs/bi/es/prisma/licensing/">Referencia técnica de licenciamiento</a></p>
+          </div>
+        </div>
+      </div>
+    </section>

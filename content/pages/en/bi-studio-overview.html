@@ -1,0 +1,386 @@
+    <section class="product-hero">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{{BI_SHORT_NAME}}</li>
+          </ol>
+        </nav>
+
+        <div class="product-hero__grid">
+          <div>
+            <p class="product-hero__kicker">
+              <img src="../../assets/icons/bi-studio-mark.svg" alt="" width="20" height="20" style="display:inline-block;vertical-align:middle;margin-right:8px;">{{BI_VERSION}} &middot; {{BI_AVAILABILITY}}
+            </p>
+            <h1 class="product-hero__title">{{BI_NAME}}</h1>
+            <p class="product-hero__lead">{{BI_TAGLINE}} {{BI_DESC}}</p>
+
+            <div class="product-hero__meta">
+              <span><strong>Platform:</strong> {{BI_PLATFORM}}</span>
+              <span><strong>Architecture:</strong> {{BI_ARCH}}</span>
+              <span><strong>Execution:</strong> 100% Local-First (Zero Telemetry)</span>
+            </div>
+
+            <div class="product-hero__actions">
+              <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Public Download Pending Notarization</button>
+              <a class="btn btn--primary" href="../../docs/bi/en/">Read Documentation</a>
+              <a class="btn btn--secondary" href="download/">Build &amp; Checksum Details</a>
+              <a class="btn btn--secondary" href="reference/">Technical Reference</a>
+            </div>
+          </div>
+
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/01-report-dark.webp" alt="Inricate BI Studio Report view on macOS showing the command ribbon, report canvas, Visualizations pane, and Data pane" width="1177" height="722" loading="eager">
+            <figcaption class="screenshot-caption">
+              Native macOS AppKit workspace: Report view with command ribbon, interactive CoreGraphics canvas, Visualizations pane, and Data pane.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="capabilities-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="capabilities-heading">Core Architectural Capabilities</h2>
+            <p>
+              {{BI_NAME}} separates a shared Rust analytical core from its native Swift 6 and AppKit macOS desktop shell. Every document mutation, semantic model evaluation, transformation pipeline, and export command passes through a single authoritative session (<code>bi_application::AppSession</code>), ensuring identical behavior across the desktop interface, headless CLI (<code>prisma-cli</code>), and Model Context Protocol server (<code>prisma-mcp</code>).
+            </p>
+            <div class="feature-columns" style="margin-top:24px;">
+              <div class="feature-block">
+                <h3>Local-First &amp; Offline</h3>
+                <p>No cloud accounts, remote query servers, or unsolicited background network traffic. Projects persist as deterministic directories or self-contained archives.</p>
+              </div>
+              <div class="feature-block">
+                <h3>Strict Type Discipline</h3>
+                <p>Connectors and ingestion pipelines never coerce mixed types silently. Defective columns, circular dependencies, and budget overruns surface explicit diagnostics.</p>
+              </div>
+              <div class="feature-block">
+                <h3>Arrow &amp; DataFusion Core</h3>
+                <p>Datasets stream in 65,536-row Apache Arrow 59 <code>RecordBatch</code> units backed by Parquet 59 sidecars and Apache DataFusion 55 execution.</p>
+              </div>
+              <div class="feature-block">
+                <h3>Full Capabilities</h3>
+                <p>Inspect the complete breakdown of connectors, transformation operators, M subset, Ravel DAX coverage, and formats on the <a href="features/">Technical Capabilities</a> page.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/02-data-dark.webp" alt="Inricate BI Studio Data grid view inspecting the Financial Sample table" width="1221" height="766" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Virtualized Data grid view displaying typed columns, row counts, and table schemas without blocking the desktop UI.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="dataprep-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/05-dataprep-dark.webp" alt="Inricate BI Studio Data Preparation sheet showing transformation steps and live table preview" width="1221" height="838" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Data Preparation sheet (<code>DataPrepSheet</code>) authoring a persisted <code>TransformGraph</code> pipeline over Arrow batches.
+            </figcaption>
+          </figure>
+
+          <div>
+            <h2 id="dataprep-heading">Data Ingestion &amp; ETL Preparation</h2>
+            <p>
+              Data ingestion combines <code>13</code> built-in connectors in <code>etl-connectors</code> (<code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code>, <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code>, and <code>sqlserver</code>) with read-only local SQLite <strong>DirectQuery</strong> and inline <strong>Enter Data</strong> grids. Remote connectors enforce opaque <code>credential_ref</code> handles resolved from the macOS OS Keychain and mandatory TLS verification.
+            </p>
+            <p>
+              The transformation engine (<code>etl-transform</code> / <code>bi-transform</code>) defines <code>37</code> typed <code>TransformOp</code> IR operations executed via Apache DataFusion with column lineage, data profiling, and predicate pushdown. The macOS Data Preparation sheet exposes <code>6</code> primary step kinds (<code>SelectColumns</code>, <code>FilterRows</code>, <code>RenameColumn</code>, <code>CastColumn</code>, <code>GroupAggregate</code>, and <code>Join</code> with Semi/Anti/Fuzzy extensions), while all <code>37</code> operations are available via <code>prisma-cli</code> and the transformation IR.
+            </p>
+            <p>
+              <code>etl-transform</code> also includes a standalone Power Query M subset evaluator with <code>93</code> declared built-in identifiers (<code>81</code> implemented, <code>2</code> partial, <code>10</code> stubs). Translation of Power Query M scripts into Prisma <code>TransformGraph</code> pipelines is not implemented in V1.0.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="modeling-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="modeling-heading">Semantic Modeling &amp; Ravel DAX Engine</h2>
+          <p>
+            Semantic modeling, filter-context propagation, and analytical query evaluation are powered by <strong>Ravel</strong>, an independent clean-room DAX engine written in Rust on top of Apache Arrow and DataFusion.
+          </p>
+        </div>
+
+        <div class="editorial-split" style="margin-bottom:36px;">
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/03-model-dark.webp" alt="Inricate BI Studio Model Diagram view displaying tables, columns, and relationships" width="1221" height="766" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Model Diagram view managing tables, columns, measures, marked date tables, and relationship cardinality.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/04-dax-console-dark.webp" alt="Inricate BI Studio DAX Query View executing EVALUATE INFO.TABLES() against the Ravel engine" width="1221" height="766" loading="lazy">
+            <figcaption class="screenshot-caption">
+              DAX Query View executing <code>EVALUATE INFO.TABLES()</code> directly against the local Ravel model.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="notice-box">
+          <strong>Compatibility Honesty:</strong> Ravel implements <code>352</code> DAX and extension functions across 18 families (<code>169</code> <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code>, and <code>1</code> <code>PARTIAL</code>) and completes all 17 areas of the Prisma V1.0 threshold set at the documented tier. Live differential testing against Microsoft Power BI Desktop or SSAS Tabular has not been performed (<code>live_engine_differential_verified = false</code>). See the <a href="reference/">Interactive Reference Browser</a> for per-function status.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="visuals-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="visuals-heading">Visualizations &amp; Deterministic Rendering</h2>
+            <p>
+              Report authoring operates on a deterministic Grammar of Graphics scene graph (<code>bi-visuals</code> and <code>graphics-scene</code>) rendered natively via CoreGraphics in macOS and exported identically via <code>bi-render</code>.
+            </p>
+            <ul>
+              <li><strong>27 Visual Primitives:</strong> Bar, stacked bar, stacked column, line, area, dual-axis combo, scatter, pie, donut, treemap, waterfall, funnel, gauge, histogram, box plot, sparkline, small multiples, map, table, matrix, KPI card, slicer, text, shape, image, button, and page navigator.</li>
+              <li><strong>Interactive Analysis:</strong> Cross-filtering, cross-highlighting, report/page/visual filter panes, what-if parameters, and persisted bookmarks.</li>
+              <li><strong>Multi-Format Output:</strong> Export report pages and visuals to high-DPI PNG (up to 64 million pixels), raster PDF, selectable-text vector PDF, PPTX presentations, and tabular XLSX or CSV files.</li>
+            </ul>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Visual Category</th>
+                  <th scope="col">Included Kinds (27 Total)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Categorical &amp; Comparison</th>
+                  <td>Bar, Stacked Bar, Stacked Column, Combo Dual-Axis, Waterfall, Treemap, Funnel</td>
+                </tr>
+                <tr>
+                  <th scope="row">Time &amp; Distribution</th>
+                  <td>Line, Area, Sparkline, Small Multiples, Scatter, Histogram, Box Plot</td>
+                </tr>
+                <tr>
+                  <th scope="row">Part-to-Whole &amp; Scalar</th>
+                  <td>Pie, Donut, Gauge, KPI Card</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tabular, Geo &amp; Interactive</th>
+                  <td>Table, Matrix, Map, Slicer</td>
+                </tr>
+                <tr>
+                  <th scope="row">Chrome &amp; Navigation</th>
+                  <td>Text, Shape, Image, Button, Page Navigator</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="security-heading">
+      <div class="container container--wide">
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h2 id="security-heading" style="margin-bottom:12px;">Document Security &amp; Integrity</h2>
+            <p>
+              Projects can be sealed as encrypted containers via <code>inricate-security</code> using audited RustCrypto primitives without cloud escrow or backdoor keys.
+            </p>
+            <ul>
+              <li><strong>Authenticated Encryption:</strong> Chunked AES-256-GCM (64 KiB default chunks) with canonical AAD binding against reordering or truncation.</li>
+              <li><strong>Key Derivation &amp; Keychain:</strong> Argon2id password wrapping (64 MiB memory, 3 iterations, 1 lane) and macOS Keychain DEK wrapping for local passphrases and source credentials.</li>
+              <li><strong>Ed25519 Signatures:</strong> Multi-signer detached manifest and CAS revision signatures. Signatures carry <code>CryptographicOnlyNotLegallyQualified</code> status (technical integrity only, not legally qualified eIDAS signatures).</li>
+              <li><strong>Restricted Exports:</strong> CLI and library support for <code>ExportSecurityPolicy</code> row-level and object-level redaction on tabular and PBIP exports with JSONL audit logs.</li>
+            </ul>
+          </div>
+
+          <div class="feature-block">
+            <h2 style="margin-bottom:12px;">Versioning &amp; Crash Recovery</h2>
+            <p>
+              Multi-layered persistence protects projects against mid-save interruption and preserves an auditable local revision history.
+            </p>
+            <ul>
+              <li><strong>Transactional Saves:</strong> Atomic staging (<code>staging/gen-N</code>), 3 rotating backups in <code>journal/</code>, advisory lock files, and automatic <code>.rollback</code> recovery.</li>
+              <li><strong>Persistent Undo/Redo:</strong> Cross-session <code>PersistedHistoryV1</code> envelope capped at 64 frames with SHA-256 verification.</li>
+              <li><strong>Content-Addressed Snapshots:</strong> Deduplicated <code>history/objects/</code> store for Parquet datasets and <code>prisma.json</code>, order-independent semantic diffs, local branches, merge conflict detection, and non-destructive restore.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="interop-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="interop-heading">Interoperability &amp; Format Boundaries</h2>
+          <p>
+            Native containers, open draft interchange, semantic metadata formats, and explicit V1.0 boundaries.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Import / Export</th>
+                <th scope="col">Scope &amp; Verification Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.prisma</code> / <code>.prismat</code></th>
+                <td>Import &amp; Export (Lossless)</td>
+                <td>Authoritative directory or ZIP container (<code>prisma.json</code> schema v4 + Parquet sidecars) and zero-data portable templates.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.obid</code> (Draft 0.1.0-draft)</th>
+                <td>Import &amp; Export (Local Draft)</td>
+                <td>Local-only draft Open Business Intelligence Document validated by <code>obid-core</code> and <code>obid-validator</code>; not externally ratified.</td>
+              </tr>
+              <tr>
+                <th scope="row">TMDL &amp; <code>model.bim</code></th>
+                <td>Import &amp; Export</td>
+                <td>Core tables, coarse column types, measures, and many-to-one relationships verified internally; not certified against external SSAS/TOM runtimes.</td>
+              </tr>
+              <tr>
+                <th scope="row">PBIP / PBIR / <code>.pbit</code></th>
+                <td>Partial Import / Export</td>
+                <td>Deterministic Git-friendly PBIP/TMDL export. Imported PBIR visuals fall back to <code>VisualKind::Table</code>; <code>.pbit</code> imports <code>DataModelSchema</code> BIM only.</td>
+              </tr>
+              <tr>
+                <th scope="row">CSV, XLSX, Parquet</th>
+                <td>Import &amp; Export</td>
+                <td>RFC 4180 CSV, OpenXML XLSX (cached values only; 1 GiB / 64-sheet guard), and Arrow 59 / Parquet 59 within <code>MemoryBudget</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.pbix</code> &amp; Power Query M</th>
+                <td>Not Implemented</td>
+                <td>Proprietary <code>.pbix</code> binary packages and M-to-TransformGraph import translation are outside V1.0 scope.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="automation-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="automation-heading">CLI &amp; MCP Automation</h2>
+            <p>
+              Headless binaries expose the same underlying engines for CI pipelines, scripted report generation, and controlled agent workflows without running a GUI session.
+            </p>
+            <ul>
+              <li><strong><code>prisma-cli</code>:</strong> Supports <code>project init</code>, <code>project info</code>, <code>import</code>, <code>transform</code>, <code>query</code>, <code>export</code>, <code>refresh</code>, <code>snapshot</code>, <code>restore-snapshot</code>, <code>validate-model</code>, <code>test-measures</code>, and interop commands with <code>--json</code> envelopes and <code>--root</code> workspace confinement.</li>
+              <li><strong><code>prisma-mcp</code>:</strong> Local <code>stdio</code> JSON-RPC 2.0 server requiring an explicit <code>--enable</code> opt-in flag. Defaults to <code>McpPolicy::ReadOnly</code> (no TCP ports opened) with optional <code>--read-write</code>, <code>--root</code> confinement, and redacted JSONL audit logging.</li>
+              <li><strong>Engine CLIs:</strong> Standalone <code>etl-cli</code> (Arrow/DataFusion ingestion and transforms to Parquet) and <code>ravel</code> (DAX scalar evaluation and <code>.rvpm</code> queries).</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 id="licensing-summary-heading" style="margin-bottom:12px;">Licensing Summary</h2>
+            <p>
+              Licensing is handled offline via <code>inricate-licensing</code> with zero network calls, zero telemetry, and a strict post-expiry data access guarantee.
+            </p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Commercial Perpetual</th>
+                    <td>One-time acquisition for the covered major version; verified offline via Ed25519 or StoreKit 2 on Mac App Store builds.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Academic Individual</th>
+                    <td>{{BI_ACADEMIC_PRICE}}. Verified offline via Ed25519 with SHA-256 eligibility hashes (no plaintext PII).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Institutional</th>
+                    <td>Term licenses with <code>TeachingLab</code>, <code>Department</code>, or <code>OrganizationSite</code> seat policies.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Post-Expiry Guarantee</th>
+                    <td>Expired temporary licenses transition to <code>ReadAndExportOnly</code>: opening projects, viewing reports, and exporting user data remain enabled.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:14px;">{{BI_PRICING_NOTE}} <a href="licensing/">Full Licensing Architecture</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="requirements-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="requirements-heading">System Requirements &amp; Resource Ceilings</h2>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th scope="row">Operating System</th>
+                <td>{{BI_PLATFORM}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Processor Architecture</th>
+                <td>{{BI_ARCH}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Memory (RAM)</th>
+                <td>8 GB minimum; 16 GB recommended for large Arrow/Parquet models</td>
+              </tr>
+              <tr>
+                <th scope="row">Disk Space</th>
+                <td>250 MB for application bundle plus local project storage</td>
+              </tr>
+              <tr>
+                <th scope="row">Network Connectivity</th>
+                <td>Not required (100% local-first; optional only for remote PostgreSQL, MySQL/MariaDB, SQL Server, or HTTP connectors)</td>
+              </tr>
+              <tr>
+                <th scope="row">Default Ingestion Memory Budget</th>
+                <td>512 MiB per table, 1 GiB across session, 1,000,000 rows/table, 1,024 columns/table, 8,000,000 cells/table</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="resources-heading">
+      <div class="container container--wide">
+        <h2 id="resources-heading" style="margin-bottom:16px;">Documentation, Support &amp; Governance</h2>
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h3>Technical Documentation</h3>
+            <ul>
+              <li><a href="../../docs/bi/en/">Prisma &amp; Ravel Documentation Portal</a></li>
+              <li><a href="features/">Detailed Technical Capabilities</a></li>
+              <li><a href="reference/">Interactive Reference Browser (DAX, M, ETL, Visuals, CLI, MCP, Errors, Formats)</a></li>
+              <li><a href="download/">Release Artifact Checksums &amp; Installation Guide</a></li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Support &amp; Studio Policies</h3>
+            <ul>
+              <li><a href="../../docs/bi/en/prisma/support/">Prisma Support &amp; Troubleshooting</a></li>
+              <li><a href="../../support/">Inricate Support Center</a> &middot; <a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
+              <li><a href="licensing/">Licensing Programs &amp; ReadAndExportOnly Policy</a></li>
+              <li><a href="../../company/">About Inricate</a> &middot; <a href="../../legal/">Legal &amp; Privacy Notices</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>

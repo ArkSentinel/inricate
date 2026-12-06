@@ -1,0 +1,75 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">{{BI_SHORT_NAME}}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Referencia técnica</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">{{BI_NAME}} &middot; Catálogos</p>
+        <h1>Explorador interactivo de referencia técnica</h1>
+        <p class="hero-lead">
+          Consulta inventarios JSON verificados extraídos directamente de los repositorios de Ravel, ETL y Prisma: 352 funciones DAX y de extensión, 93 funciones del subconjunto M, 37 operaciones ETL, 27 primitivas visuales, comandos CLI, herramientas MCP, códigos de error y matrices de formato.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="browser-heading">
+      <div class="container container--wide">
+        <h2 id="browser-heading" class="sr-only">Controles de filtrado del catálogo</h2>
+
+        <div id="ref-browser" data-base="../../../../assets/data/" data-docs-base="../../../../docs/bi/es/">
+          <div class="ref-controls">
+            <div>
+              <label for="ref-catalog" class="sr-only">Catálogo</label>
+              <select id="ref-catalog" class="ref-select">
+                <option value="dax">Funciones DAX y extensión Ravel (352)</option>
+                <option value="m">Subconjunto Power Query M (93)</option>
+                <option value="etl">Operaciones ETL TransformOp IR (37)</option>
+                <option value="visuals">Visualizaciones (27)</option>
+                <option value="cli">Binarios y comandos CLI</option>
+                <option value="mcp">Herramientas MCP (prisma-mcp)</option>
+                <option value="errors">Códigos de error de Ravel y ejecución</option>
+                <option value="formats">Formatos de interoperabilidad</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ref-search" class="sr-only">Buscar</label>
+              <input id="ref-search" class="ref-input" type="search" placeholder="Filtrar por nombre, familia o sintaxis...">
+            </div>
+
+            <div>
+              <label for="ref-family" class="sr-only">Familia o categoría</label>
+              <select id="ref-family" class="ref-select">
+                <option value="">Todas las familias</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ref-status" class="sr-only">Compatibilidad o estado</label>
+              <select id="ref-status" class="ref-select">
+                <option value="">Todos los estados</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="ref-summary" class="ref-summary">Cargando catálogo...</p>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead id="ref-thead"></thead>
+              <tbody id="ref-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-top:24px;">
+          <strong>Nota sobre el alcance del catálogo:</strong> Las tablas muestran hasta 250 filas visibles por pasada de filtrado; utiliza el buscador, el selector de familia o el filtro de estado para acotar los resultados. Los estados de Ravel marcados como <code>SUPPORTED_VERIFIED</code> reflejan verificación local en nivel documentado y no implican certificación diferencial en vivo con Power BI ni SSAS. La documentación narrativa completa está disponible en el <a href="../../../../docs/bi/es/">Portal de documentación de Prisma y Ravel</a> (incluido el borrador local de la especificación <code>.obid</code>).
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Capabilities — Inricate BI Studio | Inricate</title>
+  <meta name="description" content="Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/products/bi-studio/features/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/products/bi-studio/features/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/products/bi-studio/features/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/products/bi-studio/features/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Technical Capabilities — Inricate BI Studio | Inricate">
+  <meta property="og:description" content="Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/products/bi-studio/features/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/icons/archivum-icon-256.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+  <link rel="stylesheet" href="../../../assets/css/bi-portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../../">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../../../">Home</a></li>
+          <li><a href="../../../#products-heading" aria-current="page">Apps</a></li>
+          <li><a href="../../../docs/">Docs</a></li>
+          <li><a href="../../../support/">Support</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../es/products/bi-studio/features/" lang="es" hreflang="es" aria-label="ES — Cambiar idioma a Español">
+          <span>ES</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <nav class="product-subnav" aria-label="Inricate BI Studio">
+    <div class="container product-subnav__inner">
+      <a class="product-subnav__title" href="../../../products/bi-studio/">
+        <img src="../../../assets/icons/bi-studio-mark.svg" alt="" width="20" height="20">
+        <span>Inricate BI Studio</span>
+      </a>
+      <ul class="product-subnav__links">
+          <li><a href="../../../products/bi-studio/">Overview</a></li>
+          <li><a href="./" aria-current="page">Capabilities</a></li>
+          <li><a href="../../../products/bi-studio/reference/">Technical Reference</a></li>
+          <li><a href="../../../products/bi-studio/licensing/">Licensing</a></li>
+          <li><a href="../../../products/bi-studio/download/">Download</a></li>
+          <li><a href="../../../docs/bi/en/">Documentation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">BI Studio</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Capabilities</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Inricate BI Studio (Codename Prisma) &middot; 0.1.0 (V1.0 Pre-Release Build)</p>
+        <h1>Technical Capabilities</h1>
+        <p class="hero-lead">
+          Verified specification of connectors, ETL transformation operators, standalone M subset evaluation, Ravel DAX functions, visualization primitives, document cryptography, versioning, and format boundaries.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="connectors-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="connectors-heading">1. Data Ingestion: 13 Connectors, DirectQuery &amp; Enter Data</h2>
+          <p>
+            Ingestion runs independently of the semantic engine, streaming datasets in 65,536-row Arrow <code>RecordBatch</code> units within explicit <code>MemoryBudget</code> limits (512 MiB per table, 1 GiB per session, 1,000,000 rows, 1,024 columns, 8,000,000 cells).
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Surface</th>
+                <th scope="col">Supported Mechanisms</th>
+                <th scope="col">Constraints &amp; Security Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>etl-connectors</code> (13 Built-ins)</th>
+                <td><code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code> (NDJSON), <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code>, <code>sqlserver</code></td>
+                <td>Mixed-type columns are rejected rather than silently coerced. Remote connectors require opaque <code>credential_ref</code> handles resolved via OS Keychain and enforce TLS (<code>rustls</code> / <code>SslMode::Require</code> / <code>EncryptionLevel::Required</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Local SQLite DirectQuery</th>
+                <td>Read-only AST-parsed <code>SELECT</code> queries against a single local SQLite table (<code>Data &gt; DirectQuery...</code>)</td>
+                <td>Enforces <code>mode=ro</code> and <code>PRAGMA query_only</code>, parameterized <code>?</code>/<code>?N</code> bindings, 65,536 rows/window, 8 MiB/window, 1,000,000 total rows, and 30-second deadline. Refuses joins, CTEs, subqueries, and DDL/DML.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inline Enter Data</th>
+                <td>Typed grid editor for <code>text</code>, <code>number</code>, <code>integer</code>, <code>date</code>, and <code>boolean</code> (<code>File &gt; Enter Data...</code>)</td>
+                <td>Capped at 10,000 rows, 256 columns, 64 KiB/cell, and 8 MiB total TSV. Spreadsheet formulas starting with <code>=</code> or <code>@</code> are never evaluated.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="etl-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="etl-heading">2. ETL Transformation Pipeline (37 IR Ops vs. 6 macOS UI Steps)</h2>
+            <p>
+              <code>etl-transform</code> and <code>bi-transform</code> compile typed transformation graphs (<code>transforms.json</code>) into Apache DataFusion physical plans with schema validation, column profiling, lineage tracking, and predicate/projection pushdown.
+            </p>
+            <p>
+              While all <code>37</code> <code>TransformOp</code> variants execute in <code>bi-transform</code> and can be submitted through <code>prisma-cli transform</code>, the macOS Data Preparation sheet (<code>DataPrepSheet.swift</code>) intentionally exposes <code>6</code> interactive step kinds plus Semi/Anti/Fuzzy join extensions.
+            </p>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Layer</th>
+                  <th scope="col">Exposed Count</th>
+                  <th scope="col">Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>etl-transform</code> / <code>bi-transform</code> IR</th>
+                  <td>37 <code>TransformOp</code> variants</td>
+                  <td>Projection, culture-aware casting, text/derived columns, filtering/sorting, null cleaning, temporal ops, aggregation, unpivot/pivot, list/record expansion, and joins.</td>
+                </tr>
+                <tr>
+                  <th scope="row">macOS <code>DataPrepSheet</code></th>
+                  <td>6 step kinds</td>
+                  <td><code>selectColumns</code>, <code>filterRows</code>, <code>renameColumn</code>, <code>castColumn</code>, <code>groupAggregate</code>, and <code>join</code> (including Semi/Anti/Fuzzy join modes).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>etl-cli</code> Standalone</th>
+                  <td>3 pipeline flags</td>
+                  <td><code>--filter</code>, <code>--project</code>, and <code>--group-by</code> / <code>--agg</code> with 128 MiB budget and 32 MiB spill.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="m-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="m-heading">3. Standalone Power Query M Evaluator (93 Declared Built-ins)</h2>
+          <p>
+            <code>etl-transform</code> includes a standalone M-subset parser and evaluator (<code>m_lang.rs</code>, <code>m_eval.rs</code>). M-to-TransformGraph import translation at the Prisma project boundary (<code>REQ-INT-05</code>) is not implemented in V1.0.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Family</th>
+                <th scope="col">Declared</th>
+                <th scope="col">Implemented / Partial</th>
+                <th scope="col">Stubs</th>
+                <th scope="col">Known Divergences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>Table</code></th><td>38</td><td>30</td><td>8</td><td>3 (<code>Table.FromRows</code>, <code>Table.Join</code>, <code>Table.NestedJoin</code>)</td></tr>
+              <tr><th scope="row"><code>List</code></th><td>13</td><td>13</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row"><code>Text</code></th><td>14</td><td>14</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row"><code>Number/Decimal/Int64</code></th><td>8</td><td>8</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row"><code>Date/DateTime</code></th><td>9</td><td>9</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row"><code>Record</code></th><td>6</td><td>6</td><td>0</td><td>1 (<code>Record.Field</code>)</td></tr>
+              <tr><th scope="row"><code>Splitter/Combiner/Replacer/Error</code></th><td>5</td><td>3</td><td>2</td><td>0</td></tr>
+              <tr><th scope="row">Total</th><td>93</td><td>83 (81 implemented, 2 partial)</td><td>10</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="ravel-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="ravel-heading">4. Ravel Clean-Room DAX Engine (352 Functions)</h2>
+          <p>
+            Ravel evaluates DAX measures, filter-context transitions, many-to-one / many-to-many / one-to-one relationships, time intelligence, calculation groups, and <code>DEFINE</code> / <code>EVALUATE</code> queries.
+          </p>
+        </div>
+
+        <div class="notice-box" style="margin-bottom:24px;">
+          <strong>Verification Boundary:</strong> Of <code>352</code> implemented functions across 18 families, <code>169</code> are classified <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code>, and <code>1</code> <code>PARTIAL</code>. <code>SUPPORTED_VERIFIED</code> denotes verification against published reference-page expectations and local regression suites; live differential verification against Microsoft Power BI Desktop or SSAS Tabular is not claimed (<code>live_engine_differential_verified = false</code>).
+        </div>
+
+        <p>
+          Explore every function signature, family, return type, and compatibility note in the <a href="../reference/">Interactive Reference Browser</a> or the <a href="../../../docs/bi/en/ravel/">Ravel DAX Reference</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="visuals-security-heading">
+      <div class="container container--wide">
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h2 id="visuals-security-heading" style="margin-bottom:12px;">5. 27 VisualKinds &amp; Rendering</h2>
+            <p>
+              All 27 <code>VisualKind</code> variants shape data via <code>bi-visuals</code> into a deterministic <code>graphics-scene</code> display list rendered identically on screen and in static exports:
+            </p>
+            <ul>
+              <li><strong>Charts &amp; Distributions:</strong> <code>bar</code>, <code>stacked_bar</code>, <code>stacked_column</code>, <code>line</code>, <code>area</code>, <code>combo_dual_axis</code>, <code>scatter</code>, <code>pie</code>, <code>donut</code>, <code>gauge</code>, <code>funnel</code>, <code>waterfall</code>, <code>treemap</code>, <code>histogram</code>, <code>boxplot</code>, <code>sparkline</code>, <code>small_multiples</code>, <code>map</code>.</li>
+              <li><strong>Tables, KPI &amp; Controls:</strong> <code>table</code>, <code>matrix</code>, <code>kpi</code>, <code>slicer</code>, <code>text</code>, <code>shape</code>, <code>image</code>, <code>button</code>, <code>page_navigator</code>.</li>
+              <li><strong>Export Backends:</strong> PNG (<code>tiny-skia</code>, 64M pixel cap), raster PDF, selectable-text vector PDF (WinAnsi + <code>/ToUnicode</code> CMap), SVG (<code>bi-render</code> library), XLSX, PPTX, and CSV.</li>
+            </ul>
+          </div>
+
+          <div class="feature-block">
+            <h2 style="margin-bottom:12px;">6. Cryptography, Hardening &amp; CAS</h2>
+            <p>
+              Security and versioning guarantees implemented in <code>inricate-security</code> and <code>bi-project</code>:
+            </p>
+            <ul>
+              <li><strong>AES-256-GCM &amp; Argon2id:</strong> 64 KiB chunked AEAD streams with canonical AAD binding and Argon2id key wrapping (64 MiB, 3 passes, 1 lane).</li>
+              <li><strong>OS Keychain &amp; Ed25519:</strong> Source secrets and optional DEK wrappers remain in macOS Keychain; detached multi-signer Ed25519 signatures (<code>CryptographicOnlyNotLegallyQualified</code>) verify byte integrity.</li>
+              <li><strong>Archive Hardening:</strong> ZIP pre-checks reject path traversal, symlinks, entries above 2 GiB, archives above 8 GiB, and compression ratios above 100.0.</li>
+              <li><strong>CAS &amp; History:</strong> Deduplicated SHA-256 object store, semantic diffs, local branches, 64-frame <code>PersistedHistoryV1</code>, and atomic crash recovery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="formats-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="formats-heading">7. Interoperability Formats</h2>
+          <p>
+            Summary of container, semantic metadata, tabular, and export formats supported in V1.0.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Import</th>
+                <th scope="col">Export</th>
+                <th scope="col">Roundtrip &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>.prisma</code></th><td>Yes</td><td>Yes</td><td>Lossless native project directory or ZIP container (<code>prisma.json</code> v4 + Parquet).</td></tr>
+              <tr><th scope="row"><code>.prismat</code></th><td>Yes</td><td>Yes</td><td>Lossless schema, measures, relationships, layout, and transform DAG without data rows.</td></tr>
+              <tr><th scope="row"><code>.obid</code> (Draft)</th><td>Yes</td><td>Yes</td><td>Local-only <code>0.1.0-draft</code> archive validated against JSON Schema 2020-12.</td></tr>
+              <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Yes</td><td>Yes</td><td>Lossless for core tables, coarse column types, measures, and M:1 relationships (internal tests only).</td></tr>
+              <tr><th scope="row">PBIP / PBIR</th><td>Partial</td><td>Yes</td><td>Deterministic Git-friendly PBIP/TMDL export; imported PBIR visuals fall back to <code>VisualKind::Table</code>.</td></tr>
+              <tr><th scope="row"><code>.pbit</code></th><td>Partial</td><td>Yes</td><td>Imports <code>DataModelSchema</code> BIM only; <code>Report/Layout</code> and <code>DataMashup</code> are ignored.</td></tr>
+              <tr><th scope="row">CSV / XLSX / Parquet</th><td>Yes</td><td>Yes</td><td>Exact tabular values within <code>MemoryBudget</code>; XLSX imports cached formula values only.</td></tr>
+              <tr><th scope="row">PPTX / PNG / PDF / SVG</th><td>No</td><td>Yes</td><td>Report page and visual snapshot outputs.</td></tr>
+              <tr><th scope="row"><code>.pbix</code> / M Translation</th><td>No</td><td>No</td><td>Not implemented in V1.0 (<code>REQ-INT-04</code>, <code>REQ-INT-05</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Independent macOS software studio.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Products</p>
+          <ul class="footer-links">
+            <li><a href="../../../products/bi-studio/">Inricate BI Studio (Codename Prisma)</a></li>
+            <li><a href="../../../archivum/">Archivum – File Manager</a></li>
+            <li><a href="../../../dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Resources</p>
+          <ul class="footer-links">
+            <li><a href="../../../docs/">Documentation</a></li>
+            <li><a href="../../../support/">Support Center</a></li>
+            <li><a href="../../../es/products/bi-studio/features/" lang="es">Español</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>No tracking cookies. Static site hosted on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

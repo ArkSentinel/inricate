@@ -1,0 +1,8 @@
+.DS_Store
+.npm-cache/
+.tmp-capture/
+.pw-audit/
+starlight-docs/node_modules/
+starlight-docs/.astro/
+playwright-report/
+test-results/

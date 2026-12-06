@@ -1,0 +1,63 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Legal y privacidad</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Políticas corporativas y avisos</p>
+        <h1>Avisos legales, privacidad y código abierto</h1>
+        <p class="hero-lead">
+          Compromisos de privacidad para el sitio web estático de Inricate y sus aplicaciones de escritorio, condiciones de licencia propietaria, descargos sobre firmas criptográficas y política de atribución de código abierto.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <h2>1. Privacidad del sitio web</h2>
+        <p>
+          Este portal (<code>arksentinel.github.io/inricate/</code>) es un sitio web estático compuesto exclusivamente por HTML, CSS y JavaScript en cliente para el filtrado local de catálogos técnicos.
+        </p>
+        <ul>
+          <li><strong>Cero cookies de seguimiento:</strong> El sitio no establece cookies publicitarias, de perfilado ni de seguimiento.</li>
+          <li><strong>Cero analítica:</strong> No se incorporan scripts de analítica de terceros, telemetría ni rastreo de comportamiento.</li>
+          <li><strong>Alojamiento estático:</strong> Los archivos estáticos se sirven a través de GitHub Pages; los metadatos estándar de conexión HTTP (dirección IP y agente de usuario) se procesan en el borde de red conforme a las políticas de privacidad de GitHub.</li>
+          <li><strong>Correo de soporte:</strong> Los mensajes enviados a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> se utilizan exclusivamente para atender consultas técnicas o de licenciamiento.</li>
+        </ul>
+
+        <h2>2. Privacidad de las aplicaciones</h2>
+        <p>
+          Las aplicaciones de escritorio de Inricate operan de forma local en macOS sin cuentas de usuario, telemetría en la nube ni SDKs de reporte de fallos. En {{BI_NAME}}, las credenciales externas de bases de datos o HTTP se guardan en el Llavero de macOS (<code>Security.framework</code>) mediante referencias opacas <code>credential_ref</code> y nunca se incrustan en los archivos del proyecto ni en registros.
+        </p>
+        <p>
+          Las políticas específicas de privacidad para utilidades publicadas pueden consultarse en <a href="../archivum/privacy/">Política de privacidad de Archivum</a> y <a href="../dateorigin/privacy/">Política de privacidad de DateOrigin</a>.
+        </p>
+
+        <h2>3. Licenciamiento de software propietario</h2>
+        <p>
+          El código fuente de primera parte y los binarios compilados de {{BI_NAME}} constituyen software propietario sujeto a <code>LicenseRef-Prisma-Commercial</code> y <code>LicenseRef-Inricate-Commercial</code>. Los artefactos de licencia sin conexión vinculan únicamente resúmenes SHA-256 de cliente y elegibilidad (sin datos personales de identidad en texto plano) y garantizan el modo <code>ReadAndExportOnly</code> tras el vencimiento temporal. Más detalles en <a href="../products/bi-studio/licensing/">Modelo de licenciamiento y distribución</a>.
+        </p>
+
+        <h2>4. Descargo sobre firmas criptográficas</h2>
+        <p>
+          Las firmas Ed25519 sobre contenedores y revisiones generadas por <code>inricate-security</code> llevan la clasificación explícita <code>SignatureLegalStatus::CryptographicOnlyNotLegallyQualified</code>. Estas firmas verifican únicamente la integridad técnica de los bytes y la posesión de la clave de firma; no constituyen firmas electrónicas cualificadas con validez legal (como eIDAS QES) ni cuentan con certificación de prestadores cualificados de servicios de confianza. Véase <a href="../../docs/bi/es/prisma/security/">Seguridad documental</a>.
+        </p>
+
+        <h2>5. Avisos de código abierto de terceros</h2>
+        <p>
+          {{BI_NAME}} incorpora componentes de código abierto de terceros regidos por una lista blanca estricta de licencias SPDX: <code>MIT</code>, <code>Apache-2.0</code>, <code>BSD-2-Clause</code>, <code>BSD-3-Clause</code>, <code>ISC</code>, <code>Zlib</code>, <code>Unicode-3.0</code>, <code>OFL-1.1</code> y <code>MPL-2.0</code> sin modificar. Entre las dependencias principales se encuentran Apache Arrow, Apache Parquet, Apache DataFusion, RustCrypto (<code>aes-gcm</code>, <code>argon2</code>, <code>sha2</code>), <code>ed25519-dalek</code>, <code>tiny-skia</code>, <code>rusqlite</code>, <code>calamine</code> y <code>rustls</code>.
+        </p>
+        <p>
+          La especificación y herramientas del contenedor <code>.obid</code> referenciadas en la documentación técnica constituyen un borrador exclusivamente local (<code>0.1.0-draft</code>) y no se presentan como un estándar industrial ratificado externamente.
+        </p>
+
+        <h2>6. Contacto</h2>
+        <p>
+          Cualquier consulta relativa a privacidad, licenciamiento o avisos de terceros puede dirigirse a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>. Información del estudio disponible en <a href="../company/">Acerca de Inricate</a>.
+        </p>
+      </div>
+    </section>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licensing &amp; Distribution — Inricate BI Studio | Inricate</title>
+  <meta name="description" content="Commercial Perpetual, Academic Individual, Institutional, and Mac App Store StoreKit 2 licensing with offline Ed25519 verification and ReadAndExportOnly post-expiry mode.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/products/bi-studio/licensing/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/products/bi-studio/licensing/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/products/bi-studio/licensing/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/products/bi-studio/licensing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Licensing &amp; Distribution — Inricate BI Studio | Inricate">
+  <meta property="og:description" content="Commercial Perpetual, Academic Individual, Institutional, and Mac App Store StoreKit 2 licensing with offline Ed25519 verification and ReadAndExportOnly post-expiry mode.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/products/bi-studio/licensing/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/icons/archivum-icon-256.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+  <link rel="stylesheet" href="../../../assets/css/bi-portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../../">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../../../">Home</a></li>
+          <li><a href="../../../#products-heading" aria-current="page">Apps</a></li>
+          <li><a href="../../../docs/">Docs</a></li>
+          <li><a href="../../../support/">Support</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../es/products/bi-studio/licensing/" lang="es" hreflang="es" aria-label="ES — Cambiar idioma a Español">
+          <span>ES</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <nav class="product-subnav" aria-label="Inricate BI Studio">
+    <div class="container product-subnav__inner">
+      <a class="product-subnav__title" href="../../../products/bi-studio/">
+        <img src="../../../assets/icons/bi-studio-mark.svg" alt="" width="20" height="20">
+        <span>Inricate BI Studio</span>
+      </a>
+      <ul class="product-subnav__links">
+          <li><a href="../../../products/bi-studio/">Overview</a></li>
+          <li><a href="../../../products/bi-studio/features/">Capabilities</a></li>
+          <li><a href="../../../products/bi-studio/reference/">Technical Reference</a></li>
+          <li><a href="./" aria-current="page">Licensing</a></li>
+          <li><a href="../../../products/bi-studio/download/">Download</a></li>
+          <li><a href="../../../docs/bi/en/">Documentation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">BI Studio</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Licensing</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Inricate BI Studio (Codename Prisma) &middot; 0.1.0 (V1.0 Pre-Release Build)</p>
+        <h1>Licensing &amp; Distribution Model</h1>
+        <p class="hero-lead">
+          Offline Ed25519 and Mac App Store StoreKit 2 licensing engineered with zero network calls, zero telemetry, and a permanent <code>ReadAndExportOnly</code> data-access guarantee.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="programs-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:32px;">
+          <strong>Pricing &amp; Availability Status:</strong> Commercial pricing is pending final approval. Expired temporary licenses preserve ReadAndExportOnly access. Current local builds use ad-hoc code signing. Public distribution remains disabled until Developer ID signing, notarization, and final commercial naming are approved.
+        </div>
+
+        <div class="section-header">
+          <h2 id="programs-heading">Licensing Programs (<code>LicenseProgramKind</code>)</h2>
+          <p>
+            Implemented in <code>Libraries/Licensing</code> (<code>inricate-licensing</code>) and verified locally without embedded private keys or remote activation servers.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Program</th>
+                <th scope="col">Term &amp; Pricing Status</th>
+                <th scope="col">Verification Channel</th>
+                <th scope="col">Seat Policy</th>
+                <th scope="col">Post-Expiry / Version Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Commercial Perpetual (<code>CommercialPerpetual</code>)</th>
+                <td>One-time acquisition for covered <code>APP_MAJOR</code> (pricing pending final approval)</td>
+                <td>Offline <code>Ed25519</code> (<code>DirectOffline</code> / <code>EnterpriseVolume</code>)</td>
+                <td><code>Individual</code> or <code>OrganizationSite</code></td>
+                <td>Remains active indefinitely for its covered major version; newer major versions without upgrade fall back to <code>ReadAndExportOnly</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Academic Individual (<code>AcademicIndividual</code>)</th>
+                <td>Free (1-year renewable term) (<code>PROPOSED_ACADEMIC_TERM_DAYS = 365</code> initial engineering default)</td>
+                <td>Offline <code>Ed25519</code> with <code>not_before_unix</code>, <code>expires_at_unix</code>, and SHA-256 <code>eligibility_hash</code></td>
+                <td><code>Individual</code> (non-commercial academic use)</td>
+                <td>Automatically transitions to <code>ReadAndExportOnly</code> upon expiration; renewable without altering project files.</td>
+              </tr>
+              <tr>
+                <th scope="row">Institutional (<code>Institutional</code>)</th>
+                <td>Fixed-term institutional agreement (pricing pending final approval)</td>
+                <td>Offline <code>Ed25519</code> with <code>organization_id</code> and <code>seat_policy</code></td>
+                <td><code>TeachingLab</code>, <code>Department</code>, or <code>OrganizationSite</code> (with <code>max_seats</code>)</td>
+                <td>Automatically transitions to <code>ReadAndExportOnly</code> upon expiration.</td>
+              </tr>
+              <tr>
+                <th scope="row">Mac App Store (<code>MacAppStore</code>)</th>
+                <td>Governed by App Store transaction receipt</td>
+                <td>Apple <strong>StoreKit 2</strong> (<code>mas-storekit</code> feature)</td>
+                <td>App Store / Apple Business or School Manager</td>
+                <td>StoreKit 2 entitlement evaluation (<code>Verified</code>, <code>Restored</code>, <code>OfflineCached</code>); local files remain readable on disk.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="channels-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="channels-heading">Offline Ed25519 vs. Mac App Store <code>mas-storekit</code></h2>
+            <p>
+              <code>inricate-licensing</code> enforces a compile-time separation between direct/enterprise builds and Mac App Store builds:
+            </p>
+            <ul>
+              <li><strong>Direct &amp; Enterprise Builds (<code>offline-license</code>, default):</strong> Verify signed JSON v3 license payloads locally via <code>ed25519-dalek</code> against embedded public keys. Verification requires zero internet connectivity, enforces <code>MAX_LICENSE_JSON_BYTES</code>, stores only SHA-256 hashes (never plaintext PII), and applies a 300-second clock-skew tolerance at term boundaries.</li>
+              <li><strong>Mac App Store Builds (<code>mas-storekit</code>):</strong> Disable offline Ed25519 verification at compile time (<code>LicenseError::DisabledInStoreKit</code>) and delegate JWS receipt validation exclusively to Apple StoreKit 2 in the Swift shell, supporting <code>OfflineCached</code> launches between store syncs.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 id="readexport-heading" style="margin-bottom:12px;"><code>ReadAndExportOnly</code> Post-Expiry Guarantee</h2>
+            <p>
+              Temporary licenses and major-version boundaries never lock users out of their own analytical models or data. When <code>evaluate_license_access</code> transitions to <code>LicenseAccessMode::ReadAndExportOnly</code>:
+            </p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>can_open_projects</code></th>
+                    <td><code>true</code> &mdash; Open any existing <code>.prisma</code> project directory or archive.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>can_view</code></th>
+                    <td><code>true</code> &mdash; Inspect tables, data grids, semantic models, and report pages.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>can_export_user_data</code></th>
+                    <td><code>true</code> &mdash; Export to CSV, XLSX, PNG, PDF, Vector PDF, PPTX, OBID, PBIP, or TMDL.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Authoring Flags</th>
+                    <td><code>false</code> &mdash; New commercial or academic authoring waits until renewal or upgrade.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="migration-heading">
+      <div class="container container--wide">
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h2 id="migration-heading" style="margin-bottom:12px;">Seamless License Migration</h2>
+            <p>
+              <code>.prisma</code> project directories and archives do not embed license locks or academic watermarks. Moving from <code>AcademicIndividual</code> to <code>CommercialPerpetual</code> requires zero project file conversion or migration.
+            </p>
+          </div>
+          <div class="feature-block">
+            <h2 style="margin-bottom:12px;">Updates Policy</h2>
+            <p>
+              V1.0 includes no background auto-updater daemon and performs zero remote update checks. Application updates are applied by replacing the installed macOS bundle. Projects retain backward compatibility across minor releases, while opening files from a newer unsupported <code>schema_version</code> is explicitly refused.
+            </p>
+            <p><a href="../../../docs/bi/en/prisma/licensing/">Technical Licensing Reference</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Independent macOS software studio.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Products</p>
+          <ul class="footer-links">
+            <li><a href="../../../products/bi-studio/">Inricate BI Studio (Codename Prisma)</a></li>
+            <li><a href="../../../archivum/">Archivum – File Manager</a></li>
+            <li><a href="../../../dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Resources</p>
+          <ul class="footer-links">
+            <li><a href="../../../docs/">Documentation</a></li>
+            <li><a href="../../../support/">Support Center</a></li>
+            <li><a href="../../../es/products/bi-studio/licensing/" lang="es">Español</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>No tracking cookies. Static site hosted on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

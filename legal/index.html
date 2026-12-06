@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal, Privacy &amp; Open-Source Notices — Inricate</title>
+  <meta name="description" content="Static website privacy commitments, local-first software data posture, proprietary licensing, cryptographic signature disclaimers, and open-source notices.">
+  <link rel="canonical" href="https://arksentinel.github.io/inricate/legal/">
+  <link rel="alternate" hreflang="en" href="https://arksentinel.github.io/inricate/legal/">
+  <link rel="alternate" hreflang="es" href="https://arksentinel.github.io/inricate/es/legal/">
+  <link rel="alternate" hreflang="x-default" href="https://arksentinel.github.io/inricate/legal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="Legal, Privacy &amp; Open-Source Notices — Inricate">
+  <meta property="og:description" content="Static website privacy commitments, local-first software data posture, proprietary licensing, cryptographic signature disclaimers, and open-source notices.">
+  <meta property="og:url" content="https://arksentinel.github.io/inricate/legal/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/icons/archivum-icon-256.png">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/bi-portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../">
+        <img class="brand-mark" src="../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#products-heading">Apps</a></li>
+          <li><a href="../docs/">Docs</a></li>
+          <li><a href="../support/">Support</a></li>
+        </ul>
+        <a class="lang-switch" href="../es/legal/" lang="es" hreflang="es" aria-label="ES — Cambiar idioma a Español">
+          <span>ES</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Legal &amp; Privacy</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Corporate Policies &amp; Notices</p>
+        <h1>Legal, Privacy &amp; Open-Source Notices</h1>
+        <p class="hero-lead">
+          Privacy commitments for the Inricate static website and desktop software, proprietary licensing terms, cryptographic signature disclaimers, and third-party open-source attribution policies.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <h2>1. Website Privacy</h2>
+        <p>
+          This portal (<code>arksentinel.github.io/inricate/</code>) is a static website built exclusively from HTML, CSS, and client-side JavaScript for local reference catalog filtering.
+        </p>
+        <ul>
+          <li><strong>Zero Tracking Cookies:</strong> The site sets no advertising, profiling, or tracking cookies.</li>
+          <li><strong>Zero Analytics:</strong> No third-party analytics, telemetry, or behavioral tracking scripts are embedded.</li>
+          <li><strong>Static Hosting:</strong> Static assets are served via GitHub Pages; standard HTTP connection metadata (IP address and user agent) is processed at the network edge under GitHub's privacy terms.</li>
+          <li><strong>Support Email:</strong> Messages sent to <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> are used solely to answer technical support or licensing inquiries.</li>
+        </ul>
+
+        <h2>2. Application Privacy Posture</h2>
+        <p>
+          Inricate desktop applications operate locally on macOS without user accounts, cloud telemetry, or crash-reporting SDKs. In Inricate BI Studio (Codename Prisma), external database or HTTP credentials are stored in the macOS Keychain (<code>Security.framework</code>) via opaque <code>credential_ref</code> handles and are never embedded into project files or logs.
+        </p>
+        <p>
+          Dedicated privacy policies for published utilities are available at <a href="../archivum/privacy/">Archivum Privacy Policy</a> and <a href="../dateorigin/privacy/">DateOrigin Privacy Policy</a>.
+        </p>
+
+        <h2>3. Proprietary Software Licensing</h2>
+        <p>
+          First-party source code and compiled binaries for Inricate BI Studio (Codename Prisma) are proprietary software governed by <code>LicenseRef-Prisma-Commercial</code> and <code>LicenseRef-Inricate-Commercial</code>. Offline license artifacts bind only SHA-256 customer and eligibility hashes (no plaintext personal identity data) and preserve <code>ReadAndExportOnly</code> access upon term expiration. See the <a href="../products/bi-studio/licensing/">Licensing &amp; Distribution Model</a> page for technical details.
+        </p>
+
+        <h2>4. Cryptographic Signatures Disclaimer</h2>
+        <p>
+          Ed25519 container and revision signatures generated by <code>inricate-security</code> carry the explicit classification <code>SignatureLegalStatus::CryptographicOnlyNotLegallyQualified</code>. These signatures verify technical byte integrity and possession of the signing key only; they do not constitute legally qualified electronic signatures (such as eIDAS QES) and carry no third-party trust-service certification. See <a href="../docs/bi/en/prisma/security/">Document Security</a>.
+        </p>
+
+        <h2>5. Third-Party Open-Source Notices</h2>
+        <p>
+          Inricate BI Studio (Codename Prisma) incorporates third-party open-source components governed by a strict SPDX license allowlist: <code>MIT</code>, <code>Apache-2.0</code>, <code>BSD-2-Clause</code>, <code>BSD-3-Clause</code>, <code>ISC</code>, <code>Zlib</code>, <code>Unicode-3.0</code>, <code>OFL-1.1</code>, and unmodified <code>MPL-2.0</code>. Key upstream foundations include Apache Arrow, Apache Parquet, Apache DataFusion, RustCrypto (<code>aes-gcm</code>, <code>argon2</code>, <code>sha2</code>), <code>ed25519-dalek</code>, <code>tiny-skia</code>, <code>rusqlite</code>, <code>calamine</code>, and <code>rustls</code>.
+        </p>
+        <p>
+          The <code>.obid</code> container specification and tooling referenced in technical documentation represent a local-only draft (<code>0.1.0-draft</code>) and are not presented as an externally ratified industry standard.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          Inquiries regarding privacy, licensing, or third-party notices may be directed to <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>. See <a href="../company/">About Inricate</a> for studio details.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Independent macOS software studio.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Products</p>
+          <ul class="footer-links">
+            <li><a href="../products/bi-studio/">Inricate BI Studio (Codename Prisma)</a></li>
+            <li><a href="../archivum/">Archivum – File Manager</a></li>
+            <li><a href="../dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Resources</p>
+          <ul class="footer-links">
+            <li><a href="../docs/">Documentation</a></li>
+            <li><a href="../support/">Support Center</a></li>
+            <li><a href="../es/legal/" lang="es">Español</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>No tracking cookies. Static site hosted on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

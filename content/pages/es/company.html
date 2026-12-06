@@ -1,0 +1,98 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Estudio</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Estudio independiente de software para macOS</p>
+        <h1>Acerca de Inricate</h1>
+        <p class="hero-lead">
+          Inricate es un estudio independiente de ingeniería de software dedicado a desarrollar aplicaciones nativas para macOS con arquitectura local-first, almacenamiento determinista y privacidad estricta.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mission-heading">
+      <div class="container">
+        <div class="editorial-split">
+          <div>
+            <h2 id="mission-heading">Enfoque de ingeniería</h2>
+            <p>
+              Inricate construye software de escritorio directamente sobre los marcos nativos de macOS (AppKit, Security.framework, QuickLook, StoreKit) combinados con núcleos deterministas en C++20 y Rust. Cada aplicación está diseñada para operar sin conexión en el equipo del usuario, sin cuentas obligatorias, sincronización en la nube ni SDKs de telemetría.
+            </p>
+            <p>
+              La documentación técnica y los portales de producto siguen un criterio de evidencia verificable: cada capacidad, límite, código de error y frontera de compatibilidad publicada en este sitio proviene del comportamiento auditado en los repositorios.
+            </p>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Estudio</th>
+                  <td>Inricate</td>
+                </tr>
+                <tr>
+                  <th scope="row">Plataforma principal</th>
+                  <td>macOS (Apple Silicon e Intel según producto)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modelo de datos</th>
+                  <td>Ejecución local-first, cero telemetría, cero SDKs de analítica</td>
+                </tr>
+                <tr>
+                  <th scope="row">Contacto directo</th>
+                  <td><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cuenta en GitHub</th>
+                  <td><code>ArkSentinel</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <h2 id="portfolio-heading" style="margin-bottom:20px;">Catálogo de software</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Aplicación</th>
+                <th scope="col">Ámbito</th>
+                <th scope="col">Plataforma</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="../products/bi-studio/">{{BI_NAME}}</a></th>
+                <td>Business Intelligence local-first, modelado DAX (Ravel), ETL sobre Arrow/DataFusion y proyectos cifrados</td>
+                <td>{{BI_PLATFORM}} &middot; {{BI_ARCH}}</td>
+                <td>{{BI_AVAILABILITY}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../archivum/">Archivum &ndash; File Manager</a></th>
+                <td>Explorador de archivos nativo en AppKit con workspaces por proyecto, barra de ruta editable, pestañas y modo pro en mosaico</td>
+                <td>macOS 14.0+ &middot; Apple Silicon e Intel</td>
+                <td>Mac App Store (Publicación pendiente)</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="../dateorigin/">DateOrigin</a></th>
+                <td>Restauración no destructiva de fechas en fotos y vídeos desde EXIF, XMP, metadatos de vídeo y JSON de Google Takeout</td>
+                <td>macOS 26.0+ &middot; Apple Silicon e Intel</td>
+                <td>Mac App Store (Publicación pendiente)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

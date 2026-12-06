@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Prisma",
+  "version": "0.1.0",
+  "source_commit": "6cd68d9f71d1088fdf8051f39677cee3503b263b",
+  "notes": "Compatibility claims reflect verified repository capabilities in Applications/Prisma, Engines/ETL, Libraries/obid, and Libraries/Security. External vendor runtime certification is not claimed where unverified.",
+  "formats": [
+    {
+      "id": "prisma-dir-container",
+      "name": ".prisma (Project Directory & ZIP Container)",
+      "extensions": [".prisma"],
+      "category": "native_project",
+      "import": {
+        "supported": true,
+        "scope": "Full project (prisma.json schema v4, manifest.json, transforms.json, data/*.parquet, sources/*.parquet, assets)"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Working directory and streaming ZIP container (Stored Parquet, Deflated JSON/text; excludes journal/ and staging/)"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Lossless for all supported Prisma domain objects, data, and transform graphs"
+      },
+      "structural_conformance": "Verified by bi-project container, manifest v4, and archive security tests (path traversal, symlink, and ZIP-bomb guards)",
+      "semantic_equivalence": "Exact native representation (authoritative)",
+      "limitations": [
+        "Higher schema_version files from future versions are explicitly refused",
+        "Encrypted .prisma containers use JSON-wrapped AES-256-GCM chunked streams (DOC-01)"
+      ]
+    },
+    {
+      "id": "prismat",
+      "name": ".prismat (Portable Template)",
+      "extensions": [".prismat"],
+      "category": "native_template",
+      "import": {
+        "supported": true,
+        "scope": "template_manifest.json, prisma.json, and optional transforms.json with SHA-256 verification"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Self-contained template ZIP with embedded data rows stripped (data_stripped = true)"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Lossless for schema, measures, relationships, report layout, and transform DAG; data must be re-imported or refreshed"
+      },
+      "structural_conformance": "Verified by bi-project::portable_template tests (ZIP safety limits and SHA-256 document check)",
+      "semantic_equivalence": "Exact native schema and transform definitions without data rows",
+      "limitations": [
+        "Does not embed source credentials or cached data rows",
+        "Visuals remain unpopulated until data sources are loaded or refreshed"
+      ]
+    },
+    {
+      "id": "obid",
+      "name": ".obid (Open Business Intelligence Document — Draft)",
+      "extensions": [".obid"],
+      "category": "open_interchange_draft",
+      "status": "draft",
+      "import": {
+        "supported": true,
+        "scope": "Proprietary extensions/prisma/project.json snapshot when present, or independent semantic/model.json, reports/report.json, and data/*.parquet"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Core, Data, Semantic, and Report profiles plus extensions/prisma/project.json and preserved foreign extensions"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Full when extensions/prisma/project.json is present; partial semantic/report reconstruction for third-party OBID files with InteropDiagnosticReport"
+      },
+      "structural_conformance": "Validated against OBID 0.1.0-draft JSON Schema 2020-12 via obid-core and obid-validator",
+      "semantic_equivalence": "Tables, columns, relationships, DAX measures, pages, and mapped visual kinds; unsupported OBID calculation groups emit warnings",
+      "limitations": [
+        "Local-only draft specification (0.1.0-draft), not externally ratified",
+        "Unrecognized visual kinds fall back to VisualKind::Table with a warning",
+        "Non-DAX measure dialects are imported verbatim with a diagnostic warning"
+      ]
+    },
+    {
+      "id": "tmdl",
+      "name": "TMDL (Tabular Model Definition Language)",
+      "extensions": [".tmdl"],
+      "category": "semantic_metadata",
+      "import": {
+        "supported": true,
+        "scope": "database.tmdl, tables/*.tmdl (columns, dataType, measures), and relationships.tmdl"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Deterministic directory tree: database.tmdl, model.tmdl, tables/*.tmdl (including _measures.tmdl for unassigned measures), relationships.tmdl"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Lossless for core tables, coarse column types, measures, and many-to-one relationships"
+      },
+      "structural_conformance": "Verified by bi-project::tmdl_pbip unit and roundtrip tests; not externally tested against Microsoft Analysis Services / TOM",
+      "semantic_equivalence": "Coarse type mapping (double, string, boolean, variant); advanced TMDL blocks (calculated columns/tables, calculation groups, RLS roles, partitions) are not authored or round-tripped by Prisma",
+      "limitations": [
+        "Exported data types collapse to double, string, boolean, or variant",
+        "Relationships export fromColumn/toColumn pairs without cardinality or cross-filter extensions",
+        "ModelDefinitionView in macOS is read-only; TMDL write-back from the code view is not supported"
+      ]
+    },
+    {
+      "id": "model-bim",
+      "name": "model.bim (Tabular Model JSON / TMSL)",
+      "extensions": [".bim"],
+      "category": "semantic_metadata",
+      "import": {
+        "supported": true,
+        "scope": "JSON model.tables (name, columns, measures) and model.relationships"
+      },
+      "export": {
+        "supported": true,
+        "scope": "compatibilityLevel 1604 JSON with model.tables and model.relationships"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Lossless for core tables, columns, measures, and many-to-one relationships"
+      },
+      "structural_conformance": "Verified by bi-project::tmdl_pbip internal tests; external TMSL/SSAS compatibility is not certified",
+      "semantic_equivalence": "Basic tabular schema and DAX measure strings; partitions, roles, perspectives, and calculation groups are not emitted",
+      "limitations": [
+        "Unsupported TMSL properties are omitted on import",
+        "Coarse column type mapping on export"
+      ]
+    },
+    {
+      "id": "pbip",
+      "name": "PBIP (Power BI Project Directory)",
+      "extensions": [".pbip"],
+      "category": "project_workspace",
+      "import": {
+        "supported": true,
+        "scope": "Reads *.SemanticModel/definition (TMDL) and *.Report/definition/pages/*.json (PBIR)"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Deterministic, Git-friendly .pbip manifest, *.SemanticModel/definition (TMDL), and *.Report/definition (PBIR); supports OLS-restricted export via ExportSecurityPolicy"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Semantic model preserved within TMDL subset; report pages preserved; customPbirMeta preserved in InteropPreservationBag"
+      },
+      "structural_conformance": "Verified internally for deterministic Git export and restricted PBIP export; not tested against Power BI Desktop binary",
+      "semantic_equivalence": "Partial: report visuals degrade on import (see PBIR limitations)",
+      "limitations": [
+        "Visuals imported from PBIR pages are mapped to VisualKind::Table fallback",
+        "Requires *.SemanticModel/definition directory"
+      ]
+    },
+    {
+      "id": "pbir",
+      "name": "PBIR (Power BI Enhanced Report Format)",
+      "extensions": [".json"],
+      "category": "report_metadata",
+      "import": {
+        "supported": true,
+        "scope": "Reads definition/pages/*.json (page name, displayName, visuals array) and preserves customPbirMeta in journal/pbir_preservation_bag.json"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Writes definition/report.json (schema pbir-v1) and per-page JSON with visual name, visualType, and title"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Lossy for visual types, geometry, bindings, and formatting; customPbirMeta is preserved in InteropPreservationBag"
+      },
+      "structural_conformance": "Internal JSON layout verified in bi-project::tmdl_pbip; does not emit full Microsoft PBIR schema properties",
+      "semantic_equivalence": "Partial: page structure preserved, but visualType and bindings are not reconstructed on import",
+      "limitations": [
+        "PBIR import maps every visual to VisualKind::Table with a default 320x200 rectangle",
+        "Data bindings, visual filters, interactions, and bookmarks are not parsed from PBIR JSON"
+      ]
+    },
+    {
+      "id": "pbit",
+      "name": ".pbit (Power BI Template)",
+      "extensions": [".pbit"],
+      "category": "external_template",
+      "import": {
+        "supported": true,
+        "scope": "Reads DataModelSchema entry as model.bim JSON only (no data rows)"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Writes ZIP containing DataModelSchema (BIM JSON) and Report/Layout summary JSON without data"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Semantic schema subset preserved via BIM; Report/Layout, DataMashup (M), and parameters are not imported"
+      },
+      "structural_conformance": "Internal ZIP/BIM tests in bi-project::tmdl_pbip; compatibility with Power BI Desktop .pbit opener is not verified",
+      "semantic_equivalence": "BIM-only import; report pages and Power Query M transformations are not restored from .pbit",
+      "limitations": [
+        "PBIT import uses DataModelSchema (BIM) only and ignores Report/Layout and DataMashup",
+        "DataModelSchema entry capped at MAX_ENTRY_BYTES (2 GiB)"
+      ]
+    },
+    {
+      "id": "pbix",
+      "name": ".pbix (Power BI Desktop Binary Package)",
+      "extensions": [".pbix"],
+      "category": "proprietary_binary",
+      "import": {
+        "supported": false,
+        "scope": "Not implemented (REQ-INT-04 is RESEARCH / NOT_STARTED)"
+      },
+      "export": {
+        "supported": false,
+        "scope": "Not applicable (proprietary ABFv2/VertiPaq binary format)"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "None"
+      },
+      "structural_conformance": "Not implemented",
+      "semantic_equivalence": "Not implemented",
+      "limitations": [
+        "PBIX import is not implemented in V1.0",
+        "Workaround: export models from Power BI Desktop to PBIP/TMDL, model.bim, or raw CSV/Parquet before importing into Prisma"
+      ]
+    },
+    {
+      "id": "powerquery-m",
+      "name": "Power Query M Scripts",
+      "extensions": [".pq", ".m"],
+      "category": "etl_language",
+      "import": {
+        "supported": false,
+        "scope": "M-to-TransformGraph translation is not implemented in Prisma (REQ-INT-05 is RESEARCH / NOT_STARTED); etl-transform contains an internal M parser/evaluator"
+      },
+      "export": {
+        "supported": false,
+        "scope": "Not implemented"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "None"
+      },
+      "structural_conformance": "Not implemented at Prisma project boundary",
+      "semantic_equivalence": "Not implemented",
+      "limitations": [
+        "Power Query M translation to Prisma TransformGraph is not implemented",
+        "Prisma persists ETL pipelines as typed TransformGraph JSON (transforms.json)"
+      ]
+    },
+    {
+      "id": "csv",
+      "name": "CSV (Comma-Separated Values)",
+      "extensions": [".csv"],
+      "category": "tabular_data",
+      "import": {
+        "supported": true,
+        "scope": "RFC 4180 streaming ingestion into 65,536-row Arrow RecordBatches with strict type inference"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Filtered/visual CSV export and full table CSV export (CLI, UI, MCP)"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Text/numeric/boolean values preserved; mixed-type columns are rejected rather than coerced"
+      },
+      "structural_conformance": "RFC 4180 compliant via csv crate",
+      "semantic_equivalence": "Exact tabular interchange within MemoryBudget limits",
+      "limitations": [
+        "Subject to MemoryBudget (512 MiB/table, 1M rows, 1,024 cols, 8M cells)",
+        "Locale-formatted decimals are not parsed as numbers"
+      ]
+    },
+    {
+      "id": "xlsx",
+      "name": "XLSX (Excel Workbook)",
+      "extensions": [".xlsx"],
+      "category": "spreadsheet",
+      "import": {
+        "supported": true,
+        "scope": "Named worksheet import via calamine into Arrow RecordBatches with ZIP-bomb guard"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Table, visual, or report page tabular export to .xlsx via bi-render::office"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "Data values and ISO-8601 date strings preserved; Excel formulas are never evaluated (cached values imported)"
+      },
+      "structural_conformance": "OpenXML ZIP central-directory pre-check (MAX_XLSX_UNCOMPRESSED_BYTES = 1 GiB, MAX_XLSX_SHEETS = 64)",
+      "semantic_equivalence": "Tabular data values only; formatting, charts, and formulas are not preserved on import",
+      "limitations": [
+        "Requires explicit sheet name for full import",
+        "Formulas without cached values import as blank",
+        "Workbook decompressed size capped at 1 GiB and 64 sheets"
+      ]
+    },
+    {
+      "id": "parquet",
+      "name": "Apache Parquet",
+      "extensions": [".parquet"],
+      "category": "columnar_data",
+      "import": {
+        "supported": true,
+        "scope": "Native Arrow 59 / Parquet 59 streaming reader (snappy, gzip, brotli, lz4, zstd)"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Native sidecar persistence (data/*.parquet) and transform source snapshots (sources/*.parquet)"
+      },
+      "roundtrip": {
+        "supported": true,
+        "fidelity": "High fidelity for supported scalar Arrow types; normalized to Prisma domain types on session attach"
+      },
+      "structural_conformance": "Apache Parquet format via parquet 59 crate",
+      "semantic_equivalence": "Exact columnar interchange for supported types",
+      "limitations": [
+        "Nested/complex Parquet types unsupported by Ravel are rejected at session attach",
+        "Subject to MemoryBudget limits"
+      ]
+    },
+    {
+      "id": "pptx",
+      "name": "PPTX (PowerPoint Presentation)",
+      "extensions": [".pptx"],
+      "category": "document_export",
+      "import": {
+        "supported": false,
+        "scope": "Export-only format"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Report page presentation export via bi-render::office (prisma-cli export --format pptx and macOS File > Export)"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Not applicable (export-only)"
+      },
+      "structural_conformance": "OpenXML PPTX package generated by bi-render::office::pptx",
+      "semantic_equivalence": "Visual/page snapshot export",
+      "limitations": [
+        "Export-only; cannot be imported back into Prisma"
+      ]
+    },
+    {
+      "id": "png",
+      "name": "PNG (Portable Network Graphics)",
+      "extensions": [".png"],
+      "category": "image_export",
+      "import": {
+        "supported": false,
+        "scope": "Export-only for report pages; image assets can be embedded via bi-project::assets"
+      },
+      "export": {
+        "supported": true,
+        "scope": "HiDPI rasterization of Scene via tiny-skia (configurable scale, capped at MAX_PIXELS = 64,000,000)"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Not applicable (raster image)"
+      },
+      "structural_conformance": "Standard PNG output verified by bi-render tests",
+      "semantic_equivalence": "Pixel-accurate rendering of Scene primitives",
+      "limitations": [
+        "Total output pixel count capped at MAX_PIXELS = 64,000,000"
+      ]
+    },
+    {
+      "id": "pdf",
+      "name": "PDF (Raster & Vector PDF)",
+      "extensions": [".pdf"],
+      "category": "document_export",
+      "import": {
+        "supported": false,
+        "scope": "Export-only format"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Single-page raster PDF (ExportFormat::Pdf) and selectable-text vector PDF (ExportFormat::VectorPdf with WinAnsi and /ToUnicode CMap)"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Not applicable (export-only)"
+      },
+      "structural_conformance": "Verified by bi-render and graphics-render PDF tests",
+      "semantic_equivalence": "WYSIWYG representation of active page state (hidden visuals excluded, active cross-selection reflected)",
+      "limitations": [
+        "Single-page per export invocation",
+        "Vector PDF text encoding targets WinAnsi; non-ASCII glyph coverage has recorded limitations"
+      ]
+    },
+    {
+      "id": "svg",
+      "name": "SVG (Scalable Vector Graphics)",
+      "extensions": [".svg"],
+      "category": "image_export",
+      "import": {
+        "supported": false,
+        "scope": "Export-only format"
+      },
+      "export": {
+        "supported": true,
+        "scope": "Direct deterministic serialization of bi_visuals::Scene via graphics_render::to_svg"
+      },
+      "roundtrip": {
+        "supported": false,
+        "fidelity": "Not applicable (vector image)"
+      },
+      "structural_conformance": "Standard SVG primitives verified by graphics-render and bi-visuals golden tests",
+      "semantic_equivalence": "Exact vector geometry of Scene primitives",
+      "limitations": [
+        "Exposed via bi-render::to_svg library API; prisma-cli export currently exposes png, pdf, vector_pdf, csv, xlsx, and pptx"
+      ]
+    }
+  ]
+}

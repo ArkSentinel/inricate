@@ -1,0 +1,1845 @@
+{
+  "schema_version": "1.0.0",
+  "source_commit": "936787940edff00c7c1cc1fbdba7f7d058f3b62c",
+  "source_file": "Engines/ETL/crates/etl-transform/src/m_eval.rs",
+  "summary": {
+    "total_declared": 93,
+    "implemented_or_partial": 83,
+    "stubs": 10,
+    "families": {
+      "Table": { "total": 38, "implemented_or_partial": 30, "stubs": 8 },
+      "List": { "total": 13, "implemented_or_partial": 13, "stubs": 0 },
+      "Text": { "total": 14, "implemented_or_partial": 14, "stubs": 0 },
+      "Number/Decimal/Int64": { "total": 8, "implemented_or_partial": 8, "stubs": 0 },
+      "Date/DateTime": { "total": 9, "implemented_or_partial": 9, "stubs": 0 },
+      "Record": { "total": 6, "implemented_or_partial": 6, "stubs": 0 },
+      "Splitter/Combiner/Replacer/Error": { "total": 5, "implemented_or_partial": 3, "stubs": 2 }
+    }
+  },
+  "functions": [
+    {
+      "id": "m.table.hash_table",
+      "name": "#table",
+      "family": "Table",
+      "signature": "#table(columns as list, rows as list) as table",
+      "parameters": [
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Column names as text strings" },
+        { "name": "rows", "type": "list of list", "required": true, "notes": "Row values as list of cell lists" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Only accepts a list of text column names for the first argument; Power Query table type expressions such as `type table [A = number]` are not supported."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1625",
+      "doc_en": "Constructs an Arrow-backed MTable from a list of column names and a list of row value lists.",
+      "doc_es": "Construye una MTable respaldada por Arrow a partir de una lista de nombres de columna y una lista de filas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.from_rows",
+      "name": "Table.FromRows",
+      "family": "Table",
+      "signature": "Table.FromRows(columns as list, rows as list) as table",
+      "parameters": [
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Passed as first argument in etl-transform (diverges from Power Query M)" },
+        { "name": "rows", "type": "list of list", "required": true, "notes": "Passed as second argument in etl-transform" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "KNOWN_DIVERGENCE",
+      "restrictions": [
+        "Argument order is reversed relative to Power Query M: `m_eval.rs` shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1625",
+      "doc_en": "Constructs a table from column names and row lists. Note that parameter order is `(columns, rows)` rather than Power Query M's `(rows, optional columns)`.",
+      "doc_es": "Construye una tabla a partir de nombres de columna y listas de filas. El orden de parámetros es `(columns, rows)` en lugar de `(rows, optional columns)` de Power Query M.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.from_records",
+      "name": "Table.FromRecords",
+      "family": "Table",
+      "signature": "Table.FromRecords(records as list) as table",
+      "parameters": [
+        { "name": "records", "type": "list of record", "required": true, "notes": "Records whose field union defines columns" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `columns` and `missingField` parameters are ignored; column order is the first-seen union of record field names with `null` for absent fields."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1639",
+      "doc_en": "Converts a list of records into an Arrow-backed table, inferring columns from the union of record keys.",
+      "doc_es": "Convierte una lista de registros en una tabla respaldada por Arrow, infiriendo las columnas de la unión de claves.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.select_columns",
+      "name": "Table.SelectColumns",
+      "family": "Table",
+      "signature": "Table.SelectColumns(table as table, columns as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Column names to keep in output order" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `missingField` third parameter is ignored; requesting a nonexistent column returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1681",
+      "doc_en": "Projects the specified columns from a table in the listed order.",
+      "doc_es": "Proyecta las columnas especificadas de una tabla en el orden indicado.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.remove_columns",
+      "name": "Table.RemoveColumns",
+      "family": "Table",
+      "signature": "Table.RemoveColumns(table as table, columns as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Column names to drop" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `missingField` third parameter is ignored; unknown column names are silently skipped."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1709",
+      "doc_en": "Removes the listed columns from a table.",
+      "doc_es": "Elimina las columnas indicadas de una tabla.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.reorder_columns",
+      "name": "Table.ReorderColumns",
+      "family": "Table",
+      "signature": "Table.ReorderColumns(table as table, columnOrder as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columnOrder", "type": "list of text", "required": true, "notes": "Target column order" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `missingField` third parameter is ignored; unlisted columns are omitted from the projected batches."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2665",
+      "doc_en": "Reorders table columns according to the provided column list.",
+      "doc_es": "Reordena las columnas de una tabla según la lista indicada.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.rename_columns",
+      "name": "Table.RenameColumns",
+      "family": "Table",
+      "signature": "Table.RenameColumns(table as table, renames as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "renames", "type": "list of list", "required": true, "notes": "Pairs of `{oldName, newName}`" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `missingField` third parameter is ignored; entries not matching `{old, new}` text pairs are skipped."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1735",
+      "doc_en": "Renames columns in a table using a list of `{old, new}` name pairs.",
+      "doc_es": "Renombra columnas de una tabla mediante una lista de pares `{antiguo, nuevo}`.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.duplicate_column",
+      "name": "Table.DuplicateColumn",
+      "family": "Table",
+      "signature": "Table.DuplicateColumn(table as table, columnName as text, newColumnName as text) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columnName", "type": "text", "required": true, "notes": "Existing column name" },
+        { "name": "newColumnName", "type": "text", "required": true, "notes": "New duplicated column name" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `columnType` fourth parameter is ignored; the Arrow `DataType` and nullability of the source column are preserved."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2693",
+      "doc_en": "Appends a duplicate of an existing column with a new column name.",
+      "doc_es": "Agrega un duplicado de una columna existente con un nuevo nombre.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.add_column",
+      "name": "Table.AddColumn",
+      "family": "Table",
+      "signature": "Table.AddColumn(table as table, newColumnName as text, columnGenerator as function) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "newColumnName", "type": "text", "required": true, "notes": "Name of appended column" },
+        { "name": "columnGenerator", "type": "function", "required": true, "notes": "Function receiving each row as a record" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `columnType` fourth parameter is ignored; the output column Arrow type is inferred from generated values."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1770",
+      "doc_en": "Evaluates `columnGenerator` for each row record and appends the resulting column to the table.",
+      "doc_es": "Evalúa `columnGenerator` para cada fila como registro y agrega la columna resultante a la tabla.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.select_rows",
+      "name": "Table.SelectRows",
+      "family": "Table",
+      "signature": "Table.SelectRows(table as table, condition as function) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "condition", "type": "function", "required": true, "notes": "Row predicate receiving each row record" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Keeps rows only when `condition(row)` returns `true`; `null` and `false` exclude the row; M error values propagate immediately."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1794",
+      "doc_en": "Filters table rows using a row-wise predicate function.",
+      "doc_es": "Filtra las filas de una tabla mediante una función predicado por fila.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.sort",
+      "name": "Table.Sort",
+      "family": "Table",
+      "signature": "Table.Sort(table as table, comparisonCriteria as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "comparisonCriteria", "type": "list", "required": true, "notes": "List of column names or `{column, Order.Ascending|Order.Descending}` pairs" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Custom comparison functions and single-text shorthand without a list are not supported; `null` always sorts before non-null values in ascending order."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1909",
+      "doc_en": "Sorts table rows by one or more columns with explicit ascending or descending order.",
+      "doc_es": "Ordena las filas de una tabla por una o más columnas en orden ascendente o descendente.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.distinct",
+      "name": "Table.Distinct",
+      "family": "Table",
+      "signature": "Table.Distinct(table as table, optional equationCriteria as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "equationCriteria", "type": "list of text", "required": false, "notes": "Optional subset of column names for deduplication" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Custom comparer functions are not supported; key equality uses formatted cell text (`format_mvalue_text`)."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2734",
+      "doc_en": "Removes duplicate rows preserving the first occurrence, optionally restricted to specified key columns.",
+      "doc_es": "Elimina filas duplicadas conservando la primera aparición, opcionalmente sobre un subconjunto de columnas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.first_n",
+      "name": "Table.FirstN",
+      "family": "Table",
+      "signature": "Table.FirstN(table as table, count as number) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "count", "type": "number", "required": true, "notes": "Maximum number of leading rows to keep" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Predicate condition functions as the second argument (`Table.FirstN(t, each ...)`) are not supported; non-integer or negative values clamp to 0."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1820",
+      "doc_en": "Returns up to the first `count` rows of a table.",
+      "doc_es": "Devuelve hasta las primeras `count` filas de una tabla.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.last_n",
+      "name": "Table.LastN",
+      "family": "Table",
+      "signature": "Table.LastN(table as table, count as number) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "count", "type": "number", "required": true, "notes": "Maximum number of trailing rows to keep" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Predicate condition functions as the second argument are not supported."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2728",
+      "doc_en": "Returns up to the last `count` rows of a table.",
+      "doc_es": "Devuelve hasta las últimas `count` filas de una tabla.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.skip",
+      "name": "Table.Skip",
+      "family": "Table",
+      "signature": "Table.Skip(table as table, count as number) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "count", "type": "number", "required": true, "notes": "Number of leading rows to skip" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Predicate condition functions as the second argument are not supported."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1835",
+      "doc_en": "Skips the first `count` rows of a table and returns the remaining rows.",
+      "doc_es": "Omite las primeras `count` filas de una tabla y devuelve las restantes.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.row_count",
+      "name": "Table.RowCount",
+      "family": "Table",
+      "signature": "Table.RowCount(table as table) as number",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" }
+      ],
+      "return_type": "number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1671",
+      "doc_en": "Returns the total number of rows across all Arrow batches in the table.",
+      "doc_es": "Devuelve el número total de filas en todos los lotes Arrow de la tabla.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.column_names",
+      "name": "Table.ColumnNames",
+      "family": "Table",
+      "signature": "Table.ColumnNames(table as table) as list",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1675",
+      "doc_en": "Returns the ordered list of column names in the table schema.",
+      "doc_es": "Devuelve la lista ordenada de nombres de columna del esquema de la tabla.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.promote_headers",
+      "name": "Table.PromoteHeaders",
+      "family": "Table",
+      "signature": "Table.PromoteHeaders(table as table) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table whose first row provides header names" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `options` record (`[PromoteAllScalars=true]`) is ignored; scalar values are converted via `format_mvalue_text` and empty cells become `Column{i+1}`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1850",
+      "doc_en": "Promotes the first row of a table to column headers and removes that row from the data.",
+      "doc_es": "Promueve la primera fila de una tabla como encabezados de columna y la retira de los datos.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.transform_column_types",
+      "name": "Table.TransformColumnTypes",
+      "family": "Table",
+      "signature": "Table.TransformColumnTypes(table as table, typeTransformations as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "typeTransformations", "type": "list of list", "required": true, "notes": "List of `{columnName, typeValue}` pairs" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` third parameter is ignored. Supports `Int64.Type`, `Number.Type`/`number`, `Decimal.Type`/`Currency.Type`, `Text.Type`/`text`, `Logical.Type`/`logical`, `Date.Type`/`date`, and `DateTime.Type`/`datetime`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1967",
+      "doc_en": "Casts specified columns to target M types.",
+      "doc_es": "Convierte las columnas especificadas a los tipos M indicados.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.transform_columns",
+      "name": "Table.TransformColumns",
+      "family": "Table",
+      "signature": "Table.TransformColumns(table as table, transformOperations as list, optional defaultTransformation as any, optional missingField as number) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "transformOperations", "type": "list", "required": true, "notes": "Column transform specifications" },
+        { "name": "defaultTransformation", "type": "any", "required": false, "notes": "Not implemented" },
+        { "name": "missingField", "type": "number", "required": false, "notes": "Not implemented" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:421`) but not implemented in `invoke_builtin`; returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:421",
+      "doc_en": "Declared stub. Invoking `Table.TransformColumns` returns `Expression.Error: built-in 'Table.TransformColumns' is not implemented yet`.",
+      "doc_es": "Stub declarado. Invocar `Table.TransformColumns` devuelve `Expression.Error: built-in 'Table.TransformColumns' is not implemented yet`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.replace_value",
+      "name": "Table.ReplaceValue",
+      "family": "Table",
+      "signature": "Table.ReplaceValue(table as table, oldValue as any, newValue as any, replacer as function, columnsToSearch as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "oldValue", "type": "any", "required": true, "notes": "Value to match" },
+        { "name": "newValue", "type": "any", "required": true, "notes": "Replacement value" },
+        { "name": "replacer", "type": "function", "required": true, "notes": "Accepted for signature compatibility but ignored by evaluator" },
+        { "name": "columnsToSearch", "type": "list of text", "required": true, "notes": "Column names to update" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "The `replacer` fourth argument (e.g. `Replacer.ReplaceValue` or `Replacer.ReplaceText`) is ignored; always performs exact value equality (`mvalue_eq`) replacement."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2782",
+      "doc_en": "Replaces occurrences of `oldValue` with `newValue` in the listed columns using exact equality.",
+      "doc_es": "Reemplaza apariciones de `oldValue` por `newValue` en las columnas indicadas mediante igualdad exacta.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.replace_error_values",
+      "name": "Table.ReplaceErrorValues",
+      "family": "Table",
+      "signature": "Table.ReplaceErrorValues(table as table, errorReplacement as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "errorReplacement", "type": "list", "required": true, "notes": "Not implemented" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:423`) but not implemented in `invoke_builtin`; returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:423",
+      "doc_en": "Declared stub. Invoking `Table.ReplaceErrorValues` returns `Expression.Error`.",
+      "doc_es": "Stub declarado. Invocar `Table.ReplaceErrorValues` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.fill_down",
+      "name": "Table.FillDown",
+      "family": "Table",
+      "signature": "Table.FillDown(table as table, columns as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Columns to forward-fill" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2772",
+      "doc_en": "Propagates the last non-null value downward into subsequent `null` cells in the specified columns.",
+      "doc_es": "Propaga hacia abajo el último valor no nulo en las celdas `null` de las columnas especificadas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.fill_up",
+      "name": "Table.FillUp",
+      "family": "Table",
+      "signature": "Table.FillUp(table as table, columns as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columns", "type": "list of text", "required": true, "notes": "Columns to backward-fill" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2772",
+      "doc_en": "Propagates the next non-null value upward into preceding `null` cells in the specified columns.",
+      "doc_es": "Propaga hacia arriba el siguiente valor no nulo en las celdas `null` precedentes de las columnas especificadas.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.split_column",
+      "name": "Table.SplitColumn",
+      "family": "Table",
+      "signature": "Table.SplitColumn(table as table, sourceColumn as text, splitter as function, optional columnNamesOrNumber as any) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "sourceColumn", "type": "text", "required": true, "notes": "Source column" },
+        { "name": "splitter", "type": "function", "required": true, "notes": "Not implemented in M evaluator" },
+        { "name": "columnNamesOrNumber", "type": "any", "required": false, "notes": "Not implemented" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:426`) but not implemented in `invoke_builtin`. Use IR `TransformOp::SplitColumn` in DAG pipelines."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:426",
+      "doc_en": "Declared stub in `MContext`. Invoking `Table.SplitColumn` returns `Expression.Error`.",
+      "doc_es": "Stub declarado en `MContext`. Invocar `Table.SplitColumn` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.combine_columns",
+      "name": "Table.CombineColumns",
+      "family": "Table",
+      "signature": "Table.CombineColumns(table as table, sourceColumns as list, combiner as function, column as text) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "sourceColumns", "type": "list", "required": true, "notes": "Source columns" },
+        { "name": "combiner", "type": "function", "required": true, "notes": "Not implemented in M evaluator" },
+        { "name": "column", "type": "text", "required": true, "notes": "Output column name" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:427`) but not implemented in `invoke_builtin`. Use IR `TransformOp::CombineColumns` in DAG pipelines."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:427",
+      "doc_en": "Declared stub in `MContext`. Invoking `Table.CombineColumns` returns `Expression.Error`.",
+      "doc_es": "Stub declarado en `MContext`. Invocar `Table.CombineColumns` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.combine",
+      "name": "Table.Combine",
+      "family": "Table",
+      "signature": "Table.Combine(tables as list) as table",
+      "parameters": [
+        { "name": "tables", "type": "list of table", "required": true, "notes": "Tables to append vertically" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `columns` second parameter is ignored; columns are aligned by union of column names with `null` filling missing cells."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:1875",
+      "doc_en": "Appends multiple tables vertically, aligning columns by name.",
+      "doc_es": "Concatena verticalmente múltiples tablas alineando columnas por nombre.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.group",
+      "name": "Table.Group",
+      "family": "Table",
+      "signature": "Table.Group(table as table, key as list, aggregatedColumns as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "key", "type": "list of text", "required": true, "notes": "Grouping key column names" },
+        { "name": "aggregatedColumns", "type": "list of list", "required": true, "notes": "Entries `{outputName, aggregatorFn, optional type}` receiving a sub-table" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `groupKind` (`GroupKind.Local`) and `comparer` parameters are ignored; groups are keyed by formatted key text in sorted `BTreeMap` order."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2007",
+      "doc_en": "Groups rows by key columns and evaluates each aggregate function against the group sub-table.",
+      "doc_es": "Agrupa filas por columnas clave y evalúa cada función agregada sobre la subtabla del grupo.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.join",
+      "name": "Table.Join",
+      "family": "Table",
+      "signature": "Table.Join(table1 as table, key1 as list, table2 as table, key2 as list, optional joinKind as number) as table",
+      "parameters": [
+        { "name": "table1", "type": "table", "required": true, "notes": "Left table" },
+        { "name": "key1", "type": "list of text", "required": true, "notes": "Left key column names" },
+        { "name": "table2", "type": "table", "required": true, "notes": "Right table" },
+        { "name": "key2", "type": "list of text", "required": true, "notes": "Right key column names" },
+        { "name": "joinKind", "type": "number", "required": false, "notes": "Defaults to `JoinKind.Inner` (0); only 0..=3 are distinct" }
+      ],
+      "return_type": "table",
+      "implementation_status": "partial",
+      "compatibility_status": "KNOWN_DIVERGENCE",
+      "restrictions": [
+        "Only `JoinKind.Inner` (0), `JoinKind.LeftOuter` (1), `JoinKind.RightOuter` (2), and `JoinKind.FullOuter` (3) are handled; `LeftAnti` (4), `RightAnti` (5), `LeftSemi` (6), and `RightSemi` (7) silently fall back to `Inner`.",
+        "Colliding right column names are automatically prefixed with `right.` instead of raising an error; `joinAlgorithm` and `keyEqualityComparers` are ignored."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2074",
+      "doc_en": "Joins two tables on key columns. Supports Inner, LeftOuter, RightOuter, and FullOuter; Semi/Anti join kinds silently fall back to Inner.",
+      "doc_es": "Une dos tablas por columnas clave. Soporta Inner, LeftOuter, RightOuter y FullOuter; los tipos Semi/Anti degradan silenciosamente a Inner.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.nested_join",
+      "name": "Table.NestedJoin",
+      "family": "Table",
+      "signature": "Table.NestedJoin(table1 as table, key1 as list, table2 as table, key2 as list, newColumnName as text, optional joinKind as number) as table",
+      "parameters": [
+        { "name": "table1", "type": "table", "required": true, "notes": "Left table" },
+        { "name": "key1", "type": "list of text", "required": true, "notes": "Left key column names" },
+        { "name": "table2", "type": "table", "required": true, "notes": "Right table" },
+        { "name": "key2", "type": "list of text", "required": true, "notes": "Right key column names" },
+        { "name": "newColumnName", "type": "text", "required": true, "notes": "Accepted for positional alignment but ignored" },
+        { "name": "joinKind", "type": "number", "required": false, "notes": "Defaults to `JoinKind.LeftOuter` (1)" }
+      ],
+      "return_type": "table",
+      "implementation_status": "partial",
+      "compatibility_status": "KNOWN_DIVERGENCE",
+      "restrictions": [
+        "Shares the `Table.Join` arm and immediately flattens right-hand columns (prefixing collisions with `right.`) instead of producing a nested table column named `newColumnName`.",
+        "`JoinKind.LeftAnti`, `RightAnti`, `LeftSemi`, and `RightSemi` silently fall back to `Inner`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2074",
+      "doc_en": "Performs a flattened join rather than returning a nested `Table` column, ignoring `newColumnName` and falling back Semi/Anti kinds to Inner.",
+      "doc_es": "Ejecuta una unión aplanada en lugar de devolver una columna `Table` anidada, ignorando `newColumnName` y degradando Semi/Anti a Inner.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.expand_table_column",
+      "name": "Table.ExpandTableColumn",
+      "family": "Table",
+      "signature": "Table.ExpandTableColumn(table as table, column as text, columnNames as list, optional newColumnNames as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "column", "type": "text", "required": true, "notes": "Nested table column" },
+        { "name": "columnNames", "type": "list", "required": true, "notes": "Fields to expand" },
+        { "name": "newColumnNames", "type": "list", "required": false, "notes": "Output column names" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:432`) but not implemented in `invoke_builtin`; returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:432",
+      "doc_en": "Declared stub. Invoking `Table.ExpandTableColumn` returns `Expression.Error`.",
+      "doc_es": "Stub declarado. Invocar `Table.ExpandTableColumn` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.expand_record_column",
+      "name": "Table.ExpandRecordColumn",
+      "family": "Table",
+      "signature": "Table.ExpandRecordColumn(table as table, column as text, fieldNames as list, optional newColumnNames as list) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "column", "type": "text", "required": true, "notes": "Record/Struct column name" },
+        { "name": "fieldNames", "type": "list of text", "required": true, "notes": "Record fields to extract" },
+        { "name": "newColumnNames", "type": "list of text", "required": false, "notes": "Defaults to `fieldNames`" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Non-record or null cells expand to `null` for every requested field."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2092",
+      "doc_en": "Expands a record column into flat columns at the original column position.",
+      "doc_es": "Expande una columna de tipo registro en columnas planas en la posición original.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.expand_list_column",
+      "name": "Table.ExpandListColumn",
+      "family": "Table",
+      "signature": "Table.ExpandListColumn(table as table, column as text) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "column", "type": "text", "required": true, "notes": "List column name" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:434`) but not implemented in `invoke_builtin`. Use IR `TransformOp::ExpandListColumn` in DAG pipelines."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:434",
+      "doc_en": "Declared stub in `MContext`. Invoking `Table.ExpandListColumn` returns `Expression.Error`.",
+      "doc_es": "Stub declarado en `MContext`. Invocar `Table.ExpandListColumn` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.add_index_column",
+      "name": "Table.AddIndexColumn",
+      "family": "Table",
+      "signature": "Table.AddIndexColumn(table as table, newColumnName as text, optional initialValue as number, optional increment as number) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "newColumnName", "type": "text", "required": true, "notes": "Name of index column" },
+        { "name": "initialValue", "type": "number", "required": false, "notes": "Defaults to 0" },
+        { "name": "increment", "type": "number", "required": false, "notes": "Defaults to 1" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `columnType` fifth parameter is ignored; always emits `Int64`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2141",
+      "doc_en": "Appends a sequential integer index column starting at `initialValue` with step `increment`.",
+      "doc_es": "Agrega una columna de índice entero secuencial iniciando en `initialValue` con paso `increment`.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.pivot",
+      "name": "Table.Pivot",
+      "family": "Table",
+      "signature": "Table.Pivot(table as table, pivotValues as list, attributeColumn as text, valueColumn as text, optional aggregationFunction as function) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "pivotValues", "type": "list", "required": true, "notes": "Pivot values" },
+        { "name": "attributeColumn", "type": "text", "required": true, "notes": "Pivot column" },
+        { "name": "valueColumn", "type": "text", "required": true, "notes": "Value column" },
+        { "name": "aggregationFunction", "type": "function", "required": false, "notes": "Not implemented in M evaluator" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:436`) but not implemented in `invoke_builtin`. Use IR `TransformOp::Pivot` in DAG pipelines."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:436",
+      "doc_en": "Declared stub in `MContext`. Invoking `Table.Pivot` returns `Expression.Error`.",
+      "doc_es": "Stub declarado en `MContext`. Invocar `Table.Pivot` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.table.unpivot",
+      "name": "Table.Unpivot",
+      "family": "Table",
+      "signature": "Table.Unpivot(table as table, pivotColumns as list, attributeColumn as text, valueColumn as text) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "pivotColumns", "type": "list of text", "required": true, "notes": "Columns to melt into attribute/value pairs" },
+        { "name": "attributeColumn", "type": "text", "required": true, "notes": "Output attribute column name" },
+        { "name": "valueColumn", "type": "text", "required": true, "notes": "Output value column name" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Skips `null` cells when emitting unpivoted rows."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2807",
+      "doc_en": "Unpivots the specified value columns into attribute-value rows, omitting null cells.",
+      "doc_es": "Anula la dinamización de las columnas especificadas en pares atributo-valor, omitiendo celdas nulas.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.table.unpivot_other_columns",
+      "name": "Table.UnpivotOtherColumns",
+      "family": "Table",
+      "signature": "Table.UnpivotOtherColumns(table as table, pivotColumns as list, attributeColumn as text, valueColumn as text) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "pivotColumns", "type": "list of text", "required": true, "notes": "Identifier columns kept unchanged" },
+        { "name": "attributeColumn", "type": "text", "required": true, "notes": "Output attribute column name" },
+        { "name": "valueColumn", "type": "text", "required": true, "notes": "Output value column name" }
+      ],
+      "return_type": "table",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Skips `null` cells when emitting unpivoted rows."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2807",
+      "doc_en": "Unpivots all columns except `pivotColumns` into attribute-value rows, omitting null cells.",
+      "doc_es": "Anula la dinamización de todas las columnas excepto `pivotColumns`, omitiendo celdas nulas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.table.transpose",
+      "name": "Table.Transpose",
+      "family": "Table",
+      "signature": "Table.Transpose(table as table, optional columns as any) as table",
+      "parameters": [
+        { "name": "table", "type": "table", "required": true, "notes": "Input table" },
+        { "name": "columns", "type": "any", "required": false, "notes": "Not implemented in M evaluator" }
+      ],
+      "return_type": "table",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:439`) but not implemented in `invoke_builtin`. Use IR `TransformOp::Transpose` in DAG pipelines."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:439",
+      "doc_en": "Declared stub in `MContext`. Invoking `Table.Transpose` returns `Expression.Error`.",
+      "doc_es": "Stub declarado en `MContext`. Invocar `Table.Transpose` devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.list.sum",
+      "name": "List.Sum",
+      "family": "List",
+      "signature": "List.Sum(list as list) as any",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "List of numeric or duration values" }
+      ],
+      "return_type": "any",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `precision` second argument is ignored; `null` items are skipped and an all-null or empty list returns `null`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2159",
+      "doc_en": "Sums non-null items in a list using M arithmetic rules, returning `null` if no non-null items exist.",
+      "doc_es": "Suma los elementos no nulos de una lista según las reglas aritméticas de M, devolviendo `null` si no hay elementos válidos.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.average",
+      "name": "List.Average",
+      "family": "List",
+      "signature": "List.Average(list as list) as nullable number",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "List of numeric values" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `precision` second argument is ignored; always computes an IEEE 754 `f64` (`MValue::Number`) average and skips non-numeric/null items."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2176",
+      "doc_en": "Computes the floating-point arithmetic mean of numeric elements in a list, or `null` if empty.",
+      "doc_es": "Calcula la media aritmética en punto flotante de los elementos numéricos de una lista, o `null` si está vacía.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.list.min",
+      "name": "List.Min",
+      "family": "List",
+      "signature": "List.Min(list as list) as any",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "List of comparable values" }
+      ],
+      "return_type": "any",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `default`, `comparisonCriteria`, and `includeNulls` arguments are ignored; skips `null` and returns `null` when empty."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2192",
+      "doc_en": "Returns the minimum non-null comparable value in a list, or `null` if none exists.",
+      "doc_es": "Devuelve el valor mínimo comparable no nulo de una lista, o `null` si no existe.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.max",
+      "name": "List.Max",
+      "family": "List",
+      "signature": "List.Max(list as list) as any",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "List of comparable values" }
+      ],
+      "return_type": "any",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `default`, `comparisonCriteria`, and `includeNulls` arguments are ignored; skips `null` and returns `null` when empty."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2192",
+      "doc_en": "Returns the maximum non-null comparable value in a list, or `null` if none exists.",
+      "doc_es": "Devuelve el valor máximo comparable no nulo de una lista, o `null` si no existe.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.count",
+      "name": "List.Count",
+      "family": "List",
+      "signature": "List.Count(list as list) as number",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" }
+      ],
+      "return_type": "number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2216",
+      "doc_en": "Returns the number of elements (including nulls) in a list as `Int64`.",
+      "doc_es": "Devuelve la cantidad de elementos (incluidos nulos) de una lista como `Int64`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.distinct",
+      "name": "List.Distinct",
+      "family": "List",
+      "signature": "List.Distinct(list as list) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `equationCriteria` argument is ignored; uses `mvalue_eq` preserving first occurrence."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2478",
+      "doc_en": "Returns a list containing distinct items in first-seen order.",
+      "doc_es": "Devuelve una lista con elementos únicos en orden de primera aparición.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.contains",
+      "name": "List.Contains",
+      "family": "List",
+      "signature": "List.Contains(list as list, value as any) as logical",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "List to search" },
+        { "name": "value", "type": "any", "required": true, "notes": "Target value" }
+      ],
+      "return_type": "logical",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `equationCriteria` third argument is ignored."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2488",
+      "doc_en": "Returns `true` if `value` equals any item in `list` via `mvalue_eq`.",
+      "doc_es": "Devuelve `true` si `value` coincide con algún elemento de `list` mediante `mvalue_eq`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.transform",
+      "name": "List.Transform",
+      "family": "List",
+      "signature": "List.Transform(list as list, transform as function) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" },
+        { "name": "transform", "type": "function", "required": true, "notes": "Unary transform function" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2220",
+      "doc_en": "Applies `transform` to each element of `list`, propagating any M error immediately.",
+      "doc_es": "Aplica `transform` a cada elemento de `list`, propagando de inmediato cualquier error M.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.select",
+      "name": "List.Select",
+      "family": "List",
+      "signature": "List.Select(list as list, selection as function) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" },
+        { "name": "selection", "type": "function", "required": true, "notes": "Unary predicate function" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Keeps items only when `selection(item)` evaluates to `Logical(true)`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2235",
+      "doc_en": "Filters a list to items where `selection` returns `true`.",
+      "doc_es": "Filtra una lista conservando los elementos donde `selection` devuelve `true`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.combine",
+      "name": "List.Combine",
+      "family": "List",
+      "signature": "List.Combine(lists as list) as list",
+      "parameters": [
+        { "name": "lists", "type": "list of list", "required": true, "notes": "Nested lists to flatten by one level" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Non-list elements inside `lists` are silently skipped."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2495",
+      "doc_en": "Concatenates a list of lists into a single flat list.",
+      "doc_es": "Concatena una lista de listas en una sola lista plana.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.first_n",
+      "name": "List.FirstN",
+      "family": "List",
+      "signature": "List.FirstN(list as list, count as number) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" },
+        { "name": "count", "type": "number", "required": true, "notes": "Number of items to take" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Condition predicate functions as the second argument are not supported."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2505",
+      "doc_en": "Returns the first `count` elements of a list.",
+      "doc_es": "Devuelve los primeros `count` elementos de una lista.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.skip",
+      "name": "List.Skip",
+      "family": "List",
+      "signature": "List.Skip(list as list, count as number) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" },
+        { "name": "count", "type": "number", "required": true, "notes": "Number of leading items to skip" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Condition predicate functions as the second argument are not supported."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2510",
+      "doc_en": "Skips the first `count` elements of a list and returns the remainder.",
+      "doc_es": "Omite los primeros `count` elementos de una lista y devuelve el resto.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.list.sort",
+      "name": "List.Sort",
+      "family": "List",
+      "signature": "List.Sort(list as list, optional comparisonCriteria as number) as list",
+      "parameters": [
+        { "name": "list", "type": "list", "required": true, "notes": "Input list" },
+        { "name": "comparisonCriteria", "type": "number", "required": false, "notes": "`Order.Ascending` (0, default) or `Order.Descending` (1)" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Custom comparison functions or `{criteria, order}` lists are not supported; only `Order.Ascending` (0) and `Order.Descending` (1) are recognized."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2515",
+      "doc_en": "Sorts a list in ascending or descending order.",
+      "doc_es": "Ordena una lista en orden ascendente o descendente.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.trim",
+      "name": "Text.Trim",
+      "family": "Text",
+      "signature": "Text.Trim(text as nullable text) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `trim` character list second argument is ignored; trims Unicode whitespace via Rust `str::trim`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2252",
+      "doc_en": "Removes leading and trailing whitespace from a text value, propagating `null`.",
+      "doc_es": "Elimina los espacios en blanco iniciales y finales de un texto, propagando `null`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.upper",
+      "name": "Text.Upper",
+      "family": "Text",
+      "signature": "Text.Upper(text as nullable text) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second argument is ignored; uses locale-independent Unicode `str::to_uppercase`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2253",
+      "doc_en": "Converts all characters in a text value to uppercase.",
+      "doc_es": "Convierte todos los caracteres de un texto a mayúsculas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.lower",
+      "name": "Text.Lower",
+      "family": "Text",
+      "signature": "Text.Lower(text as nullable text) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second argument is ignored; uses locale-independent Unicode `str::to_lowercase`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2254",
+      "doc_en": "Converts all characters in a text value to lowercase.",
+      "doc_es": "Convierte todos los caracteres de un texto a minúsculas.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.length",
+      "name": "Text.Length",
+      "family": "Text",
+      "signature": "Text.Length(text as nullable text) as nullable number",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Counts Unicode scalar values (`s.chars().count()`)."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2255",
+      "doc_en": "Returns the number of Unicode characters in a text value, or `null` if input is `null`.",
+      "doc_es": "Devuelve la cantidad de caracteres Unicode de un texto, o `null` si la entrada es `null`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.contains",
+      "name": "Text.Contains",
+      "family": "Text",
+      "signature": "Text.Contains(text as nullable text, substring as text) as nullable logical",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Haystack text" },
+        { "name": "substring", "type": "text", "required": true, "notes": "Needle substring" }
+      ],
+      "return_type": "nullable logical",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `comparer` third argument (such as `Comparer.OrdinalIgnoreCase`) is ignored; always case-sensitive."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2264",
+      "doc_en": "Checks whether `text` contains `substring` (case-sensitive).",
+      "doc_es": "Comprueba si `text` contiene `substring` (sensible a mayúsculas y minúsculas).",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.starts_with",
+      "name": "Text.StartsWith",
+      "family": "Text",
+      "signature": "Text.StartsWith(text as nullable text, substring as text) as nullable logical",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "substring", "type": "text", "required": true, "notes": "Prefix substring" }
+      ],
+      "return_type": "nullable logical",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `comparer` third argument is ignored; always case-sensitive."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2265",
+      "doc_en": "Checks whether `text` begins with `substring` (case-sensitive).",
+      "doc_es": "Comprueba si `text` comienza con `substring` (sensible a mayúsculas y minúsculas).",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.ends_with",
+      "name": "Text.EndsWith",
+      "family": "Text",
+      "signature": "Text.EndsWith(text as nullable text, substring as text) as nullable logical",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "substring", "type": "text", "required": true, "notes": "Suffix substring" }
+      ],
+      "return_type": "nullable logical",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `comparer` third argument is ignored; always case-sensitive."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2268",
+      "doc_en": "Checks whether `text` ends with `substring` (case-sensitive).",
+      "doc_es": "Comprueba si `text` termina con `substring` (sensible a mayúsculas y minúsculas).",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.replace",
+      "name": "Text.Replace",
+      "family": "Text",
+      "signature": "Text.Replace(text as nullable text, old as text, new as text) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "old", "type": "text", "required": true, "notes": "Substring to replace" },
+        { "name": "new", "type": "text", "required": true, "notes": "Replacement text" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2269",
+      "doc_en": "Replaces all occurrences of `old` with `new` inside `text`.",
+      "doc_es": "Reemplaza todas las apariciones de `old` por `new` dentro de `text`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.split",
+      "name": "Text.Split",
+      "family": "Text",
+      "signature": "Text.Split(text as nullable text, separator as text) as nullable list",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "separator", "type": "text", "required": true, "notes": "Delimiter string" }
+      ],
+      "return_type": "nullable list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2525",
+      "doc_en": "Splits `text` by `separator` into a list of text segments.",
+      "doc_es": "Divide `text` por `separator` en una lista de segmentos de texto.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.combine",
+      "name": "Text.Combine",
+      "family": "Text",
+      "signature": "Text.Combine(texts as list, optional separator as text) as text",
+      "parameters": [
+        { "name": "texts", "type": "list", "required": true, "notes": "Values to join (null items omitted)" },
+        { "name": "separator", "type": "text", "required": false, "notes": "Delimiter; defaults to empty string" }
+      ],
+      "return_type": "text",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2538",
+      "doc_en": "Joins non-null items from `texts` into a single string separated by `separator`.",
+      "doc_es": "Une los elementos no nulos de `texts` en una sola cadena separada por `separator`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.range",
+      "name": "Text.Range",
+      "family": "Text",
+      "signature": "Text.Range(text as nullable text, offset as number, optional count as number) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "offset", "type": "number", "required": true, "notes": "0-based character offset" },
+        { "name": "count", "type": "number", "required": false, "notes": "Optional character count" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Out-of-bounds offset or count clamps cleanly to empty/available characters rather than raising `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2548",
+      "doc_en": "Extracts a substring starting at 0-based `offset` with optional length `count`.",
+      "doc_es": "Extrae una subcadena desde la posición base 0 `offset` con longitud opcional `count`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.start",
+      "name": "Text.Start",
+      "family": "Text",
+      "signature": "Text.Start(text as nullable text, count as number) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "count", "type": "number", "required": true, "notes": "Number of leading characters" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2564",
+      "doc_en": "Returns the first `count` Unicode characters from `text`.",
+      "doc_es": "Devuelve los primeros `count` caracteres Unicode de `text`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.end",
+      "name": "Text.End",
+      "family": "Text",
+      "signature": "Text.End(text as nullable text, count as number) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Input text" },
+        { "name": "count", "type": "number", "required": true, "notes": "Number of trailing characters" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2571",
+      "doc_en": "Returns the last `count` Unicode characters from `text`.",
+      "doc_es": "Devuelve los últimos `count` caracteres Unicode de `text`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.text.from",
+      "name": "Text.From",
+      "family": "Text",
+      "signature": "Text.From(value as any) as nullable text",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Value to convert to text" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored; uses `format_mvalue_text`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2276",
+      "doc_en": "Formats an M value as UTF-8 text, returning `null` for `null`.",
+      "doc_es": "Formatea un valor M como texto UTF-8, devolviendo `null` para `null`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.number.round",
+      "name": "Number.Round",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.Round(number as nullable number, optional digits as number) as nullable number",
+      "parameters": [
+        { "name": "number", "type": "nullable number", "required": true, "notes": "Numeric value" },
+        { "name": "digits", "type": "number", "required": false, "notes": "Decimal digits; defaults to 0" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `roundingMode` third parameter is ignored; always uses Rust `f64::round` (half away from zero) rather than M's default `RoundingMode.ToEven`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2280",
+      "doc_en": "Rounds a number to `digits` decimal places as `Number` (`f64`).",
+      "doc_es": "Redondea un número a `digits` decimales como `Number` (`f64`).",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.number.abs",
+      "name": "Number.Abs",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.Abs(number as nullable number) as nullable number",
+      "parameters": [
+        { "name": "number", "type": "nullable number", "required": true, "notes": "Int64, Decimal, or Number" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2291",
+      "doc_en": "Returns the absolute value of a numeric input while preserving `Int64`, `Decimal`, or `Number` representation.",
+      "doc_es": "Devuelve el valor absoluto de un número preservando su representación `Int64`, `Decimal` o `Number`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.number.floor",
+      "name": "Number.Floor",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.Floor(number as nullable number) as nullable number",
+      "parameters": [
+        { "name": "number", "type": "nullable number", "required": true, "notes": "Numeric value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2306",
+      "doc_en": "Returns the greatest integer less than or equal to `number` as `Int64`.",
+      "doc_es": "Devuelve el mayor entero menor o igual que `number` como `Int64`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.number.ceiling",
+      "name": "Number.Ceiling",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.Ceiling(number as nullable number) as nullable number",
+      "parameters": [
+        { "name": "number", "type": "nullable number", "required": true, "notes": "Numeric value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2313",
+      "doc_en": "Returns the smallest integer greater than or equal to `number` as `Int64`.",
+      "doc_es": "Devuelve el menor entero mayor o igual que `number` como `Int64`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.number.mod",
+      "name": "Number.Mod",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.Mod(number as nullable number, divisor as nullable number) as nullable number",
+      "parameters": [
+        { "name": "number", "type": "nullable number", "required": true, "notes": "Dividend" },
+        { "name": "divisor", "type": "nullable number", "required": true, "notes": "Divisor" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `precision` third parameter is ignored. Uses Euclidean remainder (`rem_euclid`) for `Int64` pairs and `%` for floating-point operands."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2320",
+      "doc_en": "Computes the remainder of dividing `number` by `divisor`, returning `Expression.Error` on division by zero.",
+      "doc_es": "Calcula el residuo de dividir `number` entre `divisor`, devolviendo `Expression.Error` en división por cero.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.number.from",
+      "name": "Number.From",
+      "family": "Number/Decimal/Int64",
+      "signature": "Number.From(value as any) as nullable number",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Number, Logical, or numeric Text" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored; parses integer, decimal lexeme, or f64 text."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2342",
+      "doc_en": "Converts a compatible value or numeric string into `Int64`, `Decimal`, or `Number`.",
+      "doc_es": "Convierte un valor compatible o texto numérico en `Int64`, `Decimal` o `Number`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.decimal.from",
+      "name": "Decimal.From",
+      "family": "Number/Decimal/Int64",
+      "signature": "Decimal.From(value as any) as nullable number",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Value to convert to Decimal128" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored; strips leading `$` and `,` and rescales to `Decimal(38, 4)`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2369",
+      "doc_en": "Converts a value to exact fixed-point `Decimal` (`Decimal128` scale 4).",
+      "doc_es": "Convierte un valor a `Decimal` de punto fijo exacto (`Decimal128` escala 4).",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.int64.from",
+      "name": "Int64.From",
+      "family": "Number/Decimal/Int64",
+      "signature": "Int64.From(value as any) as nullable number",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Value to convert to Int64" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2376",
+      "doc_en": "Converts a value or integer string to signed 64-bit integer (`Int64`).",
+      "doc_es": "Convierte un valor o texto entero en entero con signo de 64 bits (`Int64`).",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.year",
+      "name": "Date.Year",
+      "family": "Date/DateTime",
+      "signature": "Date.Year(dateTime as any) as nullable number",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Date or DateTime value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2383",
+      "doc_en": "Extracts the calendar year component from a `Date` or `DateTime` value.",
+      "doc_es": "Extrae el año calendario de un valor `Date` o `DateTime`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.quarter_of_year",
+      "name": "Date.QuarterOfYear",
+      "family": "Date/DateTime",
+      "signature": "Date.QuarterOfYear(dateTime as any) as nullable number",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Date or DateTime value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2383",
+      "doc_en": "Returns the calendar quarter (`1..=4`) for a `Date` or `DateTime` value.",
+      "doc_es": "Devuelve el trimestre calendario (`1..=4`) de un valor `Date` o `DateTime`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.month",
+      "name": "Date.Month",
+      "family": "Date/DateTime",
+      "signature": "Date.Month(dateTime as any) as nullable number",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Date or DateTime value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2383",
+      "doc_en": "Extracts the month number (`1..=12`) from a `Date` or `DateTime` value.",
+      "doc_es": "Extrae el número de mes (`1..=12`) de un valor `Date` o `DateTime`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.day",
+      "name": "Date.Day",
+      "family": "Date/DateTime",
+      "signature": "Date.Day(dateTime as any) as nullable number",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Date or DateTime value" }
+      ],
+      "return_type": "nullable number",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2383",
+      "doc_en": "Extracts the day of month (`1..=31`) from a `Date` or `DateTime` value.",
+      "doc_es": "Extrae el día del mes (`1..=31`) de un valor `Date` o `DateTime`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.add_days",
+      "name": "Date.AddDays",
+      "family": "Date/DateTime",
+      "signature": "Date.AddDays(dateTime as nullable date, numberOfDays as number) as nullable date",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date", "required": true, "notes": "Base Date value" },
+        { "name": "numberOfDays", "type": "number", "required": true, "notes": "Signed integer day offset" }
+      ],
+      "return_type": "nullable date",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Requires `MValue::Date` (does not accept `MValue::DateTime`)."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2399",
+      "doc_en": "Adds a signed integer number of days to a `Date` value.",
+      "doc_es": "Suma un número entero con signo de días a un valor `Date`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.add_months",
+      "name": "Date.AddMonths",
+      "family": "Date/DateTime",
+      "signature": "Date.AddMonths(dateTime as any, numberOfMonths as number) as nullable date",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Base Date or DateTime" },
+        { "name": "numberOfMonths", "type": "number", "required": true, "notes": "Signed integer month offset" }
+      ],
+      "return_type": "nullable date",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Always returns `MValue::Date` and clamps end-of-month days to the target month length (leap-year aware)."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2410",
+      "doc_en": "Adds months to a `Date` or `DateTime`, clamping days to valid month boundaries.",
+      "doc_es": "Suma meses a un valor `Date` o `DateTime`, ajustando los días al límite válido del mes destino.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.add_years",
+      "name": "Date.AddYears",
+      "family": "Date/DateTime",
+      "signature": "Date.AddYears(dateTime as any, numberOfYears as number) as nullable date",
+      "parameters": [
+        { "name": "dateTime", "type": "nullable date or datetime", "required": true, "notes": "Base Date or DateTime" },
+        { "name": "numberOfYears", "type": "number", "required": true, "notes": "Signed integer year offset" }
+      ],
+      "return_type": "nullable date",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Always returns `MValue::Date` and clamps Feb 29 to Feb 28 in non-leap target years."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2430",
+      "doc_en": "Adds years to a `Date` or `DateTime`, clamping leap-day dates when needed.",
+      "doc_es": "Suma años a un valor `Date` o `DateTime`, ajustando el 29 de febrero cuando corresponda.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date.from",
+      "name": "Date.From",
+      "family": "Date/DateTime",
+      "signature": "Date.From(value as any) as nullable date",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Date or ISO `%Y-%m-%d` text" }
+      ],
+      "return_type": "nullable date",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored; text input only parses ISO `%Y-%m-%d` format."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2448",
+      "doc_en": "Converts a `Date` or `%Y-%m-%d` text string to a `Date` value.",
+      "doc_es": "Convierte un valor `Date` o una cadena `%Y-%m-%d` en un valor `Date`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.date_time.from",
+      "name": "DateTime.From",
+      "family": "Date/DateTime",
+      "signature": "DateTime.From(value as any) as nullable datetime",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "DateTime, Date, or ISO timestamp text" }
+      ],
+      "return_type": "nullable datetime",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `culture` second parameter is ignored; text input only parses `%Y-%m-%dT%H:%M:%S`, `%Y-%m-%d %H:%M:%S`, or `%Y-%m-%d`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2455",
+      "doc_en": "Converts a `DateTime`, `Date`, or ISO text value into a naive `DateTime` value.",
+      "doc_es": "Convierte un valor `DateTime`, `Date` o texto ISO en un valor `DateTime` sin zona horaria.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.record.field",
+      "name": "Record.Field",
+      "family": "Record",
+      "signature": "Record.Field(record as record, field as text) as any",
+      "parameters": [
+        { "name": "record", "type": "record", "required": true, "notes": "Source record" },
+        { "name": "field", "type": "text", "required": true, "notes": "Field name to look up" }
+      ],
+      "return_type": "any",
+      "implementation_status": "implemented",
+      "compatibility_status": "KNOWN_DIVERGENCE",
+      "restrictions": [
+        "When `field` is missing from `record`, returns `Err(TransformError::InvalidInput)` rather than `MValue::Error`, so `try Record.Field(...) otherwise ...` does NOT catch a missing-field lookup."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2580",
+      "doc_en": "Returns the value of `field` in `record`. Diverges from Power Query M because missing fields raise a host `TransformError` not caught by `try ... otherwise`.",
+      "doc_es": "Devuelve el valor de `field` en `record`. Diverge de Power Query M porque un campo faltante produce un `TransformError` no capturable con `try ... otherwise`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.record.field_or_default",
+      "name": "Record.FieldOrDefault",
+      "family": "Record",
+      "signature": "Record.FieldOrDefault(record as record, field as text, optional defaultValue as any) as any",
+      "parameters": [
+        { "name": "record", "type": "record", "required": true, "notes": "Source record" },
+        { "name": "field", "type": "text", "required": true, "notes": "Field name to look up" },
+        { "name": "defaultValue", "type": "any", "required": false, "notes": "Fallback value; defaults to `null`" }
+      ],
+      "return_type": "any",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2594",
+      "doc_en": "Returns the value of `field` in `record`, or `defaultValue` (`null` if omitted) when absent.",
+      "doc_es": "Devuelve el valor de `field` en `record`, o `defaultValue` (`null` si se omite) cuando no existe.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.record.has_fields",
+      "name": "Record.HasFields",
+      "family": "Record",
+      "signature": "Record.HasFields(record as record, fields as any) as logical",
+      "parameters": [
+        { "name": "record", "type": "record", "required": true, "notes": "Source record" },
+        { "name": "fields", "type": "text or list", "required": true, "notes": "Single field name or list of field names" }
+      ],
+      "return_type": "logical",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2606",
+      "doc_en": "Checks whether a record contains a given field name or all field names in a list.",
+      "doc_es": "Comprueba si un registro contiene un nombre de campo o todos los nombres de una lista.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.record.field_names",
+      "name": "Record.FieldNames",
+      "family": "Record",
+      "signature": "Record.FieldNames(record as record) as list",
+      "parameters": [
+        { "name": "record", "type": "record", "required": true, "notes": "Source record" }
+      ],
+      "return_type": "list",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2623",
+      "doc_en": "Returns the ordered list of field names in `record`.",
+      "doc_es": "Devuelve la lista ordenada de nombres de campo en `record`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.record.select_fields",
+      "name": "Record.SelectFields",
+      "family": "Record",
+      "signature": "Record.SelectFields(record as record, fields as list) as record",
+      "parameters": [
+        { "name": "record", "type": "record", "required": true, "notes": "Source record" },
+        { "name": "fields", "type": "list of text", "required": true, "notes": "Field names to retain" }
+      ],
+      "return_type": "record",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `missingField` third parameter is ignored; missing fields are silently omitted."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2636",
+      "doc_en": "Returns a new record containing only the requested fields present in `record`.",
+      "doc_es": "Devuelve un nuevo registro que contiene únicamente los campos solicitados presentes en `record`.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.record.combine",
+      "name": "Record.Combine",
+      "family": "Record",
+      "signature": "Record.Combine(records as list) as record",
+      "parameters": [
+        { "name": "records", "type": "list of record", "required": true, "notes": "Records to merge" }
+      ],
+      "return_type": "record",
+      "implementation_status": "implemented",
+      "compatibility_status": "SUPPORTED_LOCAL_ONLY",
+      "restrictions": [
+        "Duplicate keys use last-write-wins ordering and output fields are sorted lexicographically (`BTreeMap`)."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2653",
+      "doc_en": "Merges a list of records into a single record.",
+      "doc_es": "Combina una lista de registros en un único registro.",
+      "validation_status": "TESTED_IN_SUITE"
+    },
+    {
+      "id": "m.splitter.split_text_by_delimiter",
+      "name": "Splitter.SplitTextByDelimiter",
+      "family": "Splitter/Combiner/Replacer/Error",
+      "signature": "Splitter.SplitTextByDelimiter(delimiter as text) as function",
+      "parameters": [
+        { "name": "delimiter", "type": "text", "required": true, "notes": "Delimiter string; defaults to `,` if omitted" }
+      ],
+      "return_type": "function",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `quoteStyle` parameter is ignored; returns a configured splitter function `MFunction::Configured { kind: \"splitter\" }`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2870",
+      "doc_en": "Returns a function that splits a text value into a list using `delimiter`.",
+      "doc_es": "Devuelve una función que divide un texto en una lista usando `delimiter`.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.combiner.combine_text_by_delimiter",
+      "name": "Combiner.CombineTextByDelimiter",
+      "family": "Splitter/Combiner/Replacer/Error",
+      "signature": "Combiner.CombineTextByDelimiter(delimiter as text) as function",
+      "parameters": [
+        { "name": "delimiter", "type": "text", "required": true, "notes": "Delimiter string; defaults to empty string if omitted" }
+      ],
+      "return_type": "function",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `quoteStyle` parameter is ignored; returns a configured combiner function `MFunction::Configured { kind: \"combiner\" }`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2874",
+      "doc_en": "Returns a function that combines a list of text/scalar items into one string using `delimiter`.",
+      "doc_es": "Devuelve una función que combina una lista de elementos en una cadena usando `delimiter`.",
+      "validation_status": "DECLARED_IMPLEMENTED"
+    },
+    {
+      "id": "m.replacer.replace_value",
+      "name": "Replacer.ReplaceValue",
+      "family": "Splitter/Combiner/Replacer/Error",
+      "signature": "Replacer.ReplaceValue(value as any, old as any, new as any) as any",
+      "parameters": [
+        { "name": "value", "type": "any", "required": true, "notes": "Target value" },
+        { "name": "old", "type": "any", "required": true, "notes": "Old value" },
+        { "name": "new", "type": "any", "required": true, "notes": "New value" }
+      ],
+      "return_type": "any",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:492`) so `Table.ReplaceValue(..., Replacer.ReplaceValue, ...)` resolves the identifier, but direct invocation returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:492",
+      "doc_en": "Declared stub. Accepted as an ignored marker argument by `Table.ReplaceValue`; direct invocation returns `Expression.Error`.",
+      "doc_es": "Stub declarado. Aceptado como argumento marcador ignorado por `Table.ReplaceValue`; su invocación directa devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.replacer.replace_text",
+      "name": "Replacer.ReplaceText",
+      "family": "Splitter/Combiner/Replacer/Error",
+      "signature": "Replacer.ReplaceText(text as nullable text, old as text, new as text) as nullable text",
+      "parameters": [
+        { "name": "text", "type": "nullable text", "required": true, "notes": "Target text" },
+        { "name": "old", "type": "text", "required": true, "notes": "Old substring" },
+        { "name": "new", "type": "text", "required": true, "notes": "New substring" }
+      ],
+      "return_type": "nullable text",
+      "implementation_status": "stub",
+      "compatibility_status": "UNSUPPORTED",
+      "restrictions": [
+        "Declared in `BUILTINS` (`m_eval.rs:493`) but not implemented in `invoke_builtin`; direct invocation returns `Expression.Error`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:493",
+      "doc_en": "Declared stub. Direct invocation returns `Expression.Error`.",
+      "doc_es": "Stub declarado. Su invocación directa devuelve `Expression.Error`.",
+      "validation_status": "DECLARED_STUB"
+    },
+    {
+      "id": "m.error.record",
+      "name": "Error.Record",
+      "family": "Splitter/Combiner/Replacer/Error",
+      "signature": "Error.Record(reason as text, optional message as text) as record",
+      "parameters": [
+        { "name": "reason", "type": "text", "required": true, "notes": "Reason code; defaults to `Expression.Error`" },
+        { "name": "message", "type": "text", "required": false, "notes": "Human-readable error message" }
+      ],
+      "return_type": "record",
+      "implementation_status": "implemented",
+      "compatibility_status": "PARTIAL",
+      "restrictions": [
+        "Optional `detail` third parameter is ignored; emits `[Reason = ..., Message = ...]`."
+      ],
+      "source_ref": "Engines/ETL/crates/etl-transform/src/m_eval.rs:2878",
+      "doc_en": "Constructs an error record `[Reason = ..., Message = ...]` suitable for `error Error.Record(...)`.",
+      "doc_es": "Construye un registro de error `[Reason = ..., Message = ...]` compatible con `error Error.Record(...)`.",
+      "validation_status": "TESTED_IN_SUITE"
+    }
+  ]
+}

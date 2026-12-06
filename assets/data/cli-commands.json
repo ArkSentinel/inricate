@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": {
+    "prisma_cli": {
+      "source": "Applications/Prisma/apps/cli/src/main.rs",
+      "commit": "6cd68d9f71d1088fdf8051f39677cee3503b263b"
+    },
+    "etl_cli": {
+      "source": "Engines/ETL/crates/etl-cli/src/main.rs",
+      "commit": "936787940edff00c7c1cc1fbdba7f7d058f3b62c"
+    },
+    "ravel": {
+      "source": "Engines/Ravel/src/main.rs",
+      "commit": "09597e6a1aa573042e70e66495e453dafc67cd11"
+    },
+    "obid": {
+      "source": "Libraries/obid/crates/obid-cli/src/main.rs",
+      "status": "draft"
+    }
+  },
+  "binaries": [
+    {
+      "name": "prisma-cli",
+      "package": "prisma-cli",
+      "version": "0.1.0",
+      "source": "Applications/Prisma/apps/cli/src/main.rs",
+      "description": "Headless CLI operating over bi_application::AppSession and validated against prisma_command_registry().",
+      "global_flags": [
+        {
+          "flag": "--json",
+          "value": null,
+          "default": false,
+          "description": "Emit structured JSON envelopes {ok, data, error, code} to stdout/stderr instead of human-readable text."
+        },
+        {
+          "flag": "--root",
+          "value": "<dir>",
+          "default": null,
+          "description": "Confine all project, source, spec, and output paths to the canonicalized workspace root directory; rejects '..' traversal and paths escaping root."
+        }
+      ],
+      "exit_codes": [
+        {
+          "code": 0,
+          "meaning": "Success"
+        },
+        {
+          "code": 2,
+          "meaning": "Input, semantic, lock-held, workspace-confinement, or missing-file refusal (DomainError::Input or DomainError::Semantic)"
+        },
+        {
+          "code": 3,
+          "meaning": "Internal or unexpected execution failure (DomainError::Execution, DomainError::Internal, or DomainError::Invariant)"
+        }
+      ],
+      "commands": [
+        {
+          "id": "commands",
+          "syntax": "prisma-cli commands [--json]",
+          "registry_id": null,
+          "effect": "read",
+          "positional_args": [],
+          "options": [],
+          "description": "List every command in prisma_command_registry() with its parameter mini-doc, JSON Schema, effect, permission, and confirmation metadata."
+        },
+        {
+          "id": "describe",
+          "syntax": "prisma-cli describe <command-id> [--json]",
+          "registry_id": null,
+          "effect": "read",
+          "positional_args": [
+            {
+              "name": "command-id",
+              "required": true,
+              "description": "Dotted registry command identifier (for example, table.import)."
+            }
+          ],
+          "options": [],
+          "description": "Return the JSON Schema and gate metadata for one registered command."
+        },
+        {
+          "id": "project init",
+          "syntax": "prisma-cli project init <project-dir> [--name <name>] [--json] [--root <dir>]",
+          "registry_id": "project.init",
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Target directory for the new Prisma project bundle."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--name",
+              "value": "<name>",
+              "required": false,
+              "default": "Prisma Project",
+              "description": "Display name stored in the project manifest."
+            }
+          ],
+          "description": "Initialize an empty transactional Prisma project bundle at project-dir."
+        },
+        {
+          "id": "project info",
+          "syntax": "prisma-cli project info <project-dir> [--json] [--root <dir>]",
+          "registry_id": "project.info",
+          "effect": "read",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [],
+          "description": "Inspect project id, name, tables, measures, pages, document digest, and per-table dataset readability without aborting on unreadable data."
+        },
+        {
+          "id": "import",
+          "syntax": "prisma-cli import <project-dir> <csv|parquet|json> <file> --table <name> [--json] [--root <dir>]",
+          "registry_id": "table.import",
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            },
+            {
+              "name": "format",
+              "required": true,
+              "enum": ["csv", "parquet", "json"],
+              "description": "Input file format."
+            },
+            {
+              "name": "file",
+              "required": true,
+              "description": "Path to the CSV, Parquet, or NDJSON/JSON file to import."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--table",
+              "value": "<name>",
+              "required": true,
+              "default": null,
+              "description": "Target table name in the semantic model (id is derived lowercased)."
+            }
+          ],
+          "description": "Import a CSV, Parquet, or JSON file into the project semantic model and persist embedded Arrow/Parquet sidecars."
+        },
+        {
+          "id": "transform",
+          "syntax": "prisma-cli transform <project-dir> <query-id> <table-id> <op-json> [--json] [--root <dir>]",
+          "registry_id": "transform.apply",
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            },
+            {
+              "name": "query-id",
+              "required": true,
+              "description": "Identifier for the new or updated transform query output table."
+            },
+            {
+              "name": "table-id",
+              "required": true,
+              "description": "Existing source table identifier in the model."
+            },
+            {
+              "name": "op-json",
+              "required": true,
+              "description": "Serialized bi_transform::TransformOp JSON object (for example, '{\"LimitRows\":{\"count\":2}}')."
+            }
+          ],
+          "options": [],
+          "description": "Register and execute a transform pipeline step against a source table and save the updated project and transform graph."
+        },
+        {
+          "id": "query",
+          "syntax": "prisma-cli query <project-dir> [--measure <name>] [--formula <dax>] [--dimension <Table[Column]>] [--json] [--root <dir>]",
+          "registry_id": "query.evaluate",
+          "effect": "read_or_write_if_formula_adds_measure",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--measure",
+              "value": "<name>",
+              "required": false,
+              "default": "CliMeasure (when --formula is provided without --measure)",
+              "description": "Existing measure name to evaluate, or target name when creating an ad-hoc measure via --formula."
+            },
+            {
+              "flag": "--formula",
+              "value": "<dax>",
+              "required": false,
+              "default": null,
+              "description": "DAX formula string. If the named measure does not exist yet, it is added and saved to the project before evaluation."
+            },
+            {
+              "flag": "--dimension",
+              "value": "<Table[Column]>",
+              "required": false,
+              "default": null,
+              "description": "Optional grouping dimension in Table[Column] notation."
+            }
+          ],
+          "description": "Evaluate an existing measure or ad-hoc DAX formula, optionally grouped by a single column dimension."
+        },
+        {
+          "id": "export",
+          "syntax": "prisma-cli export <project-dir> --out <file> [--format <pdf|vector_pdf|png|xlsx|pptx|csv>] [--page <id>] [--table <name>] [--visual <id>] [--scale <number>] [--overwrite] [--json] [--root <dir>]",
+          "registry_id": "export.run",
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--out",
+              "value": "<file>",
+              "required": true,
+              "default": null,
+              "description": "Destination file path."
+            },
+            {
+              "flag": "--format",
+              "value": "<pdf|vector_pdf|png|xlsx|pptx|csv>",
+              "required": false,
+              "default": "pdf",
+              "description": "Export output format."
+            },
+            {
+              "flag": "--page",
+              "value": "<id>",
+              "required": false,
+              "default": "first page in report",
+              "description": "Target report page identifier (for pdf, vector_pdf, png, pptx, visual xlsx/csv)."
+            },
+            {
+              "flag": "--table",
+              "value": "<name>",
+              "required": false,
+              "default": null,
+              "description": "Table name or id to export (for csv or single-sheet xlsx)."
+            },
+            {
+              "flag": "--visual",
+              "value": "<id>",
+              "required": false,
+              "default": null,
+              "description": "Visual identifier to export (for csv or single-sheet xlsx)."
+            },
+            {
+              "flag": "--scale",
+              "value": "<number>",
+              "required": false,
+              "default": 1.0,
+              "description": "Scale factor for pdf, vector_pdf, and png rendering."
+            },
+            {
+              "flag": "--overwrite",
+              "value": null,
+              "required": false,
+              "default": false,
+              "description": "Allow replacing an existing output file."
+            }
+          ],
+          "description": "Export a report page, visual, or table to PDF, vector PDF, PNG, XLSX, PPTX, or CSV."
+        },
+        {
+          "id": "refresh",
+          "syntax": "prisma-cli refresh <project-dir> [--json] [--root <dir>]",
+          "registry_id": "source.refresh",
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [],
+          "description": "Reload every table dataset from its recorded external source and save the updated project bundle."
+        },
+        {
+          "id": "export-obid",
+          "syntax": "prisma-cli export-obid <project-dir> --out <file.obid> [--timestamp <iso8601>] [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--out",
+              "value": "<file.obid>",
+              "required": true,
+              "default": null,
+              "description": "Destination .obid container path."
+            },
+            {
+              "flag": "--timestamp",
+              "value": "<iso8601>",
+              "required": false,
+              "default": "2026-12-06T00:00:00Z",
+              "description": "Export timestamp recorded in the OBID manifest."
+            }
+          ],
+          "description": "Export a Prisma project to a self-contained .obid archive (draft interoperability format)."
+        },
+        {
+          "id": "import-obid",
+          "syntax": "prisma-cli import-obid <file.obid> --dest <dir> [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "file.obid",
+              "required": true,
+              "description": "Source .obid archive path."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--dest",
+              "value": "<dir>",
+              "required": true,
+              "default": null,
+              "description": "Destination directory for the imported Prisma project."
+            }
+          ],
+          "description": "Import a .obid archive into a Prisma project directory."
+        },
+        {
+          "id": "export-pbip",
+          "syntax": "prisma-cli export-pbip <project-dir> --out <dir> [--policy <policy.json>] [--timestamp <iso8601>] [--audit-log <file.jsonl>] [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--out",
+              "value": "<dir>",
+              "required": true,
+              "default": null,
+              "description": "Destination directory for PBIP + PBIR + TMDL output."
+            },
+            {
+              "flag": "--policy",
+              "value": "<policy.json>",
+              "required": false,
+              "default": null,
+              "description": "Optional ExportSecurityPolicy JSON file to perform a restricted export with audit logging."
+            },
+            {
+              "flag": "--timestamp",
+              "value": "<iso8601>",
+              "required": false,
+              "default": "2026-12-06T00:00:00Z",
+              "description": "Timestamp used when --policy is supplied."
+            },
+            {
+              "flag": "--audit-log",
+              "value": "<file.jsonl>",
+              "required": false,
+              "default": "<project-dir>/journal/export_audit.jsonl",
+              "description": "Audit log path used when --policy is supplied."
+            }
+          ],
+          "description": "Export project as a PBIP + PBIR + TMDL directory, optionally gated by an ExportSecurityPolicy."
+        },
+        {
+          "id": "export-pbit",
+          "syntax": "prisma-cli export-pbit <project-dir> --out <file.pbit> [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--out",
+              "value": "<file.pbit>",
+              "required": true,
+              "default": null,
+              "description": "Destination .pbit template archive path."
+            }
+          ],
+          "description": "Export project schema and report layout as a zero-data .pbit template."
+        },
+        {
+          "id": "snapshot",
+          "syntax": "prisma-cli snapshot <project-dir> [--message <text>] [--timestamp <iso8601>] [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--message",
+              "value": "<text>",
+              "required": false,
+              "default": "snapshot",
+              "description": "Commit message for the CAS snapshot."
+            },
+            {
+              "flag": "--timestamp",
+              "value": "<iso8601>",
+              "required": false,
+              "default": "2026-12-06T00:00:00Z",
+              "description": "Snapshot timestamp."
+            }
+          ],
+          "description": "Commit an incremental, content-addressed (CAS) snapshot of the project."
+        },
+        {
+          "id": "restore-snapshot",
+          "syntax": "prisma-cli restore-snapshot <project-dir> --revision <id> [--timestamp <iso8601>] [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "write",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--revision",
+              "value": "<id>",
+              "required": true,
+              "default": null,
+              "description": "CAS revision identifier to restore."
+            },
+            {
+              "flag": "--timestamp",
+              "value": "<iso8601>",
+              "required": false,
+              "default": "2026-12-06T00:00:00Z",
+              "description": "Timestamp recorded on the new restoration revision."
+            }
+          ],
+          "description": "Non-destructively restore a prior CAS revision as a new revision."
+        },
+        {
+          "id": "validate-model",
+          "syntax": "prisma-cli validate-model <project-dir> [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "read",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [],
+          "description": "Run bi_domain::validate_model and bi_domain::build_dependency_graph; exits with code 2 if validation.valid is false."
+        },
+        {
+          "id": "test-measures",
+          "syntax": "prisma-cli test-measures <project-dir> --spec <assertions.json> [--json] [--root <dir>]",
+          "registry_id": null,
+          "effect": "read",
+          "positional_args": [
+            {
+              "name": "project-dir",
+              "required": true,
+              "description": "Existing Prisma project directory."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--spec",
+              "value": "<assertions.json>",
+              "required": true,
+              "default": null,
+              "description": "JSON array of {measure, expected_scalar, tolerance?} objects (default tolerance 1e-4)."
+            }
+          ],
+          "description": "Evaluate each measure assertion in the spec file and fail with exit code 2 if any assertion exceeds tolerance."
+        }
+      ]
+    },
+    {
+      "name": "etl-cli",
+      "package": "etl-cli",
+      "version": "0.1.0",
+      "source": "Engines/ETL/crates/etl-cli/src/main.rs",
+      "description": "Standalone ETL CLI: imports a CSV, NDJSON, or SQLite table into Arrow, runs an optional filter/project/aggregate pipeline, and writes Parquet.",
+      "global_flags": [],
+      "exit_codes": [
+        {
+          "code": 0,
+          "meaning": "Success"
+        },
+        {
+          "code": 1,
+          "meaning": "Argument error, source read failure, transform error, or Parquet write failure"
+        }
+      ],
+      "commands": [
+        {
+          "id": "default",
+          "syntax": "etl-cli <INPUT> <OUTPUT.parquet> [--format csv|json|sqlite] [--table NAME] [--filter COLUMN OP VALUE] [--project A,B] [--group-by COLUMN --agg FUNC COLUMN OUTPUT] | --demo",
+          "positional_args": [
+            {
+              "name": "INPUT",
+              "required": true,
+              "description": "Input CSV, NDJSON/JSON, or SQLite file path (omitted when --demo is passed)."
+            },
+            {
+              "name": "OUTPUT.parquet",
+              "required": true,
+              "description": "Destination Parquet file path (omitted when --demo is passed)."
+            }
+          ],
+          "options": [
+            {
+              "flag": "--format",
+              "value": "<csv|json|sqlite>",
+              "required": false,
+              "default": "csv",
+              "description": "Input format ('ndjson' is also accepted as an alias for 'json')."
+            },
+            {
+              "flag": "--table",
+              "value": "<NAME>",
+              "required": false,
+              "default": null,
+              "description": "SQLite table name (required when --format sqlite)."
+            },
+            {
+              "flag": "--filter",
+              "value": "<COLUMN> <OP> <VALUE>",
+              "required": false,
+              "default": null,
+              "description": "Numeric f64 filter predicate; OP is one of eq, ne, lt, le, gt, ge."
+            },
+            {
+              "flag": "--project",
+              "value": "<A,B,...>",
+              "required": false,
+              "default": null,
+              "description": "Comma-separated list of columns to select."
+            },
+            {
+              "flag": "--group-by",
+              "value": "<COLUMN[,...]>",
+              "required": false,
+              "default": null,
+              "description": "Comma-separated grouping key column(s) used with --agg."
+            },
+            {
+              "flag": "--agg",
+              "value": "<FUNC> <COLUMN> <OUTPUT>",
+              "required": false,
+              "default": null,
+              "description": "Aggregate specification; FUNC is one of sum, count, count_distinct, min, max, avg."
+            },
+            {
+              "flag": "--demo",
+              "value": null,
+              "required": false,
+              "default": false,
+              "description": "Generate a sample CSV in the OS temp directory, run filter/project/group_by/agg, and write result.parquet."
+            }
+          ],
+          "description": "Import, optionally filter/project/aggregate via TransformEngine (128 MiB budget, 32 MiB spill), and export to Parquet."
+        }
+      ]
+    },
+    {
+      "name": "ravel",
+      "package": "ravel-engine",
+      "version": "0.4.0-alpha.1",
+      "source": "Engines/Ravel/src/main.rs",
+      "description": "Standalone clean-room DAX formula evaluator and .rvpm semantic project CLI.",
+      "global_flags": [],
+      "exit_codes": [
+        {
+          "code": 0,
+          "meaning": "Success"
+        },
+        {
+          "code": 1,
+          "meaning": "Parse, evaluation, I/O, or model error (ExitCode::FAILURE)"
+        },
+        {
+          "code": 2,
+          "meaning": "CLI usage error (missing/wrong number of arguments or unknown flag)"
+        }
+      ],
+      "commands": [
+        {
+          "id": "-e / --expression",
+          "syntax": "ravel -e <expression> | ravel --expression <expression>",
+          "description": "Parse and evaluate a single DAX expression and print the resulting Value."
+        },
+        {
+          "id": "stdin",
+          "syntax": "echo '<expression>' | ravel",
+          "description": "Read up to MAX_EXPRESSION_BYTES (1 MiB) from stdin, parse, and evaluate the DAX expression."
+        },
+        {
+          "id": "--demo",
+          "syntax": "ravel --demo",
+          "description": "Build an in-memory Products/Sales model and evaluate Revenue and AverageSale across unfiltered and filtered contexts."
+        },
+        {
+          "id": "--analyze",
+          "syntax": "ravel --analyze <facts.csv> <lookup.csv> <fact_key> <lookup_key> <amount_column> <filter_column> <filter_expression>",
+          "description": "Load two CSVs into an in-memory Fact/Lookup star schema and evaluate SUM(Fact[amount_column]) under a Lookup filter."
+        },
+        {
+          "id": "--analyze-datafusion",
+          "syntax": "ravel --analyze-datafusion <facts.csv> <lookup.csv> <fact_key> <lookup_key> <amount_column> <filter_column> <filter_expression>",
+          "description": "Same as --analyze, executed through model.sum_datafusion on a multi-threaded Tokio runtime."
+        },
+        {
+          "id": "--create-project",
+          "syntax": "ravel --create-project <facts.csv> <lookup.csv> <fact_key> <lookup_key> <measure_name> <measure_expression> <output.rvpm>",
+          "description": "Create a .rvpm project file from Fact and Lookup CSVs, one relationship, and one measure."
+        },
+        {
+          "id": "--add-table",
+          "syntax": "ravel --add-table <project.rvpm> <csv> <table_name> <output.rvpm>",
+          "description": "Add a CSV table to an existing .rvpm project and write to output.rvpm."
+        },
+        {
+          "id": "--add-parquet-table",
+          "syntax": "ravel --add-parquet-table <project.rvpm> <parquet> <table_name> <output.rvpm>",
+          "description": "Add a Parquet table to an existing .rvpm project and write to output.rvpm."
+        },
+        {
+          "id": "--add-relationship",
+          "syntax": "ravel --add-relationship <project.rvpm> <many_table> <many_key> <one_table> <one_key> <output.rvpm>",
+          "description": "Add a many-to-one relationship to a .rvpm project and write to output.rvpm."
+        },
+        {
+          "id": "--add-measure",
+          "syntax": "ravel --add-measure <project.rvpm> <measure_name> <measure_expression> <output.rvpm>",
+          "description": "Add a DAX measure to a .rvpm project and write to output.rvpm."
+        },
+        {
+          "id": "--query-project",
+          "syntax": "ravel --query-project <project.rvpm> <measure_name> [<filter_table> <filter_column> <filter_expression>]",
+          "description": "Evaluate a scalar measure in a .rvpm project with an optional equality filter."
+        },
+        {
+          "id": "--group-project",
+          "syntax": "ravel --group-project <project.rvpm> <table> <column> <measure[,measure...]> [<filter_table> <filter_column> <filter_expression>]",
+          "description": "Evaluate one or more comma-separated measures grouped by table[column] using DataFusion."
+        },
+        {
+          "id": "--query",
+          "syntax": "ravel --query <project.rvpm> <dax_query>",
+          "description": "Execute a full DAX query (for example, EVALUATE ...) via model.execute_query and print tab-separated result tables."
+        },
+        {
+          "id": "--version / -V",
+          "syntax": "ravel --version | ravel -V",
+          "description": "Print 'ravel 0.4.0-alpha.1' and exit 0."
+        },
+        {
+          "id": "--help / -h",
+          "syntax": "ravel --help | ravel -h",
+          "description": "Print usage banner and exit 0."
+        }
+      ]
+    },
+    {
+      "name": "obid",
+      "package": "obid-cli",
+      "version": "0.1.0",
+      "status": "draft",
+      "source": "Libraries/obid/crates/obid-cli/src/main.rs",
+      "description": "Standalone CLI (local-only draft) for validating, inspecting, packing, and unpacking .obid containers. Accepts positional arguments only (no --help, --version, or --json flags).",
+      "global_flags": [],
+      "exit_codes": [
+        {
+          "code": 0,
+          "meaning": "Success (for validate, both structurally_valid and semantically_conformant are true)"
+        },
+        {
+          "code": 1,
+          "meaning": "Validation failure, I/O error, ZIP error, path-safety violation, version error, or ContainerLimits exceeded"
+        },
+        {
+          "code": 2,
+          "meaning": "Usage error (missing subcommand, missing positional arguments, or unknown command)"
+        }
+      ],
+      "commands": [
+        {
+          "id": "validate",
+          "syntax": "obid validate <path.obid|dir>",
+          "description": "Load a .obid ZIP archive or unpacked directory with ContainerLimits::default(), run validate_document, and print ValidationReport JSON to stdout."
+        },
+        {
+          "id": "inspect",
+          "syntax": "obid inspect <path.obid|dir>",
+          "description": "Load a .obid ZIP archive or unpacked directory and print ObidManifest JSON (manifest.json) to stdout."
+        },
+        {
+          "id": "pack",
+          "syntax": "obid pack <dir> <out.obid>",
+          "description": "Read an unpacked OBID directory via read_obid_dir and write a self-contained .obid ZIP archive via write_obid_zip."
+        },
+        {
+          "id": "unpack",
+          "syntax": "obid unpack <in.obid> <dir>",
+          "description": "Read a .obid ZIP archive via read_obid_zip and write an unpacked directory via write_obid_dir."
+        }
+      ]
+    }
+  ]
+}

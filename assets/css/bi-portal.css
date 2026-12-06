@@ -1,0 +1,258 @@
+/* Inricate BI Studio Portal Styles — Editorial, Opaque, Zero AI Slop */
+
+.container--wide {
+  max-width: 1200px;
+}
+
+.product-hero {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.product-hero__kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.product-hero__title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+}
+
+.product-hero__lead {
+  font-size: 1.125rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin: 0 0 24px;
+}
+
+.product-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.product-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.screenshot-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.screenshot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.screenshot-caption {
+  padding: 10px 16px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.editorial-split--reverse {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+@media (max-width: 860px) {
+  .editorial-split,
+  .editorial-split--reverse {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.spec-table thead th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.notice-box {
+  padding: 16px 20px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.notice-box strong {
+  color: var(--text);
+}
+
+/* Reference Browser */
+.ref-controls {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 860px) {
+  .ref-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ref-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ref-input,
+.ref-select {
+  width: 100%;
+  padding: 9px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.ref-summary {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.editorial-split > *,
+.product-hero__grid > * {
+  min-width: 0;
+}
+
+.product-subnav__links {
+  flex-wrap: wrap;
+}
+
+main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+pre, code {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+main code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.spec-table td code {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.feature-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+@media (max-width: 720px) {
+  .feature-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.feature-block h3 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+
+.feature-block p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+}
+
+.feature-block ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+}
+
+.feature-block li {
+  margin-bottom: 6px;
+}

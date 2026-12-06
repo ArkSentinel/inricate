@@ -1,0 +1,27 @@
+/* Inricate Starlight Theme Overrides — Editorial, Opaque, WCAG 2.2 AA */
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sl-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sl-color-accent-low: #e8effc;
+  --sl-color-accent: #1d53c2;
+  --sl-color-accent-high: #143a8a;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #172542;
+  --sl-color-accent: #5b93ff;
+  --sl-color-accent-high: #b8d1ff;
+  --sl-color-bg: #0c0c0e;
+  --sl-color-bg-nav: #0c0c0e;
+  --sl-color-bg-sidebar: #111114;
+}
+
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-markdown-content pre {
+  border-radius: 6px;
+}

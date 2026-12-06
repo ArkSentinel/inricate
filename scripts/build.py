@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 PAGES_DIR = CONTENT_DIR / "pages"
 BASE_URL = "https://arksentinel.github.io/inricate"
-TODAY = "2026-11-27"
+TODAY = "2026-12-06"
 
 UI = {
     "en": {
@@ -33,7 +33,7 @@ UI = {
             ("support", "Support", "support/"),
         ],
         "lang_switch_code": "ES",
-        "lang_switch_label": "Cambiar idioma a Español",
+        "lang_switch_label": "ES — Cambiar idioma a Español",
         "subnav": [
             ("overview", "Overview", ""),
             ("docs", "Docs", "docs/"),
@@ -61,7 +61,7 @@ UI = {
             ("support", "Soporte", "es/support/"),
         ],
         "lang_switch_code": "EN",
-        "lang_switch_label": "Switch language to English",
+        "lang_switch_label": "EN — Switch language to English",
         "subnav": [
             ("overview", "Descripción", ""),
             ("docs", "Documentación", "docs/"),
@@ -109,11 +109,20 @@ def rel_href(from_route: str, target_route: str) -> str:
 def render_subnav(app: dict, lang: str, current_route: str, active_section: str) -> str:
     t = UI[lang]
     prefix = rel_prefix(current_route)
-    app_base = f"es/{app['id']}/" if lang == "es" else f"{app['id']}/"
+    route_base = app.get("route_base", app["id"])
+    app_base = f"es/{route_base}/" if lang == "es" else f"{route_base}/"
+    subnav_items = app.get("subnav", {}).get(lang)
+    if subnav_items:
+        items = [(x["key"], x["label"], x["suffix"]) for x in subnav_items]
+    else:
+        items = t["subnav"]
     links_html = []
-    for key, label, suffix in t["subnav"]:
-        target = app_base + suffix
-        href = rel_href(current_route, target)
+    for key, label, suffix in items:
+        if suffix.startswith("EXT:"):
+            href = rel_href(current_route, suffix[4:])
+        else:
+            target = app_base + suffix
+            href = rel_href(current_route, target)
         current_attr = ' aria-current="page"' if key == active_section else ""
         links_html.append(f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>')
 
@@ -166,16 +175,26 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         subnav_html = "\n" + render_subnav(app, lang, route, meta["app_section"])
 
     product_links = "\n".join(
-        f'            <li><a href="{rel_href(route, ("" if lang == "en" else "es/") + a["id"] + "/")}">{html.escape(a["commercialName"])}</a></li>'
+        f'            <li><a href="{rel_href(route, ("" if lang == "en" else "es/") + a.get("route_base", a["id"]) + "/")}">{html.escape(a["commercialName"])}</a></li>'
         for a in apps
     )
 
     docs_route = "docs/" if lang == "en" else "es/docs/"
     support_route = "support/" if lang == "en" else "es/support/"
 
+    extra_css = ""
+    if meta.get("include_bi_portal_css"):
+        extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css">'
+
+    extra_head = ""
+    if meta.get("json_ld"):
+        extra_head = f'\n  <script type="application/ld+json">{json.dumps(meta["json_ld"], ensure_ascii=False)}</script>'
+
     extra_scripts = ""
     if meta.get("include_catalog_js"):
-        extra_scripts = f'\n  <script src="{prefix}assets/js/catalog.js" defer></script>'
+        extra_scripts += f'\n  <script src="{prefix}assets/js/catalog.js" defer></script>'
+    if meta.get("include_reference_browser_js"):
+        extra_scripts += f'\n  <script src="{prefix}assets/js/reference-browser.js" defer></script>'
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -199,7 +218,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <link rel="apple-touch-icon" href="{prefix}assets/icons/archivum-icon-256.png">
   <link rel="stylesheet" href="{prefix}assets/css/tokens.css">
   <link rel="stylesheet" href="{prefix}assets/css/base.css">
-  <link rel="stylesheet" href="{prefix}assets/css/components.css">
+  <link rel="stylesheet" href="{prefix}assets/css/components.css">{extra_css}{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{html.escape(t['skip'])}</a>
@@ -294,16 +313,43 @@ def build_sitemap(routes_pairs: list[tuple[str, str]]) -> str:
 """
 
 
+def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
+    dmg_mb = f"{cfg['release_artifact']['dmg_size_bytes'] / (1024 * 1024):.1f} MB"
+    repls = {
+        "{{BI_NAME}}": html.escape(cfg["commercial_name"][lang]),
+        "{{BI_SHORT_NAME}}": html.escape(cfg["short_name"]),
+        "{{BI_TAGLINE}}": html.escape(cfg["tagline"][lang]),
+        "{{BI_DESC}}": html.escape(cfg["description"][lang]),
+        "{{BI_VERSION}}": html.escape(cfg["version"]),
+        "{{BI_PLATFORM}}": html.escape(cfg["platform"][lang]),
+        "{{BI_ARCH}}": html.escape(cfg["architecture"][lang]),
+        "{{BI_AVAILABILITY}}": html.escape(cfg["availability"]["label"][lang]),
+        "{{BI_AVAILABILITY_NOTE}}": html.escape(cfg["availability"]["note"][lang]),
+        "{{BI_ACADEMIC_PRICE}}": html.escape(cfg["pricing"]["academic_price"][lang]),
+        "{{BI_PRICING_NOTE}}": html.escape(cfg["pricing"]["note"][lang]),
+        "{{BI_DMG_FILE}}": html.escape(cfg["release_artifact"]["dmg_filename"]),
+        "{{BI_DMG_SIZE}}": html.escape(dmg_mb),
+        "{{BI_DMG_SHA256}}": html.escape(cfg["release_artifact"]["dmg_sha256"]),
+        "{{BI_SIGNING}}": html.escape(cfg["release_artifact"]["signing"]),
+        "{{BI_ENGINE_COMMIT}}": html.escape(cfg["release_artifact"]["engine_commit"]),
+        "{{BI_RAVEL_HEAD}}": html.escape(cfg["release_artifact"]["ravel_head"]),
+    }
+    for k, v in repls.items():
+        text = text.replace(k, v)
+    return text
+
+
 def main() -> int:
     apps = json.loads((CONTENT_DIR / "apps.json").read_text(encoding="utf-8"))
     manifest = json.loads((CONTENT_DIR / "manifest.json").read_text(encoding="utf-8"))
+    prod_cfg = json.loads((CONTENT_DIR / "product.config.json").read_text(encoding="utf-8"))
 
     routes_pairs = []
     seen_pairs = set()
 
     for page in manifest:
         frag_path = PAGES_DIR / page["fragment"]
-        body_html = frag_path.read_text(encoding="utf-8")
+        body_html = apply_product_tokens(frag_path.read_text(encoding="utf-8"), prod_cfg, page["lang"])
         rendered = render_page(page, body_html, apps)
 
         out_path = ROOT / page["route"] / "index.html"

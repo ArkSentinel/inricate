@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "bi-studio",
+  "internal_codename": "Prisma",
+  "commercial_name": {
+    "en": "Inricate BI Studio (Codename Prisma)",
+    "es": "Inricate BI Studio (Codename Prisma)"
+  },
+  "short_name": "BI Studio",
+  "tagline": {
+    "en": "Local-first Business Intelligence, semantic modeling, and data preparation for macOS.",
+    "es": "Business Intelligence local-first, modelado semántico y preparación de datos para macOS."
+  },
+  "description": {
+    "en": "A native macOS Business Intelligence application combining a clean-room DAX semantic engine (Ravel), an Arrow/DataFusion ETL transformation engine, 27 chart and layout primitives, and encrypted local-first project storage.",
+    "es": "Aplicación nativa de Business Intelligence para macOS que integra un motor semántico DAX clean-room (Ravel), un motor de transformación ETL basado en Arrow y DataFusion, 27 tipos de visualización y almacenamiento local cifrado."
+  },
+  "logo": "assets/icons/bi-studio-mark.svg",
+  "version": "0.1.0 (V1.0 Pre-Release Build)",
+  "platform": {
+    "en": "macOS 14.0+ (Sonoma or later)",
+    "es": "macOS 14.0+ (Sonoma o posterior)"
+  },
+  "architecture": {
+    "en": "Apple Silicon (arm64); Intel (x86_64) via source build",
+    "es": "Apple Silicon (arm64); Intel (x86_64) mediante compilación desde fuente"
+  },
+  "availability": {
+    "status": "PENDING_NOTARIZATION",
+    "public_download_enabled": false,
+    "label": {
+      "en": "Release Candidate — Public Download Pending Notarization",
+      "es": "Candidato de lanzamiento — Descarga pública pendiente de notarización"
+    },
+    "note": {
+      "en": "Current local builds use ad-hoc code signing. Public distribution remains disabled until Developer ID signing, notarization, and final commercial naming are approved.",
+      "es": "Las compilaciones locales actuales utilizan firma ad-hoc. La distribución pública permanece deshabilitada hasta completar la firma Developer ID, notarización y aprobación del nombre comercial definitivo."
+    }
+  },
+  "pricing": {
+    "status": "PENDING_APPROVAL",
+    "currency": null,
+    "commercial_price": null,
+    "academic_price": {
+      "en": "Free (1-year renewable term)",
+      "es": "Gratuita (vigencia renovable de 1 año)"
+    },
+    "note": {
+      "en": "Commercial pricing is pending final approval. Expired temporary licenses preserve ReadAndExportOnly access.",
+      "es": "Los precios comerciales están pendientes de aprobación definitiva. Al expirar una licencia temporal, el modo ReadAndExportOnly conserva la apertura, lectura y exportación de datos."
+    }
+  },
+  "urls": {
+    "download": "#download-pending",
+    "purchase": "#licensing-pending",
+    "docs_en": "../../docs/bi/en/",
+    "docs_es": "../../../docs/bi/es/",
+    "support_en": "../../support/",
+    "support_es": "../../../es/support/"
+  },
+  "system_requirements": {
+    "os": "macOS 14.0+",
+    "arch": "Apple Silicon (arm64)",
+    "ram_min": "8 GB (16 GB recommended for large Arrow/Parquet models)",
+    "disk_min": "250 MB application + local project storage",
+    "network": "Not required (100% local-first; optional for remote DB/HTTP connectors)"
+  },
+  "release_artifact": {
+    "dmg_filename": "Prisma.dmg",
+    "dmg_size_bytes": 54461962,
+    "dmg_sha256": "2978baf1bfbdd5c2ea5eb7754abe68f29f52e31e8cb336a550bb86818809b875",
+    "signing": "adhoc (not notarized — not for public distribution)",
+    "engine_commit": "e0daed0e47b20d7b35e6795ae7f217c84b8ae4f2",
+    "ravel_head": "09597e6a1aa573042e70e66495e453dafc67cd11"
+  }
+}

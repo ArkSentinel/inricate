@@ -1,0 +1,120 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">{{BI_SHORT_NAME}}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Descarga</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
+        <h1>Descarga y verificación de artefacto</h1>
+        <p class="hero-lead">
+          Metadatos del paquete de lanzamiento, sumas criptográficas de verificación, requisitos de plataforma y procedimiento de comprobación para macOS 14.0+ en Apple Silicon.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="availability-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:28px;">
+          <strong id="availability-heading">{{BI_AVAILABILITY}}:</strong> {{BI_AVAILABILITY_NOTE}}
+        </div>
+
+        <div class="product-hero__actions" style="margin-bottom:32px;">
+          <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Descargar {{BI_DMG_FILE}} (Deshabilitado hasta notarización)</button>
+          <a class="btn btn--secondary" href="../../../../docs/bi/es/prisma/getting-started/">Guía de inicio rápido</a>
+          <a class="btn btn--secondary" href="../licensing/">Modelo de licenciamiento</a>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Propiedad del artefacto</th>
+                <th scope="col">Valor verificado de compilación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nombre de la aplicación</th>
+                <td>{{BI_NAME}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Versión</th>
+                <td>{{BI_VERSION}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Sistema operativo objetivo</th>
+                <td>{{BI_PLATFORM}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Arquitectura objetivo</th>
+                <td>{{BI_ARCH}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Imagen de disco</th>
+                <td><code>{{BI_DMG_FILE}}</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Tamaño del artefacto</th>
+                <td>{{BI_DMG_SIZE}}</td>
+              </tr>
+              <tr>
+                <th scope="row">Resumen SHA-256</th>
+                <td><code>{{BI_DMG_SHA256}}</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Estado de firma de código</th>
+                <td><code>{{BI_SIGNING}}</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Commit del motor (Prisma)</th>
+                <td><code>{{BI_ENGINE_COMMIT}}</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Commit del motor Ravel</th>
+                <td><code>{{BI_RAVEL_HEAD}}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="install-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="install-heading">Procedimiento de verificación e instalación</h2>
+            <p>
+              Las compilaciones candidatas locales empaquetadas con <code>tooling/package-macos.sh</code> incluyen <code>Prisma.app</code> (ejecutable nativo Swift 6 / AppKit, recursos de localización, <code>libbi_ui_ffi.dylib</code> y <code>Contents/Resources/build.json</code>).
+            </p>
+            <ol>
+              <li>Comprobar el resumen SHA-256 de la imagen de disco antes de montarla:
+                <br><code>shasum -a 256 {{BI_DMG_FILE}}</code>
+              </li>
+              <li>Confirmar que la salida coincide exactamente con <code>{{BI_DMG_SHA256}}</code>.</li>
+              <li>Montar <code>{{BI_DMG_FILE}}</code> y copiar <code>Prisma.app</code> en <code>/Applications</code>.</li>
+              <li>En compilaciones locales con firma ad-hoc previas a la notarización Developer ID, macOS Gatekeeper bloquea el primer arranque en equipos secundarios; autorizar explícitamente mediante <strong>Ajustes del Sistema &gt; Privacidad y seguridad &gt; Abrir de todos modos</strong>.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h2 style="margin-bottom:12px;">Binarios sin cabecera y compilación desde fuente</h2>
+            <p>
+              La compilación desde código fuente requiere Rust <code>1.90+</code> (edición <code>2024</code>) y Swift <code>6.0</code> en macOS 14.0+. El espacio de trabajo genera asimismo binarios de automatización que comparten exactamente el mismo núcleo en Rust:
+            </p>
+            <ul>
+              <li><code>prisma-cli</code> &mdash; Gestión de proyectos, ETL, evaluación DAX, validación de modelos, pruebas de medidas, instantáneas CAS y exportaciones.</li>
+              <li><code>prisma-mcp</code> &mdash; Servidor local JSON-RPC 2.0 sobre <code>stdio</code> con activación explícita y modo <code>McpPolicy::ReadOnly</code> por defecto.</li>
+              <li><code>etl-cli</code> &mdash; Ejecutor independiente de tuberías Arrow/DataFusion desde CSV, JSON o SQLite hacia Parquet.</li>
+              <li><code>ravel</code> &mdash; Evaluador independiente de fórmulas DAX y consultas sobre proyectos <code>.rvpm</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>

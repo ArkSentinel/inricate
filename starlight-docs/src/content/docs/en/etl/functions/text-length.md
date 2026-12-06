@@ -1,0 +1,94 @@
+---
+title: "Text.Length"
+description: "Returns the number of Unicode characters in a text value, or `null` if input is `null`."
+sidebar:
+  label: "Text.Length"
+---
+
+## 1. Name
+`Text.Length`
+
+## 2. Category
+Text
+
+## 3. Description
+Returns the number of Unicode characters in a text value, or `null` if input is `null`.
+
+## 4. Exact Syntax
+```powerquery
+Text.Length(text as nullable text) as nullable number
+```
+
+## 5. Parameters
+- `text` (nullable text): Input text
+
+## 6. Optional Parameters
+None
+
+## 7. Supported Types
+Dynamic `MValue` (`Null`, `Logical`, `Int64`, `Decimal`, `Number`, `Text`, `Date`, `Time`, `DateTime`, `Duration`, `List`, `Record`, `Table`, `Function`, `Type`, `Error`).
+
+## 8. Return Type
+`nullable number`
+
+## 9. Evaluation Semantics
+Returns the number of Unicode characters in a text value, or `null` if input is `null`.
+
+## 10. Behavior with BLANK / null
+Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in `m_eval.rs`.
+
+## 11. Null and Empty Value Handling
+Empty lists/tables return empty structures or `0`/`null` depending on the function.
+
+## 12. Type Conversions
+Runtime dynamic typing (`MValue`); explicit type conversion functions (`Number.From`, `Text.From`, `Date.From`) do not accept `culture` parameters.
+
+## 13. Error Behavior
+Raises `TransformError` / `Expression.Error` on type mismatch, arity error, or stub invocation.
+
+## 14. Evaluation Context Interaction
+Evaluated row-wise in memory inside standalone `MContext`; not wired directly into `TransformEngine` or `etl-cli`.
+
+## 15. Restrictions
+Counts Unicode scalar values (`s.chars().count()`).
+
+## 16. Basic Example
+```powerquery
+let
+    Result = Text.Length(text)
+in
+    Result
+```
+
+## 17. Practical Example
+```powerquery
+let
+    Result = Text.Length(text)
+in
+    Result
+```
+
+## 18. Input Data
+In-memory `MValue` inputs matching parameter signature.
+
+## 19. Expected Result
+Value of type `nullable number` (verified in `m_eval.rs` unit/integration suite)
+
+## 20. Edge Cases
+See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and `m_and_session.rs`.
+
+## 21. Known Differences vs Microsoft Power Query M
+Compatibility status: `SUPPORTED_LOCAL_ONLY`. Counts Unicode scalar values (`s.chars().count()`).
+
+## 22. Related Functions
+See [ETL M Function Index](./).
+
+## 23. Support Status
+`SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`, Validation: `TESTED_IN_SUITE`)
+
+## 24. Version Introduced
+`0.1.0` (`etl-transform`)
+
+## 25. Internal Implementation and Test References
+- Source: `Engines/ETL/crates/etl-transform/src/m_eval.rs:2255`
+- Tests: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`
