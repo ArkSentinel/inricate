@@ -39,4 +39,4 @@ All CLI and MCP metadata documented in this section is mirrored in machine-reada
 - **Opt-in MCP execution**: `prisma-mcp` refuses to start unless `--enable` is explicitly passed, defaults to `McpPolicy::ReadOnly`, and never opens TCP listening sockets.
 - **Workspace root confinement**: Both `prisma-cli` and `prisma-mcp` accept `--root <dir>` to canonicalize and confine file paths, rejecting `..` traversal and paths outside the workspace root.
 - **Redacted audit trails**: `prisma-mcp` writes JSONL entries to `journal/mcp-audit.jsonl` (or `--audit-log <path>`) with home-directory paths redacted via `bi_observability::redact`.
-- **OBID draft notice**: `obid` and `obid-mcp` belong to the local-only `0.1.0-draft` OBID specification; see [OBID CLI and MCP Server](../obid/cli-and-mcp/).
+- **OBID draft notice**: `obid` and `obid-mcp` belong to the local-only `0.1.0-draft` OBID specification; see OBID CLI and MCP Server.

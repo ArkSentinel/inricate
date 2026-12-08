@@ -39,4 +39,4 @@ Todos los metadatos de CLI y MCP documentados en esta sección se reflejan en ca
 - **Activación explícita de MCP**: `prisma-mcp` rechaza iniciar si no se pasa `--enable`, opera por defecto en `McpPolicy::ReadOnly` y nunca abre puertos TCP de escucha.
 - **Confinamiento al directorio raíz**: Tanto `prisma-cli` como `prisma-mcp` aceptan `--root <dir>` para canonicalizar y confinar rutas de archivos, rechazando recorridos `..` y rutas que escapen del directorio raíz del espacio de trabajo.
 - **Trazas de auditoría redactadas**: `prisma-mcp` escribe entradas JSONL en `journal/mcp-audit.jsonl` (o `--audit-log <path>`) con las rutas del directorio personal redactadas mediante `bi_observability::redact`.
-- **Aviso de borrador OBID**: `obid` y `obid-mcp` pertenecen a la especificación borrador local `0.1.0-draft` de OBID; consulte [CLI y Servidor MCP de OBID](../obid/cli-and-mcp/).
+- **Aviso de borrador OBID**: `obid` y `obid-mcp` pertenecen a la especificación borrador local `0.1.0-draft` de OBID; consulte CLI y Servidor MCP de OBID.

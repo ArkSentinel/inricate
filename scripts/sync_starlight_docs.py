@@ -26,6 +26,21 @@ def fix_frontmatter_bools(text: str) -> str:
     return text
 
 
+def strip_unpublished_links(text: str) -> str:
+    """Keep link labels when the target is deliberately excluded from the site."""
+    def repl(match):
+        target = match.group(2)
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            return match.group(0)
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        return match.group(1) if "obid" in path.split("/") else match.group(0)
+
+    parts = re.split(r"(```.*?```)", text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, parts[i])
+    return "".join(parts)
+
+
 def fix_relative_links(text: str) -> str:
     # Starlight strips .md extensions and serves directory-based routes;
     # keep relative links valid by converting foo.md -> foo/ or ../foo.md -> ../foo/
@@ -52,7 +67,7 @@ def fix_relative_links(text: str) -> str:
     parts = re.split(r"(```.*?```)", text, flags=re.S)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, parts[i])
-    return "".join(parts)
+    return strip_unpublished_links("".join(parts))
 
 
 def main():

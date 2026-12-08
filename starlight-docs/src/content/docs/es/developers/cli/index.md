@@ -21,7 +21,7 @@ Cuatro binarios de línea de comandos cubren la automatización headless de proy
 - Use [prisma-cli](./prisma-cli/) al automatizar paquetes completos de proyectos Prisma (`manifest.json`, sidecars Arrow/Parquet, grafos de transformación, revisiones CAS, exportación de informes o conversiones PBIP/PBIT/OBID) bajo validación de [CommandRegistry](../command-registry/) y confinamiento `--root`.
 - Use [etl-cli](./etl-cli/) para ingesta y transformación ligera e independiente de tablas CSV, NDJSON o SQLite directamente a Parquet sin crear un proyecto Prisma.
 - Use [ravel](./ravel-cli/) para evaluación directa de expresiones DAX, pruebas de agrupación con DataFusion o pruebas a nivel de motor sobre proyectos `.rvpm`.
-- Use [obid](../../obid/cli-and-mcp/) al validar, inspeccionar, empaquetar o desempaquetar contenedores `.obid` independientes (borrador local).
+- Use obid al validar, inspeccionar, empaquetar o desempaquetar contenedores `.obid` independientes (borrador local).
 
 ## Binarios Precompilados en el Workspace
 

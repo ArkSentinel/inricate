@@ -48,7 +48,7 @@ El catalogo legible por maquina se mantiene en [`Documentation/catalogs/format-c
 > 2. **La traduccion de Power Query M NO esta soportada:** Traducir scripts Power Query M a pipelines `TransformGraph` de Prisma **no esta implementado** (`REQ-INT-05` en estado `RESEARCH` / `NOT_STARTED`). Aunque `etl-transform` contiene un modulo interno de parser/evaluador M, no existe traduccion de `DataMashup` de `.pbix`/`.pbit` en Prisma.
 > 3. **La importacion PBIR mapea los visuales a `VisualKind::Table`:** En `bi_project::tmdl_pbip::import_pbip_directory` (`tmdl_pbip.rs:531-536`), cada visual PBIR importado se instancia como `VisualKind::Table` con un rectangulo por defecto `(0, 0, 320, 200)`. Los nodos desconocidos `customPbirMeta` se preservan en `journal/pbir_preservation_bag.json` (`InteropPreservationBag`).
 > 4. **La importacion `.pbit` utiliza unicamente BIM (`DataModelSchema`):** `import_pbit_archive` (`tmdl_pbip.rs:604-633`) extrae `DataModelSchema` y delega en `import_model_bim`. Las paginas de `Report/Layout` y las consultas M de `DataMashup` no se importan.
-> 5. **`.obid` es un borrador local-only:** `.obid` implementa la especificacion `0.1.0-draft` en `Libraries/obid`. Consulte [Resumen de Especificacion OBID](../obid/).
+> 5. **`.obid` es un borrador local-only:** `.obid` implementa la especificacion `0.1.0-draft` en `Libraries/obid`. Consulte Resumen de Especificacion OBID.
 
 ---
 

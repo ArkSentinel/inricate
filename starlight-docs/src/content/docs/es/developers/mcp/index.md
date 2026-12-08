@@ -8,7 +8,7 @@ sidebar:
 El espacio de trabajo incluye dos servidores MCP independientes por `stdio` que implementan JSON-RPC 2.0 (`protocolVersion: "2024-11-05"`):
 
 1. **`prisma-mcp`** (`Applications/Prisma/apps/mcp/src/main.rs`): Expone 11 herramientas sobre `bi_application::AppSession` y `prisma_command_registry()`.
-2. **`obid-mcp`** (`Libraries/obid/crates/obid-mcp/src/main.rs`, borrador local): Expone `obid.validate` y `obid.inspect` sobre `obid-core` y `obid-validator`. Véase [CLI y Servidor MCP de OBID](../../obid/cli-and-mcp/).
+2. **`obid-mcp`** (`Libraries/obid/crates/obid-mcp/src/main.rs`, borrador local): Expone `obid.validate` y `obid.inspect` sobre `obid-core` y `obid-validator`. Véase CLI y Servidor MCP de OBID.
 
 ## Transporte y Secuencia de Protocolo
 
@@ -81,4 +81,4 @@ Cada invocación a `tools/call` agrega una línea JSON a `journal/mcp-audit.json
 
 - [Referencia de Herramientas prisma-mcp](./prisma-mcp/)
 - [Registro de Comandos](../command-registry/)
-- [CLI y Servidor MCP de OBID](../../obid/cli-and-mcp/)
+- CLI y Servidor MCP de OBID

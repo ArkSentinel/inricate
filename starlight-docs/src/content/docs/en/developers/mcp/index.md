@@ -8,7 +8,7 @@ sidebar:
 The workspace includes two standalone stdio MCP servers implementing JSON-RPC 2.0 (`protocolVersion: "2024-11-05"`):
 
 1. **`prisma-mcp`** (`Applications/Prisma/apps/mcp/src/main.rs`): Exposes 11 BI project tools over `bi_application::AppSession` and `prisma_command_registry()`.
-2. **`obid-mcp`** (`Libraries/obid/crates/obid-mcp/src/main.rs`, local-only draft): Exposes `obid.validate` and `obid.inspect` over `obid-core` and `obid-validator`. See [OBID CLI and MCP Server](../../obid/cli-and-mcp/).
+2. **`obid-mcp`** (`Libraries/obid/crates/obid-mcp/src/main.rs`, local-only draft): Exposes `obid.validate` and `obid.inspect` over `obid-core` and `obid-validator`. See OBID CLI and MCP Server.
 
 ## Transport and Protocol Sequence
 
@@ -81,4 +81,4 @@ Every `tools/call` invocation appends one JSON line to `journal/mcp-audit.jsonl`
 
 - [prisma-mcp Tool Reference](./prisma-mcp/)
 - [Command Registry](../command-registry/)
-- [OBID CLI and MCP Server](../../obid/cli-and-mcp/)
+- OBID CLI and MCP Server

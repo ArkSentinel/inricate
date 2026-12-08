@@ -173,7 +173,7 @@ sidebar:
 
 - **Syntax**: `prisma-cli export-obid <project-dir> --out <file.obid> [--timestamp <iso8601>] [--json] [--root <dir>]`
 - **Options**: `--out <file.obid>` (required), `--timestamp <iso8601>` (default `"2026-12-06T00:00:00Z"`).
-- **Behavior**: Calls `bi_project::export_project_to_obid` to write a self-contained `.obid` archive (local-only draft format; see [OBID CLI and MCP](../../obid/cli-and-mcp/)).
+- **Behavior**: Calls `bi_project::export_project_to_obid` to write a self-contained `.obid` archive (local-only draft format; see OBID CLI and MCP).
 - **Example**:
   ```bash
   ./Applications/Prisma/target/debug/prisma-cli --json export-obid ./my_proj --out ./model.obid

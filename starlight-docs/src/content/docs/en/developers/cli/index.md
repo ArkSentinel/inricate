@@ -21,7 +21,7 @@ Four command-line binaries cover headless project automation, standalone Arrow/P
 - Use [prisma-cli](./prisma-cli/) when automating full Prisma project bundles (`manifest.json`, Arrow/Parquet sidecars, transform graphs, CAS revisions, report exports, or PBIP/PBIT/OBID conversions) under [CommandRegistry](../command-registry/) validation and workspace `--root` confinement.
 - Use [etl-cli](./etl-cli/) for lightweight standalone ingestion and transformation of CSV, NDJSON, or SQLite tables directly to Parquet without creating a Prisma project.
 - Use [ravel](./ravel-cli/) for direct DAX expression evaluation, DataFusion-backed grouping benchmarks, or `.rvpm` engine-level project testing.
-- Use [obid](../../obid/cli-and-mcp/) when validating, inspecting, packing, or unpacking standalone `.obid` containers (local-only draft).
+- Use obid when validating, inspecting, packing, or unpacking standalone `.obid` containers (local-only draft).
 
 ## Prebuilt Workspace Binaries
 
