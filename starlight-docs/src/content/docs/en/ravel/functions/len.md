@@ -54,7 +54,7 @@ Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-
 
 ## 16. Basic Example
 ```dax
-LEN("Prisma")
+LEN("Decode BI")
 ```
 
 ## 17. Practical Example
@@ -63,7 +63,7 @@ LEN("")
 ```
 
 ## 18. Input Data
-`"Prisma"`
+`"Decode BI"`
 
 ## 19. Expected Result
 `6`

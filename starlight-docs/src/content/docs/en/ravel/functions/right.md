@@ -54,7 +54,7 @@ Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-
 
 ## 16. Basic Example
 ```dax
-RIGHT("Prisma", 3)
+RIGHT("Decode BI", 3)
 ```
 
 ## 17. Practical Example
@@ -63,7 +63,7 @@ RIGHT("SKU-100", 3)
 ```
 
 ## 18. Input Data
-`"Prisma", 3`
+`"Decode BI", 3`
 
 ## 19. Expected Result
 `"sma"`

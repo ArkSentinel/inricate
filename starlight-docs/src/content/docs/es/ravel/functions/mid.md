@@ -54,7 +54,7 @@ Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-0
 
 ## 16. Ejemplo basico
 ```dax
-MID("Prisma", 2, 4)
+MID("Decode BI", 2, 4)
 ```
 
 ## 17. Ejemplo practico
@@ -63,7 +63,7 @@ MID("2025-03-15", 6, 2)
 ```
 
 ## 18. Datos de entrada
-`"Prisma", 2, 4`
+`"Decode BI", 2, 4`
 
 ## 19. Resultado esperado
 `"rism"`

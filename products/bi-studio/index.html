@@ -173,7 +173,7 @@
               The transformation engine (<code>etl-transform</code> / <code>bi-transform</code>) defines <code>37</code> typed <code>TransformOp</code> IR operations executed via Apache DataFusion with column lineage, data profiling, and predicate pushdown. The macOS Data Preparation sheet exposes <code>6</code> primary step kinds (<code>SelectColumns</code>, <code>FilterRows</code>, <code>RenameColumn</code>, <code>CastColumn</code>, <code>GroupAggregate</code>, and <code>Join</code> with Semi/Anti/Fuzzy extensions), while all <code>37</code> operations are available via <code>prisma-cli</code> and the transformation IR.
             </p>
             <p>
-              <code>etl-transform</code> also includes a standalone Power Query M subset evaluator with <code>93</code> declared built-in identifiers (<code>81</code> implemented, <code>2</code> partial, <code>10</code> stubs). Translation of Power Query M scripts into Prisma <code>TransformGraph</code> pipelines is not implemented in V1.0.
+              <code>etl-transform</code> also includes a standalone Power Query M subset evaluator with <code>93</code> declared built-in identifiers (<code>81</code> implemented, <code>2</code> partial, <code>10</code> stubs). Translation of Power Query M scripts into Decode BI <code>TransformGraph</code> pipelines is not implemented in V1.0.
             </p>
           </div>
         </div>
@@ -206,7 +206,7 @@
         </div>
 
         <div class="notice-box">
-          <strong>Compatibility Honesty:</strong> Ravel implements <code>352</code> DAX and extension functions across 18 families (<code>169</code> <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code>, and <code>1</code> <code>PARTIAL</code>) and completes all 17 areas of the Prisma V1.0 threshold set at the documented tier. Live differential testing against Microsoft Power BI Desktop or SSAS Tabular has not been performed (<code>live_engine_differential_verified = false</code>). See the <a href="reference/">Interactive Reference Browser</a> for per-function status.
+          <strong>Compatibility Honesty:</strong> Ravel implements <code>352</code> DAX and extension functions across 18 families (<code>169</code> <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code>, and <code>1</code> <code>PARTIAL</code>) and completes all 17 areas of the Decode BI threshold set at the documented tier. Live differential testing against Microsoft Power BI Desktop or SSAS Tabular has not been performed (<code>live_engine_differential_verified = false</code>). See the <a href="reference/">Interactive Reference Browser</a> for per-function status.
         </div>
       </div>
     </section>
@@ -550,7 +550,7 @@
           <div class="feature-block">
             <h3>Technical Documentation</h3>
             <ul>
-              <li><a href="../../docs/bi/en/">Prisma &amp; Ravel Documentation Portal</a></li>
+              <li><a href="../../docs/bi/en/">Decode BI &amp; Ravel Documentation Portal</a></li>
               <li><a href="features/">Detailed Technical Capabilities</a></li>
               <li><a href="reference/">Interactive Reference Browser (DAX, M, ETL, Visuals, CLI, MCP, Errors, Formats)</a></li>
               <li><a href="download/">Release Artifact Checksums &amp; Installation Guide</a></li>
@@ -559,7 +559,7 @@
           <div class="feature-block">
             <h3>Support &amp; Studio Policies</h3>
             <ul>
-              <li><a href="../../docs/bi/en/prisma/support/">Prisma Support &amp; Troubleshooting</a></li>
+              <li><a href="../../docs/bi/en/decode-bi/support/">Decode BI Support &amp; Troubleshooting</a></li>
               <li><a href="../../support/">Inricate Support Center</a> &middot; <a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
               <li><a href="licensing/">Licensing Programs &amp; ReadAndExportOnly Policy</a></li>
               <li><a href="../../company/">About Inricate</a> &middot; <a href="../../legal/">Legal &amp; Privacy Notices</a></li>

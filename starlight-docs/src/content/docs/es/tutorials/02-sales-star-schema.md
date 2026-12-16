@@ -44,7 +44,7 @@ erDiagram
     }
 ```
 
-> **Nota sobre los nombres de tabla en CLI:** `ravel --create-project <facts.csv> <lookup.csv> ...` asigna internamente el nombre `Fact` al primer CSV (`sales.csv`) y `Lookup` al segundo CSV (`products.csv`). Al construir un modelo en Prisma Studio o mediante la API de Rust (`Table::from_csv_path("Sales", ...)` y `Table::from_csv_path("Products", ...)`), puedes asignar directamente los nombres de dominio explícitos. Los comandos CLI mostrados a continuación usan `Fact` y `Lookup` para que puedan ejecutarse tal cual.
+> **Nota sobre los nombres de tabla en CLI:** `ravel --create-project <facts.csv> <lookup.csv> ...` asigna internamente el nombre `Fact` al primer CSV (`sales.csv`) y `Lookup` al segundo CSV (`products.csv`). Al construir un modelo en Decode BI Studio o mediante la API de Rust (`Table::from_csv_path("Sales", ...)` y `Table::from_csv_path("Products", ...)`), puedes asignar directamente los nombres de dominio explícitos. Los comandos CLI mostrados a continuación usan `Fact` y `Lookup` para que puedan ejecutarse tal cual.
 
 ## Instrucciones paso a paso
 

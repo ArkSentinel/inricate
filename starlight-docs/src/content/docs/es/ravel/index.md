@@ -54,4 +54,4 @@ La superficie de la crate en Rust está documentada en `Engines/Ravel/docs/API.m
 - [Tipos de datos y BLANK](./fundamentals/data-types-and-blank/): Tipos de valor de Ravel, decimales de escala 4, números serie de fecha, semántica de `BLANK`, conversiones de tipos, `=` frente a `==` y clases de error.
 - [Modelo de evaluación](./evaluation-model/): Contexto de fila, contexto de filtro, transición de contexto, relaciones, linaje de tablas virtuales, pila de sombra `ALLSELECTED`, grupos de cálculo y RLS.
 - [Lenguaje de consultas](./query-language/): `EVALUATE`, sentencias `DEFINE`, `ORDER BY`, `START AT`, ejecución paginada, cancelación y `JobLimits`.
-- [Compatibilidad y divergencias](./compatibility/): Conjunto umbral de Prisma V1.0, matriz de estado de compatibilidad, divergencias intencionales por ADR, extensiones de Ravel y construcciones no implementadas.
+- [Compatibilidad y divergencias](./compatibility/): Conjunto umbral de Decode BI, matriz de estado de compatibilidad, divergencias intencionales por ADR, extensiones de Ravel y construcciones no implementadas.

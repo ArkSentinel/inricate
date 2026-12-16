@@ -1,6 +1,6 @@
 ---
 title: Glosario Bilingue (ES / EN)
-description: Terminologia tecnica canonica en espanol e ingles para Prisma, Ravel, ETL y OBID.
+description: Terminologia tecnica canonica en espanol e ingles para Decode BI, Ravel, ETL y OBID.
 sidebar:
   label: Glosario
 ---
@@ -12,7 +12,7 @@ Los identificadores de codigo, nombres de funciones DAX/M, banderas CLI y claves
 | Espanol | English | Contexto |
 |---|---|---|
 | `BLANK` (vacio / nulo) | Blank (`BLANK`) | Ravel DAX |
-| Grupo de calculo | Calculation group | Ravel / Prisma |
+| Grupo de calculo | Calculation group | Ravel / Decode BI |
 | Cardinalidad | Cardinality | Modelo semantico |
 | Registro de comandos | Command registry | Automatizacion / CLI / MCP |
 | Almacenamiento direccionado por contenido (CAS) | Content-addressed storage (CAS) | Versionado |

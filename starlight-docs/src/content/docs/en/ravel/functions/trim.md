@@ -59,7 +59,7 @@ TRIM("  hello   world  ")
 
 ## 17. Practical Example
 ```dax
-TRIM("  Prisma ")
+TRIM("  Decode BI ")
 ```
 
 ## 18. Input Data

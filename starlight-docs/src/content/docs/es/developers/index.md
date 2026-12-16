@@ -1,11 +1,11 @@
 ---
 title: Referencia para Desarrolladores
-description: Superficies de automatización, CLIs, servidores MCP, catálogo compartido de comandos y límites de crates Rust/C ABI en el ecosistema Prisma V1.0.
+description: Superficies de automatización, CLIs, servidores MCP, catálogo compartido de comandos y límites de crates Rust/C ABI en el ecosistema Decode BI.
 sidebar:
   label: Resumen
 ---
 
-El ecosistema Prisma V1.0 expone herramientas de línea de comandos sin interfaz gráfica, servidores locales Model Context Protocol (MCP) por `stdio`, un catálogo tipado y unificado de comandos, y límites explícitos de integración en Rust y C ABI. Cada superficie de automatización delega la validación del dominio y la ejecución de consultas a las bibliotecas centrales en lugar de reimplementar reglas de negocio.
+El ecosistema Decode BI expone herramientas de línea de comandos sin interfaz gráfica, servidores locales Model Context Protocol (MCP) por `stdio`, un catálogo tipado y unificado de comandos, y límites explícitos de integración en Rust y C ABI. Cada superficie de automatización delega la validación del dominio y la ejecución de consultas a las bibliotecas centrales en lugar de reimplementar reglas de negocio.
 
 ```mermaid
 flowchart TB

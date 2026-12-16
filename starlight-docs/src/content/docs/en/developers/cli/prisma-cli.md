@@ -5,7 +5,7 @@ sidebar:
   label: prisma-cli
 ---
 
-`prisma-cli` (`Applications/Prisma/apps/cli/src/main.rs`, package `prisma-cli` `0.1.0`) is the headless command-line interface for Prisma BI projects. It operates exclusively over `bi_application::AppSession`, validates core commands against `prisma_command_registry()` with `Access::trusted()`, enforces project file locks, and optionally confines all file paths to a workspace root.
+`prisma-cli` (`Applications/Prisma/apps/cli/src/main.rs`, package `prisma-cli` `0.1.0`) is the headless command-line interface for Decode BI BI projects. It operates exclusively over `bi_application::AppSession`, validates core commands against `prisma_command_registry()` with `Access::trusted()`, enforces project file locks, and optionally confines all file paths to a workspace root.
 
 ## Global Flags
 
@@ -28,7 +28,7 @@ sidebar:
 |---|---|---|---|
 | `commands` | N/A | Read | List all 22 commands in `prisma_command_registry()` |
 | `describe` | N/A | Read | Describe one registered command's schema and gates |
-| `project init` | `project.init` | Write | Create a new empty Prisma project bundle |
+| `project init` | `project.init` | Write | Create a new empty Decode BI project bundle |
 | `project info` | `project.info` | Read | Inspect project metadata and dataset readability |
 | `import` | `table.import` | Write | Import CSV, Parquet, or JSON into the model |
 | `transform` | `transform.apply` | Write | Register and execute a `TransformOp` pipeline step |
@@ -36,7 +36,7 @@ sidebar:
 | `export` | `export.run` | Write | Export page, visual, or table to PDF, PNG, XLSX, PPTX, or CSV |
 | `refresh` | `source.refresh` | Write | Reload every table from its recorded source |
 | `export-obid` | N/A | Write | Export project to a `.obid` archive (draft format) |
-| `import-obid` | N/A | Write | Import a `.obid` archive into a Prisma project |
+| `import-obid` | N/A | Write | Import a `.obid` archive into a Decode BI project |
 | `export-pbip` | N/A | Write | Export project as PBIP + PBIR + TMDL directory |
 | `export-pbit` | N/A | Write | Export project as zero-data `.pbit` template |
 | `snapshot` | N/A | Write | Commit an incremental CAS snapshot |
@@ -74,7 +74,7 @@ sidebar:
 - **Syntax**: `prisma-cli project init <project-dir> [--name <name>] [--json] [--root <dir>]`
 - **Registry ID**: `project.init` (`Effect::Write`, `Permission::Write`, `Confirmation::None`)
 - **Positional Arguments**: `<project-dir>` (required) — destination directory for the project bundle.
-- **Options**: `--name <name>` (optional, default `"Prisma Project"`).
+- **Options**: `--name <name>` (optional, default `"Decode BI Project"`).
 - **Behavior**: Acquires a `ProjectLock`, creates a `Project::empty` with id `prisma-cli`, writes the transactional project bundle and empty transform graph, and returns `{ project_dir, name, digest }`.
 - **Example**:
   ```bash

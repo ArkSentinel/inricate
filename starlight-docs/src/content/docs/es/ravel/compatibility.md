@@ -1,6 +1,6 @@
 ---
 title: Compatibilidad y divergencias
-description: Matriz de compatibilidad DAX de Ravel, conjunto umbral de Prisma V1.0, divergencias intencionales por ADR, extensiones propias de Ravel y construcciones no implementadas.
+description: Matriz de compatibilidad DAX de Ravel, conjunto umbral de Decode BI, divergencias intencionales por ADR, extensiones propias de Ravel y construcciones no implementadas.
 sidebar:
   label: Compatibilidad y divergencias
 ---
@@ -20,9 +20,9 @@ Ravel realiza un seguimiento riguroso de la compatibilidad DAX por área y nivel
 | `UNSUPPORTED` | No implementado o excluido explícitamente del alcance de Ravel V1.0. |
 | `RAVEL_EXTENSION` | Función o capacidad del host específica de Ravel que no existe en Microsoft DAX (cero reclamo de compatibilidad DAX). |
 
-## Conjunto umbral de 17 áreas para Prisma V1.0
+## Conjunto umbral de 17 áreas para Decode BI
 
-Para el flujo principal de BI de Prisma V1.0 (importación de tablas, definición de relaciones, creación de medidas, agrupación/filtrado de visuales, inteligencia de tiempo y formato de valores), Ravel define un **conjunto umbral de 17 áreas** (`T1`–`T17`). Las 17 áreas alcanzaron el estado `Complete` al **nivel documentado** el `2026-11-24` (manteniéndose `certified_tier` como `OPEN`):
+Para el flujo principal de BI de Decode BI (importación de tablas, definición de relaciones, creación de medidas, agrupación/filtrado de visuales, inteligencia de tiempo y formato de valores), Ravel define un **conjunto umbral de 17 áreas** (`T1`–`T17`). Las 17 áreas alcanzaron el estado `Complete` al **nivel documentado** el `2026-11-24` (manteniéndose `certified_tier` como `OPEN`):
 
 | ID | Área | Estado | ADRs principales |
 |---|---|---|---|

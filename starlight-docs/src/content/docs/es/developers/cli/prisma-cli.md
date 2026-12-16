@@ -5,7 +5,7 @@ sidebar:
   label: prisma-cli
 ---
 
-`prisma-cli` (`Applications/Prisma/apps/cli/src/main.rs`, paquete `prisma-cli` `0.1.0`) es la interfaz de línea de comandos headless para proyectos Prisma BI. Opera exclusivamente sobre `bi_application::AppSession`, valida los comandos centrales frente a `prisma_command_registry()` con `Access::trusted()`, aplica bloqueos de archivo del proyecto y opcionalmente confina todas las rutas a un directorio raíz de espacio de trabajo.
+`prisma-cli` (`Applications/Prisma/apps/cli/src/main.rs`, paquete `prisma-cli` `0.1.0`) es la interfaz de línea de comandos headless para proyectos Decode BI BI. Opera exclusivamente sobre `bi_application::AppSession`, valida los comandos centrales frente a `prisma_command_registry()` con `Access::trusted()`, aplica bloqueos de archivo del proyecto y opcionalmente confina todas las rutas a un directorio raíz de espacio de trabajo.
 
 ## Flags Globales
 
@@ -28,7 +28,7 @@ sidebar:
 |---|---|---|---|
 | `commands` | N/A | Lectura | Listar los 22 comandos de `prisma_command_registry()` |
 | `describe` | N/A | Lectura | Describir el esquema y las compuertas de un comando registrado |
-| `project init` | `project.init` | Escritura | Crear un nuevo paquete de proyecto Prisma vacío |
+| `project init` | `project.init` | Escritura | Crear un nuevo paquete de proyecto Decode BI vacío |
 | `project info` | `project.info` | Lectura | Inspeccionar metadatos del proyecto y legibilidad de datasets |
 | `import` | `table.import` | Escritura | Importar CSV, Parquet o JSON al modelo |
 | `transform` | `transform.apply` | Escritura | Registrar y ejecutar un paso `TransformOp` en el pipeline |
@@ -36,7 +36,7 @@ sidebar:
 | `export` | `export.run` | Escritura | Exportar página, visual o tabla a PDF, PNG, XLSX, PPTX o CSV |
 | `refresh` | `source.refresh` | Escritura | Recargar cada tabla desde su origen registrado |
 | `export-obid` | N/A | Escritura | Exportar proyecto a un archivo `.obid` (formato borrador) |
-| `import-obid` | N/A | Escritura | Importar un archivo `.obid` a un proyecto Prisma |
+| `import-obid` | N/A | Escritura | Importar un archivo `.obid` a un proyecto Decode BI |
 | `export-pbip` | N/A | Escritura | Exportar proyecto como directorio PBIP + PBIR + TMDL |
 | `export-pbit` | N/A | Escritura | Exportar proyecto como plantilla `.pbit` sin datos |
 | `snapshot` | N/A | Escritura | Confirmar una instantánea (snapshot) CAS incremental |
@@ -74,7 +74,7 @@ sidebar:
 - **Sintaxis**: `prisma-cli project init <project-dir> [--name <name>] [--json] [--root <dir>]`
 - **ID en Registro**: `project.init` (`Effect::Write`, `Permission::Write`, `Confirmation::None`)
 - **Argumentos posicionales**: `<project-dir>` (requerido) — directorio destino para el paquete de proyecto.
-- **Opciones**: `--name <name>` (opcional, por defecto `"Prisma Project"`).
+- **Opciones**: `--name <name>` (opcional, por defecto `"Decode BI Project"`).
 - **Comportamiento**: Adquiere un `ProjectLock`, crea un `Project::empty` con id `prisma-cli`, escribe el paquete transaccional y un grafo de transformación vacío, y devuelve `{ project_dir, name, digest }`.
 - **Ejemplo**:
   ```bash

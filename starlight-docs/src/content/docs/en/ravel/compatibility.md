@@ -1,6 +1,6 @@
 ---
 title: Compatibility and Divergences
-description: Ravel DAX compatibility matrix, Prisma V1.0 threshold set, intentional ADR divergences, non-DAX Ravel extensions, and unimplemented constructs.
+description: Ravel DAX compatibility matrix, Decode BI threshold set, intentional ADR divergences, non-DAX Ravel extensions, and unimplemented constructs.
 sidebar:
   label: Compatibility and Divergences
 ---
@@ -20,9 +20,9 @@ Ravel tracks DAX compatibility rigorously by area and evidence tier in `Engines/
 | `UNSUPPORTED` | Not implemented or explicitly excluded from Ravel V1.0 scope. |
 | `RAVEL_EXTENSION` | Ravel-specific function or host capability not present in Microsoft DAX (zero DAX compatibility claim). |
 
-## Prisma V1.0 17-Area Threshold Set
+## Decode BI 17-Area Threshold Set
 
-For Prisma V1.0's core BI workflow (importing tables, defining relationships, authoring measures, grouping/filtering visuals, time intelligence, and formatting values), Ravel defines a **17-area threshold set** (`T1`–`T17`). All 17 areas reached `Complete` at the **documented tier** on `2026-11-24` (with `certified_tier` remaining `OPEN`):
+For Decode BI's core BI workflow (importing tables, defining relationships, authoring measures, grouping/filtering visuals, time intelligence, and formatting values), Ravel defines a **17-area threshold set** (`T1`–`T17`). All 17 areas reached `Complete` at the **documented tier** on `2026-11-24` (with `certified_tier` remaining `OPEN`):
 
 | ID | Area | Status | Primary ADRs |
 |---|---|---|---|

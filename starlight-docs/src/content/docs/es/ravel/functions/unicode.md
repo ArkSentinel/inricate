@@ -59,7 +59,7 @@ UNICODE("A")
 
 ## 17. Ejemplo practico
 ```dax
-UNICODE("Prisma")
+UNICODE("Decode BI")
 ```
 
 ## 18. Datos de entrada

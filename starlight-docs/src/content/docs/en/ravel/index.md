@@ -54,4 +54,4 @@ Ravel's Rust crate surface is documented in `Engines/Ravel/docs/API.md` (260 rea
 - [Data Types and BLANK](./fundamentals/data-types-and-blank/): Ravel value types, scale-4 decimals, date serials, `BLANK` semantics, type conversions, `=` vs `==`, and error kinds.
 - [Evaluation Model](./evaluation-model/): Row context, filter context, context transition, relationships, virtual table lineage, `ALLSELECTED` shadow stack, calculation groups, and RLS.
 - [Query Language](./query-language/): `EVALUATE`, `DEFINE` statements, `ORDER BY`, `START AT`, paged execution, cancellation, and `JobLimits`.
-- [Compatibility and Divergences](./compatibility/): Prisma V1.0 threshold set, compatibility status matrix, intentional ADR divergences, Ravel extensions, and unimplemented constructs.
+- [Compatibility and Divergences](./compatibility/): Decode BI threshold set, compatibility status matrix, intentional ADR divergences, Ravel extensions, and unimplemented constructs.

@@ -104,11 +104,11 @@ During `TransformEngine::execute_pipeline_internal` (`compiler.rs:1002-1258`), e
 
 - **`bi-transform`** (`Applications/Prisma/crates/bi-transform/src/ir.rs`): Re-exports `etl_transform::ir::*`, exposing all **37 of 37** `TransformOp` variants.
 - **`etl-cli`** (`Engines/ETL/crates/etl-cli/src/main.rs`): Exposes **3 of 37** variants via `--filter` (`FilterRows`), `--project` (`SelectColumns`), and `--group-by` / `--agg` (`GroupAggregate`).
-- **Prisma macOS UI** (`Applications/Prisma/apps/macos/Sources/Prisma/Views/DataPrepSheet.swift:15-33`): Exposes **6 of 37** variants via `DataPrepStepKind` (`selectColumns`, `filterRows`, `renameColumn`, `castColumn`, `groupAggregate`, `join`).
+- **Decode BI macOS UI** (`Applications/Prisma/apps/macos/Sources/Prisma/Views/DataPrepSheet.swift:15-33`): Exposes **6 of 37** variants via `DataPrepStepKind` (`selectColumns`, `filterRows`, `renameColumn`, `castColumn`, `groupAggregate`, `join`).
 
 ## `bi-transform` Extended Joins (`Semi`, `Anti`, and `Fuzzy`)
 
-Although `etl-transform` supports `LeftSemi`, `RightSemi`, `LeftAnti`, `RightAnti`, and `FuzzyJoin` in its IR, `bi-transform` layers an additional sidecar metadata structure (`JoinExtensions`, `Applications/Prisma/crates/bi-transform/src/joins.rs` and `planner.rs`) alongside the persisted `TransformGraph` so saved Prisma documents retain backward compatibility with older graph readers:
+Although `etl-transform` supports `LeftSemi`, `RightSemi`, `LeftAnti`, `RightAnti`, and `FuzzyJoin` in its IR, `bi-transform` layers an additional sidecar metadata structure (`JoinExtensions`, `Applications/Prisma/crates/bi-transform/src/joins.rs` and `planner.rs`) alongside the persisted `TransformGraph` so saved Decode BI documents retain backward compatibility with older graph readers:
 
 ```mermaid
 flowchart LR

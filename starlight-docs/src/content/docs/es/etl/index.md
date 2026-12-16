@@ -5,7 +5,7 @@ sidebar:
   label: Descripción general
 ---
 
-El subsistema ETL de Inricate / Prisma reside en `Engines/ETL/crates/etl-transform` y `Engines/ETL/crates/etl-connectors`, con integración en producto mediante `Applications/Prisma/crates/bi-transform`, el binario autónomo `etl-cli` y el editor nativo de macOS `DataPrepSheet.swift`.
+El subsistema ETL de Inricate / Decode BI reside en `Engines/ETL/crates/etl-transform` y `Engines/ETL/crates/etl-connectors`, con integración en producto mediante `Applications/Prisma/crates/bi-transform`, el binario autónomo `etl-cli` y el editor nativo de macOS `DataPrepSheet.swift`.
 
 > **Límite de arquitectura:** `etl-transform` expone **dos motores de ejecución distintos** que no comparten un transpilador general de M a IR:
 > 1. **Motor DAG de transformación (`TransformEngine` / `TransformSession`)**: Compila una Representación Intermedia tipada, versionada y serializable (`TransformGraph`, `QueryPipeline`, 37 variantes `TransformOp` en `ir.rs`) sobre Apache DataFusion y pases de lotes Apache Arrow.
@@ -15,7 +15,7 @@ El subsistema ETL de Inricate / Prisma reside en `Engines/ETL/crates/etl-transfo
 
 ```mermaid
 flowchart TD
-    UI["UI Prisma macOS (DataPrepSheet.swift: 6 de 37 ops)"] --> BIT["bi-transform (adaptador Prisma + JoinExtensions)"]
+    UI["UI Decode BI macOS (DataPrepSheet.swift: 6 de 37 ops)"] --> BIT["bi-transform (adaptador Decode BI + JoinExtensions)"]
     CLI["etl-cli (3 ops: FilterRows, SelectColumns, GroupAggregate)"] --> ET["TransformEngine (etl-transform/src/compiler.rs)"]
     DSL["DSL de pipelines (lang.rs: select, filter, derive, cast, sort, limit, group)"] --> IR["DAG IR versionado (TransformGraph / 37 TransformOp)"]
     BIT --> ET
@@ -32,7 +32,7 @@ flowchart TD
 | Superficie | Modelo de entrada | Motor de ejecución | Operaciones expuestas | Referencia en código |
 |---|---|---|---|---|
 | `TransformEngine` / `TransformSession` | IR JSON `TransformGraph` o DSL `lang.rs` | Apache DataFusion + pases Arrow | Todas las 37 variantes `TransformOp` | `Engines/ETL/crates/etl-transform/src/compiler.rs` |
-| `bi-transform` | `TransformGraph` + `JoinExtensions` | Delega a `etl-transform` + combinación escalonada `Semi`/`Anti`/`Fuzzy` | Todas las 37 variantes `TransformOp` + extensiones de unión Prisma | `Applications/Prisma/crates/bi-transform/src/lib.rs` |
+| `bi-transform` | `TransformGraph` + `JoinExtensions` | Delega a `etl-transform` + combinación escalonada `Semi`/`Anti`/`Fuzzy` | Todas las 37 variantes `TransformOp` + extensiones de unión Decode BI | `Applications/Prisma/crates/bi-transform/src/lib.rs` |
 | `MContext` | Expresiones Power Query M y documentos `section` | Intérprete AST directo en Rust sobre `MTable`/`MValue` | 93 funciones integradas declaradas (83 implementadas/parciales, 10 stubs) | `Engines/ETL/crates/etl-transform/src/m_eval.rs` |
 | `etl-cli` | Banderas CLI (`--filter`, `--project`, `--group-by`, `--agg`) | `TransformEngine` | 3 variantes `TransformOp` (`FilterRows`, `SelectColumns`, `GroupAggregate`) | `Engines/ETL/crates/etl-cli/src/main.rs` |
 | `DataPrepSheet.swift` | Hoja nativa Data Prep en macOS | FFI `V2SessionClient` -> `bi-transform` | 6 variantes `TransformOp` (`SelectColumns`, `FilterRows`, `RenameColumn`, `CastColumn`, `GroupAggregate`, `Join`) | `Applications/Prisma/apps/macos/Sources/Prisma/Views/DataPrepSheet.swift` |

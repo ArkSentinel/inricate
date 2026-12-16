@@ -1,13 +1,13 @@
 ---
 title: "01. First Project: Financial Sample"
-description: Beginner tutorial creating a Prisma project from financial_sample.csv, adding DAX measures, running segmented queries, and exporting CSV and PDF.
+description: Beginner tutorial creating a Decode BI project from financial_sample.csv, adding DAX measures, running segmented queries, and exporting CSV and PDF.
 sidebar:
   label: "01. First Project (Financial)"
 ---
 
 ## Objective
 
-Create your first Prisma project from the command line using `prisma-cli`, import a CSV dataset, define core financial DAX measures (`Total Sales`, `Total Profit`, `Profit Margin`), evaluate those measures overall and by business segment, and export results to CSV and PDF.
+Create your first Decode BI project from the command line using `prisma-cli`, import a CSV dataset, define core financial DAX measures (`Total Sales`, `Total Profit`, `Profit Margin`), evaluate those measures overall and by business segment, and export results to CSV and PDF.
 
 ## Prerequisites
 
@@ -34,7 +34,7 @@ This tutorial uses `datasets/financial_sample.csv` (12 rows, 8 columns covering 
 
 ### Step 1: Initialize the Project
 
-Create a clean workspace and initialize a new Prisma project bundle:
+Create a clean workspace and initialize a new Decode BI project bundle:
 
 ```sh
 rm -rf /tmp/tutorial-01 && mkdir -p /tmp/tutorial-01

@@ -1,6 +1,6 @@
 ---
 title: Interfaces de Línea de Comandos (CLI)
-description: Resumen de los cuatro binarios CLI independientes en Prisma, ETL, Ravel y OBID.
+description: Resumen de los cuatro binarios CLI independientes en Decode BI, ETL, Ravel y OBID.
 sidebar:
   label: Resumen de CLI
 ---
@@ -18,8 +18,8 @@ Cuatro binarios de línea de comandos cubren la automatización headless de proy
 
 ## Cómo Elegir el Binario Adecuado
 
-- Use [prisma-cli](./prisma-cli/) al automatizar paquetes completos de proyectos Prisma (`manifest.json`, sidecars Arrow/Parquet, grafos de transformación, revisiones CAS, exportación de informes o conversiones PBIP/PBIT/OBID) bajo validación de [CommandRegistry](../command-registry/) y confinamiento `--root`.
-- Use [etl-cli](./etl-cli/) para ingesta y transformación ligera e independiente de tablas CSV, NDJSON o SQLite directamente a Parquet sin crear un proyecto Prisma.
+- Use [prisma-cli](./prisma-cli/) al automatizar paquetes completos de proyectos Decode BI (`manifest.json`, sidecars Arrow/Parquet, grafos de transformación, revisiones CAS, exportación de informes o conversiones PBIP/PBIT/OBID) bajo validación de [CommandRegistry](../command-registry/) y confinamiento `--root`.
+- Use [etl-cli](./etl-cli/) para ingesta y transformación ligera e independiente de tablas CSV, NDJSON o SQLite directamente a Parquet sin crear un proyecto Decode BI.
 - Use [ravel](./ravel-cli/) para evaluación directa de expresiones DAX, pruebas de agrupación con DataFusion o pruebas a nivel de motor sobre proyectos `.rvpm`.
 - Use obid al validar, inspeccionar, empaquetar o desempaquetar contenedores `.obid` independientes (borrador local).
 

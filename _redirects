@@ -1,2 +1,6 @@
 /docs/bi /docs/bi/en/ 302
 /docs/bi/ /docs/bi/en/ 302
+/docs/bi/en/prisma/ /docs/bi/en/decode-bi/ 301
+/docs/bi/en/prisma/* /docs/bi/en/decode-bi/:splat 301
+/docs/bi/es/prisma/ /docs/bi/es/decode-bi/ 301
+/docs/bi/es/prisma/* /docs/bi/es/decode-bi/:splat 301

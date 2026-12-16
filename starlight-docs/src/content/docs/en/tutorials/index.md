@@ -1,6 +1,6 @@
 ---
 title: Progressive Tutorials
-description: Guided, reproducible tutorials from beginner to advanced using Prisma, Ravel, and ETL with deterministic datasets.
+description: Guided, reproducible tutorials from beginner to advanced using Decode BI, Ravel, and ETL with deterministic datasets.
 sidebar:
   label: Overview
 ---

@@ -1,6 +1,6 @@
 ---
 title: Command-Line Interfaces (CLI)
-description: Overview of the four standalone CLI binaries across Prisma, ETL, Ravel, and OBID.
+description: Overview of the four standalone CLI binaries across Decode BI, ETL, Ravel, and OBID.
 sidebar:
   label: CLI Overview
 ---
@@ -18,8 +18,8 @@ Four command-line binaries cover headless project automation, standalone Arrow/P
 
 ## Choosing the Right Binary
 
-- Use [prisma-cli](./prisma-cli/) when automating full Prisma project bundles (`manifest.json`, Arrow/Parquet sidecars, transform graphs, CAS revisions, report exports, or PBIP/PBIT/OBID conversions) under [CommandRegistry](../command-registry/) validation and workspace `--root` confinement.
-- Use [etl-cli](./etl-cli/) for lightweight standalone ingestion and transformation of CSV, NDJSON, or SQLite tables directly to Parquet without creating a Prisma project.
+- Use [prisma-cli](./prisma-cli/) when automating full Decode BI project bundles (`manifest.json`, Arrow/Parquet sidecars, transform graphs, CAS revisions, report exports, or PBIP/PBIT/OBID conversions) under [CommandRegistry](../command-registry/) validation and workspace `--root` confinement.
+- Use [etl-cli](./etl-cli/) for lightweight standalone ingestion and transformation of CSV, NDJSON, or SQLite tables directly to Parquet without creating a Decode BI project.
 - Use [ravel](./ravel-cli/) for direct DAX expression evaluation, DataFusion-backed grouping benchmarks, or `.rvpm` engine-level project testing.
 - Use obid when validating, inspecting, packing, or unpacking standalone `.obid` containers (local-only draft).
 

@@ -44,7 +44,7 @@ erDiagram
     }
 ```
 
-> **Note on CLI table naming:** `ravel --create-project <facts.csv> <lookup.csv> ...` assigns the internal table names `Fact` to the first CSV (`sales.csv`) and `Lookup` to the second CSV (`products.csv`). When constructing a model in Prisma Studio or via the Rust API (`Table::from_csv_path("Sales", ...)` and `Table::from_csv_path("Products", ...)`), you assign explicit domain names directly. The CLI commands below use `Fact` and `Lookup` so you can run them verbatim.
+> **Note on CLI table naming:** `ravel --create-project <facts.csv> <lookup.csv> ...` assigns the internal table names `Fact` to the first CSV (`sales.csv`) and `Lookup` to the second CSV (`products.csv`). When constructing a model in Decode BI Studio or via the Rust API (`Table::from_csv_path("Sales", ...)` and `Table::from_csv_path("Products", ...)`), you assign explicit domain names directly. The CLI commands below use `Fact` and `Lookup` so you can run them verbatim.
 
 ## Step-by-Step Instructions
 

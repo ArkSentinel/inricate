@@ -100,7 +100,7 @@
 
         <div class="product-hero__actions" style="margin-bottom:32px;">
           <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Descargar Decode BI.dmg (Deshabilitado hasta notarización)</button>
-          <a class="btn btn--secondary" href="../../../../docs/bi/es/prisma/getting-started/">Guía de inicio rápido</a>
+          <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/getting-started/">Guía de inicio rápido</a>
           <a class="btn btn--secondary" href="../licensing/">Modelo de licenciamiento</a>
         </div>
 
@@ -165,14 +165,14 @@
           <div>
             <h2 id="install-heading">Procedimiento de verificación e instalación</h2>
             <p>
-              Las compilaciones candidatas locales empaquetadas con <code>tooling/package-macos.sh</code> incluyen <code>Prisma.app</code> (ejecutable nativo Swift 6 / AppKit, recursos de localización, <code>libbi_ui_ffi.dylib</code> y <code>Contents/Resources/build.json</code>).
+              Las compilaciones candidatas locales empaquetadas con <code>tooling/package-macos.sh</code> incluyen <code>Decode BI.app</code> (ejecutable nativo Swift 6 / AppKit, recursos de localización, <code>libbi_ui_ffi.dylib</code> y <code>Contents/Resources/build.json</code>).
             </p>
             <ol>
               <li>Comprobar el resumen SHA-256 de la imagen de disco antes de montarla:
                 <br><code>shasum -a 256 Decode BI.dmg</code>
               </li>
               <li>Confirmar que la salida coincide exactamente con <code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code>.</li>
-              <li>Montar <code>Decode BI.dmg</code> y copiar <code>Prisma.app</code> en <code>/Applications</code>.</li>
+              <li>Montar <code>Decode BI.dmg</code> y copiar <code>Decode BI.app</code> en <code>/Applications</code>.</li>
               <li>En compilaciones locales con firma ad-hoc previas a la notarización Developer ID, macOS Gatekeeper bloquea el primer arranque en equipos secundarios; autorizar explícitamente mediante <strong>Ajustes del Sistema &gt; Privacidad y seguridad &gt; Abrir de todos modos</strong>.</li>
             </ol>
           </div>

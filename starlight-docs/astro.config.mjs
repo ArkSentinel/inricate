@@ -30,7 +30,7 @@ export default defineConfig({
         {
           label: 'User Manual',
           translations: { es: 'Manual de usuario' },
-          autogenerate: { directory: 'prisma' },
+          autogenerate: { directory: 'decode-bi' },
         },
         {
           label: 'Ravel DAX Reference',

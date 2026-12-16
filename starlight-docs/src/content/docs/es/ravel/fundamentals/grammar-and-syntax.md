@@ -29,7 +29,7 @@ La gramática de Ravel es estrictamente **invariante a la configuración regiona
 - **Separador decimal:** `.` (punto).
 - **Separador de argumentos, listas y celdas de tabla:** `,` (coma).
 
-No existe ningún modo gramatical localizado. Un punto y coma (`;`) falla en el análisis léxico con un mensaje explícito que nombra `,` y `.` como separadores obligatorios. Una coma decimal en el nivel superior falla al analizar, mientras que `ROUND(1,5)` se analiza como una llamada válida de dos argumentos; los editores de fórmulas localizados (como la interfaz de Prisma) son responsables de traducir los separadores locales antes de invocar a Ravel.
+No existe ningún modo gramatical localizado. Un punto y coma (`;`) falla en el análisis léxico con un mensaje explícito que nombra `,` y `.` como separadores obligatorios. Una coma decimal en el nivel superior falla al analizar, mientras que `ROUND(1,5)` se analiza como una llamada válida de dos argumentos; los editores de fórmulas localizados (como la interfaz de Decode BI) son responsables de traducir los separadores locales antes de invocar a Ravel.
 
 ## Comentarios
 

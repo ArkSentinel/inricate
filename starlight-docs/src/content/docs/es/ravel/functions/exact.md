@@ -54,7 +54,7 @@ Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-0
 
 ## 16. Ejemplo basico
 ```dax
-EXACT("Prisma", "prisma")
+EXACT("Decode BI", "prisma")
 ```
 
 ## 17. Ejemplo practico
@@ -63,7 +63,7 @@ EXACT("A", "A")
 ```
 
 ## 18. Datos de entrada
-`"Prisma", "prisma"`
+`"Decode BI", "prisma"`
 
 ## 19. Resultado esperado
 `FALSE`

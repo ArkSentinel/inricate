@@ -5,7 +5,7 @@ sidebar:
   label: Registro de Comandos
 ---
 
-Prisma separa la **validación del catálogo de comandos** (compartida por CLI, MCP y superficies de automatización) de la **mutación del documento e historial de deshacer/rehacer** dentro de `bi-application`.
+Decode BI separa la **validación del catálogo de comandos** (compartida por CLI, MCP y superficies de automatización) de la **mutación del documento e historial de deshacer/rehacer** dentro de `bi-application`.
 
 ## `CommandRegistry<S>` (`Libraries/Agent/crates/command-registry`)
 

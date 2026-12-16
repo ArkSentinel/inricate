@@ -1,6 +1,6 @@
 ---
 title: Tutoriales progresivos
-description: Tutoriales guiados y reproducibles de nivel principiante a avanzado usando Prisma, Ravel y ETL con conjuntos de datos deterministas.
+description: Tutoriales guiados y reproducibles de nivel principiante a avanzado usando Decode BI, Ravel y ETL con conjuntos de datos deterministas.
 sidebar:
   label: Resumen
 ---

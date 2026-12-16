@@ -11,7 +11,7 @@ Clean, filter, enrich, and aggregate raw CSV data before analytical modeling usi
 
 1. Standalone batch transformation to Parquet with `etl-cli`.
 2. Declarative Power Query M scripts (`let ... in ...`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`) supported by `etl-transform`.
-3. Typed `TransformOp` JSON pipelines applied inside a Prisma project with `prisma-cli transform`.
+3. Typed `TransformOp` JSON pipelines applied inside a Decode BI project with `prisma-cli transform`.
 
 ## Prerequisites
 
@@ -54,7 +54,7 @@ The companion script `../../examples/m/sales_cleanup.pq` (`examples/m/sales_clea
 
 ### Part C: Typed `TransformOp` JSON with `prisma-cli transform`
 
-Inside a Prisma project, transform pipelines are persisted as typed `TransformOp` IR steps (`etl_transform::ir::TransformOp`). Initialize a project, import `sales.csv`, and apply three separate transform queries:
+Inside a Decode BI project, transform pipelines are persisted as typed `TransformOp` IR steps (`etl_transform::ir::TransformOp`). Initialize a project, import `sales.csv`, and apply three separate transform queries:
 
 ```sh
 ./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-03/proj --name "ETL Demo"

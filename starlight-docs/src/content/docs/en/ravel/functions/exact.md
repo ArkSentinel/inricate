@@ -54,7 +54,7 @@ Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-
 
 ## 16. Basic Example
 ```dax
-EXACT("Prisma", "prisma")
+EXACT("Decode BI", "prisma")
 ```
 
 ## 17. Practical Example
@@ -63,7 +63,7 @@ EXACT("A", "A")
 ```
 
 ## 18. Input Data
-`"Prisma", "prisma"`
+`"Decode BI", "prisma"`
 
 ## 19. Expected Result
 `FALSE`

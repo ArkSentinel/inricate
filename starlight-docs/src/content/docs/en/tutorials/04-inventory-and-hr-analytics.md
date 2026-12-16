@@ -7,7 +7,7 @@ sidebar:
 
 ## Objective
 
-Apply DAX conditional logic, iterator aggregations, `CALCULATE` filter predicates, and date difference calculations across two operational domains inside a single Prisma project:
+Apply DAX conditional logic, iterator aggregations, `CALCULATE` filter predicates, and date difference calculations across two operational domains inside a single Decode BI project:
 
 1. **Warehouse Inventory**: calculate stock valuation, count SKUs below reorder threshold, handle `BLANK` counts cleanly, and generate reorder alert statuses using `IF`, `SUMX`, `COUNTROWS`, and `FILTER`.
 2. **Human Resources**: compute active headcount, average active salary, and employee tenure in years and days using `CALCULATE`, `AVERAGE`, `AVERAGEX`, `DATEDIFF`, and `DATE`.
@@ -20,7 +20,7 @@ Apply DAX conditional logic, iterator aggregations, `CALCULATE` filter predicate
 
 ## Data Used
 
-This tutorial imports two datasets from `datasets/README/` into one Prisma project:
+This tutorial imports two datasets from `datasets/README/` into one Decode BI project:
 
 1. `datasets/inventory.csv` (8 rows): `Warehouse`, `SKU`, `OnHand`, `ReorderPoint`, `UnitCost`.
 2. `datasets/hr_employees.csv` (8 rows): `EmpID`, `Department`, `HireDate`, `Salary`, `Active`.

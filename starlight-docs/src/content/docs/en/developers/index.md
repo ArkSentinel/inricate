@@ -1,11 +1,11 @@
 ---
 title: Developer Reference
-description: Automation surfaces, CLIs, MCP servers, shared command registry, and Rust/C ABI crate boundaries across the Prisma V1.0 ecosystem.
+description: Automation surfaces, CLIs, MCP servers, shared command registry, and Rust/C ABI crate boundaries across the Decode BI ecosystem.
 sidebar:
   label: Overview
 ---
 
-The Prisma V1.0 ecosystem exposes headless command-line tools, local stdio Model Context Protocol (MCP) servers, a unified typed command catalog, and explicit Rust and C ABI integration boundaries. Every automation surface delegates domain validation and query execution to the core libraries rather than re-implementing business rules.
+The Decode BI ecosystem exposes headless command-line tools, local stdio Model Context Protocol (MCP) servers, a unified typed command catalog, and explicit Rust and C ABI integration boundaries. Every automation surface delegates domain validation and query execution to the core libraries rather than re-implementing business rules.
 
 ```mermaid
 flowchart TB

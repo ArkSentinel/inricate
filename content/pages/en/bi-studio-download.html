@@ -26,7 +26,7 @@
 
         <div class="product-hero__actions" style="margin-bottom:32px;">
           <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Download {{BI_DMG_FILE}} (Disabled Pending Notarization)</button>
-          <a class="btn btn--secondary" href="../../../docs/bi/en/prisma/getting-started/">Getting Started Guide</a>
+          <a class="btn btn--secondary" href="../../../docs/bi/en/decode-bi/getting-started/">Getting Started Guide</a>
           <a class="btn btn--secondary" href="../licensing/">Licensing Model</a>
         </div>
 
@@ -91,14 +91,14 @@
           <div>
             <h2 id="install-heading">Verification &amp; Installation Procedure</h2>
             <p>
-              Local release candidate builds packaged via <code>tooling/package-macos.sh</code> bundle <code>Prisma.app</code> (containing the native Swift 6 / AppKit executable, localization resources, <code>libbi_ui_ffi.dylib</code>, and <code>Contents/Resources/build.json</code>).
+              Local release candidate builds packaged via <code>tooling/package-macos.sh</code> bundle <code>Decode BI.app</code> (containing the native Swift 6 / AppKit executable, localization resources, <code>libbi_ui_ffi.dylib</code>, and <code>Contents/Resources/build.json</code>).
             </p>
             <ol>
               <li>Verify the disk image SHA-256 digest before mounting:
                 <br><code>shasum -a 256 {{BI_DMG_FILE}}</code>
               </li>
               <li>Confirm the output matches <code>{{BI_DMG_SHA256}}</code>.</li>
-              <li>Mount <code>{{BI_DMG_FILE}}</code> and copy <code>Prisma.app</code> into <code>/Applications</code>.</li>
+              <li>Mount <code>{{BI_DMG_FILE}}</code> and copy <code>Decode BI.app</code> into <code>/Applications</code>.</li>
               <li>On local ad-hoc builds prior to Developer ID notarization, macOS Gatekeeper blocks initial launch on secondary hosts; authorize explicitly via <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</li>
             </ol>
           </div>

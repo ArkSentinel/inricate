@@ -183,7 +183,7 @@ Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
 ## Errores comunes
 
 1. **Incompatibilidad de tipos en filtros de fecha sobre CSV simples**: Ejecutar `FinPQ[Date] >= DATE(2025, 1, 1)` sobre una tabla importada con `ravel --add-table` (CSV simple) falla con `filter type does not match ...` porque el CSV simple carga las fechas como `Text`. Convierte a Parquet con `etl-cli` e importa mediante `--add-parquet-table` (o usa `Table::from_csv_typed` en Rust).
-2. **Usar `DATESBETWEEN`, `TOTALYTD` o `SAMEPERIODLASTYEAR` sin tabla de fechas marcada**: Ravel exige metadatos explícitos de tabla de fechas (`Model::mark_date_table`) para las funciones integradas de inteligencia temporal; invocarlas sobre una tabla sin marcar falla con `time-intelligence functions require a date table marked with Model::mark_date_table`. Usa límites explícitos `DATE` / `EOMONTH` en `CALCULATE` para consultas ad hoc, o marca la tabla de fechas mediante la API Rust o los ajustes del modelo en Prisma.
+2. **Usar `DATESBETWEEN`, `TOTALYTD` o `SAMEPERIODLASTYEAR` sin tabla de fechas marcada**: Ravel exige metadatos explícitos de tabla de fechas (`Model::mark_date_table`) para las funciones integradas de inteligencia temporal; invocarlas sobre una tabla sin marcar falla con `time-intelligence functions require a date table marked with Model::mark_date_table`. Usa límites explícitos `DATE` / `EOMONTH` en `CALCULATE` para consultas ad hoc, o marca la tabla de fechas mediante la API Rust o los ajustes del modelo en Decode BI.
 3. **Ordenar por alias de expresión frente a nombre de columna**: En `ORDER BY`, referencia una columna de agrupación existente (`FinPQ[Date]`) o un alias de columna de salida entre corchetes (`[TotalSales]`).
 
 ## Ejercicios adicionales

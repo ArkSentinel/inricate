@@ -11,7 +11,7 @@ Limpiar, filtrar, enriquecer y agregar datos CSV crudos antes del modelado anal�
 
 1. Transformación por lotes independiente hacia Parquet con `etl-cli`.
 2. Scripts declarativos en lenguaje M de Power Query (`let ... in ...`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`) soportados por `etl-transform`.
-3. Tuberías tipadas `TransformOp` en JSON aplicadas dentro de un proyecto Prisma con `prisma-cli transform`.
+3. Tuberías tipadas `TransformOp` en JSON aplicadas dentro de un proyecto Decode BI con `prisma-cli transform`.
 
 ## Prerrequisitos
 
@@ -54,7 +54,7 @@ El script complementario `../../examples/m/sales_cleanup.pq` (`examples/m/sales_
 
 ### Parte C: JSON `TransformOp` tipado con `prisma-cli transform`
 
-Dentro de un proyecto Prisma, las tuberías de transformación se guardan como pasos tipados de la representación intermedia `TransformOp` (`etl_transform::ir::TransformOp`). Inicializa un proyecto, importa `sales.csv` y aplica tres consultas de transformación independientes:
+Dentro de un proyecto Decode BI, las tuberías de transformación se guardan como pasos tipados de la representación intermedia `TransformOp` (`etl_transform::ir::TransformOp`). Inicializa un proyecto, importa `sales.csv` y aplica tres consultas de transformación independientes:
 
 ```sh
 ./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-03/proj --name "ETL Demo"

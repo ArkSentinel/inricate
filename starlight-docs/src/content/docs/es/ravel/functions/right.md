@@ -54,7 +54,7 @@ Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-0
 
 ## 16. Ejemplo basico
 ```dax
-RIGHT("Prisma", 3)
+RIGHT("Decode BI", 3)
 ```
 
 ## 17. Ejemplo practico
@@ -63,7 +63,7 @@ RIGHT("SKU-100", 3)
 ```
 
 ## 18. Datos de entrada
-`"Prisma", 3`
+`"Decode BI", 3`
 
 ## 19. Resultado esperado
 `"sma"`

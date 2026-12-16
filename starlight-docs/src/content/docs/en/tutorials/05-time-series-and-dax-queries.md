@@ -183,7 +183,7 @@ Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
 ## Common Errors
 
 1. **Date filter type mismatch on plain CSV tables**: Running `FinPQ[Date] >= DATE(2025, 1, 1)` on a table imported via `ravel --add-table` (plain CSV) fails with `filter type does not match ...` because plain CSV loads dates as `Text`. Convert to Parquet with `etl-cli` and import via `--add-parquet-table` (or load via `Table::from_csv_typed` in Rust).
-2. **Using `DATESBETWEEN`, `TOTALYTD`, or `SAMEPERIODLASTYEAR` without a marked Date table**: Ravel enforces explicit date-table metadata (`Model::mark_date_table`) for built-in time-intelligence functions; calling them on an unmarked table fails with `time-intelligence functions require a date table marked with Model::mark_date_table`. Use explicit `DATE` / `EOMONTH` bounds in `CALCULATE` for ad-hoc queries, or mark the date table via the Rust API / Prisma model settings.
+2. **Using `DATESBETWEEN`, `TOTALYTD`, or `SAMEPERIODLASTYEAR` without a marked Date table**: Ravel enforces explicit date-table metadata (`Model::mark_date_table`) for built-in time-intelligence functions; calling them on an unmarked table fails with `time-intelligence functions require a date table marked with Model::mark_date_table`. Use explicit `DATE` / `EOMONTH` bounds in `CALCULATE` for ad-hoc queries, or mark the date table via the Rust API / Decode BI model settings.
 3. **Sorting by an expression alias vs column name**: In `ORDER BY`, reference either an existing grouping column (`FinPQ[Date]`) or an output column alias enclosed in brackets (`[TotalSales]`).
 
 ## Additional Exercises

@@ -54,7 +54,7 @@ Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-
 
 ## 16. Basic Example
 ```dax
-MID("Prisma", 2, 4)
+MID("Decode BI", 2, 4)
 ```
 
 ## 17. Practical Example
@@ -63,7 +63,7 @@ MID("2025-03-15", 6, 2)
 ```
 
 ## 18. Input Data
-`"Prisma", 2, 4`
+`"Decode BI", 2, 4`
 
 ## 19. Expected Result
 `"rism"`

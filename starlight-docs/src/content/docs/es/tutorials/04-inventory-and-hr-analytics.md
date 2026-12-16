@@ -7,7 +7,7 @@ sidebar:
 
 ## Objetivo
 
-Aplicar lógica condicional DAX, agregaciones iteradoras, predicados de filtro con `CALCULATE` y cálculos de diferencia de fechas en dos dominios operativos dentro de un único proyecto Prisma:
+Aplicar lógica condicional DAX, agregaciones iteradoras, predicados de filtro con `CALCULATE` y cálculos de diferencia de fechas en dos dominios operativos dentro de un único proyecto Decode BI:
 
 1. **Inventario de almacenes**: calcular la valoración del stock, contar los SKU por debajo del punto de reposición, gestionar valores `BLANK` limpiamente y generar estados de alerta usando `IF`, `SUMX`, `COUNTROWS` y `FILTER`.
 2. **Recursos humanos**: calcular la plantilla activa, el salario medio activo y la antigüedad en años y días usando `CALCULATE`, `AVERAGE`, `AVERAGEX`, `DATEDIFF` y `DATE`.
@@ -20,7 +20,7 @@ Aplicar lógica condicional DAX, agregaciones iteradoras, predicados de filtro c
 
 ## Datos utilizados
 
-Este tutorial importa dos conjuntos de datos desde `datasets/README/` en un mismo proyecto Prisma:
+Este tutorial importa dos conjuntos de datos desde `datasets/README/` en un mismo proyecto Decode BI:
 
 1. `datasets/inventory.csv` (8 filas): `Warehouse`, `SKU`, `OnHand`, `ReorderPoint`, `UnitCost`.
 2. `datasets/hr_employees.csv` (8 filas): `EmpID`, `Department`, `HireDate`, `Salary`, `Active`.

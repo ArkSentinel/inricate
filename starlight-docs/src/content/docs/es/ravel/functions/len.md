@@ -54,7 +54,7 @@ Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-0
 
 ## 16. Ejemplo basico
 ```dax
-LEN("Prisma")
+LEN("Decode BI")
 ```
 
 ## 17. Ejemplo practico
@@ -63,7 +63,7 @@ LEN("")
 ```
 
 ## 18. Datos de entrada
-`"Prisma"`
+`"Decode BI"`
 
 ## 19. Resultado esperado
 `6`

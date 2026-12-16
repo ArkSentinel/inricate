@@ -5,7 +5,7 @@ sidebar:
   label: APIs y SDK
 ---
 
-Los espacios de trabajo de Prisma e Inricate aplican un límite estricto entre **crates de API pública** (`publish = true`) y **crates internos de implementación** (`publish = false`). Únicamente los crates públicos mantienen compromisos de compatibilidad semántica (`semver`) y garantías `#![deny(missing_docs)]`; los crates internos pueden cambiar sin previo aviso entre compilaciones.
+Los espacios de trabajo de Decode BI e Inricate aplican un límite estricto entre **crates de API pública** (`publish = true`) y **crates internos de implementación** (`publish = false`). Únicamente los crates públicos mantienen compromisos de compatibilidad semántica (`semver`) y garantías `#![deny(missing_docs)]`; los crates internos pueden cambiar sin previo aviso entre compilaciones.
 
 ```mermaid
 flowchart TB
@@ -45,7 +45,7 @@ Tal como se documenta en `Applications/Prisma/docs/architecture/ARCHITECTURE.md`
 
 ## Crates Internos del Workspace (`publish = false`)
 
-### Crates Internos de Prisma (`Applications/Prisma`)
+### Crates Internos de Decode BI (`Applications/Prisma`)
 
 | Crate | Propósito |
 |---|---|
@@ -69,7 +69,7 @@ Tal como se documenta en `Applications/Prisma/docs/architecture/ARCHITECTURE.md`
 
 ## Límite C ABI (`bi-ui-ffi`)
 
-`bi-ui-ffi` (`Applications/Prisma/crates/bi-ui-ffi/src/lib.rs`) es el **único** crate en el workspace de Prisma que permite `unsafe_code` (`#![allow(unsafe_code)]`), acotado estrictamente al marshaling de punteros C FFI.
+`bi-ui-ffi` (`Applications/Prisma/crates/bi-ui-ffi/src/lib.rs`) es el **único** crate en el workspace de Decode BI que permite `unsafe_code` (`#![allow(unsafe_code)]`), acotado estrictamente al marshaling de punteros C FFI.
 
 ### Reglas del Contrato ABI
 

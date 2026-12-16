@@ -173,7 +173,7 @@
               El motor de transformación (<code>etl-transform</code> / <code>bi-transform</code>) define <code>37</code> operaciones tipadas <code>TransformOp</code> en la representación intermedia ejecutadas sobre Apache DataFusion con linaje de columnas, perfilado de datos y delegación de predicados. La hoja de Preparación de Datos en macOS expone <code>6</code> tipos principales de paso (<code>SelectColumns</code>, <code>FilterRows</code>, <code>RenameColumn</code>, <code>CastColumn</code>, <code>GroupAggregate</code> y <code>Join</code> con extensiones Semi/Anti/Fuzzy), mientras que las <code>37</code> operaciones completas están disponibles mediante <code>prisma-cli</code> y el IR de transformación.
             </p>
             <p>
-              <code>etl-transform</code> incorpora además un evaluador independiente del subconjunto Power Query M con <code>93</code> identificadores integrados declarados (<code>81</code> implementados, <code>2</code> parciales y <code>10</code> stubs). La traducción de scripts Power Query M a tuberías <code>TransformGraph</code> de Prisma no está implementada en la versión V1.0.
+              <code>etl-transform</code> incorpora además un evaluador independiente del subconjunto Power Query M con <code>93</code> identificadores integrados declarados (<code>81</code> implementados, <code>2</code> parciales y <code>10</code> stubs). La traducción de scripts Power Query M a tuberías <code>TransformGraph</code> de Decode BI no está implementada en la versión V1.0.
             </p>
           </div>
         </div>
@@ -206,7 +206,7 @@
         </div>
 
         <div class="notice-box">
-          <strong>Transparencia de compatibilidad:</strong> Ravel implementa <code>352</code> funciones DAX y de extensión distribuidas en 18 familias (<code>169</code> <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code> y <code>1</code> <code>PARTIAL</code>) y completa las 17 áreas del conjunto umbral de Prisma V1.0 en el nivel documentado. No se han realizado pruebas diferenciales en vivo frente a Microsoft Power BI Desktop ni SSAS Tabular (<code>live_engine_differential_verified = false</code>). El estado por función puede consultarse en el <a href="reference/">Explorador interactivo de referencia</a>.
+          <strong>Transparencia de compatibilidad:</strong> Ravel implementa <code>352</code> funciones DAX y de extensión distribuidas en 18 familias (<code>169</code> <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code> y <code>1</code> <code>PARTIAL</code>) y completa las 17 áreas del conjunto umbral de Decode BI en el nivel documentado. No se han realizado pruebas diferenciales en vivo frente a Microsoft Power BI Desktop ni SSAS Tabular (<code>live_engine_differential_verified = false</code>). El estado por función puede consultarse en el <a href="reference/">Explorador interactivo de referencia</a>.
         </div>
       </div>
     </section>
@@ -550,7 +550,7 @@
           <div class="feature-block">
             <h3>Documentación técnica</h3>
             <ul>
-              <li><a href="../../../docs/bi/es/">Portal de documentación de Prisma y Ravel</a></li>
+              <li><a href="../../../docs/bi/es/">Portal de documentación de Decode BI y Ravel</a></li>
               <li><a href="features/">Capacidades técnicas detalladas</a></li>
               <li><a href="reference/">Explorador interactivo de referencia (DAX, M, ETL, Visualizaciones, CLI, MCP, Errores, Formatos)</a></li>
               <li><a href="download/">Sumas de verificación y guía de instalación</a></li>
@@ -559,7 +559,7 @@
           <div class="feature-block">
             <h3>Soporte y políticas del estudio</h3>
             <ul>
-              <li><a href="../../../docs/bi/es/prisma/support/">Soporte y solución de problemas de Prisma</a></li>
+              <li><a href="../../../docs/bi/es/decode-bi/support/">Soporte y solución de problemas de Decode BI</a></li>
               <li><a href="../../support/">Centro de soporte de Inricate</a> &middot; <a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
               <li><a href="licensing/">Programas de licenciamiento y política ReadAndExportOnly</a></li>
               <li><a href="../../company/">Acerca de Inricate</a> &middot; <a href="../../legal/">Avisos legales y privacidad</a></li>

@@ -5,7 +5,7 @@ sidebar:
   label: APIs and SDK
 ---
 
-The Prisma and Inricate workspaces enforce a strict boundary between **public API crates** (`publish = true`) and **internal implementation crates** (`publish = false`). Only public crates carry semver compatibility promises and `#![deny(missing_docs)]` guarantees; internal crates may change without notice between builds.
+The Decode BI and Inricate workspaces enforce a strict boundary between **public API crates** (`publish = true`) and **internal implementation crates** (`publish = false`). Only public crates carry semver compatibility promises and `#![deny(missing_docs)]` guarantees; internal crates may change without notice between builds.
 
 ```mermaid
 flowchart TB
@@ -45,7 +45,7 @@ As documented in `Applications/Prisma/docs/architecture/ARCHITECTURE.md` ("API s
 
 ## Internal Workspace Crates (`publish = false`)
 
-### Prisma Internal Crates (`Applications/Prisma`)
+### Decode BI Internal Crates (`Applications/Prisma`)
 
 | Crate | Purpose |
 |---|---|
@@ -69,7 +69,7 @@ As documented in `Applications/Prisma/docs/architecture/ARCHITECTURE.md` ("API s
 
 ## C ABI Boundary (`bi-ui-ffi`)
 
-`bi-ui-ffi` (`Applications/Prisma/crates/bi-ui-ffi/src/lib.rs`) is the **only** crate in the Prisma workspace that allows `unsafe_code` (`#![allow(unsafe_code)]`), strictly bounded to C FFI pointer marshaling.
+`bi-ui-ffi` (`Applications/Prisma/crates/bi-ui-ffi/src/lib.rs`) is the **only** crate in the Decode BI workspace that allows `unsafe_code` (`#![allow(unsafe_code)]`), strictly bounded to C FFI pointer marshaling.
 
 ### ABI Contract Rules
 

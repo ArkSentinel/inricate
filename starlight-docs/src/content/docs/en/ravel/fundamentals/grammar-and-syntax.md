@@ -29,7 +29,7 @@ Ravel's grammar is strictly **locale-invariant**:
 - **Decimal separator:** `.` (period).
 - **Argument, list, and table-cell separator:** `,` (comma).
 
-There is no localized grammar mode. A semicolon (`;`) fails lexing with an explicit message naming `,` and `.` as the required separators. A top-level decimal comma fails parsing, while `ROUND(1,5)` parses as a valid two-argument call; localized formula editors (such as Prisma's UI) are responsible for translating localized separators before calling Ravel.
+There is no localized grammar mode. A semicolon (`;`) fails lexing with an explicit message naming `,` and `.` as the required separators. A top-level decimal comma fails parsing, while `ROUND(1,5)` parses as a valid two-argument call; localized formula editors (such as Decode BI's UI) are responsible for translating localized separators before calling Ravel.
 
 ## Comments
 

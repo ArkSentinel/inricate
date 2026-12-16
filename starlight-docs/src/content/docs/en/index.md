@@ -1,15 +1,15 @@
 ---
-title: Decode BI (Prisma) Documentation
-description: Official bilingual technical documentation for Decode BI (Prisma V1.0), Ravel DAX Engine, ETL M Engine, CLI/MCP tools, and OBID.
+title: Decode BI (Decode BI) Documentation
+description: Official bilingual technical documentation for Decode BI (Decode BI), Ravel DAX Engine, ETL M Engine, CLI/MCP tools, and OBID.
 sidebar:
   label: Home
 ---
 
-Welcome to the official technical documentation for the **Inricate / Decode BI (Prisma V1.0)** ecosystem.
+Welcome to the official technical documentation for the **Inricate / Decode BI (Decode BI)** ecosystem.
 
 ## Sections
 
-- **[Prisma User Manual](./prisma/)**: Local-first BI desktop application, data connectors, ETL preparation, semantic modeling, 27 visualizations, security, versioning, interoperability, licensing, and support.
+- **[Decode BI User Manual](./decode-bi/)**: Local-first BI desktop application, data connectors, ETL preparation, semantic modeling, 27 visualizations, security, versioning, interoperability, licensing, and support.
 - **[Ravel DAX Reference](./ravel/)**: Clean-room DAX formula and semantic engine, grammar, evaluation model, query language, compatibility matrix, and full function reference.
 - **[ETL & Power Query M Reference](./etl/)**: Transformation DAG engine (`TransformOp`), Power Query M subset, profiling, lineage, query folding, and function reference.
 - **[Developer Documentation](./developers/)**: `prisma-cli`, `etl-cli`, `ravel` CLI, `prisma-mcp` server, `CommandRegistry`, and public Rust crates.
