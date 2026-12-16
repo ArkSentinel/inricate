@@ -150,9 +150,9 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
     es_url = f"{BASE_URL}/{meta['es_route']}"
     canonical_url = f"{BASE_URL}/{route}"
 
-    og_image_tag = ""
-    if meta.get("og_image"):
-        og_image_tag = f'\n  <meta property="og:image" content="{BASE_URL}/{meta["og_image"]}">'
+    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/01-report-dark.webp"
+    og_image_url = f"{BASE_URL}/{og_image_rel}"
+    og_image_tag = f'\n  <meta property="og:image" content="{og_image_url}">'
 
     home_route = "" if lang == "en" else "es/"
     nav_items = []
@@ -187,8 +187,28 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css">'
 
     extra_head = ""
-    if meta.get("json_ld"):
-        extra_head = f'\n  <script type="application/ld+json">{json.dumps(meta["json_ld"], ensure_ascii=False)}</script>'
+    json_ld = meta.get("json_ld")
+    if not json_ld and route in ("", "es/"):
+        json_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "name": "Inricate",
+                    "url": f"{BASE_URL}/",
+                    "logo": f"{BASE_URL}/assets/icons/inricate-icon-256.png",
+                    "email": "inricate@gmail.com",
+                },
+                {
+                    "@type": "WebSite",
+                    "name": "Inricate",
+                    "url": f"{BASE_URL}/",
+                    "inLanguage": ["en", "es"],
+                },
+            ],
+        }
+    if json_ld:
+        extra_head = f'\n  <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
 
     extra_scripts = ""
     if meta.get("include_catalog_js"):
@@ -203,6 +223,9 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(meta['title'])}</title>
   <meta name="description" content="{html.escape(meta['description'])}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fafbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{canonical_url}">
   <link rel="alternate" hreflang="en" href="{en_url}">
   <link rel="alternate" hreflang="es" href="{es_url}">
@@ -214,6 +237,10 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <meta property="og:url" content="{canonical_url}">{og_image_tag}
   <meta property="og:locale" content="{t['og_locale']}">
   <meta property="og:locale:alternate" content="{t['og_locale_alt']}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(meta.get('og_title', meta['title']))}">
+  <meta name="twitter:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta name="twitter:image" content="{og_image_url}">
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg">
   <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png">
   <link rel="stylesheet" href="{prefix}assets/css/tokens.css">

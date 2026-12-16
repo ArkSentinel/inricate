@@ -16,6 +16,16 @@ export default defineConfig({
         es: { label: 'Español', lang: 'es' },
       },
       customCss: ['./src/styles/inricate-starlight.css'],
+      head: [
+        {
+          tag: 'script',
+          attrs: { src: '/docs/bi/mermaid-init.js', defer: true },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'robots', content: 'index, follow, max-image-preview:large' },
+        },
+      ],
       pagefind: true,
       lastUpdated: true,
       sidebar: [

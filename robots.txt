@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /inricate/obid/
+Disallow: /obid/
 
-Sitemap: https://arksentinel.github.io/inricate/sitemap.xml
-Sitemap: https://arksentinel.github.io/inricate/docs/bi/sitemap-index.xml
+Sitemap: https://inricate.pages.dev/sitemap.xml
+Sitemap: https://inricate.pages.dev/docs/bi/sitemap-index.xml
