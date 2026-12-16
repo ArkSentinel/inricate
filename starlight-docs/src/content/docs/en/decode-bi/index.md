@@ -102,22 +102,10 @@ The macOS desktop shell (`apps/macos`) is implemented natively in **Swift 6 and 
 
 ### Main Window Layout
 
-```text
-+-----------------------------------------------------------------------+
-| NSToolbar (Unified Compact) + CommandRibbonController + BusyBar       |
-+------+------------------+------------------------------+--------------+
-| View | Sidebar          | Center Surface               | Right Dock   |
-| Rail | (SidebarCtrl)    |                              | (RightDock)  |
-|      |                  | - Report Canvas + PageStrip  |              |
-| 1.   | - Tables         | - Data Grid (DataGridCtrl)   | - Filters    |
-| 2.   | - Measures       | - Model Graph (ModelPane)    |   Inspector  |
-| 3.   | - What-If Params | - DAX Query Console          | - Unified    |
-| 4.   | - Relationships  | - Model Definition (RO)      |   Inspector  |
-| 5.   | - Pages          |                              |              |
-+------+------------------+------------------------------+--------------+
-| StatusBarController (Project status, memory/jobs, layout indicators)  |
-+-----------------------------------------------------------------------+
-```
+<figure>
+  <img src="/assets/images/bi-studio/01-report-dark.webp" alt="Decode BI main window on macOS showing top toolbar, left View Rail, Sidebar, Report Canvas, Right Dock inspectors, and bottom Status Bar" width="1280" height="820" loading="lazy" />
+  <figcaption>Decode BI native AppKit workspace: top toolbar &amp; command ribbon, 48 pt View Rail, left Sidebar, Center Surface, Right Dock inspectors, and bottom StatusBarController.</figcaption>
+</figure>
 
 ### Key Shell Components
 

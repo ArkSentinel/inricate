@@ -102,22 +102,10 @@ La shell de escritorio de macOS (`apps/macos`) esta implementada de forma nativa
 
 ### Disposicion de la Ventana Principal
 
-```text
-+-----------------------------------------------------------------------+
-| NSToolbar (Unified Compact) + CommandRibbonController + BusyBar       |
-+------+------------------+------------------------------+--------------+
-| View | Barra lateral    | Superficie central           | Dock derecho |
-| Rail | (SidebarCtrl)    |                              | (RightDock)  |
-|      |                  | - Lienzo Informe + PageStrip |              |
-| 1.   | - Tablas         | - Rejilla Datos (DataGrid)   | - Inspector  |
-| 2.   | - Medidas        | - Grafo Modelo (ModelPane)   |   de Filtros |
-| 3.   | - Param. What-If | - Consola DAX Query          | - Inspector  |
-| 4.   | - Relaciones     | - Definicion Modelo (SL)     |   Unificado  |
-| 5.   | - Paginas        |                              |              |
-+------+------------------+------------------------------+--------------+
-| StatusBarController (Estado del proyecto, memoria/trabajos, layout)   |
-+-----------------------------------------------------------------------+
-```
+<figure>
+  <img src="/assets/images/bi-studio/01-report-dark.webp" alt="Ventana principal de Decode BI en macOS mostrando barra superior, View Rail, barra lateral, lienzo de informe, inspectores del dock derecho y barra de estado" width="1280" height="820" loading="lazy" />
+  <figcaption>Espacio de trabajo nativo AppKit de Decode BI: barra superior y cinta de comandos, View Rail de 48 pt, barra lateral izquierda, superficie central, dock derecho de inspectores y barra de estado.</figcaption>
+</figure>
 
 ### Componentes Clave de la Shell
 

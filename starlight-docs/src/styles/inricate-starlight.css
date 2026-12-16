@@ -25,3 +25,86 @@
 .sl-markdown-content pre {
   border-radius: 6px;
 }
+
+/* Architectural UI Layout Schematics */
+.ui-schematic {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin: 1.25rem 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 10px;
+  background: var(--sl-color-bg-sidebar);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.ui-schematic__bar {
+  padding: 10px 14px;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 6px;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+}
+
+.ui-schematic__bar strong {
+  color: var(--sl-color-text);
+}
+
+.ui-schematic__grid {
+  display: grid;
+  gap: 8px;
+}
+
+.ui-schematic__grid--shell {
+  grid-template-columns: 92px 1fr 1.6fr 1fr;
+}
+
+.ui-schematic__grid--etl {
+  grid-template-columns: 0.9fr 1.7fr 1.1fr;
+}
+
+.ui-schematic__pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 6px;
+  background: var(--sl-color-bg);
+}
+
+.ui-schematic__pane--center {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+}
+
+.ui-schematic__pane-title {
+  font-weight: 650;
+  color: var(--sl-color-text);
+}
+
+.ui-schematic__pane ul,
+.ui-schematic__pane ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--sl-color-gray-2);
+}
+
+.ui-schematic__pane li {
+  margin: 2px 0;
+}
+
+.ui-schematic__sub {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+@media (max-width: 760px) {
+  .ui-schematic__grid--shell,
+  .ui-schematic__grid--etl {
+    grid-template-columns: 1fr;
+  }
+}

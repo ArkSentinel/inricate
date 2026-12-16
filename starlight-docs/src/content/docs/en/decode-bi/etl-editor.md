@@ -13,20 +13,10 @@ Decode BI's data preparation subsystem compiles typed, serializable transformati
 
 The macOS ETL editor (`apps/macos/Sources/Prisma/Views/DataPrepSheet.swift`) is a three-pane modal sheet backed by `V2SessionClient` (`DataPrepBridge.swift`), delegating all schema inference, preview execution, undo/redo, and transactional apply directly to `AppSession` in Rust:
 
-```text
-+------------------------------------------------------------------------+
-| Query Bar: Query Picker | New Query | Register CSV | Load to Model     |
-|            Lineage & Folding | Undo | Redo                             |
-+----------------+----------------------------------+--------------------+
-| Queries List   | Preview Grid (up to 200 rows)    | Applied Steps      |
-| (Left Pane)    | + Execution Meta (compile/exec)  | (Reorder / Edit /  |
-|                |----------------------------------|  Remove)           |
-|                | ColumnProfilePane                |--------------------|
-|                | (Stats, HLL, Distribution)       | Step Builder       |
-+----------------+----------------------------------+--------------------+
-| Status Label                          [Preview]       [Close] [Apply]  |
-+------------------------------------------------------------------------+
-```
+<figure>
+  <img src="/assets/images/bi-studio/05-dataprep-light.webp" alt="Decode BI Data Preparation window on macOS showing Queries List, Preview Grid, ColumnProfilePane, Applied Steps, and Step Builder" width="1080" height="660" loading="lazy" />
+  <figcaption>Decode BI DataPrepSheet: top Query Bar, left Queries List, center Preview Grid &amp; ColumnProfilePane, right Applied Steps &amp; Step Builder, and bottom Apply bar.</figcaption>
+</figure>
 
 ### UI Exposure vs. Underlying IR (`DataPrepStepKind` vs. `TransformOp`)
 
