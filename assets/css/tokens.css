@@ -6,11 +6,11 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (Light — slate-tinted off-white, never stark #fff) */
+  /* Surfaces (Light — solid opaque, no translucent glassmorphism) */
   --bg: #fafbfd;
   --bg-subtle: #f2f4f8;
   --bg-elevated: #ffffff;
-  --bg-nav: rgba(250, 251, 253, 0.86);
+  --bg-nav: #fafbfd;
   --bg-code: #eef1f6;
 
   /* Text (Light) — high contrast >= 4.5:1 */
@@ -22,17 +22,17 @@
   --border: #e2e6ee;
   --border-strong: #cbd2df;
 
-  /* Brand Accent (Archivum Blue, adjusted for AA contrast) */
+  /* Brand Accent (Solid tint surfaces, no translucent glow) */
   --accent: #1d53c2;
   --accent-hover: #1643a3;
-  --accent-subtle: rgba(29, 83, 194, 0.08);
+  --accent-subtle: #edf2fc;
   --accent-text: #ffffff;
 
-  /* Status */
+  /* Status (Solid surfaces) */
   --status-success: #166534;
-  --status-success-bg: rgba(22, 101, 52, 0.08);
-  --status-neutral: #52525b;
-  --status-neutral-bg: rgba(82, 82, 91, 0.08);
+  --status-success-bg: #ecf7ef;
+  --status-neutral: #4a4f5a;
+  --status-neutral-bg: #eef0f4;
 
   /* Radii (cards capped at 14px) */
   --radius-sm: 6px;
@@ -63,7 +63,7 @@
     --bg: #0d0f14;
     --bg-subtle: #14171f;
     --bg-elevated: #191d27;
-    --bg-nav: rgba(13, 15, 20, 0.86);
+    --bg-nav: #0d0f14;
     --bg-code: #1f2430;
 
     --text: #f3f5f8;
@@ -75,16 +75,16 @@
 
     --accent: #5b93ff;
     --accent-hover: #7aa8ff;
-    --accent-subtle: rgba(91, 147, 255, 0.14);
+    --accent-subtle: #182236;
     --accent-text: #090b10;
 
     --status-success: #4ade80;
-    --status-success-bg: rgba(74, 222, 128, 0.12);
+    --status-success-bg: #13281b;
     --status-neutral: #a1a1aa;
-    --status-neutral-bg: rgba(161, 161, 170, 0.12);
+    --status-neutral-bg: #1d212b;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.30);
+    --shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.38);
   }
 }

@@ -1,14 +1,12 @@
 /* Inricate Reusable Components */
 
-/* Header & Navigation */
+/* Header & Navigation (Solid opaque bar, no blur/glassmorphism) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--header-height);
   background: var(--bg-nav);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -289,7 +287,7 @@
 .badge--accent {
   background: var(--accent-subtle);
   color: var(--accent);
-  border-color: transparent;
+  border-color: var(--border);
 }
 
 @media (max-width: 600px) {
@@ -312,19 +310,19 @@
   }
 }
 
-/* Buttons */
+/* Buttons (Compact, functional macOS proportions) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 10px 18px;
+  min-height: 36px;
+  padding: 8px 14px;
   font-family: inherit;
-  font-size: 0.925rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
