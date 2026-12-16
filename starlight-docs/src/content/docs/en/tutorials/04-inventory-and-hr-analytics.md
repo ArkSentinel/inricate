@@ -14,7 +14,7 @@ Apply DAX conditional logic, iterator aggregations, `CALCULATE` filter predicate
 
 ## Prerequisites
 
-- Completed [03. ETL Data Preparation](03-etl-data-preparation/).
+- Completed [03. ETL Data Preparation](../03-etl-data-preparation/).
 - Built `prisma-cli` binary at `./Applications/Prisma/target/debug/prisma-cli`.
 - Scratch directory such as `/tmp/tutorial-04`.
 
@@ -220,4 +220,4 @@ By department:
 2. Compute `Total Active Payroll = CALCULATE(SUM(Employees[Salary]), Employees[Active] = TRUE())` and verify the overall total is `568000`.
 3. Compute `Inactive Headcount = CALCULATE(COUNTROWS(Employees), Employees[Active] = FALSE())` and verify it returns `1` (`Sales`).
 
-Next tutorial: [05. Time Series and DAX Queries](05-time-series-and-dax-queries/).
+Next tutorial: [05. Time Series and DAX Queries](../05-time-series-and-dax-queries/).

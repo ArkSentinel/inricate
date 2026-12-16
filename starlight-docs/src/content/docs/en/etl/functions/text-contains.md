@@ -82,7 +82,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Optional `comparer` third argument (such as `Comparer.OrdinalIgnoreCase`) is ignored; always case-sensitive.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `TESTED_IN_SUITE`)

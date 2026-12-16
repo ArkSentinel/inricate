@@ -88,6 +88,6 @@ As documented in `Applications/Prisma/docs/architecture/ARCHITECTURE.md` ("API s
 
 ## Related Pages
 
-- [Command Registry](./command-registry/)
-- [CLI Overview](./cli/)
-- [MCP Overview](./mcp/)
+- [Command Registry](../command-registry/)
+- [CLI Overview](../cli/)
+- [MCP Overview](../mcp/)

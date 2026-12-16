@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 Locale-invariant '.' decimal only; rejects regional formats, dates, and times.
 
 ## 22. Related Functions
-[`CONVERT`](./convert/), [`FORMAT`](./format/)
+[`CONVERT`](../convert/), [`FORMAT`](../format/)
 
 ## 23. Support Status
 `KNOWN_DIVERGENCE` (Implementation status: `implemented`)

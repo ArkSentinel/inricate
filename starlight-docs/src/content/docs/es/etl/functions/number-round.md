@@ -81,7 +81,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. Optional `roundingMode` third parameter is ignored; always uses Rust `f64::round` (half away from zero) rather than M's default `RoundingMode.ToEven`.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)

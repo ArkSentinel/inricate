@@ -45,8 +45,8 @@ Por el contrario, los scripts analizados por `m_lang::parse_m_document` y evalua
 
 ## Catálogos legibles por máquina
 
-- [Catálogo de funciones integradas M](../../catalogs/m-functions.json): Inventario estructurado de las 93 funciones declaradas con firmas, estado, restricciones y referencias de línea en fuente.
-- [Catálogo de operaciones ETL](../../catalogs/etl-operations.json): Inventario estructurado de las 37 variantes `TransformOp`, capacidades transversales y exposición por consumidor.
+- [Catálogo de funciones integradas M](/assets/data/m-functions.json): Inventario estructurado de las 93 funciones declaradas con firmas, estado, restricciones y referencias de línea en fuente.
+- [Catálogo de operaciones ETL](/assets/data/etl-operations.json): Inventario estructurado de las 37 variantes `TransformOp`, capacidades transversales y exposición por consumidor.
 
 ## Mapa de documentación
 

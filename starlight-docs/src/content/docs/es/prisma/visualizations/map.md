@@ -93,6 +93,6 @@ El visual **Mapa** renderiza límites geográficos sin conexión a partir de un 
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Mapa de árbol](./treemap/)
-- [Tabla](./table/)
+- [Descripción general de visualizaciones](../)
+- [Mapa de árbol](../treemap/)
+- [Tabla](../table/)

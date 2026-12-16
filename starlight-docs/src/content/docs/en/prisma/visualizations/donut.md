@@ -17,7 +17,7 @@ sidebar:
 
 ## Purpose
 
-The **Donut chart** visual displays part-to-whole proportions of a positive measure across categories as an annular ring (`inner_r = outer_r * 0.52`). It shares the same deterministic polar shaping pipeline and validation rules as [Pie chart](./pie/).
+The **Donut chart** visual displays part-to-whole proportions of a positive measure across categories as an annular ring (`inner_r = outer_r * 0.52`). It shares the same deterministic polar shaping pipeline and validation rules as [Pie chart](../pie/).
 
 ## Required Data and Supported Fields
 
@@ -70,11 +70,11 @@ The **Donut chart** visual displays part-to-whole proportions of a positive meas
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| `NonNumericMeasure (negative)` error | A category evaluated to a value `< 0.0` | Filter out negative adjustments or switch to [Bar chart](./bar/) |
+| `NonNumericMeasure (negative)` error | A category evaluated to a value `< 0.0` | Filter out negative adjustments or switch to [Bar chart](../bar/) |
 | `EmptyReason::AllBlank` rendered | Every slice value is `0.0`, `BLANK`, or non-finite | Verify active filters and confirm positive measure values exist |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Pie chart](./pie/)
-- [Treemap](./treemap/)
+- [Visualizations Overview](../)
+- [Pie chart](../pie/)
+- [Treemap](../treemap/)

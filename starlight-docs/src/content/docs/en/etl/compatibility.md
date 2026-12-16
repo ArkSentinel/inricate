@@ -7,7 +7,7 @@ sidebar:
 
 This matrix reflects the verified implementation of the M-subset parser (`Engines/ETL/crates/etl-transform/src/m_lang.rs`) and evaluator (`Engines/ETL/crates/etl-transform/src/m_eval.rs`) as of commit `936787940edff00c7c1cc1fbdba7f7d058f3b62c`.
 
-> **Complete Machine-Readable Inventory:** See [m-functions.json](../../catalogs/m-functions.json) for all 93 declared built-ins with parameter signatures, restrictions, and source line numbers.
+> **Complete Machine-Readable Inventory:** See [m-functions.json](/assets/data/m-functions.json) for all 93 declared built-ins with parameter signatures, restrictions, and source line numbers.
 
 ## Support Status Taxonomy
 

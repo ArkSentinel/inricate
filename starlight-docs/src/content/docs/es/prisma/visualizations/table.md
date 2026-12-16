@@ -72,12 +72,12 @@ El visual **Tabla** presenta un listado tabular fila por fila con una columna de
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Se rechaza una agrupación de dos columnas | `Table` solo acepta una columna de agrupación | Use [Matriz](./matrix/) para pivotar filas y columnas con dos claves |
-| No se ven las filas inferiores | La altura del marco es menor que `ROW_HEIGHT * num_filas` | Aumente la altura del visual o filtre filas con un [Segmentador](./slicer/) |
+| Se rechaza una agrupación de dos columnas | `Table` solo acepta una columna de agrupación | Use [Matriz](../matrix/) para pivotar filas y columnas con dos claves |
+| No se ven las filas inferiores | La altura del marco es menor que `ROW_HEIGHT * num_filas` | Aumente la altura del visual o filtre filas con un [Segmentador](../slicer/) |
 | Falta el símbolo de moneda en los números | `Measure.format` es solo metadato descriptivo | Incluya la unidad en la etiqueta de la medida o en el título del visual |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Matriz](./matrix/)
-- [Segmentador](./slicer/)
+- [Descripción general de visualizaciones](../)
+- [Matriz](../matrix/)
+- [Segmentador](../slicer/)

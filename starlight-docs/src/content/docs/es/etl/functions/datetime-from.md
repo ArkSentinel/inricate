@@ -81,7 +81,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. Optional `culture` second parameter is ignored; text input only parses `%Y-%m-%dT%H:%M:%S`, `%Y-%m-%d %H:%M:%S`, or `%Y-%m-%d`.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)

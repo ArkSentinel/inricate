@@ -79,6 +79,6 @@ El visual **Botón** dibuja un control interactivo de navegación en una página
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Navegador de páginas](./page-navigator/)
-- [Texto](./text/)
+- [Descripción general de visualizaciones](../)
+- [Navegador de páginas](../page-navigator/)
+- [Texto](../text/)

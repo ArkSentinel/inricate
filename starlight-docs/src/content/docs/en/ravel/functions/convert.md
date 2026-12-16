@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 VARIANT is refused (ADR 0026); uses invariant en-US formatting.
 
 ## 22. Related Functions
-[`VALUE`](./value/), [`CURRENCY`](./currency/)
+[`VALUE`](../value/), [`CURRENCY`](../currency/)
 
 ## 23. Support Status
 `KNOWN_DIVERGENCE` (Implementation status: `implemented`)

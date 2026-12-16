@@ -82,7 +82,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. Only accepts a list of text column names for the first argument; Power Query table type expressions such as `type table [A = number]` are not supported.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)

@@ -101,6 +101,6 @@ Total: **63 variantes**.
 
 ## Páginas Relacionadas
 
-- [Referencia de prisma-cli](./cli/prisma-cli/)
-- [Referencia de Herramientas prisma-mcp](./mcp/prisma-mcp/)
-- [APIs y SDK](./apis-and-sdk/)
+- [Referencia de prisma-cli](../cli/prisma-cli/)
+- [Referencia de Herramientas prisma-mcp](../mcp/prisma-mcp/)
+- [APIs y SDK](../apis-and-sdk/)

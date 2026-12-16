@@ -11,7 +11,7 @@ Construir un esquema en estrella de dos tablas conectando una tabla de hechos de
 
 ## Prerrequisitos
 
-- Haber completado [01. Primer proyecto: muestra financiera](01-first-project-financial/).
+- Haber completado [01. Primer proyecto: muestra financiera](../01-first-project-financial/).
 - Binario `ravel` compilado en `./Engines/Ravel/target/debug/ravel`.
 - Directorio temporal de trabajo como `/tmp/tutorial-02`.
 
@@ -185,4 +185,4 @@ Resumen con formato:
    Verifica que la salida es `1080`.
 3. Añade la medida `Avg Order Value = DIVIDE([Total Revenue], COUNTROWS(Fact))` y compárala entre categorías.
 
-Siguiente tutorial: [03. Preparación de datos con ETL](03-etl-data-preparation/).
+Siguiente tutorial: [03. Preparación de datos con ETL](../03-etl-data-preparation/).

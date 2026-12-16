@@ -77,6 +77,6 @@ El visual **Diagrama de caja** presenta un resumen estadístico de cinco número
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Histograma](./histogram/)
-- [Gráfico de dispersión](./scatter/)
+- [Descripción general de visualizaciones](../)
+- [Histograma](../histogram/)
+- [Gráfico de dispersión](../scatter/)

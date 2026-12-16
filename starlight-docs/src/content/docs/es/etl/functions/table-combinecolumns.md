@@ -78,7 +78,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `UNSUPPORTED`. Declared in `BUILTINS` (`m_eval.rs:427`) but not implemented in `invoke_builtin`. Use IR `TransformOp::CombineColumns` in DAG pipelines.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `UNSUPPORTED` (Estado de implementacion: `stub`, Validacion: `DECLARED_STUB`)

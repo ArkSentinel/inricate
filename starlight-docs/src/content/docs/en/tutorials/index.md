@@ -46,12 +46,12 @@ All tutorials use the small, deterministic, synthetic CSV files in `datasets/REA
 
 ## Runnable Companion Examples
 
-Ready-to-run scripts and formula files accompanying these tutorials are stored in [`../../examples/`](../../examples/README/):
+Ready-to-run scripts and formula files accompanying these tutorials are stored in `../../examples/` (`examples/README/`):
 
-- [`basic_math.dax`](../../examples/dax/basic_math.dax): Standalone scalar DAX expression for `ravel`.
-- [`financial_measures.dax`](../../examples/dax/financial_measures.dax): Multi-measure `DEFINE / EVALUATE` query for `ravel --query`.
-- [`sales_cleanup.pq`](../../examples/m/sales_cleanup.pq): Power Query M script for the `etl-transform` M evaluator.
-- [`prisma_financial_workflow.sh`](../../examples/cli/prisma_financial_workflow.sh): Complete shell workflow for Tutorial 01.
+- `basic_math.dax` (`examples/dax/basic_math.dax`): Standalone scalar DAX expression for `ravel`.
+- `financial_measures.dax` (`examples/dax/financial_measures.dax`): Multi-measure `DEFINE / EVALUATE` query for `ravel --query`.
+- `sales_cleanup.pq` (`examples/m/sales_cleanup.pq`): Power Query M script for the `etl-transform` M evaluator.
+- `prisma_financial_workflow.sh` (`examples/cli/prisma_financial_workflow.sh`): Complete shell workflow for Tutorial 01.
 
 ## Prerequisites Across All Tutorials
 

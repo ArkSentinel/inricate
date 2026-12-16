@@ -108,7 +108,7 @@ Ravel evaluates DAX measures under standard analytical context rules:
 
 ## 8. Semantic Security (RLS and OLS)
 
-- **Export-time enforcement (`DOC-05`, implemented):** `bi_project::ExportSecurityPolicy` enforces Object-Level Security (`hidden_tables`, `hidden_columns`) and Row-Level Security (`row_filters`) when exporting tabular CSV or restricted PBIP/TMDL directories, writing structured audit records to `journal/export_audit.jsonl`. See [Document Security](./security/).
+- **Export-time enforcement (`DOC-05`, implemented):** `bi_project::ExportSecurityPolicy` enforces Object-Level Security (`hidden_tables`, `hidden_columns`) and Row-Level Security (`row_filters`) when exporting tabular CSV or restricted PBIP/TMDL directories, writing structured audit records to `journal/export_audit.jsonl`. See [Document Security](../security/).
 - **Model-level RLS/OLS roles (`MOD-04`, Post-V1):** `bi-ravel-adapter` exposes `SecurityRoleMetadata` and `RelationshipSecurityMetadata` for read-only metadata inspection, while full role authoring and query-time interactive "View as Role" enforcement in Prisma are **Post-V1 (`MOD-04`)**.
 
 ---

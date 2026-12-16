@@ -97,7 +97,7 @@ Antes de extraer cualquier byte de archivos `.prisma` o `.prismat`, una pasada p
 
 ### Recuperacion
 
-- **Recuperacion ante cierres inesperados:** Gestionada mediante `staging/gen-<N>` y `journal/backup-<counter>.json` (consulte [Versionado e Historial](./versioning/)).
+- **Recuperacion ante cierres inesperados:** Gestionada mediante `staging/gen-<N>` y `journal/backup-<counter>.json` (consulte [Versionado e Historial](../versioning/)).
 - **Perdida de contrasena de cifrado:** Dado que Prisma usa Argon2id + AES-256-GCM local **sin custodia en la nube ni llaves maestras**, si olvida la contrasena de un contenedor y no existe copia en su Keychain del SO, **el contenedor cifrado no puede recuperarse**.
 
 ### Modelo de Amenazas y Limitaciones Explicitas

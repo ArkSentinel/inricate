@@ -15,7 +15,7 @@ Clean, filter, enrich, and aggregate raw CSV data before analytical modeling usi
 
 ## Prerequisites
 
-- Completed [02. Sales and Products Star Schema](02-sales-star-schema/).
+- Completed [02. Sales and Products Star Schema](../02-sales-star-schema/).
 - Built `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) and `prisma-cli` (`./Applications/Prisma/target/debug/prisma-cli`).
 - Scratch directory such as `/tmp/tutorial-03`.
 
@@ -50,7 +50,7 @@ rm -rf /tmp/tutorial-03 && mkdir -p /tmp/tutorial-03
 
 ### Part B: Power Query M Equivalent
 
-The companion script [`../../examples/m/sales_cleanup.pq`](../../examples/m/sales_cleanup.pq) expresses the same filtering, derived-column enrichment, and grouping logic in the Power Query M subset evaluated by `etl-transform` (`MContext::eval_script`). Note that M uses lazy `let ... in ...` bindings and explicit column types (`Int64.Type`, `Decimal.Type`) in `Table.Group`.
+The companion script `../../examples/m/sales_cleanup.pq` (`examples/m/sales_cleanup.pq`) expresses the same filtering, derived-column enrichment, and grouping logic in the Power Query M subset evaluated by `etl-transform` (`MContext::eval_script`). Note that M uses lazy `let ... in ...` bindings and explicit column types (`Int64.Type`, `Decimal.Type`) in `Table.Group`.
 
 ### Part C: Typed `TransformOp` JSON with `prisma-cli transform`
 
@@ -184,4 +184,4 @@ exported 4 rows to /tmp/tutorial-03/sales_agg.parquet
    `'{"SortRows":[{"col":"TotalAmount","ascending":false,"nulls_first":false}]}'`
 3. Convert `Documentation/datasets/financial_sample.csv` to Parquet with `etl-cli` (no `--filter` or `--group-by`) and inspect the row count reported on stdout (`12 rows`).
 
-Next tutorial: [04. Inventory and HR Analytics](04-inventory-and-hr-analytics/).
+Next tutorial: [04. Inventory and HR Analytics](../04-inventory-and-hr-analytics/).

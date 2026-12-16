@@ -78,7 +78,7 @@ El visual **Texto** coloca encabezados estáticos, anotaciones o texto explicati
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Forma](./shape/)
-- [Imagen](./image/)
-- [Botón](./button/)
+- [Descripción general de visualizaciones](../)
+- [Forma](../shape/)
+- [Imagen](../image/)
+- [Botón](../button/)

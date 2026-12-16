@@ -72,12 +72,12 @@ The **Table** visual renders a structured, row-by-row tabular listing with one g
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| Two-column grouping rejected | `Table` accepts only a single grouping column | Use [Matrix](./matrix/) for two-column row/column pivoting |
-| Lower rows are not visible | Frame height is shorter than `ROW_HEIGHT * row_count` | Increase visual height or filter rows with a [Slicer](./slicer/) |
+| Two-column grouping rejected | `Table` accepts only a single grouping column | Use [Matrix](../matrix/) for two-column row/column pivoting |
+| Lower rows are not visible | Frame height is shorter than `ROW_HEIGHT * row_count` | Increase visual height or filter rows with a [Slicer](../slicer/) |
 | Currency symbol missing from numbers | `Measure.format` is descriptive metadata only | Include unit context in the measure label or visual title |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Matrix](./matrix/)
-- [Slicer](./slicer/)
+- [Visualizations Overview](../)
+- [Matrix](../matrix/)
+- [Slicer](../slicer/)

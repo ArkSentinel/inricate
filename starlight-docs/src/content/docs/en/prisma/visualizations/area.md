@@ -70,11 +70,11 @@ The **Area chart** visual emphasizes cumulative magnitude over a category sequen
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| Trend looks flatter than in a Line chart | Value axis is anchored at `0` so area represents true magnitude | Use [Line chart](./line/) when non-zero-anchored trend inspection is needed |
-| Analytics overlays fail with `UnsupportedVisual` | Overlays are only implemented for `Line` and `Scatter` | Switch the visual kind to [Line chart](./line/) to apply reference lines or forecasts |
+| Trend looks flatter than in a Line chart | Value axis is anchored at `0` so area represents true magnitude | Use [Line chart](../line/) when non-zero-anchored trend inspection is needed |
+| Analytics overlays fail with `UnsupportedVisual` | Overlays are only implemented for `Line` and `Scatter` | Switch the visual kind to [Line chart](../line/) to apply reference lines or forecasts |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Line chart](./line/)
-- [Stacked column chart](./stacked-column/)
+- [Visualizations Overview](../)
+- [Line chart](../line/)
+- [Stacked column chart](../stacked-column/)

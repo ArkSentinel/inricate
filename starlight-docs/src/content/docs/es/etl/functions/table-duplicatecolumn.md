@@ -83,7 +83,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. Optional `columnType` fourth parameter is ignored; the Arrow `DataType` and nullability of the source column are preserved.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)

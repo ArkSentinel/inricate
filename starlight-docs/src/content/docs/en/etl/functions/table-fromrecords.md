@@ -81,7 +81,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Optional `columns` and `missingField` parameters are ignored; column order is the first-seen union of record field names with `null` for absent fields.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)

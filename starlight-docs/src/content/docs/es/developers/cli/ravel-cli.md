@@ -67,5 +67,5 @@ echo 'DIVIDE(10, 2)' | ./Engines/Ravel/target/debug/ravel
 
 ## Páginas Relacionadas
 
-- [Resumen de CLI](./)
-- [Referencia de prisma-cli](./prisma-cli/)
+- [Resumen de CLI](../)
+- [Referencia de prisma-cli](../prisma-cli/)

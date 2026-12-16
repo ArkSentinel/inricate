@@ -80,6 +80,6 @@ El visual **Histograma** resume la distribución empírica de frecuencias de una
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Diagrama de caja](./boxplot/)
-- [Gráfico de barras](./bar/)
+- [Descripción general de visualizaciones](../)
+- [Diagrama de caja](../boxplot/)
+- [Gráfico de barras](../bar/)

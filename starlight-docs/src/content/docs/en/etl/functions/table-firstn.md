@@ -82,7 +82,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Predicate condition functions as the second argument (`Table.FirstN(t, each ...)`) are not supported; non-integer or negative values clamp to 0.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)

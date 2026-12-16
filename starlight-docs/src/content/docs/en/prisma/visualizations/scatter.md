@@ -83,6 +83,6 @@ The **Scatter chart** visual plots one point per category on a shared two-dimens
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Line chart](./line/)
-- [Boxplot](./boxplot/)
+- [Visualizations Overview](../)
+- [Line chart](../line/)
+- [Boxplot](../boxplot/)

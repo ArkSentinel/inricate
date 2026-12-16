@@ -74,7 +74,7 @@ prisma-cli transform ./sales_demo sales_clean sales \
   '{"FilterRows":{"Gt":["amount",{"Literal":{"Float":0.0}}]}}'
 ```
 
-Consulte [Editor ETL y Preparacion de Datos](./etl-editor/) para ver la lista completa de esquemas JSON de `TransformOp`.
+Consulte [Editor ETL y Preparacion de Datos](../etl-editor/) para ver la lista completa de esquemas JSON de `TransformOp`.
 
 ---
 
@@ -208,6 +208,6 @@ prisma-cli export ./sales_demo --format csv --table Sales --out ./out/sales.csv 
 
 ## Siguientes Pasos
 
-- Conozca los 13 conectores `etl-connectors`, DirectQuery e Introducir datos en [Conexion a Datos](./connectors/).
-- Explore [Modelado Semantico](./semantic-modeling/) para entender los contextos de evaluacion y diagnosticos.
-- Proteja proyectos sensibles usando [Seguridad de Documentos](./security/).
+- Conozca los 13 conectores `etl-connectors`, DirectQuery e Introducir datos en [Conexion a Datos](../connectors/).
+- Explore [Modelado Semantico](../semantic-modeling/) para entender los contextos de evaluacion y diagnosticos.
+- Proteja proyectos sensibles usando [Seguridad de Documentos](../security/).

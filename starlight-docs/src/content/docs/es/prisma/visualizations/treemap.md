@@ -71,11 +71,11 @@ El visual **Mapa de árbol** representa proporciones parte-todo mediante rectán
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Aparece `N non-positive excluded` arriba a la derecha | Algunas categorías tienen valores `<= 0` o no finitos | Aviso esperado: filtre pérdidas/devoluciones o use [Gráfico de barras](./bar/) / [Gráfico de cascada](./waterfall/) para ver negativos |
+| Aparece `N non-positive excluded` arriba a la derecha | Algunas categorías tienen valores `<= 0` o no finitos | Aviso esperado: filtre pérdidas/devoluciones o use [Gráfico de barras](../bar/) / [Gráfico de cascada](../waterfall/) para ver negativos |
 | Los mosaicos pequeños no muestran etiquetas | Sus dimensiones son `<= 36.0 x 18.0` unidades lógicas | Aumente el tamaño del visual o filtre a las categorías principales |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico circular](./pie/)
-- [Gráfico de dona](./donut/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico circular](../pie/)
+- [Gráfico de dona](../donut/)

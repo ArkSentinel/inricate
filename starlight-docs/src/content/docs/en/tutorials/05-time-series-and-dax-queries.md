@@ -11,7 +11,7 @@ Write and run multi-statement analytical DAX queries using `DEFINE`, `MEASURE`, 
 
 ## Prerequisites
 
-- Completed [04. Inventory and HR Analytics](04-inventory-and-hr-analytics/).
+- Completed [04. Inventory and HR Analytics](../04-inventory-and-hr-analytics/).
 - Built `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) and `ravel` (`./Engines/Ravel/target/debug/ravel`).
 - Scratch directory such as `/tmp/tutorial-05`.
 
@@ -102,7 +102,7 @@ ORDER BY FinPQ[Date] ASC
 
 ### Step 4: Segment Quarter-over-Quarter Comparison Ordered Descending
 
-Run the companion query [`../../examples/dax/financial_measures.dax`](../../examples/dax/financial_measures.dax) which summarizes Q1, Q2, and QoQ growth by `FinPQ[Segment]` and sorts descending by `[TotalSales]`:
+Run the companion query `../../examples/dax/financial_measures.dax` (`examples/dax/financial_measures.dax`) which summarizes Q1, Q2, and QoQ growth by `FinPQ[Segment]` and sorts descending by `[TotalSales]`:
 
 ```sh
 ./Engines/Ravel/target/debug/ravel --query \
@@ -192,4 +192,4 @@ Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
 2. Add `DEFINE TABLE Dates = CALENDAR(DATE(2025, 1, 1), DATE(2025, 6, 30))` and evaluate `ROW("CalendarDays", COUNTROWS(Dates))` to verify `181` days in H1 2025.
 3. Combine `DEFINE VAR` with a threshold filter: declare `VAR MinSale = 5000` and evaluate `FILTER(FinPQ, FinPQ[GrossSales] >= MinSale) ORDER BY FinPQ[GrossSales] DESC` (3 rows: `8750`, `7500`, `6250`).
 
-Return to [Tutorials Overview](./).
+Return to [Tutorials Overview](../).

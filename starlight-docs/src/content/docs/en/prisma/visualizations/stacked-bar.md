@@ -75,6 +75,6 @@ The **Stacked bar chart** visual compares both category totals and part-to-whole
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Stacked column chart](./stacked-column/)
-- [Bar chart](./bar/)
+- [Visualizations Overview](../)
+- [Stacked column chart](../stacked-column/)
+- [Bar chart](../bar/)

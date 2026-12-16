@@ -77,7 +77,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `UNSUPPORTED`. Declared in `BUILTINS` (`m_eval.rs:492`) so `Table.ReplaceValue(..., Replacer.ReplaceValue, ...)` resolves the identifier, but direct invocation returns `Expression.Error`.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `UNSUPPORTED` (Implementation status: `stub`, Validation: `DECLARED_STUB`)

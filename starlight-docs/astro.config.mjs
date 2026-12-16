@@ -2,14 +2,14 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://arksentinel.github.io',
-  base: '/inricate/docs/bi',
+  site: 'https://inricate.pages.dev',
+  base: '/docs/bi',
   outDir: '../docs/bi',
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'Inricate BI Studio Docs',
-      description: 'Official bilingual technical documentation for Inricate BI Studio (Codename Prisma), Ravel DAX Engine, ETL M Engine, CLI, and MCP.',
+      title: 'Decode BI Docs',
+      description: 'Official bilingual technical documentation for Decode BI (Codename Prisma), Ravel DAX Engine, ETL M Engine, CLI, and MCP.',
       defaultLocale: 'en',
       locales: {
         en: { label: 'English', lang: 'en' },

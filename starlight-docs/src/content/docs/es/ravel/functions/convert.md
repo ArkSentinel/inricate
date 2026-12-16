@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Se rechaza VARIANT (ADR 0026); utiliza formato invariante en-US.
 
 ## 22. Funciones relacionadas
-[`VALUE`](./value/), [`CURRENCY`](./currency/)
+[`VALUE`](../value/), [`CURRENCY`](../currency/)
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`)

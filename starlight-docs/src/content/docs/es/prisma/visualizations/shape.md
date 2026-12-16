@@ -80,6 +80,6 @@ El visual **Forma** dibuja contenedores geométricos sencillos, separadores o fo
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Texto](./text/)
-- [Imagen](./image/)
+- [Descripción general de visualizaciones](../)
+- [Texto](../text/)
+- [Imagen](../image/)

@@ -260,6 +260,6 @@ sidebar:
 
 ## Related Pages
 
-- [CLI Overview](./)
-- [Command Registry](../command-registry/)
-- [prisma-mcp Reference](../mcp/prisma-mcp/)
+- [CLI Overview](../)
+- [Command Registry](../../command-registry/)
+- [prisma-mcp Reference](../../mcp/prisma-mcp/)

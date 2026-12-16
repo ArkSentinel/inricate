@@ -75,6 +75,6 @@ El visual **Gráfico de barras apiladas** compara tanto los totales por categor�
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de columnas apiladas](./stacked-column/)
-- [Gráfico de barras](./bar/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de columnas apiladas](../stacked-column/)
+- [Gráfico de barras](../bar/)

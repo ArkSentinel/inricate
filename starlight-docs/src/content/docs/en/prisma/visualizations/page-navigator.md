@@ -74,6 +74,6 @@ The **Page navigator** visual provides dedicated report navigation chrome with l
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Button](./button/)
-- [Slicer](./slicer/)
+- [Visualizations Overview](../)
+- [Button](../button/)
+- [Slicer](../slicer/)

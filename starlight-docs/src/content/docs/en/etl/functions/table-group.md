@@ -83,7 +83,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Optional `groupKind` (`GroupKind.Local`) and `comparer` parameters are ignored; groups are keyed by formatted key text in sorted `BTreeMap` order.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `TESTED_IN_SUITE`)

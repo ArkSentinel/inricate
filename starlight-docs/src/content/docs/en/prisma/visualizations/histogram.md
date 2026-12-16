@@ -80,6 +80,6 @@ The **Histogram** visual summarizes the empirical frequency distribution of a me
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Boxplot](./boxplot/)
-- [Bar chart](./bar/)
+- [Visualizations Overview](../)
+- [Boxplot](../boxplot/)
+- [Bar chart](../bar/)

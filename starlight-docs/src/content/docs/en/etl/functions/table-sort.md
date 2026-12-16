@@ -82,7 +82,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Custom comparison functions and single-text shorthand without a list are not supported; `null` always sorts before non-null values in ascending order.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `TESTED_IN_SUITE`)

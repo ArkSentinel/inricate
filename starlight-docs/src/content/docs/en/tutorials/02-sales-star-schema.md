@@ -11,7 +11,7 @@ Build a two-table star schema connecting a sales fact table (`sales.csv`) to a p
 
 ## Prerequisites
 
-- Completed [01. First Project: Financial Sample](01-first-project-financial/).
+- Completed [01. First Project: Financial Sample](../01-first-project-financial/).
 - Built `ravel` binary at `./Engines/Ravel/target/debug/ravel`.
 - Scratch directory such as `/tmp/tutorial-02`.
 
@@ -185,4 +185,4 @@ Formatted summary:
    Verify that the output is `1080`.
 3. Add a measure `Avg Order Value = DIVIDE([Total Revenue], COUNTROWS(Fact))` and compare it across categories.
 
-Next tutorial: [03. ETL Data Preparation](03-etl-data-preparation/).
+Next tutorial: [03. ETL Data Preparation](../03-etl-data-preparation/).

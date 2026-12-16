@@ -70,11 +70,11 @@ The **Pie chart** visual represents part-to-whole shares of a positive measure a
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| `NonNumericMeasure (negative)` error | At least one category returned a value `< 0.0` | Filter out negative values or switch to [Bar chart](./bar/) / [Waterfall chart](./waterfall/) |
-| Slice labels overlap on narrow charts | Too many small slices or small visual rectangle | Filter to top categories or switch to [Bar chart](./bar/) or [Treemap](./treemap/) |
+| `NonNumericMeasure (negative)` error | At least one category returned a value `< 0.0` | Filter out negative values or switch to [Bar chart](../bar/) / [Waterfall chart](../waterfall/) |
+| Slice labels overlap on narrow charts | Too many small slices or small visual rectangle | Filter to top categories or switch to [Bar chart](../bar/) or [Treemap](../treemap/) |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Donut chart](./donut/)
-- [Treemap](./treemap/)
+- [Visualizations Overview](../)
+- [Donut chart](../donut/)
+- [Treemap](../treemap/)

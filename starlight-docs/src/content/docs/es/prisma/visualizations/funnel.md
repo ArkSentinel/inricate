@@ -75,6 +75,6 @@ El visual **Gráfico de embudo** muestra etapas secuenciales de conversión o em
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Indicador](./gauge/)
-- [Gráfico de barras](./bar/)
+- [Descripción general de visualizaciones](../)
+- [Indicador](../gauge/)
+- [Gráfico de barras](../bar/)

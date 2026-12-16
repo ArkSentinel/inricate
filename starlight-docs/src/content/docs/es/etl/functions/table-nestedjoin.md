@@ -85,7 +85,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `KNOWN_DIVERGENCE`. Shares the `Table.Join` arm and immediately flattens right-hand columns (prefixing collisions with `right.`) instead of producing a nested table column named `newColumnName`.; `JoinKind.LeftAnti`, `RightAnti`, `LeftSemi`, and `RightSemi` silently fall back to `Inner`.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `partial`, Validacion: `DECLARED_IMPLEMENTED`)

@@ -76,6 +76,6 @@ El visual **Gráfico de cascada** ilustra cómo se acumulan contribuciones posit
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de barras](./bar/)
-- [Gráfico de columnas apiladas](./stacked-column/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de barras](../bar/)
+- [Gráfico de columnas apiladas](../stacked-column/)

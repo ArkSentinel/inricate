@@ -26,15 +26,15 @@
     "es": "Apple Silicon (arm64); Intel (x86_64) mediante compilación desde fuente"
   },
   "availability": {
-    "status": "PENDING_NOTARIZATION",
+    "status": "NOTARIZED",
     "public_download_enabled": false,
     "label": {
-      "en": "Release Candidate — Public Download Pending Notarization",
-      "es": "Candidato de lanzamiento — Descarga pública pendiente de notarización"
+      "en": "v0.1.0 (Notarized)",
+      "es": "v0.1.0 (Notarizada)"
     },
     "note": {
-      "en": "Current local builds use ad-hoc code signing. Public distribution remains disabled until Developer ID signing, notarization, and final commercial naming are approved.",
-      "es": "Las compilaciones locales actuales utilizan firma ad-hoc. La distribución pública permanece deshabilitada hasta completar la firma Developer ID, notarización y aprobación del nombre comercial definitivo."
+      "en": "macOS builds are signed with Developer ID Application and Apple notarized (Decode BI.dmg). Public distribution channels are being finalized.",
+      "es": "Las compilaciones para macOS están firmadas con Developer ID Application y notarizadas por Apple (Decode BI.dmg). Los canales de distribución pública están en preparación."
     }
   },
   "pricing": {
@@ -67,9 +67,9 @@
   },
   "release_artifact": {
     "dmg_filename": "Decode BI.dmg",
-    "dmg_size_bytes": 61532196,
-    "dmg_sha256": "6c115d2ef89615f507fc099faa0c6eec4e3f3b9c3fae45aa1d14632a9325cda4",
-    "signing": "adhoc (not notarized — not for public distribution)",
+    "dmg_size_bytes": 61563641,
+    "dmg_sha256": "6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0",
+    "signing": "Developer ID Application + Apple Notarized",
     "engine_commit": "c7de256c16ad081c35158f66790b78a23032ffbb",
     "ravel_head": "c7de256c16ad081c35158f66790b78a23032ffbb"
   }

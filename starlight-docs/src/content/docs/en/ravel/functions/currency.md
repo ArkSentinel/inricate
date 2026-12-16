@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.
 
 ## 22. Related Functions
-[`CONVERT`](./convert/), [`FIXED`](./fixed/)
+[`CONVERT`](../convert/), [`FIXED`](../fixed/)
 
 ## 23. Support Status
 `SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`)

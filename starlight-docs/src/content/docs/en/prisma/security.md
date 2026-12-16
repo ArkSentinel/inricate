@@ -97,7 +97,7 @@ Before any byte is extracted from `.prisma` or `.prismat` archives, a central-di
 
 ### Recovery
 
-- **Project crash recovery:** Handled via `staging/gen-<N>` and `journal/backup-<counter>.json` (see [Versioning & History](./versioning/)).
+- **Project crash recovery:** Handled via `staging/gen-<N>` and `journal/backup-<counter>.json` (see [Versioning & History](../versioning/)).
 - **Lost encryption password:** Because Prisma uses local-first Argon2id + AES-256-GCM with **no cloud escrow or backdoor keys**, if a container password is forgotten and no copy exists in your OS Keychain, **the encrypted container cannot be recovered**.
 
 ### Threat Model and Explicit Limitations

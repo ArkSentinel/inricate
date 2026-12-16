@@ -76,6 +76,6 @@ The **Waterfall chart** visual illustrates how sequential positive and negative 
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Bar chart](./bar/)
-- [Stacked column chart](./stacked-column/)
+- [Visualizations Overview](../)
+- [Bar chart](../bar/)
+- [Stacked column chart](../stacked-column/)

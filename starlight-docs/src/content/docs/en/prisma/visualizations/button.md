@@ -79,6 +79,6 @@ The **Button** visual renders an interactive navigation control on a report page
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Page navigator](./page-navigator/)
-- [Text](./text/)
+- [Visualizations Overview](../)
+- [Page navigator](../page-navigator/)
+- [Text](../text/)

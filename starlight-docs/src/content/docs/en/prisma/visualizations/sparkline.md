@@ -93,6 +93,6 @@ All V1 limits in `bi-visuals/src/sparkline.rs` are checked before emitting primi
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Small multiples](./small-multiples/)
-- [Line chart](./line/)
+- [Visualizations Overview](../)
+- [Small multiples](../small-multiples/)
+- [Line chart](../line/)

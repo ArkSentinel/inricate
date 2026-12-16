@@ -45,8 +45,8 @@ By contrast, scripts parsed by `m_lang::parse_m_document` and evaluated by `MCon
 
 ## Machine-Readable Catalogs
 
-- [M Built-in Functions Catalog](../../catalogs/m-functions.json): Structured inventory of all 93 declared M built-ins with signatures, status, restrictions, and source line references.
-- [ETL Operations Catalog](../../catalogs/etl-operations.json): Structured inventory of all 37 `TransformOp` variants, cross-cutting capabilities, and consumer exposure.
+- [M Built-in Functions Catalog](/assets/data/m-functions.json): Structured inventory of all 93 declared M built-ins with signatures, status, restrictions, and source line references.
+- [ETL Operations Catalog](/assets/data/etl-operations.json): Structured inventory of all 37 `TransformOp` variants, cross-cutting capabilities, and consumer exposure.
 
 ## Documentation Map
 

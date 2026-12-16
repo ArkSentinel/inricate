@@ -80,7 +80,7 @@ The **Bar chart** visual compares measure magnitudes across categories using ver
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Stacked bar chart](./stacked-bar/)
-- [Stacked column chart](./stacked-column/)
-- [Combo (dual axis)](./combo-dual-axis/)
+- [Visualizations Overview](../)
+- [Stacked bar chart](../stacked-bar/)
+- [Stacked column chart](../stacked-column/)
+- [Combo (dual axis)](../combo-dual-axis/)

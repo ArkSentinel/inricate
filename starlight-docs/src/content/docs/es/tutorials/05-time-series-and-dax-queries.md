@@ -11,7 +11,7 @@ Escribir y ejecutar consultas analíticas DAX de múltiples cláusulas usando `D
 
 ## Prerrequisitos
 
-- Haber completado [04. Analítica de inventario y recursos humanos](04-inventory-and-hr-analytics/).
+- Haber completado [04. Analítica de inventario y recursos humanos](../04-inventory-and-hr-analytics/).
 - Binarios compilados `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) y `ravel` (`./Engines/Ravel/target/debug/ravel`).
 - Directorio temporal de trabajo como `/tmp/tutorial-05`.
 
@@ -102,7 +102,7 @@ ORDER BY FinPQ[Date] ASC
 
 ### Paso 4: Comparación trimestral por segmento ordenada descendentemente
 
-Ejecuta la consulta complementaria [`../../examples/dax/financial_measures.dax`](../../examples/dax/financial_measures.dax), que resume Q1, Q2 y el crecimiento QoQ por `FinPQ[Segment]` ordenando de forma descendente por `[TotalSales]`:
+Ejecuta la consulta complementaria `../../examples/dax/financial_measures.dax` (`examples/dax/financial_measures.dax`), que resume Q1, Q2 y el crecimiento QoQ por `FinPQ[Segment]` ordenando de forma descendente por `[TotalSales]`:
 
 ```sh
 ./Engines/Ravel/target/debug/ravel --query \
@@ -192,4 +192,4 @@ Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
 2. Añade `DEFINE TABLE Dates = CALENDAR(DATE(2025, 1, 1), DATE(2025, 6, 30))` y evalúa `ROW("CalendarDays", COUNTROWS(Dates))` para comprobar los `181` días del primer semestre de 2025.
 3. Combina `DEFINE VAR` con un filtro por umbral: declara `VAR MinSale = 5000` y evalúa `FILTER(FinPQ, FinPQ[GrossSales] >= MinSale) ORDER BY FinPQ[GrossSales] DESC` (3 filas: `8750`, `7500`, `6250`).
 
-Volver al [Resumen de tutoriales](./).
+Volver al [Resumen de tutoriales](../).

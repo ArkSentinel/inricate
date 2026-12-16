@@ -82,7 +82,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `KNOWN_DIVERGENCE`. Argument order is reversed relative to Power Query M: `m_eval.rs` shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)

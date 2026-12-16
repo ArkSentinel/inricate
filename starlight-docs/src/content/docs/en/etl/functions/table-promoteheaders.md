@@ -81,7 +81,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. Optional `options` record (`[PromoteAllScalars=true]`) is ignored; scalar values are converted via `format_mvalue_text` and empty cells become `Column{i+1}`.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)

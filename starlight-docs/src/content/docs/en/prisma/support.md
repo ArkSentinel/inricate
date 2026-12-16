@@ -77,7 +77,7 @@ By construction, the support bundle **never includes** cell values, DAX formulas
 
 ## 4. Performance Tips
 
-- **Stay within ingestion budgets:** Default `MemoryBudget` caps tables at `1,000,000` rows, `8,000,000` cells, and `512 MiB` per table (`1 GiB` per session). Filter unused rows/columns early in [ETL Editor](./etl-editor/) and uncheck **Load to model** on intermediate staging queries.
+- **Stay within ingestion budgets:** Default `MemoryBudget` caps tables at `1,000,000` rows, `8,000,000` cells, and `512 MiB` per table (`1 GiB` per session). Filter unused rows/columns early in [ETL Editor](../etl-editor/) and uncheck **Load to model** on intermediate staging queries.
 - **Use Parquet / Arrow IPC for large local files:** Parquet reads column subsets directly in `65,536`-row Arrow batches without CSV/XLSX text parsing overhead.
 - **Inspect query timings:** Open **View > Performance Analyzer** (`PerformanceAnalyzerView.swift`) in macOS to inspect per-visual query latency, and check `compile_ms` / `exec_ms` / `has_blocking_operator` in `DataPrepSheet` previews.
 - **Avoid unnecessary blocking transforms during preview:** `SortRows`, `Distinct`, `Join`, and `GroupAggregate` materialize input batches (`OperatorStreamingClass::Blocking` / `SortDependent` / `GlobalAggregate`).
@@ -89,7 +89,7 @@ By construction, the support bundle **never includes** cell values, DAX formulas
 - **Does Prisma send any data or telemetry over the network?**
   No. All data processing, DAX evaluation, rendering, encryption, and license verification are 100% local. Network traffic occurs only if you explicitly configure an `http`, `postgres`, `mysql`, `mariadb`, or `sqlserver` source.
 - **Can I open `.pbix` files directly?**
-  No. `.pbix` import is not implemented in V1.0. Export models to `PBIP`/`TMDL`, `model.bim`, or raw CSV/Parquet first. See [Interoperability](./interoperability/).
+  No. `.pbix` import is not implemented in V1.0. Export models to `PBIP`/`TMDL`, `model.bim`, or raw CSV/Parquet first. See [Interoperability](../interoperability/).
 - **Why does `ModelDefinitionView` say read-only?**
   `ModelDefinitionView` inspects your model and Ravel TMDL metadata safely without claiming unsupported arbitrary TMDL text editing. Edit tables, measures, and relationships via the sidebar sheets or `prisma-cli`.
 - **Where are my database passwords stored?**

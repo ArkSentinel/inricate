@@ -93,6 +93,6 @@ The **Map** visual renders offline geographic boundaries from a local WGS84 GeoJ
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Treemap](./treemap/)
-- [Table](./table/)
+- [Visualizations Overview](../)
+- [Treemap](../treemap/)
+- [Table](../table/)

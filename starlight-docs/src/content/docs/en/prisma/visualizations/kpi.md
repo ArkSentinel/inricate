@@ -71,11 +71,11 @@ The **Card (KPI)** visual displays a single ungrouped headline number centered i
 | Symptom | Cause | Resolution |
 |---|---|---|
 | Card displays `—` instead of a number | Active filters leave no matching rows, or the measure evaluates to `BLANK` / non-finite | Inspect page/slicer filters or wrap the DAX measure with `COALESCE(..., 0)` if zero is intended |
-| Assigning a column fails | `KpiCard` does not accept a grouping dimension | Use [Table](./table/), [Bar chart](./bar/), or [Multi-row / Matrix](./matrix/) for grouped values |
+| Assigning a column fails | `KpiCard` does not accept a grouping dimension | Use [Table](../table/), [Bar chart](../bar/), or [Multi-row / Matrix](../matrix/) for grouped values |
 | Currency symbol not rendered | `Measure.format` is stored as text and not evaluated | Place the currency or unit in the title or measure label |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Gauge](./gauge/)
-- [Table](./table/)
+- [Visualizations Overview](../)
+- [Gauge](../gauge/)
+- [Table](../table/)

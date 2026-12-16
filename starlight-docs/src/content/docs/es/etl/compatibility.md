@@ -7,7 +7,7 @@ sidebar:
 
 Esta matriz refleja la implementación verificada del analizador de subconjunto M (`Engines/ETL/crates/etl-transform/src/m_lang.rs`) y del evaluador (`Engines/ETL/crates/etl-transform/src/m_eval.rs`) en el commit `936787940edff00c7c1cc1fbdba7f7d058f3b62c`.
 
-> **Inventario completo legible por máquina:** Consulte [m-functions.json](../../catalogs/m-functions.json) para ver las 93 funciones integradas declaradas con firmas de parámetros, restricciones y números de línea en el código fuente.
+> **Inventario completo legible por máquina:** Consulte [m-functions.json](/assets/data/m-functions.json) para ver las 93 funciones integradas declaradas con firmas de parámetros, restricciones y números de línea en el código fuente.
 
 ## Taxonomía de estados de soporte
 

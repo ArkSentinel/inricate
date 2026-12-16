@@ -70,11 +70,11 @@ El visual **Gráfico de área** destaca la magnitud acumulada a lo largo de una 
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| La tendencia luce más plana que en un gráfico de líneas | El eje se ancla en `0` para representar la magnitud real del área | Use [Gráfico de líneas](./line/) si necesita inspeccionar variaciones sin anclaje en cero |
-| Las capas analíticas fallan con `UnsupportedVisual` | Las superposiciones solo están implementadas para `Line` y `Scatter` | Cambie el tipo de visual a [Gráfico de líneas](./line/) para usar líneas de referencia o previsiones |
+| La tendencia luce más plana que en un gráfico de líneas | El eje se ancla en `0` para representar la magnitud real del área | Use [Gráfico de líneas](../line/) si necesita inspeccionar variaciones sin anclaje en cero |
+| Las capas analíticas fallan con `UnsupportedVisual` | Las superposiciones solo están implementadas para `Line` y `Scatter` | Cambie el tipo de visual a [Gráfico de líneas](../line/) para usar líneas de referencia o previsiones |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de líneas](./line/)
-- [Gráfico de columnas apiladas](./stacked-column/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de líneas](../line/)
+- [Gráfico de columnas apiladas](../stacked-column/)

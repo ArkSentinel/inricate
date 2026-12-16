@@ -82,7 +82,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. Optional `culture` third parameter is ignored. Supports `Int64.Type`, `Number.Type`/`number`, `Decimal.Type`/`Currency.Type`, `Text.Type`/`text`, `Logical.Type`/`logical`, `Date.Type`/`date`, and `DateTime.Type`/`datetime`.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)

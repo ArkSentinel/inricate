@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Sin certificacion en vivo contra Power BI/SSAS; comportamiento verificado mediante pruebas de Ravel y especificaciones DAX documentadas.
 
 ## 22. Funciones relacionadas
-[`CONVERT`](./convert/), [`FIXED`](./fixed/)
+[`CONVERT`](../convert/), [`FIXED`](../fixed/)
 
 ## 23. Estado de soporte
 `SUPPORTED_LOCAL_ONLY` (Estado de implementacion: `implemented`)

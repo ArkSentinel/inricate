@@ -17,7 +17,7 @@ sidebar:
 
 ## Propósito
 
-El visual **Indicador** compara una medida escalar real frente a una escala objetivo mediante un medidor de progreso acotado `[0, target]` con lectura numérica centrada. Al igual que [Tarjeta (KPI)](./kpi/), no agrupa por una dimensión de categoría.
+El visual **Indicador** compara una medida escalar real frente a una escala objetivo mediante un medidor de progreso acotado `[0, target]` con lectura numérica centrada. Al igual que [Tarjeta (KPI)](../kpi/), no agrupa por una dimensión de categoría.
 
 ## Datos requeridos y campos admitidos
 
@@ -72,11 +72,11 @@ El visual **Indicador** compara una medida escalar real frente a una escala obje
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Falla al asignar una dimensión | `Gauge` no es categórico (`is_categorical() == false`) | Elimine la dimensión de agrupación o use [Gráfico de barras](./bar/) |
+| Falla al asignar una dimensión | `Gauge` no es categórico (`is_categorical() == false`) | Elimine la dimensión de agrupación o use [Gráfico de barras](../bar/) |
 | El progreso usa una escala por defecto de `100` | No se indicó una 2.ª medida (o su valor fue `<= 0`) | Añada una medida objetivo positiva como segundo elemento en `measures` |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Tarjeta (KPI)](./kpi/)
-- [Gráfico de embudo](./funnel/)
+- [Descripción general de visualizaciones](../)
+- [Tarjeta (KPI)](../kpi/)
+- [Gráfico de embudo](../funnel/)

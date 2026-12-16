@@ -177,7 +177,7 @@ Durante la ingesta, los conectores mapean los valores de origen a tipos Arrow (`
 
 ### Errores Comunes de Ingesta
 
-- **`column mixes incompatible types`:** Un lote muestreado o posterior contiene texto en una columna numerica o numeros en una columna de texto. Corrija los datos de origen o realice un casting explicito en el [Editor ETL](./etl-editor/).
+- **`column mixes incompatible types`:** Un lote muestreado o posterior contiene texto en una columna numerica o numeros en una columna de texto. Corrija los datos de origen o realice un casting explicito en el [Editor ETL](../etl-editor/).
 - **`above the ... table budget` / `session budget`:** La tabla supera `1,000,000` filas, `8,000,000` celdas, `512 MiB` por tabla o `1 GiB` en la sesion. Filtre o agregue filas durante la preparacion.
 - **`SQLite column ... has unsupported type BLOB`:** Las tablas SQLite importadas rechazan columnas `BLOB` (use DirectQuery si necesita inspeccionar `BLOB` codificados en hexadecimal).
 - **`WAL mode ... -shm index cannot be created`:** Las bases SQLite en modo solo lectura con WAL requieren un directorio escribible para `-shm` o hacer checkpoint a `journal_mode=delete`.

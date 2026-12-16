@@ -254,6 +254,6 @@ printf '%s\n' \
 
 ## Related Pages
 
-- [MCP Architecture](./)
-- [Command Registry](../command-registry/)
-- [prisma-cli Reference](../cli/prisma-cli/)
+- [MCP Architecture](../)
+- [Command Registry](../../command-registry/)
+- [prisma-cli Reference](../../cli/prisma-cli/)

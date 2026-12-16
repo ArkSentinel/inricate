@@ -119,7 +119,7 @@ También puedes inspeccionar los metadatos resultantes del proyecto en cualquier
 ./Applications/Prisma/target/debug/prisma-cli project info /tmp/tutorial-01/fin_proj --json
 ```
 
-Para ejecutar una versión automatizada en un solo script de estos pasos, ejecuta [`../../examples/cli/prisma_financial_workflow.sh`](../../examples/cli/prisma_financial_workflow.sh).
+Para ejecutar una versión automatizada en un solo script de estos pasos, ejecuta `../../examples/cli/prisma_financial_workflow.sh` (`examples/cli/prisma_financial_workflow.sh`).
 
 ## Expresiones DAX
 
@@ -175,4 +175,4 @@ Profit Margin = DIVIDE([Total Profit], [Total Sales])
 2. Añade la medida `Total COGS = SUM(Financials[COGS])` y verifica que `[Total Sales] - [Total COGS]` equivale a `[Total Profit]` (`31400` de COGS).
 3. Crea una instantánea (snapshot) CAS del proyecto con `prisma-cli snapshot /tmp/tutorial-01/fin_proj --message "Baseline financial model" --json`.
 
-Siguiente tutorial: [02. Esquema en estrella de ventas y productos](02-sales-star-schema/).
+Siguiente tutorial: [02. Esquema en estrella de ventas y productos](../02-sales-star-schema/).

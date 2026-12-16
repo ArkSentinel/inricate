@@ -89,6 +89,6 @@ The **Slicer** visual presents an interactive page-filter control bound to a sin
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Table](./table/)
-- [Page navigator](./page-navigator/)
+- [Visualizations Overview](../)
+- [Table](../table/)
+- [Page navigator](../page-navigator/)

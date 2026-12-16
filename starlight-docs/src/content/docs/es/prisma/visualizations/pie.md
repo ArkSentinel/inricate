@@ -70,11 +70,11 @@ El visual **Gráfico circular** representa proporciones parte-todo de una medida
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Error `NonNumericMeasure (negative)` | Al menos una categoría devolvió un valor `< 0.0` | Filtre los valores negativos o cambie a [Gráfico de barras](./bar/) / [Gráfico de cascada](./waterfall/) |
-| Las etiquetas de sectores se solapan | Hay demasiados sectores pequeños o un marco reducido | Filtre a las categorías principales o use [Gráfico de barras](./bar/) o [Mapa de árbol](./treemap/) |
+| Error `NonNumericMeasure (negative)` | Al menos una categoría devolvió un valor `< 0.0` | Filtre los valores negativos o cambie a [Gráfico de barras](../bar/) / [Gráfico de cascada](../waterfall/) |
+| Las etiquetas de sectores se solapan | Hay demasiados sectores pequeños o un marco reducido | Filtre a las categorías principales o use [Gráfico de barras](../bar/) o [Mapa de árbol](../treemap/) |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de dona](./donut/)
-- [Mapa de árbol](./treemap/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de dona](../donut/)
+- [Mapa de árbol](../treemap/)

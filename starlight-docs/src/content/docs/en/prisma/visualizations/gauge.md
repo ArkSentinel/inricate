@@ -17,7 +17,7 @@ sidebar:
 
 ## Purpose
 
-The **Gauge** visual compares a single scalar actual measure against a target scale as a bounded `[0, target]` progress meter with a centered numeric readout. Like [Card (KPI)](./kpi/), it does not group by a category dimension.
+The **Gauge** visual compares a single scalar actual measure against a target scale as a bounded `[0, target]` progress meter with a centered numeric readout. Like [Card (KPI)](../kpi/), it does not group by a category dimension.
 
 ## Required Data and Supported Fields
 
@@ -72,11 +72,11 @@ The **Gauge** visual compares a single scalar actual measure against a target sc
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| Setting a dimension fails | `Gauge` is non-categorical (`is_categorical() == false`) | Remove the grouping dimension or use [Bar chart](./bar/) for grouped targets |
+| Setting a dimension fails | `Gauge` is non-categorical (`is_categorical() == false`) | Remove the grouping dimension or use [Bar chart](../bar/) for grouped targets |
 | Progress fill defaults to a `100` scale | No 2nd measure was supplied (or 2nd measure was `<= 0`) | Add a positive target measure as the 2nd item in `measures` |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Card (KPI)](./kpi/)
-- [Funnel chart](./funnel/)
+- [Visualizations Overview](../)
+- [Card (KPI)](../kpi/)
+- [Funnel chart](../funnel/)

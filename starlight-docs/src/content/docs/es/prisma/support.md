@@ -77,7 +77,7 @@ Por construccion, el paquete de soporte **nunca incluye** valores de celdas, for
 
 ## 4. Consejos de Rendimiento
 
-- **Mantengase dentro de los presupuestos de ingesta:** `MemoryBudget` por defecto limita las tablas a `1,000,000` de filas, `8,000,000` de celdas y `512 MiB` por tabla (`1 GiB` por sesion). Filtre filas/columnas innecesarias temprano en el [Editor ETL](./etl-editor/) y desactive **Cargar en el modelo** en consultas intermedias.
+- **Mantengase dentro de los presupuestos de ingesta:** `MemoryBudget` por defecto limita las tablas a `1,000,000` de filas, `8,000,000` de celdas y `512 MiB` por tabla (`1 GiB` por sesion). Filtre filas/columnas innecesarias temprano en el [Editor ETL](../etl-editor/) y desactive **Cargar en el modelo** en consultas intermedias.
 - **Use Parquet / Arrow IPC para archivos locales grandes:** Parquet lee subconjuntos de columnas directamente en lotes Arrow de `65,536` filas sin sobrecarga de analisis textual CSV/XLSX.
 - **Inspeccione tiempos de consulta:** Abra **Ver > Analizador de rendimiento** (`PerformanceAnalyzerView.swift`) en macOS para revisar la latencia por visual, y consulte `compile_ms` / `exec_ms` / `has_blocking_operator` en las vistas previas de `DataPrepSheet`.
 - **Evite operadores bloqueantes innecesarios en vista previa:** `SortRows`, `Distinct`, `Join` y `GroupAggregate` materializan lotes de entrada (`OperatorStreamingClass::Blocking` / `SortDependent` / `GlobalAggregate`).
@@ -89,7 +89,7 @@ Por construccion, el paquete de soporte **nunca incluye** valores de celdas, for
 - **Envia Prisma datos o telemetria por Internet?**
   No. Todo procesamiento de datos, evaluacion DAX, renderizado, cifrado y verificacion de licencias es 100% local. Solo hay trafico de red si configura explicitamente un origen `http`, `postgres`, `mysql`, `mariadb` o `sqlserver`.
 - **Puedo abrir archivos `.pbix` directamente?**
-  No. La importacion de `.pbix` no esta implementada en V1.0. Exporte primero los modelos a `PBIP`/`TMDL`, `model.bim` o CSV/Parquet. Consulte [Interoperabilidad](./interoperability/).
+  No. La importacion de `.pbix` no esta implementada en V1.0. Exporte primero los modelos a `PBIP`/`TMDL`, `model.bim` o CSV/Parquet. Consulte [Interoperabilidad](../interoperability/).
 - **Por que `ModelDefinitionView` indica solo lectura?**
   `ModelDefinitionView` inspecciona de forma segura el modelo y los metadatos TMDL de Ravel sin atribuirse edicion textual arbitraria no soportada. Edite tablas, medidas y relaciones desde la barra lateral o mediante `prisma-cli`.
 - **Donde se guardan mis contrasenas de bases de datos?**

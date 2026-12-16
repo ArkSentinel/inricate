@@ -177,7 +177,7 @@ During ingestion, connectors map source values to Arrow types (`Int64`, `Float64
 
 ### Common Ingestion Errors
 
-- **`column mixes incompatible types`:** A sampled or later batch contains text in a numeric column or numbers in a text column. Fix the source data or cast explicitly in [ETL Editor](./etl-editor/).
+- **`column mixes incompatible types`:** A sampled or later batch contains text in a numeric column or numbers in a text column. Fix the source data or cast explicitly in [ETL Editor](../etl-editor/).
 - **`above the ... table budget` / `session budget`:** The table exceeds `1,000,000` rows, `8,000,000` cells, `512 MiB` per table, or `1 GiB` across the session. Filter or aggregate rows during preparation.
 - **`SQLite column ... has unsupported type BLOB`:** Imported SQLite tables reject `BLOB` columns (use DirectQuery if hex-encoded `BLOB` inspection is needed).
 - **`WAL mode ... -shm index cannot be created`:** Read-only SQLite databases in WAL mode require a writable directory for `-shm` or must be checkpointed to `journal_mode=delete`.

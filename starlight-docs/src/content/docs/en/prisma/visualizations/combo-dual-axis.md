@@ -77,6 +77,6 @@ The **Combo (dual axis)** visual overlays two measures with different scales or 
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Bar chart](./bar/)
-- [Line chart](./line/)
+- [Visualizations Overview](../)
+- [Bar chart](../bar/)
+- [Line chart](../line/)

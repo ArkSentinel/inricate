@@ -15,7 +15,7 @@ Para evitar afirmaciones engañosas de compatibilidad, esta pagina distingue est
 4. **Equivalencia semantica:** Preservacion de tipos de datos, medidas, relaciones y semantica de diseno de informes.
 5. **Compatibilidad externa verificada:** Si la salida ha sido probada contra motores externos de terceros (como Power BI Desktop o Analysis Services).
 
-El catalogo legible por maquina se mantiene en [`Documentation/catalogs/format-compatibility.json`](../../catalogs/format-compatibility.json).
+El catalogo legible por maquina se mantiene en [`Documentation/catalogs/format-compatibility.json`](/assets/data/format-compatibility.json).
 
 ---
 
@@ -58,7 +58,7 @@ El catalogo legible por maquina se mantiene en [`Documentation/catalogs/format-c
 
 - **Directorio de trabajo:** Contiene `prisma.json` (`SCHEMA_VERSION = 4`), `manifest.json` (`ProjectManifestV4` con sumas SHA-256), `transforms.json`, `data/*.parquet`, `sources/*.parquet`, `journal/` e `history/`.
 - **Archivo ZIP (`export_prisma_archive` / `import_prisma_archive`):** Almacena `data/*.parquet` sin recompresion (`Stored`) y comprime JSON/texto (`Deflated`), excluyendo `journal/` y `staging/`. Aplica guardias contra path traversal, symlinks y bombas ZIP (`MAX_ARCHIVE_BYTES = 8 GiB`, `MAX_ENTRY_BYTES = 2 GiB`, `MAX_COMPRESSION_RATIO = 100.0`).
-- **Contenedor cifrado:** Envuelto en bloques AES-256-GCM con envoltura de DEK via Argon2id o Keychain (consulte [Seguridad de Documentos](./security/)).
+- **Contenedor cifrado:** Envuelto en bloques AES-256-GCM con envoltura de DEK via Argon2id o Keychain (consulte [Seguridad de Documentos](../security/)).
 
 ### `.prismat` (Plantilla Portable, `DOC-04`)
 

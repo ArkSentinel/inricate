@@ -71,11 +71,11 @@ El visual **Tarjeta (KPI)** muestra un único número titular sin agrupar centra
 | Síntoma | Causa | Solución |
 |---|---|---|
 | La tarjeta muestra `—` en lugar de un número | Los filtros activos no devuelven filas o la medida evalúa a `BLANK` / no finito | Revise los filtros de página/segmentador o envuelva la medida DAX con `COALESCE(..., 0)` si desea mostrar cero |
-| Falla al asignar una columna | `KpiCard` no admite dimensión de agrupación | Use [Tabla](./table/), [Gráfico de barras](./bar/) o [Matriz](./matrix/) para valores agrupados |
+| Falla al asignar una columna | `KpiCard` no admite dimensión de agrupación | Use [Tabla](../table/), [Gráfico de barras](../bar/) o [Matriz](../matrix/) para valores agrupados |
 | No aparece el símbolo de moneda | `Measure.format` se guarda como texto y no se evalúa | Indique la moneda o unidad en el título o en la etiqueta de la medida |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Indicador](./gauge/)
-- [Tabla](./table/)
+- [Descripción general de visualizaciones](../)
+- [Indicador](../gauge/)
+- [Tabla](../table/)

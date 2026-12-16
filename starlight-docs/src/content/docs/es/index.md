@@ -1,13 +1,11 @@
 ---
-title: Documentacion del Ecosistema Prisma V1.0
-description: Documentacion tecnica oficial bilingue para Prisma V1.0, motor DAX Ravel, motor ETL M, herramientas CLI/MCP y estandar OBID.
+title: Documentación de Decode BI (Prisma)
+description: Documentación técnica oficial bilingüe para Decode BI (Prisma V1.0), motor DAX Ravel, motor ETL M, herramientas CLI/MCP y estándar OBID.
 sidebar:
   label: Inicio
 ---
 
-# Documentacion del Ecosistema Prisma V1.0
-
-Bienvenido a la documentacion tecnica oficial del ecosistema **Inricate / Prisma V1.0**.
+Bienvenido a la documentación técnica oficial del ecosistema **Inricate / Decode BI (Prisma V1.0)**.
 
 ## Secciones
 

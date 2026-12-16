@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Solo decimal '.' invariante a la configuracion regional; rechaza formatos regionales, fechas y horas.
 
 ## 22. Funciones relacionadas
-[`CONVERT`](./convert/), [`FORMAT`](./format/)
+[`CONVERT`](../convert/), [`FORMAT`](../format/)
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`)

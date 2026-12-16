@@ -85,6 +85,6 @@ Todos los límites de activos se aplican al importar y construir (`ImageSpec::ne
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Forma](./shape/)
-- [Texto](./text/)
+- [Descripción general de visualizaciones](../)
+- [Forma](../shape/)
+- [Texto](../text/)

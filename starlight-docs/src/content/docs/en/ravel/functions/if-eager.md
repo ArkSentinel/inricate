@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.
 
 ## 22. Related Functions
-[`IF`](./if/), [`SWITCH`](./switch/)
+[`IF`](../if/), [`SWITCH`](../switch/)
 
 ## 23. Support Status
 `SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`)

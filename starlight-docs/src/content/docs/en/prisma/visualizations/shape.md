@@ -80,6 +80,6 @@ The **Shape** visual draws simple geometric containers, dividers, or callout bac
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Text](./text/)
-- [Image](./image/)
+- [Visualizations Overview](../)
+- [Text](../text/)
+- [Image](../image/)

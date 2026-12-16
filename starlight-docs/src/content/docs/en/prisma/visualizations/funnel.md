@@ -75,6 +75,6 @@ The **Funnel chart** visual displays sequential conversion or pipeline stages as
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Gauge](./gauge/)
-- [Bar chart](./bar/)
+- [Visualizations Overview](../)
+- [Gauge](../gauge/)
+- [Bar chart](../bar/)

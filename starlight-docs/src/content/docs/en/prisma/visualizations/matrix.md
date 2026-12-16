@@ -77,6 +77,6 @@ The **Matrix** visual displays a cross-tabulated grid with category keys down th
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Table](./table/)
-- [Bar chart](./bar/)
+- [Visualizations Overview](../)
+- [Table](../table/)
+- [Bar chart](../bar/)

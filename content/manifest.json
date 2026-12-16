@@ -98,12 +98,12 @@
       "softwareVersion": "1.0.0-rc (0.1.0 build)",
       "processorRequirements": "Apple Silicon (arm64)",
       "inLanguage": "en",
-      "url": "https://arksentinel.github.io/inricate/products/bi-studio/",
+      "url": "https://inricate.pages.dev/products/bi-studio/",
       "author": {
         "@type": "Organization",
         "name": "Inricate",
         "email": "inricate@gmail.com",
-        "url": "https://arksentinel.github.io/inricate/"
+        "url": "https://inricate.pages.dev/"
       }
     }
   },
@@ -132,12 +132,12 @@
       "softwareVersion": "1.0.0-rc (0.1.0 build)",
       "processorRequirements": "Apple Silicon (arm64)",
       "inLanguage": "es",
-      "url": "https://arksentinel.github.io/inricate/es/products/bi-studio/",
+      "url": "https://inricate.pages.dev/es/products/bi-studio/",
       "author": {
         "@type": "Organization",
         "name": "Inricate",
         "email": "inricate@gmail.com",
-        "url": "https://arksentinel.github.io/inricate/"
+        "url": "https://inricate.pages.dev/"
       }
     }
   },

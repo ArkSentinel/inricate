@@ -15,7 +15,7 @@ Limpiar, filtrar, enriquecer y agregar datos CSV crudos antes del modelado anal�
 
 ## Prerrequisitos
 
-- Haber completado [02. Esquema en estrella de ventas y productos](02-sales-star-schema/).
+- Haber completado [02. Esquema en estrella de ventas y productos](../02-sales-star-schema/).
 - Binarios compilados `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) y `prisma-cli` (`./Applications/Prisma/target/debug/prisma-cli`).
 - Directorio temporal de trabajo como `/tmp/tutorial-03`.
 
@@ -50,7 +50,7 @@ rm -rf /tmp/tutorial-03 && mkdir -p /tmp/tutorial-03
 
 ### Parte B: Equivalente en lenguaje M de Power Query
 
-El script complementario [`../../examples/m/sales_cleanup.pq`](../../examples/m/sales_cleanup.pq) expresa la misma lógica de filtrado, columna derivada y agrupación en el subconjunto de lenguaje M evaluado por `etl-transform` (`MContext::eval_script`). Observa que M utiliza enlaces perezosos `let ... in ...` y tipos de columna explícitos (`Int64.Type`, `Decimal.Type`) en `Table.Group`.
+El script complementario `../../examples/m/sales_cleanup.pq` (`examples/m/sales_cleanup.pq`) expresa la misma lógica de filtrado, columna derivada y agrupación en el subconjunto de lenguaje M evaluado por `etl-transform` (`MContext::eval_script`). Observa que M utiliza enlaces perezosos `let ... in ...` y tipos de columna explícitos (`Int64.Type`, `Decimal.Type`) en `Table.Group`.
 
 ### Parte C: JSON `TransformOp` tipado con `prisma-cli transform`
 
@@ -184,4 +184,4 @@ exported 4 rows to /tmp/tutorial-03/sales_agg.parquet
    `'{"SortRows":[{"col":"TotalAmount","ascending":false,"nulls_first":false}]}'`
 3. Convierte `Documentation/datasets/financial_sample.csv` a Parquet con `etl-cli` (sin `--filter` ni `--group-by`) e inspecciona el recuento de filas reportado en la salida estándar (`12 rows`).
 
-Siguiente tutorial: [04. Analítica de inventario y recursos humanos](04-inventory-and-hr-analytics/).
+Siguiente tutorial: [04. Analítica de inventario y recursos humanos](../04-inventory-and-hr-analytics/).

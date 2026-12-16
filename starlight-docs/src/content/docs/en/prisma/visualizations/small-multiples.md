@@ -81,12 +81,12 @@ All V1 limits from `bi-visuals/src/sparkline.rs` apply identically to `SmallMult
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| `TooManyPanels` error | Panel column produces `> 24` distinct categories | Filter the panel column via a page filter or [Slicer](./slicer/) |
+| `TooManyPanels` error | Panel column produces `> 24` distinct categories | Filter the panel column via a page filter or [Slicer](../slicer/) |
 | `LayoutTooSmall` error | Visual width or height cannot fit the grid with `gap` | Enlarge the visual rectangle or adjust `columns` |
 | Trends with small values look flat | `SparklineScale::Shared` is active alongside a much larger category | Switch `scale` to `PerPanel` to inspect per-category shapes |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Sparkline](./sparkline/)
-- [Line chart](./line/)
+- [Visualizations Overview](../)
+- [Sparkline](../sparkline/)
+- [Line chart](../line/)

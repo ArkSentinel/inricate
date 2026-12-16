@@ -78,7 +78,7 @@ The **Text** visual places static headings, annotations, or explanatory prose on
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Shape](./shape/)
-- [Image](./image/)
-- [Button](./button/)
+- [Visualizations Overview](../)
+- [Shape](../shape/)
+- [Image](../image/)
+- [Button](../button/)

@@ -71,11 +71,11 @@ The **Treemap** visual represents part-to-whole proportions as nested space-fill
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| Top-right shows `N non-positive excluded` | Some categories have values `<= 0` or non-finite | Expected notice: filter out returns/losses or switch to [Bar chart](./bar/) / [Waterfall chart](./waterfall/) to show negatives |
+| Top-right shows `N non-positive excluded` | Some categories have values `<= 0` or non-finite | Expected notice: filter out returns/losses or switch to [Bar chart](../bar/) / [Waterfall chart](../waterfall/) to show negatives |
 | Small tiles have no text labels | Tile dimensions are `<= 36.0 x 18.0` logical units | Increase the treemap frame size or filter to top categories |
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Pie chart](./pie/)
-- [Donut chart](./donut/)
+- [Visualizations Overview](../)
+- [Pie chart](../pie/)
+- [Donut chart](../donut/)

@@ -82,7 +82,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `KNOWN_DIVERGENCE`. When `field` is missing from `record`, returns `Err(TransformError::InvalidInput)` rather than `MValue::Error`, so `try Record.Field(...) otherwise ...` does NOT catch a missing-field lookup.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)

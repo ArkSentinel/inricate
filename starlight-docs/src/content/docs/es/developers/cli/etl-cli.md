@@ -82,5 +82,5 @@ La ejecución utiliza `EtlMemoryBudget::default()` en la ingesta de origen e ins
 
 ## Páginas Relacionadas
 
-- [Resumen de CLI](./)
-- [Referencia de prisma-cli](./prisma-cli/)
+- [Resumen de CLI](../)
+- [Referencia de prisma-cli](../prisma-cli/)

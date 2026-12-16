@@ -80,7 +80,7 @@ El visual **Gráfico de barras** compara magnitudes de medidas entre categorías
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de barras apiladas](./stacked-bar/)
-- [Gráfico de columnas apiladas](./stacked-column/)
-- [Combinado (doble eje)](./combo-dual-axis/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de barras apiladas](../stacked-bar/)
+- [Gráfico de columnas apiladas](../stacked-column/)
+- [Combinado (doble eje)](../combo-dual-axis/)

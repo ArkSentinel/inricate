@@ -14,7 +14,7 @@ Aplicar lógica condicional DAX, agregaciones iteradoras, predicados de filtro c
 
 ## Prerrequisitos
 
-- Haber completado [03. Preparación de datos con ETL](03-etl-data-preparation/).
+- Haber completado [03. Preparación de datos con ETL](../03-etl-data-preparation/).
 - Binario `prisma-cli` compilado en `./Applications/Prisma/target/debug/prisma-cli`.
 - Directorio temporal de trabajo como `/tmp/tutorial-04`.
 
@@ -220,4 +220,4 @@ Por departamento:
 2. Calcula `Total Active Payroll = CALCULATE(SUM(Employees[Salary]), Employees[Active] = TRUE())` y verifica que el total global es `568000`.
 3. Calcula `Inactive Headcount = CALCULATE(COUNTROWS(Employees), Employees[Active] = FALSE())` y verifica que devuelve `1` (`Sales`).
 
-Siguiente tutorial: [05. Series temporales y consultas DAX](05-time-series-and-dax-queries/).
+Siguiente tutorial: [05. Series temporales y consultas DAX](../05-time-series-and-dax-queries/).

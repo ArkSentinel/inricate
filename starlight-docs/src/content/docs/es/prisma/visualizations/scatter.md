@@ -83,6 +83,6 @@ El visual **Gráfico de dispersión** representa un punto por categoría sobre u
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de líneas](./line/)
-- [Diagrama de caja](./boxplot/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de líneas](../line/)
+- [Diagrama de caja](../boxplot/)

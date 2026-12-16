@@ -86,7 +86,7 @@ The **Line chart** visual plots a measure as connected points across an ordered 
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Area chart](./area/)
-- [Scatter chart](./scatter/)
-- [Sparkline](./sparkline/)
+- [Visualizations Overview](../)
+- [Area chart](../area/)
+- [Scatter chart](../scatter/)
+- [Sparkline](../sparkline/)

@@ -74,6 +74,6 @@ El visual **Navegador de páginas** proporciona un control dedicado de navegaci�
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Botón](./button/)
-- [Segmentador](./slicer/)
+- [Descripción general de visualizaciones](../)
+- [Botón](../button/)
+- [Segmentador](../slicer/)

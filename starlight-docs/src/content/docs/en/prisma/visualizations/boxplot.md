@@ -77,6 +77,6 @@ The **Boxplot** visual displays a five-number statistical summary (`whisker_low`
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Histogram](./histogram/)
-- [Scatter chart](./scatter/)
+- [Visualizations Overview](../)
+- [Histogram](../histogram/)
+- [Scatter chart](../scatter/)

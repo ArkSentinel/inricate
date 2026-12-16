@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Evalua ambos argumentos de forma ansiosa en Ravel.
 
 ## 22. Funciones relacionadas
-[`OR`](./or/), [`NOT`](./not/)
+[`OR`](../or/), [`NOT`](../not/)
 
 ## 23. Estado de soporte
 `SUPPORTED_VERIFIED` (Estado de implementacion: `implemented`)

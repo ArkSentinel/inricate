@@ -15,7 +15,7 @@ To avoid misleading compatibility claims, this page strictly separates five veri
 4. **Semantic Equivalence:** Preservation of data types, measures, relationships, and report layout semantics.
 5. **Verified External Compatibility:** Whether the output has been tested against external third-party runtimes (such as Power BI Desktop or Analysis Services).
 
-The machine-readable catalog is maintained at [`Documentation/catalogs/format-compatibility.json`](../../catalogs/format-compatibility.json).
+The machine-readable catalog is maintained at [`Documentation/catalogs/format-compatibility.json`](/assets/data/format-compatibility.json).
 
 ---
 
@@ -58,7 +58,7 @@ The machine-readable catalog is maintained at [`Documentation/catalogs/format-co
 
 - **Working directory:** Contains `prisma.json` (`SCHEMA_VERSION = 4`), `manifest.json` (`ProjectManifestV4` with SHA-256 checksums), `transforms.json`, `data/*.parquet`, `sources/*.parquet`, `journal/`, and `history/`.
 - **ZIP archive (`export_prisma_archive` / `import_prisma_archive`):** Stores `data/*.parquet` uncompressed (`Stored`) for zero re-compression overhead and compresses JSON/text (`Deflated`), excluding `journal/` and `staging/`. Enforces path-traversal, symlink, and ZIP-bomb checks (`MAX_ARCHIVE_BYTES = 8 GiB`, `MAX_ENTRY_BYTES = 2 GiB`, `MAX_COMPRESSION_RATIO = 100.0`).
-- **Encrypted container:** Wrapped in AES-256-GCM chunks with Argon2id / Keychain DEK wrapping (see [Document Security](./security/)).
+- **Encrypted container:** Wrapped in AES-256-GCM chunks with Argon2id / Keychain DEK wrapping (see [Document Security](../security/)).
 
 ### `.prismat` (Portable Template, `DOC-04`)
 

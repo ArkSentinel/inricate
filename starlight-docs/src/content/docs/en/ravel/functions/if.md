@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.
 
 ## 22. Related Functions
-[`IF.EAGER`](./if-eager/), [`SWITCH`](./switch/)
+[`IF.EAGER`](../if-eager/), [`SWITCH`](../switch/)
 
 ## 23. Support Status
 `SUPPORTED_VERIFIED` (Implementation status: `implemented`)

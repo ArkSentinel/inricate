@@ -77,6 +77,6 @@ El visual **Matriz** muestra una cuadrícula de tabulación cruzada con claves d
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Tabla](./table/)
-- [Gráfico de barras](./bar/)
+- [Descripción general de visualizaciones](../)
+- [Tabla](../table/)
+- [Gráfico de barras](../bar/)

@@ -85,7 +85,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `PARTIAL`. The `replacer` fourth argument (e.g. `Replacer.ReplaceValue` or `Replacer.ReplaceText`) is ignored; always performs exact value equality (`mvalue_eq`) replacement.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `PARTIAL` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)

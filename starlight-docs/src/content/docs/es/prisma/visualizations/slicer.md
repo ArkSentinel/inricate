@@ -89,6 +89,6 @@ El visual **Segmentador** proporciona un control interactivo de filtro de págin
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Tabla](./table/)
-- [Navegador de páginas](./page-navigator/)
+- [Descripción general de visualizaciones](../)
+- [Tabla](../table/)
+- [Navegador de páginas](../page-navigator/)

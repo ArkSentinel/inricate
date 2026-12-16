@@ -84,7 +84,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `KNOWN_DIVERGENCE`. Only `JoinKind.Inner` (0), `JoinKind.LeftOuter` (1), `JoinKind.RightOuter` (2), and `JoinKind.FullOuter` (3) are handled; `LeftAnti` (4), `RightAnti` (5), `LeftSemi` (6), and `RightSemi` (7) silently fall back to `Inner`.; Colliding right column names are automatically prefixed with `right.` instead of raising an error; `joinAlgorithm` and `keyEqualityComparers` are ignored.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `KNOWN_DIVERGENCE` (Estado de implementacion: `partial`, Validacion: `DECLARED_IMPLEMENTED`)

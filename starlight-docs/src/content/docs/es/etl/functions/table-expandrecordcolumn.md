@@ -83,7 +83,7 @@ Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`
 Estado de compatibilidad: `SUPPORTED_LOCAL_ONLY`. Non-record or null cells expand to `null` for every requested field.
 
 ## 22. Funciones relacionadas
-Consulte el [Indice de funciones M](./).
+Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
 `SUPPORTED_LOCAL_ONLY` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)

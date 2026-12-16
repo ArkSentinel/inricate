@@ -75,7 +75,7 @@ The **Stacked column chart** visual compares category totals and series composit
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Stacked bar chart](./stacked-bar/)
-- [Bar chart](./bar/)
-- [Combo (dual axis)](./combo-dual-axis/)
+- [Visualizations Overview](../)
+- [Stacked bar chart](../stacked-bar/)
+- [Bar chart](../bar/)
+- [Combo (dual axis)](../combo-dual-axis/)

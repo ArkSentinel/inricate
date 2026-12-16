@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Sin certificacion en vivo contra Power BI/SSAS; comportamiento verificado mediante pruebas de Ravel y especificaciones DAX documentadas.
 
 ## 22. Funciones relacionadas
-[`BLANK`](./blank/), [`IF`](./if/)
+[`BLANK`](../blank/), [`IF`](../if/)
 
 ## 23. Estado de soporte
 `SUPPORTED_VERIFIED` (Estado de implementacion: `implemented`)

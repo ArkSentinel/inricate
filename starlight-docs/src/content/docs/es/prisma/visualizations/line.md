@@ -86,7 +86,7 @@ El visual **Gráfico de líneas** traza una medida como puntos conectados sobre 
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de área](./area/)
-- [Gráfico de dispersión](./scatter/)
-- [Minigráfico](./sparkline/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de área](../area/)
+- [Gráfico de dispersión](../scatter/)
+- [Minigráfico](../sparkline/)

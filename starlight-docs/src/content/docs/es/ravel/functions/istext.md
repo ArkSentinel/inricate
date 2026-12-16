@@ -75,7 +75,7 @@ Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento 
 Sin certificacion en vivo contra Power BI/SSAS; comportamiento verificado mediante pruebas de Ravel y especificaciones DAX documentadas.
 
 ## 22. Funciones relacionadas
-[`ISNONTEXT`](./isnontext/), [`ISSTRING`](./isstring/)
+[`ISNONTEXT`](../isnontext/), [`ISSTRING`](../isstring/)
 
 ## 23. Estado de soporte
 `SUPPORTED_VERIFIED` (Estado de implementacion: `implemented`)

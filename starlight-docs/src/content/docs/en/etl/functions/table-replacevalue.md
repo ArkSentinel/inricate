@@ -85,7 +85,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `PARTIAL`. The `replacer` fourth argument (e.g. `Replacer.ReplaceValue` or `Replacer.ReplaceText`) is ignored; always performs exact value equality (`mvalue_eq`) replacement.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `PARTIAL` (Implementation status: `implemented`, Validation: `TESTED_IN_SUITE`)

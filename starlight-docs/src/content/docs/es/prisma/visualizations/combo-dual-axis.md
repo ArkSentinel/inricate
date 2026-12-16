@@ -77,6 +77,6 @@ El visual **Combinado (doble eje)** superpone dos medidas con escalas o unidades
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de barras](./bar/)
-- [Gráfico de líneas](./line/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de barras](../bar/)
+- [Gráfico de líneas](../line/)

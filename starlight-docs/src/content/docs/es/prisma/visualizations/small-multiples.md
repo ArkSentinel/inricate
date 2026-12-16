@@ -81,12 +81,12 @@ Todos los límites V1 de `bi-visuals/src/sparkline.rs` aplican de forma idéntic
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Error `TooManyPanels` | La columna de panel produce `> 24` categorías distintas | Filtre la columna de panel con un filtro de página o un [Segmentador](./slicer/) |
+| Error `TooManyPanels` | La columna de panel produce `> 24` categorías distintas | Filtre la columna de panel con un filtro de página o un [Segmentador](../slicer/) |
 | Error `LayoutTooSmall` | El ancho o alto del visual no permite acomodar la cuadrícula con `gap` | Amplíe el rectángulo del visual o ajuste `columns` |
 | Las tendencias de valores bajos se ven planas | `SparklineScale::Shared` está activo junto a una categoría mucho mayor | Cambie `scale` a `PerPanel` para inspeccionar la forma de cada categoría |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Minigráfico](./sparkline/)
-- [Gráfico de líneas](./line/)
+- [Descripción general de visualizaciones](../)
+- [Minigráfico](../sparkline/)
+- [Gráfico de líneas](../line/)

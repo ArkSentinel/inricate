@@ -75,7 +75,7 @@ See Ravel unit and integration tests for boundary behavior.
 Eagerly evaluates both arguments in Ravel.
 
 ## 22. Related Functions
-[`OR`](./or/), [`NOT`](./not/)
+[`OR`](../or/), [`NOT`](../not/)
 
 ## 23. Support Status
 `SUPPORTED_VERIFIED` (Implementation status: `implemented`)

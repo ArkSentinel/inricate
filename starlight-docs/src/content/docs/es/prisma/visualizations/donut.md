@@ -17,7 +17,7 @@ sidebar:
 
 ## Propósito
 
-El visual **Gráfico de dona** muestra proporciones parte-todo de una medida positiva entre categorías en forma de anillo (`inner_r = outer_r * 0.52`). Comparte el mismo motor de trazado polar determinista y las mismas reglas de validación que el [Gráfico circular](./pie/).
+El visual **Gráfico de dona** muestra proporciones parte-todo de una medida positiva entre categorías en forma de anillo (`inner_r = outer_r * 0.52`). Comparte el mismo motor de trazado polar determinista y las mismas reglas de validación que el [Gráfico circular](../pie/).
 
 ## Datos requeridos y campos admitidos
 
@@ -70,11 +70,11 @@ El visual **Gráfico de dona** muestra proporciones parte-todo de una medida pos
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| Error `NonNumericMeasure (negative)` | Una categoría evaluó a un valor `< 0.0` | Filtre los ajustes negativos o cambie a [Gráfico de barras](./bar/) |
+| Error `NonNumericMeasure (negative)` | Una categoría evaluó a un valor `< 0.0` | Filtre los ajustes negativos o cambie a [Gráfico de barras](../bar/) |
 | Se muestra `EmptyReason::AllBlank` | Todos los valores son `0.0`, `BLANK` o no finitos | Verifique los filtros activos y confirme que existan valores positivos |
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico circular](./pie/)
-- [Mapa de árbol](./treemap/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico circular](../pie/)
+- [Mapa de árbol](../treemap/)

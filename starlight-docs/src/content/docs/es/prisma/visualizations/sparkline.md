@@ -93,6 +93,6 @@ Todos los límites V1 en `bi-visuals/src/sparkline.rs` se verifican antes de emi
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Múltiplos pequeños](./small-multiples/)
-- [Gráfico de líneas](./line/)
+- [Descripción general de visualizaciones](../)
+- [Múltiplos pequeños](../small-multiples/)
+- [Gráfico de líneas](../line/)

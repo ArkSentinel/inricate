@@ -85,6 +85,6 @@ All asset bounds are enforced at import and construction (`ImageSpec::new`):
 
 ## Related Documentation
 
-- [Visualizations Overview](./)
-- [Shape](./shape/)
-- [Text](./text/)
+- [Visualizations Overview](../)
+- [Shape](../shape/)
+- [Text](../text/)

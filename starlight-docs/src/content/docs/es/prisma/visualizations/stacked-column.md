@@ -75,7 +75,7 @@ El visual **Gráfico de columnas apiladas** compara totales por categoría y com
 
 ## Documentación relacionada
 
-- [Descripción general de visualizaciones](./)
-- [Gráfico de barras apiladas](./stacked-bar/)
-- [Gráfico de barras](./bar/)
-- [Combinado (doble eje)](./combo-dual-axis/)
+- [Descripción general de visualizaciones](../)
+- [Gráfico de barras apiladas](../stacked-bar/)
+- [Gráfico de barras](../bar/)
+- [Combinado (doble eje)](../combo-dual-axis/)

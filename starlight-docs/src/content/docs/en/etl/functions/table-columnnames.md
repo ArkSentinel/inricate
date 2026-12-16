@@ -81,7 +81,7 @@ See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and 
 Compatibility status: `SUPPORTED_LOCAL_ONLY`. None documented.
 
 ## 22. Related Functions
-See [ETL M Function Index](./).
+See [ETL M Function Index](../).
 
 ## 23. Support Status
 `SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)

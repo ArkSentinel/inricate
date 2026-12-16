@@ -95,7 +95,7 @@
     <section class="section" aria-labelledby="availability-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong id="availability-heading">Release Candidate — Public Download Pending Notarization:</strong> Current local builds use ad-hoc code signing. Public distribution remains disabled until Developer ID signing, notarization, and final commercial naming are approved.
+          <strong id="availability-heading">v0.1.0 (Notarized):</strong> macOS builds are signed with Developer ID Application and Apple notarized (Decode BI.dmg). Public distribution channels are being finalized.
         </div>
 
         <div class="product-hero__actions" style="margin-bottom:32px;">
@@ -139,11 +139,11 @@
               </tr>
               <tr>
                 <th scope="row">SHA-256 Digest</th>
-                <td><code>6c115d2ef89615f507fc099faa0c6eec4e3f3b9c3fae45aa1d14632a9325cda4</code></td>
+                <td><code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code></td>
               </tr>
               <tr>
                 <th scope="row">Code Signing Status</th>
-                <td><code>adhoc (not notarized — not for public distribution)</code></td>
+                <td><code>Developer ID Application + Apple Notarized</code></td>
               </tr>
               <tr>
                 <th scope="row">Engine Commit (Prisma)</th>
@@ -171,7 +171,7 @@
               <li>Verify the disk image SHA-256 digest before mounting:
                 <br><code>shasum -a 256 Decode BI.dmg</code>
               </li>
-              <li>Confirm the output matches <code>6c115d2ef89615f507fc099faa0c6eec4e3f3b9c3fae45aa1d14632a9325cda4</code>.</li>
+              <li>Confirm the output matches <code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code>.</li>
               <li>Mount <code>Decode BI.dmg</code> and copy <code>Prisma.app</code> into <code>/Applications</code>.</li>
               <li>On local ad-hoc builds prior to Developer ID notarization, macOS Gatekeeper blocks initial launch on secondary hosts; authorize explicitly via <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</li>
             </ol>
