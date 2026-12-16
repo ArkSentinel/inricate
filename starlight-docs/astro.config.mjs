@@ -35,6 +35,8 @@ export default defineConfig({
           items: [
             { label: 'Home', translations: { es: 'Inicio' }, link: '/' },
             { label: 'Glossary', translations: { es: 'Glosario' }, link: '/glossary/' },
+            { label: 'Decode BI Product Page', translations: { es: 'Página de Decode BI' }, link: 'https://inricate.pages.dev/products/bi-studio/' },
+            { label: 'Inricate Home', translations: { es: 'Inicio de Inricate' }, link: 'https://inricate.pages.dev/' },
           ],
         },
         {

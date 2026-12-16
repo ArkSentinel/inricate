@@ -87,7 +87,7 @@
     "description": "Native macOS Business Intelligence studio with clean-room Ravel DAX engine, Arrow/DataFusion ETL preparation, 27 chart primitives, and AES-256-GCM project storage.",
     "og_title": "Decode BI for macOS",
     "og_description": "Local-first Business Intelligence, semantic DAX modeling (Ravel), Arrow/DataFusion ETL, and encrypted storage for macOS.",
-    "og_image": "assets/images/bi-studio/01-report-dark.webp",
+    "og_image": "assets/images/bi-studio/06-operational-dashboard-dark.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",
@@ -121,7 +121,7 @@
     "description": "Aplicación nativa de Business Intelligence para macOS con motor DAX clean-room Ravel, preparación ETL en Arrow/DataFusion, 27 visualizaciones y cifrado AES-256-GCM.",
     "og_title": "Decode BI para macOS",
     "og_description": "Business Intelligence local-first, modelado semántico DAX (Ravel), ETL sobre Arrow/DataFusion y almacenamiento cifrado para macOS.",
-    "og_image": "assets/images/bi-studio/01-report-dark.webp",
+    "og_image": "assets/images/bi-studio/06-operational-dashboard-dark.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",

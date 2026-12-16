@@ -75,9 +75,36 @@
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderAll);
-  } else {
+  function injectBackLink() {
+    if (document.querySelector('.back-to-app-link')) return;
+    var isEs = window.location.pathname.indexOf('/docs/bi/es/') === 0;
+    var href = isEs ? '/es/products/bi-studio/' : '/products/bi-studio/';
+    var label = isEs ? 'Volver a Decode BI' : 'Back to Decode BI';
+
+    var link = document.createElement('a');
+    link.className = 'back-to-app-link';
+    link.href = href;
+    link.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>' + label + '</span>';
+
+    var rightGroup = document.querySelector('.header .right-group');
+    if (rightGroup) {
+      rightGroup.insertBefore(link, rightGroup.firstChild);
+    } else {
+      var titleWrap = document.querySelector('.header .title-wrapper');
+      if (titleWrap && titleWrap.parentElement) {
+        titleWrap.parentElement.appendChild(link);
+      }
+    }
+  }
+
+  function initAll() {
+    injectBackLink();
     renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();
