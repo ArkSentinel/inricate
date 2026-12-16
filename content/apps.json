@@ -11,8 +11,8 @@
     },
     "icon": "assets/icons/bi-studio-mark.svg",
     "status": {
-      "en": "Release Candidate (Pending Notarization)",
-      "es": "Candidato de lanzamiento (Pendiente de notarización)"
+      "en": "v0.1.0 (Notarized)",
+      "es": "v0.1.0 (Notarizada)"
     },
     "summary": {
       "en": "Local-first Business Intelligence for macOS with a clean-room DAX engine (Ravel), Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",

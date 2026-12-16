@@ -46,7 +46,7 @@ UI = {
         "footer_docs": "Documentation",
         "footer_support": "Support Center",
         "footer_lang": "Español",
-        "footer_note": "No tracking cookies. Static site hosted on GitHub Pages.",
+        "footer_note": "No tracking cookies. Static site hosted on Cloudflare Pages.",
         "og_locale": "en_US",
         "og_locale_alt": "es_ES",
     },
@@ -74,7 +74,7 @@ UI = {
         "footer_docs": "Documentación",
         "footer_support": "Centro de soporte",
         "footer_lang": "English (US)",
-        "footer_note": "Sin cookies de seguimiento. Sitio estático alojado en GitHub Pages.",
+        "footer_note": "Sin cookies de seguimiento. Sitio estático alojado en Cloudflare Pages.",
         "og_locale": "es_ES",
         "og_locale_alt": "en_US",
     },
@@ -215,7 +215,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <meta property="og:locale" content="{t['og_locale']}">
   <meta property="og:locale:alternate" content="{t['og_locale_alt']}">
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg">
-  <link rel="apple-touch-icon" href="{prefix}assets/icons/archivum-icon-256.png">
+  <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png">
   <link rel="stylesheet" href="{prefix}assets/css/tokens.css">
   <link rel="stylesheet" href="{prefix}assets/css/base.css">
   <link rel="stylesheet" href="{prefix}assets/css/components.css">{extra_css}{extra_head}
