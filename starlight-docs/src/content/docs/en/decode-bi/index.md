@@ -103,7 +103,7 @@ The macOS desktop shell (`apps/macos`) is implemented natively in **Swift 6 and 
 ### Main Window Layout
 
 <figure>
-  <img src="/assets/images/bi-studio/01-report-dark.webp" alt="Decode BI main window on macOS showing top toolbar, left View Rail, Sidebar, Report Canvas, Right Dock inspectors, and bottom Status Bar" width="1280" height="820" loading="lazy" />
+  <img src="/assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Decode BI main window on macOS showing Operational Control Dashboard with KPI cards, SLA bar chart, agent performance table, CSAT donut chart, View Rail, and Visualizations pane" width="1420" height="880" loading="lazy" />
   <figcaption>Decode BI native AppKit workspace: top toolbar &amp; command ribbon, 48 pt View Rail, left Sidebar, Center Surface, Right Dock inspectors, and bottom StatusBarController.</figcaption>
 </figure>
 

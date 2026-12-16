@@ -150,7 +150,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
     es_url = f"{BASE_URL}/{meta['es_route']}"
     canonical_url = f"{BASE_URL}/{route}"
 
-    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/01-report-dark.webp"
+    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/06-operational-dashboard-dark.webp"
     og_image_url = f"{BASE_URL}/{og_image_rel}"
     og_image_tag = f'\n  <meta property="og:image" content="{og_image_url}">'
 
