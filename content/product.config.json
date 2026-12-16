@@ -3,10 +3,10 @@
   "id": "bi-studio",
   "internal_codename": "Prisma",
   "commercial_name": {
-    "en": "Inricate BI Studio (Codename Prisma)",
-    "es": "Inricate BI Studio (Codename Prisma)"
+    "en": "Decode BI",
+    "es": "Decode BI"
   },
-  "short_name": "BI Studio",
+  "short_name": "Decode BI",
   "tagline": {
     "en": "Local-first Business Intelligence, semantic modeling, and data preparation for macOS.",
     "es": "Business Intelligence local-first, modelado semántico y preparación de datos para macOS."
@@ -66,11 +66,11 @@
     "network": "Not required (100% local-first; optional for remote DB/HTTP connectors)"
   },
   "release_artifact": {
-    "dmg_filename": "Prisma.dmg",
-    "dmg_size_bytes": 54461962,
-    "dmg_sha256": "2978baf1bfbdd5c2ea5eb7754abe68f29f52e31e8cb336a550bb86818809b875",
+    "dmg_filename": "Decode BI.dmg",
+    "dmg_size_bytes": 61532196,
+    "dmg_sha256": "6c115d2ef89615f507fc099faa0c6eec4e3f3b9c3fae45aa1d14632a9325cda4",
     "signing": "adhoc (not notarized — not for public distribution)",
-    "engine_commit": "e0daed0e47b20d7b35e6795ae7f217c84b8ae4f2",
-    "ravel_head": "09597e6a1aa573042e70e66495e453dafc67cd11"
+    "engine_commit": "c7de256c16ad081c35158f66790b78a23032ffbb",
+    "ravel_head": "c7de256c16ad081c35158f66790b78a23032ffbb"
   }
 }

@@ -17,6 +17,7 @@ flowchart LR
     T2 --> T3["03. Preparación ETL<br/>(Intermedio)"]
     T3 --> T4["04. Inventario y RR. HH.<br/>(Intermedio/Avanzado)"]
     T4 --> T5["05. Series temporales y DAX<br/>(Avanzado)"]
+    T5 --> T6["06. Control Operacional<br/>(Dashboard SLA)"]
 ```
 
 | Tutorial | Nivel | Herramientas principales | Conceptos clave |
@@ -26,6 +27,10 @@ flowchart LR
 | [03. Preparación de datos con ETL](03-etl-data-preparation/) | Intermedio | `etl-cli`, `prisma-cli`, `etl-transform` | Tuberías CLI hacia Parquet, Power Query M (`let/in`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`), JSON `TransformOp` |
 | [04. Analítica de inventario y recursos humanos](04-inventory-and-hr-analytics/) | Intermedio / Avanzado | `prisma-cli` | Alertas condicionales (`IF`, `COUNTROWS`, `FILTER`), coerción de `BLANK`, `CALCULATE`, `AVERAGEX`, `DATEDIFF` |
 | [05. Series temporales y consultas DAX](05-time-series-and-dax-queries/) | Avanzado | `etl-cli`, `ravel --query` | Fechas tipadas en Parquet, `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `DATE`, `EOMONTH`, `ORDER BY` |
+| [06. Dashboard de Control Operacional (Call Center y SLA)](06-operational-reporting-dashboard/) | Intermedio / Operacional | `Decode BI` (GUI) | Esquema en estrella de 3 tablas (`FactCalls`, `DimAgent`, `DimQueue`), KPIs, cumplimiento SLA por hora, rendimiento por agente, dona CSAT con Total |
+| [07. Informes Tabulares y Matriz Financiera](07-tabular-reporting/) | Intermedio / Financiero | `Decode BI` (GUI) | Matriz por centro de costo, tabla contable detallada, configuración de página A4/Carta, exportación PDF vectorial y Excel |
+| [08. Dashboard Ejecutivo de Finanzas y Varianza](08-executive-finance-bi/) | Intermedio / Ejecutivo | `Decode BI` (GUI) | KPIs con delta vs presupuesto (`↑`), columnas Real vs Presupuesto, tendencia mensual y puente P&L Waterfall |
+| [09. Analítica Comercial: Embudo y Territorio](09-sales-funnel-territory/) | Intermedio / Comercial | `Decode BI` (GUI) | Esquema estrella de 4 tablas, gráfico Funnel de conversión, Treemap por línea de producto y barras por territorio |
 
 ## Resumen de conjuntos de datos
 

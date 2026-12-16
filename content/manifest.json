@@ -8,7 +8,7 @@
     "nav_active": "home",
     "fragment": "en/home.html",
     "title": "Inricate — Independent Software for macOS",
-    "description": "Inricate builds focused, native macOS software designed for speed, privacy, and everyday clarity. Explore Inricate BI Studio, Archivum, and DateOrigin.",
+    "description": "Inricate builds focused, native macOS software designed for speed, privacy, and everyday clarity. Explore Decode BI, Archivum, and DateOrigin.",
     "og_title": "Inricate — Independent Software for macOS",
     "og_description": "Focused, native macOS software built for speed, privacy, and everyday clarity.",
     "og_image": "assets/images/archivum/01-explore-light.webp",
@@ -23,7 +23,7 @@
     "nav_active": "home",
     "fragment": "es/home.html",
     "title": "Inricate — Software independiente para macOS",
-    "description": "Inricate desarrolla software nativo y ligero para macOS, enfocado en la velocidad, la privacidad y la claridad diaria. Conoce Inricate BI Studio, Archivum y DateOrigin.",
+    "description": "Inricate desarrolla software nativo y ligero para macOS, enfocado en la velocidad, la privacidad y la claridad diaria. Conoce Decode BI, Archivum y DateOrigin.",
     "og_title": "Inricate — Software independiente para macOS",
     "og_description": "Software nativo y ligero para macOS, diseñado para la velocidad, la privacidad y el trabajo diario.",
     "og_image": "assets/images/archivum/01-explore-light.webp",
@@ -38,7 +38,7 @@
     "nav_active": "docs",
     "fragment": "en/docs-hub.html",
     "title": "Documentation — Inricate",
-    "description": "User manuals, keyboard shortcuts, and technical references for Inricate BI Studio, Archivum, and DateOrigin on macOS."
+    "description": "User manuals, keyboard shortcuts, and technical references for Decode BI, Archivum, and DateOrigin on macOS."
   },
   {
     "lang": "es",
@@ -49,7 +49,7 @@
     "nav_active": "docs",
     "fragment": "es/docs-hub.html",
     "title": "Documentación — Inricate",
-    "description": "Manuales de usuario, atajos de teclado y referencias técnicas para Inricate BI Studio, Archivum y DateOrigin en macOS."
+    "description": "Manuales de usuario, atajos de teclado y referencias técnicas para Decode BI, Archivum y DateOrigin en macOS."
   },
   {
     "lang": "en",
@@ -83,16 +83,16 @@
     "app_id": "bi-studio",
     "app_section": "overview",
     "fragment": "en/bi-studio-overview.html",
-    "title": "Inricate BI Studio (Codename Prisma) — Local-First BI for macOS | Inricate",
+    "title": "Decode BI — Local-First BI for macOS | Inricate",
     "description": "Native macOS Business Intelligence studio with clean-room Ravel DAX engine, Arrow/DataFusion ETL preparation, 27 chart primitives, and AES-256-GCM project storage.",
-    "og_title": "Inricate BI Studio (Codename Prisma) for macOS",
+    "og_title": "Decode BI for macOS",
     "og_description": "Local-first Business Intelligence, semantic DAX modeling (Ravel), Arrow/DataFusion ETL, and encrypted storage for macOS.",
     "og_image": "assets/images/bi-studio/01-report-dark.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Inricate BI Studio (Codename Prisma)",
+      "name": "Decode BI",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "macOS 14.0+",
       "softwareVersion": "1.0.0-rc (0.1.0 build)",
@@ -117,16 +117,16 @@
     "app_id": "bi-studio",
     "app_section": "overview",
     "fragment": "es/bi-studio-overview.html",
-    "title": "Inricate BI Studio (Codename Prisma) — BI local-first para macOS | Inricate",
+    "title": "Decode BI — BI local-first para macOS | Inricate",
     "description": "Aplicación nativa de Business Intelligence para macOS con motor DAX clean-room Ravel, preparación ETL en Arrow/DataFusion, 27 visualizaciones y cifrado AES-256-GCM.",
-    "og_title": "Inricate BI Studio (Codename Prisma) para macOS",
+    "og_title": "Decode BI para macOS",
     "og_description": "Business Intelligence local-first, modelado semántico DAX (Ravel), ETL sobre Arrow/DataFusion y almacenamiento cifrado para macOS.",
     "og_image": "assets/images/bi-studio/01-report-dark.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Inricate BI Studio (Codename Prisma)",
+      "name": "Decode BI",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "macOS 14.0+",
       "softwareVersion": "1.0.0-rc (0.1.0 build)",
@@ -151,7 +151,7 @@
     "app_id": "bi-studio",
     "app_section": "features",
     "fragment": "en/bi-studio-features.html",
-    "title": "Technical Capabilities — Inricate BI Studio | Inricate",
+    "title": "Technical Capabilities — Decode BI | Inricate",
     "description": "Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.",
     "include_bi_portal_css": true
   },
@@ -165,7 +165,7 @@
     "app_id": "bi-studio",
     "app_section": "features",
     "fragment": "es/bi-studio-features.html",
-    "title": "Capacidades técnicas — Inricate BI Studio | Inricate",
+    "title": "Capacidades técnicas — Decode BI | Inricate",
     "description": "Desglose verificado de 13 conectores ETL, DirectQuery, 37 TransformOps, 93 funciones M, 352 funciones DAX de Ravel, 27 VisualKinds, cifrado AES-256-GCM y formatos.",
     "include_bi_portal_css": true
   },
@@ -179,7 +179,7 @@
     "app_id": "bi-studio",
     "app_section": "reference",
     "fragment": "en/bi-studio-reference.html",
-    "title": "Interactive Technical Reference — Inricate BI Studio | Inricate",
+    "title": "Interactive Technical Reference — Decode BI | Inricate",
     "description": "Searchable reference catalog for 352 Ravel DAX functions, 93 M subset built-ins, 37 ETL operations, 27 visuals, CLI commands, MCP tools, error codes, and formats.",
     "include_bi_portal_css": true,
     "include_reference_browser_js": true
@@ -194,7 +194,7 @@
     "app_id": "bi-studio",
     "app_section": "reference",
     "fragment": "es/bi-studio-reference.html",
-    "title": "Referencia técnica interactiva — Inricate BI Studio | Inricate",
+    "title": "Referencia técnica interactiva — Decode BI | Inricate",
     "description": "Catálogo interactivo con 352 funciones DAX de Ravel, 93 funciones del subconjunto M, 37 operaciones ETL, 27 visualizaciones, CLI, MCP, códigos de error y formatos.",
     "include_bi_portal_css": true,
     "include_reference_browser_js": true
@@ -209,7 +209,7 @@
     "app_id": "bi-studio",
     "app_section": "licensing",
     "fragment": "en/bi-studio-licensing.html",
-    "title": "Licensing & Distribution — Inricate BI Studio | Inricate",
+    "title": "Licensing & Distribution — Decode BI | Inricate",
     "description": "Commercial Perpetual, Academic Individual, Institutional, and Mac App Store StoreKit 2 licensing with offline Ed25519 verification and ReadAndExportOnly post-expiry mode.",
     "include_bi_portal_css": true
   },
@@ -223,7 +223,7 @@
     "app_id": "bi-studio",
     "app_section": "licensing",
     "fragment": "es/bi-studio-licensing.html",
-    "title": "Licenciamiento y distribución — Inricate BI Studio | Inricate",
+    "title": "Licenciamiento y distribución — Decode BI | Inricate",
     "description": "Programas Comercial Perpetua, Académica Individual, Institucional y Mac App Store StoreKit 2 con verificación Ed25519 sin conexión y modo ReadAndExportOnly.",
     "include_bi_portal_css": true
   },
@@ -237,7 +237,7 @@
     "app_id": "bi-studio",
     "app_section": "download",
     "fragment": "en/bi-studio-download.html",
-    "title": "Download & Artifact Verification — Inricate BI Studio | Inricate",
+    "title": "Download & Artifact Verification — Decode BI | Inricate",
     "description": "macOS 14.0+ Apple Silicon release artifact details, SHA-256 digest, code signing status, and installation verification instructions.",
     "include_bi_portal_css": true
   },
@@ -251,7 +251,7 @@
     "app_id": "bi-studio",
     "app_section": "download",
     "fragment": "es/bi-studio-download.html",
-    "title": "Descarga y verificación de artefacto — Inricate BI Studio | Inricate",
+    "title": "Descarga y verificación de artefacto — Decode BI | Inricate",
     "description": "Metadatos del paquete para macOS 14.0+ Apple Silicon, resumen SHA-256, estado de firma de código e instrucciones de verificación.",
     "include_bi_portal_css": true
   },

@@ -17,6 +17,7 @@ flowchart LR
     T2 --> T3["03. ETL Preparation<br/>(Intermediate)"]
     T3 --> T4["04. Inventory & HR<br/>(Intermediate/Advanced)"]
     T4 --> T5["05. Time Series & DAX Queries<br/>(Advanced)"]
+    T5 --> T6["06. Operational Control<br/>(SLA Dashboard)"]
 ```
 
 | Tutorial | Level | Primary Tools | Core Concepts |
@@ -26,6 +27,10 @@ flowchart LR
 | [03. ETL Data Preparation](03-etl-data-preparation/) | Intermediate | `etl-cli`, `prisma-cli`, `etl-transform` | CLI Parquet pipelines, Power Query M (`let/in`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`), `TransformOp` JSON |
 | [04. Inventory & HR Analytics](04-inventory-and-hr-analytics/) | Intermediate / Advanced | `prisma-cli` | Conditional alerts (`IF`, `COUNTROWS`, `FILTER`), `BLANK` coercion, `CALCULATE`, `AVERAGEX`, `DATEDIFF` |
 | [05. Time Series & DAX Queries](05-time-series-and-dax-queries/) | Advanced | `etl-cli`, `ravel --query` | Typed Parquet dates, `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `DATE`, `EOMONTH`, `ORDER BY` |
+| [06. Operational Reporting Dashboard (Call Center & SLA)](06-operational-reporting-dashboard/) | Intermediate / Operational | `Decode BI` (GUI) | 3-table Star Schema (`FactCalls`, `DimAgent`, `DimQueue`), KPI cards, hourly SLA column chart, agent performance table, CSAT donut with centered Total |
+| [07. Tabular & Matrix Reporting (P&L and General Ledger)](07-tabular-reporting/) | Intermediate / Finance | `Decode BI` (GUI) | Cost-center matrix, detailed ledger table, A4/Letter paginated setup, vector PDF and Excel export |
+| [08. Executive Finance & Variance BI](08-executive-finance-bi/) | Intermediate / Executive | `Decode BI` (GUI) | KPIs with budget target delta (`↑`), Actual vs Budget columns, monthly trend, and P&L Waterfall bridge |
+| [09. Sales Pipeline, Funnel & Territory Analytics](09-sales-funnel-territory/) | Intermediate / Sales | `Decode BI` (GUI) | 4-table Star Schema, conversion Funnel, product-line Treemap, and regional Bar chart |
 
 ## Datasets Overview
 

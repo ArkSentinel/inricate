@@ -24,16 +24,16 @@
 
             <div class="product-hero__actions">
               <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Public Download Pending Notarization</button>
-              <a class="btn btn--primary" href="../../docs/bi/en/">Read Documentation</a>
+              <a class="btn btn--primary" href="#manual-heading">User Manual &amp; Tutorials</a>
+              <a class="btn btn--secondary" href="../../docs/bi/en/">Full Documentation</a>
               <a class="btn btn--secondary" href="download/">Build &amp; Checksum Details</a>
-              <a class="btn btn--secondary" href="reference/">Technical Reference</a>
             </div>
           </div>
 
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/01-report-dark.webp" alt="Inricate BI Studio Report view on macOS showing the command ribbon, report canvas, Visualizations pane, and Data pane" width="1177" height="722" loading="eager">
+            <img src="../../assets/images/bi-studio/01-report-dark.webp" alt="Decode BI Report view on macOS (Dark mode) showing command ribbon, view rail, 4-table star schema dashboard, Visualizations pane, and Data pane" width="1280" height="820" loading="eager">
             <figcaption class="screenshot-caption">
-              Native macOS AppKit workspace: Report view with command ribbon, interactive CoreGraphics canvas, Visualizations pane, and Data pane.
+              Native macOS AppKit workspace (Dark mode): multi-table <code>FactSales</code> + dimensions model, adaptive command ribbon, Visualizations pane, and Data pane.
             </figcaption>
           </figure>
         </div>
@@ -69,9 +69,9 @@
           </div>
 
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/02-data-dark.webp" alt="Inricate BI Studio Data grid view inspecting the Financial Sample table" width="1221" height="766" loading="lazy">
+            <img src="../../assets/images/bi-studio/02-data-light.webp" alt="Decode BI Data grid view inspecting the FactSales table from a multi-table star schema" width="1280" height="820" loading="lazy">
             <figcaption class="screenshot-caption">
-              Virtualized Data grid view displaying typed columns, row counts, and table schemas without blocking the desktop UI.
+              Virtualized Data grid view inspecting the <code>FactSales</code> fact table with typed columns, search, and formula bar.
             </figcaption>
           </figure>
         </div>
@@ -82,9 +82,9 @@
       <div class="container container--wide">
         <div class="editorial-split editorial-split--reverse">
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/05-dataprep-dark.webp" alt="Inricate BI Studio Data Preparation sheet showing transformation steps and live table preview" width="1221" height="838" loading="lazy">
+            <img src="../../assets/images/bi-studio/05-dataprep-light.webp" alt="Decode BI Data Preparation window showing ETL transformation steps and column profiling" width="1080" height="660" loading="lazy">
             <figcaption class="screenshot-caption">
-              Data Preparation sheet (<code>DataPrepSheet</code>) authoring a persisted <code>TransformGraph</code> pipeline over Arrow batches.
+              Independent Data Preparation window (<code>DataPrepSheet</code>) authoring a persisted <code>TransformGraph</code> pipeline over Arrow batches.
             </figcaption>
           </figure>
 
@@ -115,16 +115,16 @@
 
         <div class="editorial-split" style="margin-bottom:36px;">
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/03-model-dark.webp" alt="Inricate BI Studio Model Diagram view displaying tables, columns, and relationships" width="1221" height="766" loading="lazy">
+            <img src="../../assets/images/bi-studio/03-model-light.webp" alt="Decode BI Model Diagram view displaying a 4-table star schema: FactSales, DimProduct, DimCustomer, and DimStore" width="1280" height="820" loading="lazy">
             <figcaption class="screenshot-caption">
-              Model Diagram view managing tables, columns, measures, marked date tables, and relationship cardinality.
+              Model Diagram view with a 4-table star schema (<code>FactSales</code>, <code>DimProduct</code>, <code>DimCustomer</code>, <code>DimStore</code>) and relationships created by column-to-column drag and drop.
             </figcaption>
           </figure>
 
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/04-dax-console-dark.webp" alt="Inricate BI Studio DAX Query View executing EVALUATE INFO.TABLES() against the Ravel engine" width="1221" height="766" loading="lazy">
+            <img src="../../assets/images/bi-studio/04-dax-light.webp" alt="Decode BI DAX Query View executing analytical queries against the Ravel engine" width="1280" height="820" loading="lazy">
             <figcaption class="screenshot-caption">
-              DAX Query View executing <code>EVALUATE INFO.TABLES()</code> directly against the local Ravel model.
+              DAX Query View executing analytical and metadata queries directly against the local Ravel model.
             </figcaption>
           </figure>
         </div>
@@ -355,6 +355,114 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="manual-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="manual-heading">User Manual &amp; Guided Tutorials (Multi-Table Dataset)</h2>
+          <p>
+            Learn every capability of Decode BI end-to-end using an open 4-table star schema dataset (<code>FactSales</code>, <code>DimProduct</code>, <code>DimCustomer</code>, and <code>DimStore</code>) instead of single-table toys.
+          </p>
+        </div>
+
+        <div class="editorial-split" style="margin-bottom:32px;">
+          <div>
+            <h3>End-to-End Workflow</h3>
+            <ol style="line-height:1.7;">
+              <li><strong>1. Multi-Table Ingestion &amp; ETL Prep:</strong> Create a project (<code>⌘N</code>) and import related tables via <em>Home &gt; Get data</em> (CSV, Excel, Parquet, SQLite, JSON, folders, HTTP, or SQL databases). Open <em>Transform</em> to filter rows, cast types, join tables (Inner/Left/Semi/Anti/Fuzzy), and inspect column profiles in Apache DataFusion.</li>
+              <li><strong>2. Star-Schema Semantic Modeling:</strong> Switch to <em>Model</em> view on the left rail. Drag directly from any fact column (<code>FactSales[ProductID]</code>, <code>CustomerID</code>, <code>StoreID</code>) onto each dimension key to create <code>*:1</code> relationships. Configure cross-filter direction, drill hierarchies, date tables, perspectives, and Row-Level Security (RLS) roles.</li>
+              <li><strong>3. DAX Measures, Parameters &amp; Query Console:</strong> Use <em>Modeling &gt; New measure</em> to author metrics (<code>SUM</code>, <code>DIVIDE</code>, <code>CALCULATE</code>, <code>TOTALYTD</code>, <code>SAMEPERIODLASTYEAR</code>). Add <em>What-If</em> or dynamic field parameters and test tabular queries in <em>DAX</em> view (<code>EVALUATE SUMMARIZECOLUMNS(...)</code>).</li>
+              <li><strong>4. Interactive Report Design:</strong> In <em>Report</em> view, double-click fields in the <em>Data</em> pane or drag them into <em>Visualizations</em> wells (Axis, Legend, Values) to build KPI cards, bar/line/donut charts, maps, matrices, and slicers. Configure visual formatting, conditional formatting, cross-filtering interactions, and page bookmarks.</li>
+              <li><strong>5. Export, Security &amp; Automation:</strong> Export pages to vector PDF, SVG, high-DPI PNG, Excel, or CSV; protect projects with local encryption (<code>.obid</code>); or automate headless pipelines with <code>prisma-cli</code> and <code>prisma-mcp</code>.</li>
+            </ol>
+          </div>
+
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/01-report-light.webp" alt="Full Decode BI Light mode dashboard over a 4-table star schema with KPIs, charts, and property panes" width="1680" height="1050" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Full Light mode report over the 4-table star schema: KPI cards, category breakdown, regional distribution, and Format, Visualizations, and Data panes.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h3>Tutorial 1: First Project &amp; Core Concepts</h3>
+            <p>Project creation, tabular data import, initial DAX measures, and exporting your first report.</p>
+            <p><a href="../../docs/bi/en/tutorials/01-first-project-financial/">Open Tutorial 01 &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Tutorial 2: Sales Star Schema (Multi-Table)</h3>
+            <p><code>*:1</code> fact-to-dimension relationships, filter context propagation, and slicing by category, customer, and store.</p>
+            <p><a href="../../docs/bi/en/tutorials/02-sales-star-schema/">Open Tutorial 02 &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Tutorial 3: ETL Data Preparation</h3>
+            <p>Data cleaning, aggregations, multi-table joins, column profiling, and reproducible DataFusion pipelines.</p>
+            <p><a href="../../docs/bi/en/tutorials/03-etl-data-preparation/">Open Tutorial 03 &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Tutorials 4 &amp; 5: Advanced Analytics &amp; Time Series</h3>
+            <p>Security roles, hierarchies, DAX time intelligence, and tabular queries in the Ravel console.</p>
+            <p><a href="../../docs/bi/en/tutorials/04-inventory-and-hr-analytics/">Tutorial 04</a> &middot; <a href="../../docs/bi/en/tutorials/05-time-series-and-dax-queries/">Tutorial 05 &rarr;</a></p>
+          </div>
+        </div>
+
+        <div class="editorial-split editorial-split--reverse" style="margin-top:36px;">
+          <figure class="screenshot-frame">
+            <img src="../../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Operational Reporting Dashboard example in Decode BI showing operational KPI cards, hourly SLA compliance bar chart, agent performance table, and CSAT donut chart" width="1420" height="880" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Live <strong>Operational Reporting Dashboard</strong> example (Call Center &amp; SLA Control) built in Decode BI over 3 tables (<code>FactCalls</code>, <code>DimAgent</code>, <code>DimQueue</code>).
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3>Featured Example: Operational Reporting Dashboard</h3>
+            <p>
+              An operational control dashboard monitors daily service-desk or contact-center execution: answered volume, handling and wait times, hourly SLA compliance, abandon rate, agent performance, and CSAT distribution.
+            </p>
+            <ol style="line-height:1.7;">
+              <li><strong>3-Table Star Schema:</strong> Import <code>FactCalls.csv</code>, <code>DimAgent.csv</code>, and <code>DimQueue.csv</code>, then drag <code>AgentID</code> and <code>QueueID</code> in Model view to create <code>*:1</code> relationships.</li>
+              <li><strong>Operational DAX Measures:</strong> Author <code>Answered Calls</code>, <code>Avg Handling (sec)</code>, <code>Avg Wait (sec)</code>, <code>Abandon Rate %</code>, and <code>SLA Compliance %</code>.</li>
+              <li><strong>Layout &amp; Live Monitoring:</strong> Combine 4 KPI cards, hourly SLA column chart, agent performance table, and CSAT donut with centered Total; enable <em>Auto Refresh</em> and inspect timings in <em>Performance Analyzer</em>.</li>
+            </ol>
+            <p style="margin-top:12px;"><a class="btn btn--primary" href="../../docs/bi/en/tutorials/06-operational-reporting-dashboard/">Follow Step-by-Step Guide (Tutorial 06) &rarr;</a></p>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:48px;">
+          <h3>More Power BI Use Cases Recreated in Decode BI</h3>
+          <p>From paginated tabular financial statements to executive Waterfall P&amp;L bridges and multi-table commercial sales funnels.</p>
+        </div>
+
+        <div class="feature-columns" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+          <div class="feature-block">
+            <figure class="screenshot-frame" style="margin-bottom:14px;">
+              <img src="../../assets/images/bi-studio/07-tabular-report-dark.webp" alt="Tabular financial statement and matrix report in Decode BI" width="1218" height="683" loading="lazy">
+            </figure>
+            <h4>07. Tabular &amp; Matrix Reporting</h4>
+            <p>Cost-center matrix, detailed general-ledger schedule, Actual vs Budget variance, and A4/Letter paginated export to vector PDF and Excel.</p>
+            <p><a href="../../docs/bi/en/tutorials/07-tabular-reporting/">Step-by-step guide (Tutorial 07) &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <figure class="screenshot-frame" style="margin-bottom:14px;">
+              <img src="../../assets/images/bi-studio/08-executive-finance-dark.webp" alt="Executive finance BI dashboard with Waterfall bridge in Decode BI" width="1218" height="683" loading="lazy">
+            </figure>
+            <h4>08. Executive Finance &amp; Variance BI</h4>
+            <p>KPI cards with budget target delta (<code>↑ +6.4%</code>), clustered department comparison, monthly trend, and P&amp;L margin Waterfall bridge.</p>
+            <p><a href="../../docs/bi/en/tutorials/08-executive-finance-bi/">Step-by-step guide (Tutorial 08) &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <figure class="screenshot-frame" style="margin-bottom:14px;">
+              <img src="../../assets/images/bi-studio/09-sales-funnel-dark.webp" alt="Sales conversion funnel and treemap dashboard in Decode BI" width="1218" height="683" loading="lazy">
+            </figure>
+            <h4>09. Sales Pipeline, Funnel &amp; Territory</h4>
+            <p>4-table Star Schema featuring stage-by-stage conversion Funnel, product-line Treemap, and regional pipeline breakdown.</p>
+            <p><a href="../../docs/bi/en/tutorials/09-sales-funnel-territory/">Step-by-step guide (Tutorial 09) &rarr;</a></p>
+          </div>
         </div>
       </div>
     </section>

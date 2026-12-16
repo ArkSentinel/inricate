@@ -2,8 +2,8 @@
   {
     "id": "bi-studio",
     "route_base": "products/bi-studio",
-    "name": "Inricate BI Studio",
-    "commercialName": "Inricate BI Studio (Codename Prisma)",
+    "name": "Decode BI",
+    "commercialName": "Decode BI",
     "platform": "macOS 14.0+",
     "arch": {
       "en": "Apple Silicon (arm64)",

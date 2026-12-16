@@ -37,6 +37,14 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/`.
 
+## Cloudflare Pages Deployment
+
+- **Repository:** `https://github.com/ArkSentinel/inricate` (public)
+- **Production branch:** `main`
+- **Build command:** `SITE_BASE_URL="$CF_PAGES_URL" python3 scripts/build.py`
+- **Build output directory:** `.`
+- Security and cache headers are configured in `_headers`.
+
 ## Adding New Products
 
 1. Add the product's official icon to `assets/icons/` and screenshots to `assets/images/<app>/`.
