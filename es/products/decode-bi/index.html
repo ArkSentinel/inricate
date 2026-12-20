@@ -24,8 +24,8 @@
   <meta name="twitter:title" content="Decode BI para Mac — Business Intelligence local-first">
   <meta name="twitter:description" content="Importa datos, modela con DAX y crea reportes interactivos en tu Mac. Sin cuenta en la nube. Sin telemetría. Tus datos se quedan en local.">
   <meta name="twitter:image" content="https://arksentinel.github.io/inricate/assets/images/bi-studio/06-operational-dashboard-dark.webp">
-  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg">
-  <link rel="apple-touch-icon" href="../../../assets/icons/inricate-icon-256.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="../../../assets/icons/inricate-icon-256.png?v=2">
   <link rel="stylesheet" href="../../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../../assets/css/base.css">
   <link rel="stylesheet" href="../../../assets/css/components.css">
@@ -38,7 +38,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="../../../es/">
-        <img class="brand-mark" src="../../../assets/icons/favicon.svg" alt="" width="24" height="24">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
         <span>Inricate</span>
       </a>
 
@@ -100,17 +100,24 @@
             <p class="product-hero__lead">Decode BI es un estudio de BI nativo para macOS para importar datos, modelar con DAX y crear reportes interactivos &mdash; sin cuenta en la nube, sin telemetría y sin que tus datos salgan de tu equipo. Impulsado por el motor DAX clean-room Ravel y un núcleo de datos Arrow/DataFusion.</p>
 
             <div class="product-hero__meta">
-              <span><strong>Plataforma:</strong> macOS 14.0+ (Sonoma o posterior)</span>
-              <span><strong>Arquitectura:</strong> Apple Silicon (arm64)</span>
-              <span><strong>Ejecución:</strong> 100 % local &middot; cero telemetría</span>
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/hard-drive.svg" alt="" width="16" height="16"><strong>Plataforma:</strong> macOS 14.0+ (Sonoma o posterior)</span>
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/cpu.svg" alt="" width="16" height="16"><strong>Arquitectura:</strong> Apple Silicon (arm64)</span>
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/wifi-off.svg" alt="" width="16" height="16"><strong>100 % local</strong> &middot; cero telemetría</span>
             </div>
 
             <div class="product-hero__actions">
-              <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Comprar Decode BI 1.0 en Gumroad</a>
-              <a class="btn btn--secondary" href="download/">Descarga y detalles de build</a>
-              <a class="btn btn--secondary" href="#como-funciona">Ver cómo funciona</a>
+              <a class="btn btn--primary btn--with-icon" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener"><img class="ui-icon" src="../../../assets/icons/ui/download.svg" alt="" width="16" height="16">Comprar Decode BI 1.0 en Gumroad</a>
+              <a class="btn btn--secondary btn--with-icon" href="download/"><img class="ui-icon" src="../../../assets/icons/ui/shield-check.svg" alt="" width="16" height="16">Build y SHA-256</a>
+              <a class="btn btn--secondary btn--with-icon" href="../../../docs/bi/es/"><img class="ui-icon" src="../../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Docs</a>
             </div>
-            <p style="margin-top:14px;font-size:0.9rem;opacity:0.82;">Versión 1.0.0 &middot; v1.0.0 (Notarizada) &middot; Apple Silicon (arm64). El SHA-256 y la verificación de instalación están en la <a href="download/">página de descarga</a>.</p>
+            <p style="margin-top:12px;font-size:0.875rem;opacity:0.82;">Versión 1.0.0 &middot; v1.0.0 (Notarizada) &middot; Apple Silicon (arm64).</p>
+
+            <div class="stat-strip" aria-label="Resumen técnico">
+              <div class="stat-tile"><div class="stat-tile__value">13</div><div class="stat-tile__label">Conectores de datos</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">37</div><div class="stat-tile__label">Operaciones ETL</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">352</div><div class="stat-tile__label">Funciones DAX Ravel</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">27</div><div class="stat-tile__label">Primitivas visuales</div></div>
+            </div>
           </div>
 
           <figure class="screenshot-frame">
@@ -129,22 +136,26 @@
           <h2 id="why-heading">Hecho para quien necesita BI sin la nube</h2>
           <p>Decode BI es para analistas, consultores y equipos que trabajan en Mac y quieren modelado y reportes de verdad &mdash; sin enviar datos a un servicio ni vivir dentro del navegador.</p>
         </div>
-        <div class="feature-columns">
-          <div class="feature-block">
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/lock.svg" alt="" width="18" height="18"></span>
             <h3>Tus datos siguen siendo tuyos</h3>
-            <p>Sin cuenta en la nube, sin servidor remoto de consultas, sin tráfico de red no solicitado. Los proyectos viven como archivos locales en tu Mac, con cifrado opcional AES-256-GCM e integración con el Llavero de macOS.</p>
+            <p>Sin cuenta en la nube, sin servidor remoto, sin tráfico de red no solicitado. Archivos locales con cifrado opcional AES-256-GCM y Llavero de macOS.</p>
           </div>
-          <div class="feature-block">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/zap.svg" alt="" width="18" height="18"></span>
             <h3>Nativo en macOS, rápido por diseño</h3>
-            <p>Una interfaz de escritorio Swift 6 / AppKit sobre un núcleo analítico en Rust. Los datos fluyen como lotes columnares Apache Arrow ejecutados por DataFusion &mdash; pensado para mantenerse fluido con tablas reales.</p>
+            <p>Interfaz Swift 6 / AppKit sobre núcleo analítico en Rust. Los datos fluyen en lotes columnares Apache Arrow ejecutados por DataFusion.</p>
           </div>
-          <div class="feature-block">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/layers.svg" alt="" width="18" height="18"></span>
             <h3>Modelado real, no solo gráficos</h3>
-            <p>Motor DAX clean-room Ravel, 13 conectores de datos, 37 operaciones ETL, modelado en estrella y 27 primitivas visuales &mdash; de la importación al reporte en una sola app local.</p>
+            <p>Motor DAX clean-room Ravel, 13 conectores, 37 operaciones ETL, modelado en estrella y 27 primitivas visuales en una sola app local.</p>
           </div>
-          <div class="feature-block">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/package.svg" alt="" width="18" height="18"></span>
             <h3>Sin lock-in</h3>
-            <p>Exporta a CSV, XLSX, Parquet, PNG, PDF y PPTX. Formatos de proyecto portables (<code>.prisma</code>, <code>.prismat</code>) e interoperabilidad de metadatos (TMDL / <code>model.bim</code> / PBIP) mantienen tu trabajo móvil.</p>
+            <p>Exporta a CSV, XLSX, Parquet, PNG, PDF y PPTX. Formatos portables (<code>.prisma</code>, <code>.prismat</code>) e interoperabilidad TMDL / <code>model.bim</code> / PBIP.</p>
           </div>
         </div>
       </div>
@@ -156,23 +167,26 @@
           <h2 id="como-funciona">De datos crudos a un reporte en tres pasos</h2>
           <p>Un solo flujo local: trae los datos, dales forma y modélalos, luego publica un reporte &mdash; sin salir de tu Mac.</p>
         </div>
-        <div class="feature-columns">
-          <div class="feature-block">
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/plug.svg" alt="" width="18" height="18"></span>
             <h3>1. Conecta y prepara</h3>
-            <p>Importa desde CSV, Parquet, Excel, JSON, SQLite, bases de datos, HTTP o pega datos en línea. Limpia y transforma con pasos ETL tipados y perfilado de columnas antes de llegar al gráfico.</p>
+            <p>Importa desde CSV, Parquet, Excel, JSON, SQLite, bases SQL, HTTP o datos en línea. Limpia con pasos ETL tipados y perfilado de columnas.</p>
           </div>
-          <div class="feature-block">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/git-branch.svg" alt="" width="18" height="18"></span>
             <h3>2. Modela con DAX</h3>
-            <p>Crea relaciones, escribe medidas en DAX y consulta el modelo en local con el motor Ravel. Contexto de filtro, inteligencia de tiempo y vista de consulta DAX &mdash; todo evaluado en tu máquina.</p>
+            <p>Crea relaciones, escribe medidas DAX y consulta en local con Ravel. Contexto de filtro, inteligencia de tiempo y consola DAX en tu Mac.</p>
           </div>
-          <div class="feature-block">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/bar-chart-3.svg" alt="" width="18" height="18"></span>
             <h3>3. Visualiza y exporta</h3>
-            <p>Compón reportes interactivos con 27 tipos visuales, filtrado cruzado, segmentadores y marcadores. Exporta páginas a PNG, PDF o PPTX, y tablas a CSV/XLSX.</p>
+            <p>Compón reportes interactivos con 27 tipos visuales, filtrado cruzado, segmentadores y marcadores. Exporta a PNG, PDF, PPTX, CSV y XLSX.</p>
           </div>
         </div>
-        <div class="product-hero__actions" style="margin-top:24px;">
-          <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Comprar Decode BI 1.0 en Gumroad</a>
-          <a class="btn btn--secondary" href="features/">Ver capacidades técnicas completas</a>
+        <div class="product-hero__actions" style="margin-top:20px;">
+          <a class="btn btn--primary btn--with-icon" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener"><img class="ui-icon" src="../../../assets/icons/ui/download.svg" alt="" width="16" height="16">Comprar Decode BI 1.0 en Gumroad</a>
+          <a class="btn btn--secondary btn--with-icon" href="features/"><img class="ui-icon" src="../../../assets/icons/ui/sliders-horizontal.svg" alt="" width="16" height="16">Ver capacidades técnicas completas</a>
         </div>
       </div>
     </section>
@@ -185,22 +199,26 @@
             <p>
               Decode BI separa un núcleo analítico compartido en Rust de su interfaz nativa para macOS en Swift 6 y AppKit. Toda mutación documental, evaluación del modelo semántico, tubería de transformación y exportación pasa por una única sesión autoritativa (<code>bi_application::AppSession</code>), garantizando un comportamiento idéntico entre la aplicación de escritorio, la CLI sin cabecera (<code>prisma-cli</code>) y el servidor Model Context Protocol (<code>prisma-mcp</code>).
             </p>
-            <div class="feature-columns" style="margin-top:24px;">
-              <div class="feature-block">
+            <div class="icon-card-grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+              <div class="icon-card">
+                <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/wifi-off.svg" alt="" width="18" height="18"></span>
                 <h3>Local-first y sin conexión</h3>
-                <p>Sin cuentas en la nube, servidores remotos de consulta ni tráfico de red en segundo plano no solicitado. Los proyectos persisten como directorios deterministas o archivos autocontenidos.</p>
+                <p>Sin cuentas en la nube, servidores remotos ni tráfico no solicitado. Proyectos locales deterministas.</p>
               </div>
-              <div class="feature-block">
+              <div class="icon-card">
+                <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/check-circle-2.svg" alt="" width="18" height="18"></span>
                 <h3>Disciplina estricta de tipos</h3>
-                <p>Los conectores y las tuberías de ingesta nunca fuerzan tipos mixtos de forma silenciosa. Las columnas defectuosas, dependencias cíclicas y excesos de memoria emiten diagnósticos explícitos.</p>
+                <p>Sin coerción silenciosa de tipos mixtos. Columnas defectuosas, ciclos y límites emiten diagnósticos explícitos.</p>
               </div>
-              <div class="feature-block">
-                <h3>Núcleo Arrow y DataFusion</h3>
-                <p>Los conjuntos de datos fluyen en bloques Apache Arrow 59 <code>RecordBatch</code> de 65 536 filas respaldados por archivos Parquet 59 y ejecución con Apache DataFusion 55.</p>
+              <div class="icon-card">
+                <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/database.svg" alt="" width="18" height="18"></span>
+                <h3>Arrow y DataFusion</h3>
+                <p>Bloques Apache Arrow 59 <code>RecordBatch</code> de 65 536 filas con Parquet 59 y DataFusion 55.</p>
               </div>
-              <div class="feature-block">
-                <h3>Capacidades completas</h3>
-                <p>El desglose detallado de conectores, operadores de transformación, subconjunto M, cobertura DAX de Ravel y formatos se encuentra en la página de <a href="features/">Capacidades técnicas</a>.</p>
+              <div class="icon-card">
+                <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/file-code-2.svg" alt="" width="18" height="18"></span>
+                <h3>Especificación completa</h3>
+                <p>Conectores, operadores ETL, subconjunto M, DAX Ravel y formatos en <a href="features/">Capacidades técnicas</a>.</p>
               </div>
             </div>
           </div>
@@ -226,16 +244,13 @@
           </figure>
 
           <div>
-            <h2 id="dataprep-heading">Ingesta de datos y preparación ETL</h2>
-            <p>
-              La ingesta combina <code>13</code> conectores integrados en <code>etl-connectors</code> (<code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code>, <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code> y <code>sqlserver</code>) con <strong>DirectQuery</strong> local de solo lectura sobre SQLite y cuadrículas en línea mediante <strong>Enter Data</strong>. Los conectores remotos exigen identificadores opacos <code>credential_ref</code> resueltos desde el Llavero de macOS y verificación TLS obligatoria.
-            </p>
-            <p>
-              El motor de transformación (<code>etl-transform</code> / <code>bi-transform</code>) define <code>37</code> operaciones tipadas <code>TransformOp</code> en la representación intermedia ejecutadas sobre Apache DataFusion con linaje de columnas, perfilado de datos y delegación de predicados. La hoja de Preparación de Datos en macOS expone <code>6</code> tipos principales de paso (<code>SelectColumns</code>, <code>FilterRows</code>, <code>RenameColumn</code>, <code>CastColumn</code>, <code>GroupAggregate</code> y <code>Join</code> con extensiones Semi/Anti/Fuzzy), mientras que las <code>37</code> operaciones completas están disponibles mediante <code>prisma-cli</code> y el IR de transformación.
-            </p>
-            <p>
-              <code>etl-transform</code> incorpora además un evaluador independiente del subconjunto Power Query M con <code>93</code> identificadores integrados declarados (<code>81</code> implementados, <code>2</code> parciales y <code>10</code> stubs). La traducción de scripts Power Query M a tuberías <code>TransformGraph</code> de Decode BI no está implementada en la versión V1.0.
-            </p>
+            <h2 id="dataprep-heading" class="inline-heading"><img class="ui-icon ui-icon--lg" src="../../../assets/icons/ui/workflow.svg" alt="" width="22" height="22">Ingesta de datos y preparación ETL</h2>
+            <ul class="icon-list">
+              <li><img class="ui-icon" src="../../../assets/icons/ui/plug.svg" alt="" width="18" height="18"><span><strong>13 conectores integrados</strong> en <code>etl-connectors</code> (<code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code>, <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code>, <code>sqlserver</code>), más <strong>DirectQuery</strong> SQLite local y <strong>Enter Data</strong>.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/key-round.svg" alt="" width="18" height="18"><span><strong>Credenciales en Llavero y TLS:</strong> Los conectores remotos resuelven identificadores opacos <code>credential_ref</code> desde el Llavero de macOS con TLS obligatorio.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/filter.svg" alt="" width="18" height="18"><span><strong>37 operaciones ETL tipadas:</strong> Ejecutadas en Apache DataFusion con linaje, perfilado y delegación de predicados. La hoja macOS expone 6 pasos principales (incl. joins Semi/Anti/Fuzzy); las 37 están en <code>prisma-cli</code> y el IR.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/file-code-2.svg" alt="" width="18" height="18"><span><strong>Evaluador Power Query M:</strong> Subconjunto independiente con <code>93</code> identificadores (<code>81</code> implementados, <code>2</code> parciales, <code>10</code> stubs). La traducción M→<code>TransformGraph</code> no está incluida en V1.0.</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -276,14 +291,14 @@
       <div class="container container--wide">
         <div class="editorial-split">
           <div>
-            <h2 id="visuals-heading">Visualizaciones y renderizado determinista</h2>
+            <h2 id="visuals-heading" class="inline-heading"><img class="ui-icon ui-icon--lg" src="../../../assets/icons/ui/pie-chart.svg" alt="" width="22" height="22">Visualizaciones y renderizado determinista</h2>
             <p>
-              La edición de informes opera sobre un grafo de escena determinista basado en Grammar of Graphics (<code>bi-visuals</code> y <code>graphics-scene</code>), renderizado de forma nativa mediante CoreGraphics en macOS y exportado de manera idéntica a través de <code>bi-render</code>.
+              La edición de informes opera sobre un grafo de escena determinista (<code>bi-visuals</code> y <code>graphics-scene</code>), renderizado de forma nativa con CoreGraphics en macOS y exportado de manera idéntica con <code>bi-render</code>.
             </p>
-            <ul>
-              <li><strong>27 primitivas visuales:</strong> Barras, barras apiladas, columnas apiladas, líneas, área, combinado de doble eje, dispersión, circular, anillo, mapa de árbol, cascada, embudo, indicador, histograma, diagrama de caja, minigráfico, múltiplos pequeños, mapa, tabla, matriz, tarjeta KPI, segmentador, texto, forma, imagen, botón y navegador de páginas.</li>
-              <li><strong>Análisis interactivo:</strong> Filtrado cruzado, resaltado cruzado, paneles de filtro por informe/página/visual, parámetros what-if y marcadores persistentes.</li>
-              <li><strong>Salida multiformato:</strong> Exportación de páginas y objetos visuales a PNG de alta densidad (hasta 64 millones de píxeles), PDF rasterizado, PDF vectorial con texto seleccionable, presentaciones PPTX y archivos tabulares XLSX o CSV.</li>
+            <ul class="icon-list">
+              <li><img class="ui-icon" src="../../../assets/icons/ui/bar-chart-3.svg" alt="" width="18" height="18"><span><strong>27 primitivas visuales:</strong> Barras, barras/columnas apiladas, líneas, área, combinado doble eje, dispersión, circular, anillo, mapa de árbol, cascada, embudo, indicador, histograma, caja, minigráfico, múltiplos pequeños, mapa, tabla, matriz, tarjeta KPI, segmentador, texto, forma, imagen, botón y navegador de páginas.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/sliders-horizontal.svg" alt="" width="18" height="18"><span><strong>Análisis interactivo:</strong> Filtrado y resaltado cruzado, paneles de filtro por informe/página/visual, parámetros what-if y marcadores persistentes.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/file-spreadsheet.svg" alt="" width="18" height="18"><span><strong>Salida multiformato:</strong> PNG de alta densidad (hasta 64 MP), PDF rasterizado y vectorial, presentaciones PPTX y archivos XLSX / CSV.</span></li>
             </ul>
           </div>
 
@@ -326,28 +341,26 @@
     <section class="section section--bordered" aria-labelledby="security-heading">
       <div class="container container--wide">
         <div class="feature-columns">
-          <div class="feature-block">
-            <h2 id="security-heading" style="margin-bottom:12px;">Seguridad e integridad documental</h2>
-            <p>
-              Los proyectos pueden sellarse como contenedores cifrados mediante <code>inricate-security</code> empleando primitivas RustCrypto auditadas, sin custodia en la nube ni claves maestras ocultas.
-            </p>
-            <ul>
-              <li><strong>Cifrado autenticado:</strong> Flujos AES-256-GCM por bloques (64 KiB por defecto) con vinculación canónica AAD frente a reordenación o truncamiento.</li>
-              <li><strong>Derivación de claves y Llavero:</strong> Protección mediante Argon2id (64 MiB de memoria, 3 iteraciones, 1 hilo) y envoltura de DEK en el Llavero de macOS para contraseñas locales y credenciales de origen.</li>
-              <li><strong>Firmas Ed25519:</strong> Firmas independientes multifirmante sobre manifiestos y revisiones CAS. Las firmas llevan el estado <code>CryptographicOnlyNotLegallyQualified</code> (integridad técnica únicamente, sin calificación legal eIDAS).</li>
-              <li><strong>Exportación restringida:</strong> Soporte en CLI y biblioteca para redacción a nivel de fila y objeto mediante <code>ExportSecurityPolicy</code> en exportaciones tabulares y PBIP con registro de auditoría JSONL.</li>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/shield-check.svg" alt="" width="18" height="18"></span>
+            <h2 id="security-heading" style="margin-bottom:8px;font-size:1.35rem;">Seguridad e integridad documental</h2>
+            <p>Contenedores cifrados mediante <code>inricate-security</code> con primitivas RustCrypto auditadas — sin custodia en la nube ni claves ocultas.</p>
+            <ul class="icon-list">
+              <li><img class="ui-icon" src="../../../assets/icons/ui/lock.svg" alt="" width="18" height="18"><span><strong>AES-256-GCM:</strong> Cifrado autenticado por bloques (64 KiB) con vinculación canónica AAD frente a reordenación o truncamiento.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/key-round.svg" alt="" width="18" height="18"><span><strong>Argon2id y Llavero:</strong> Derivación de clave (64 MiB, 3 iteraciones) y envoltura de DEK en el Llavero de macOS.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/check-circle-2.svg" alt="" width="18" height="18"><span><strong>Firmas Ed25519:</strong> Firmas multifirmante sobre manifiestos y revisiones CAS (<code>CryptographicOnlyNotLegallyQualified</code>).</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/filter.svg" alt="" width="18" height="18"><span><strong>Exportación restringida:</strong> Redacción CLI/biblioteca mediante <code>ExportSecurityPolicy</code> con auditoría JSONL.</span></li>
             </ul>
           </div>
 
-          <div class="feature-block">
-            <h2 style="margin-bottom:12px;">Versionado y recuperación ante fallos</h2>
-            <p>
-              La persistencia multicapa protege los proyectos ante interrupciones durante el guardado y conserva un historial local auditable.
-            </p>
-            <ul>
-              <li><strong>Guardado transaccional:</strong> Área de preparación atómica (<code>staging/gen-N</code>), 3 copias rotativas en <code>journal/</code>, bloqueo consultivo y recuperación automática mediante <code>.rollback</code>.</li>
-              <li><strong>Deshacer/Rehacer persistente:</strong> Envoltorio <code>PersistedHistoryV1</code> entre sesiones limitado a 64 pasos con verificación SHA-256.</li>
-              <li><strong>Instantáneas CAS:</strong> Almacén deduplicado <code>history/objects/</code> para conjuntos Parquet y <code>prisma.json</code>, diferencias semánticas independientes del orden, ramas locales, detección de conflictos de fusión y restauración no destructiva.</li>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/history.svg" alt="" width="18" height="18"></span>
+            <h2 style="margin-bottom:8px;font-size:1.35rem;">Versionado y recuperación ante fallos</h2>
+            <p>Persistencia multicapa que protege los proyectos ante interrupciones y mantiene un historial local auditable.</p>
+            <ul class="icon-list">
+              <li><img class="ui-icon" src="../../../assets/icons/ui/hard-drive.svg" alt="" width="18" height="18"><span><strong>Guardado transaccional:</strong> Área atómica (<code>staging/gen-N</code>), 3 copias en <code>journal/</code>, bloqueo y recuperación <code>.rollback</code>.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/history.svg" alt="" width="18" height="18"><span><strong>Deshacer/Rehacer persistente:</strong> <code>PersistedHistoryV1</code> entre sesiones (64 pasos máx.) con verificación SHA-256.</span></li>
+              <li><img class="ui-icon" src="../../../assets/icons/ui/git-branch.svg" alt="" width="18" height="18"><span><strong>Instantáneas CAS:</strong> Almacén deduplicado <code>history/objects/</code>, diffs semánticos, ramas locales y restauración no destructiva.</span></li>
             </ul>
           </div>
         </div>
@@ -642,9 +655,9 @@
         <h2 id="cta-heading">Crea tu primer reporte en local</h2>
         <p style="margin:16px auto 24px; font-size:1.1rem;">Decode BI 1.0.0 está firmada, notarizada por Apple y disponible ahora para Mac con Apple Silicon. Adquiérela en Gumroad o revisa primero los detalles de verificación del build.</p>
         <div class="product-hero__actions" style="justify-content:center;">
-          <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Comprar Decode BI 1.0 en Gumroad</a>
-          <a class="btn btn--secondary" href="download/">Descarga y detalles de build</a>
-          <a class="btn btn--secondary" href="../../../docs/bi/es/">Leer la documentación</a>
+          <a class="btn btn--primary btn--with-icon" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener"><img class="ui-icon" src="../../../assets/icons/ui/download.svg" alt="" width="16" height="16">Comprar Decode BI 1.0 en Gumroad</a>
+          <a class="btn btn--secondary btn--with-icon" href="download/"><img class="ui-icon" src="../../../assets/icons/ui/shield-check.svg" alt="" width="16" height="16">Build y SHA-256</a>
+          <a class="btn btn--secondary btn--with-icon" href="../../../docs/bi/es/"><img class="ui-icon" src="../../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Leer documentación</a>
         </div>
         <p style="margin-top:14px;font-size:0.9rem;opacity:0.82;">Sin cuenta. Sin nube. Tus datos se quedan en tu Mac.</p>
       </div>

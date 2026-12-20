@@ -241,8 +241,8 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <meta name="twitter:title" content="{html.escape(meta.get('og_title', meta['title']))}">
   <meta name="twitter:description" content="{html.escape(meta.get('og_description', meta['description']))}">
   <meta name="twitter:image" content="{og_image_url}">
-  <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg">
-  <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png">
+  <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png?v=2">
   <link rel="stylesheet" href="{prefix}assets/css/tokens.css">
   <link rel="stylesheet" href="{prefix}assets/css/base.css">
   <link rel="stylesheet" href="{prefix}assets/css/components.css">{extra_css}{extra_head}
@@ -253,7 +253,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="{home_href}"{home_current}>
-        <img class="brand-mark" src="{prefix}assets/icons/favicon.svg" alt="" width="24" height="24">
+        <img class="brand-mark" src="{prefix}assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
         <span>Inricate</span>
       </a>
 
