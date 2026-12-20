@@ -92,7 +92,7 @@
           </ol>
         </nav>
 
-        <p class="eyebrow">Decode BI &middot; 0.1.0 (V1.0 Pre-Release Build)</p>
+        <p class="eyebrow">Decode BI &middot; 1.0.0</p>
         <h1>Download &amp; Artifact Verification</h1>
         <p class="hero-lead">
           Release artifact metadata, cryptographic checksums, platform requirements, and installation verification for macOS 14.0+ on Apple Silicon.
@@ -103,11 +103,11 @@
     <section class="section" aria-labelledby="availability-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong id="availability-heading">v0.1.0 (Notarized):</strong> macOS build is signed with Developer ID and Apple-notarized (Decode BI.dmg). The public download channel is being finalized — you can request launch notification in the meantime.
+          <strong id="availability-heading">v1.0.0 (Notarized):</strong> Decode BI 1.0.0 is signed with Developer ID and Apple-notarized (Decode BI.dmg) for Apple Silicon Macs, available directly on Gumroad.
         </div>
 
         <div class="product-hero__actions" style="margin-bottom:32px;">
-          <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Download Decode BI.dmg (Notarized — Public Mirror Preparing)</button>
+          <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Buy Decode BI 1.0 on Gumroad</a>
           <a class="btn btn--secondary" href="../../../docs/bi/en/decode-bi/getting-started/">Getting Started Guide</a>
           <a class="btn btn--secondary" href="../licensing/">Licensing Model</a>
         </div>
@@ -127,7 +127,7 @@
               </tr>
               <tr>
                 <th scope="row">Version</th>
-                <td>0.1.0 (V1.0 Pre-Release Build)</td>
+                <td>1.0.0</td>
               </tr>
               <tr>
                 <th scope="row">Target Operating System</th>
@@ -135,7 +135,7 @@
               </tr>
               <tr>
                 <th scope="row">Target Architecture</th>
-                <td>Apple Silicon (arm64); Intel (x86_64) via source build</td>
+                <td>Apple Silicon (arm64)</td>
               </tr>
               <tr>
                 <th scope="row">Disk Image Filename</th>
@@ -143,11 +143,11 @@
               </tr>
               <tr>
                 <th scope="row">Artifact Size</th>
-                <td>58.7 MB</td>
+                <td>59.3 MB</td>
               </tr>
               <tr>
                 <th scope="row">SHA-256 Digest</th>
-                <td><code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code></td>
+                <td><code>41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f</code></td>
               </tr>
               <tr>
                 <th scope="row">Code Signing Status</th>
@@ -155,7 +155,7 @@
               </tr>
               <tr>
                 <th scope="row">Engine Commit (Prisma)</th>
-                <td><code>c7de256c16ad081c35158f66790b78a23032ffbb</code></td>
+                <td><code>2fb85666ad5f36061ef051319c41b93823e4269d</code></td>
               </tr>
               <tr>
                 <th scope="row">Ravel Engine Commit</th>
@@ -179,7 +179,7 @@
               <li>Verify the disk image SHA-256 digest before mounting:
                 <br><code>shasum -a 256 Decode BI.dmg</code>
               </li>
-              <li>Confirm the output matches <code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code>.</li>
+              <li>Confirm the output matches <code>41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f</code>.</li>
               <li>Mount <code>Decode BI.dmg</code> and copy <code>Decode BI.app</code> into <code>/Applications</code>.</li>
               <li>On local ad-hoc builds prior to Developer ID notarization, macOS Gatekeeper blocks initial launch on secondary hosts; authorize explicitly via <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</li>
             </ol>

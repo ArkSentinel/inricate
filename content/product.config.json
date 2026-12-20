@@ -8,51 +8,51 @@
   },
   "short_name": "Decode BI",
   "tagline": {
-    "en": "Local-first Business Intelligence, semantic modeling, and data preparation for macOS.",
-    "es": "Business Intelligence local-first, modelado semántico y preparación de datos para macOS."
+    "en": "Native BI for Mac. Your data stays on your Mac.",
+    "es": "BI nativo para Mac. Tus datos se quedan en tu Mac."
   },
   "description": {
-    "en": "A native macOS Business Intelligence application combining a clean-room DAX semantic engine (Ravel), an Arrow/DataFusion ETL transformation engine, 27 chart and layout primitives, and encrypted local-first project storage.",
-    "es": "Aplicación nativa de Business Intelligence para macOS que integra un motor semántico DAX clean-room (Ravel), un motor de transformación ETL basado en Arrow y DataFusion, 27 tipos de visualización y almacenamiento local cifrado."
+    "en": "Import data, model with DAX, and build interactive reports in a native macOS app — 100% local, no cloud account, no telemetry. Built on the Ravel clean-room DAX engine and an Arrow/DataFusion core.",
+    "es": "Importa datos, modela con DAX y crea reportes interactivos en una app nativa para macOS — 100% local, sin cuenta en la nube, sin telemetría. Construida sobre el motor DAX clean-room Ravel y un núcleo Arrow/DataFusion."
   },
   "logo": "assets/icons/bi-studio-mark.svg",
-  "version": "0.1.0 (V1.0 Pre-Release Build)",
+  "version": "1.0.0",
   "platform": {
     "en": "macOS 14.0+ (Sonoma or later)",
     "es": "macOS 14.0+ (Sonoma o posterior)"
   },
   "architecture": {
-    "en": "Apple Silicon (arm64); Intel (x86_64) via source build",
-    "es": "Apple Silicon (arm64); Intel (x86_64) mediante compilación desde fuente"
+    "en": "Apple Silicon (arm64)",
+    "es": "Apple Silicon (arm64)"
   },
   "availability": {
     "status": "NOTARIZED",
-    "public_download_enabled": false,
+    "public_download_enabled": true,
     "label": {
-      "en": "v0.1.0 (Notarized)",
-      "es": "v0.1.0 (Notarizada)"
+      "en": "v1.0.0 (Notarized)",
+      "es": "v1.0.0 (Notarizada)"
     },
     "note": {
-      "en": "macOS builds are signed with Developer ID Application and Apple notarized (Decode BI.dmg). Public distribution channels are being finalized.",
-      "es": "Las compilaciones para macOS están firmadas con Developer ID Application y notarizadas por Apple (Decode BI.dmg). Los canales de distribución pública están en preparación."
+      "en": "Decode BI 1.0.0 is signed with Developer ID and Apple-notarized (Decode BI.dmg) for Apple Silicon Macs, available directly on Gumroad.",
+      "es": "Decode BI 1.0.0 está firmada con Developer ID y notarizada por Apple (Decode BI.dmg) para Mac con Apple Silicon, disponible directamente en Gumroad."
     }
   },
   "pricing": {
-    "status": "PENDING_APPROVAL",
-    "currency": null,
+    "status": "ACTIVE",
+    "currency": "USD",
     "commercial_price": null,
     "academic_price": {
       "en": "Free (1-year renewable term)",
       "es": "Gratuita (vigencia renovable de 1 año)"
     },
     "note": {
-      "en": "Commercial pricing is pending final approval. Expired temporary licenses preserve ReadAndExportOnly access.",
-      "es": "Los precios comerciales están pendientes de aprobación definitiva. Al expirar una licencia temporal, el modo ReadAndExportOnly conserva la apertura, lectura y exportación de datos."
+      "en": "Available now on Gumroad with a license key for manual updates. Expired temporary licenses preserve ReadAndExportOnly access.",
+      "es": "Disponible ahora en Gumroad con clave de licencia para actualizaciones manuales. Al expirar una licencia temporal, el modo ReadAndExportOnly conserva la apertura, lectura y exportación de datos."
     }
   },
   "urls": {
-    "download": "#download-pending",
-    "purchase": "#licensing-pending",
+    "download": "https://inricate.gumroad.com/l/decode-bi",
+    "purchase": "https://inricate.gumroad.com/l/decode-bi",
     "docs_en": "../../docs/bi/en/",
     "docs_es": "../../../docs/bi/es/",
     "support_en": "../../support/",
@@ -67,10 +67,10 @@
   },
   "release_artifact": {
     "dmg_filename": "Decode BI.dmg",
-    "dmg_size_bytes": 61563641,
-    "dmg_sha256": "6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0",
+    "dmg_size_bytes": 62224559,
+    "dmg_sha256": "41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f",
     "signing": "Developer ID Application + Apple Notarized",
-    "engine_commit": "c7de256c16ad081c35158f66790b78a23032ffbb",
+    "engine_commit": "2fb85666ad5f36061ef051319c41b93823e4269d",
     "ravel_head": "c7de256c16ad081c35158f66790b78a23032ffbb"
   }
 }

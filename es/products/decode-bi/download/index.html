@@ -92,7 +92,7 @@
           </ol>
         </nav>
 
-        <p class="eyebrow">Decode BI &middot; 0.1.0 (V1.0 Pre-Release Build)</p>
+        <p class="eyebrow">Decode BI &middot; 1.0.0</p>
         <h1>Descarga y verificación de artefacto</h1>
         <p class="hero-lead">
           Metadatos del paquete de lanzamiento, sumas criptográficas de verificación, requisitos de plataforma y procedimiento de comprobación para macOS 14.0+ en Apple Silicon.
@@ -103,11 +103,11 @@
     <section class="section" aria-labelledby="availability-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong id="availability-heading">v0.1.0 (Notarizada):</strong> La compilación para macOS está firmada con Developer ID y notarizada por Apple (Decode BI.dmg). El canal de descarga pública se está finalizando — mientras tanto puedes pedir aviso de lanzamiento.
+          <strong id="availability-heading">v1.0.0 (Notarizada):</strong> Decode BI 1.0.0 está firmada con Developer ID y notarizada por Apple (Decode BI.dmg) para Mac con Apple Silicon, disponible directamente en Gumroad.
         </div>
 
         <div class="product-hero__actions" style="margin-bottom:32px;">
-          <button class="btn btn--disabled" type="button" aria-disabled="true" disabled>Descargar Decode BI.dmg (Notarizada — Espejo público en preparación)</button>
+          <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Comprar Decode BI 1.0 en Gumroad</a>
           <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/getting-started/">Guía de inicio rápido</a>
           <a class="btn btn--secondary" href="../licensing/">Modelo de licenciamiento</a>
         </div>
@@ -127,7 +127,7 @@
               </tr>
               <tr>
                 <th scope="row">Versión</th>
-                <td>0.1.0 (V1.0 Pre-Release Build)</td>
+                <td>1.0.0</td>
               </tr>
               <tr>
                 <th scope="row">Sistema operativo objetivo</th>
@@ -135,7 +135,7 @@
               </tr>
               <tr>
                 <th scope="row">Arquitectura objetivo</th>
-                <td>Apple Silicon (arm64); Intel (x86_64) mediante compilación desde fuente</td>
+                <td>Apple Silicon (arm64)</td>
               </tr>
               <tr>
                 <th scope="row">Imagen de disco</th>
@@ -143,11 +143,11 @@
               </tr>
               <tr>
                 <th scope="row">Tamaño del artefacto</th>
-                <td>58.7 MB</td>
+                <td>59.3 MB</td>
               </tr>
               <tr>
                 <th scope="row">Resumen SHA-256</th>
-                <td><code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code></td>
+                <td><code>41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f</code></td>
               </tr>
               <tr>
                 <th scope="row">Estado de firma de código</th>
@@ -155,7 +155,7 @@
               </tr>
               <tr>
                 <th scope="row">Commit del motor (Prisma)</th>
-                <td><code>c7de256c16ad081c35158f66790b78a23032ffbb</code></td>
+                <td><code>2fb85666ad5f36061ef051319c41b93823e4269d</code></td>
               </tr>
               <tr>
                 <th scope="row">Commit del motor Ravel</th>
@@ -179,7 +179,7 @@
               <li>Comprobar el resumen SHA-256 de la imagen de disco antes de montarla:
                 <br><code>shasum -a 256 Decode BI.dmg</code>
               </li>
-              <li>Confirmar que la salida coincide exactamente con <code>6aff3c2e9d068c30f99996a311cdcb624a83e0424fb71505dffde77ca8ac98c0</code>.</li>
+              <li>Confirmar que la salida coincide exactamente con <code>41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f</code>.</li>
               <li>Montar <code>Decode BI.dmg</code> y copiar <code>Decode BI.app</code> en <code>/Applications</code>.</li>
               <li>En compilaciones locales con firma ad-hoc previas a la notarización Developer ID, macOS Gatekeeper bloquea el primer arranque en equipos secundarios; autorizar explícitamente mediante <strong>Ajustes del Sistema &gt; Privacidad y seguridad &gt; Abrir de todos modos</strong>.</li>
             </ol>
