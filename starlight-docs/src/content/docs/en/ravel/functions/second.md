@@ -5,84 +5,64 @@ sidebar:
   label: SECOND
 ---
 
-## 1. Name
-`SECOND`
+<p class="fn-lead">Returns the second (0-59).</p>
 
-## 2. Category
-Date & Time
+<div class="fn-badges">
+  <span class="fn-badge"><strong>Category:</strong> Date &amp; Time</span>
+  <span class="fn-badge"><strong>Returns:</strong> Number</span>
+  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
+</div>
 
-## 3. Description
-Returns the second (0-59).
+## Syntax
 
-## 4. Exact Syntax
 ```dax
 SECOND(DateTime)
 ```
 
-## 5. Parameters
-DateTime
+<table class="fn-kv-table"><tbody>
+  <tr><th>Parameters</th><td>DateTime</td></tr>
+  <tr><th>Optional</th><td>None</td></tr>
+  <tr><th>Input types</th><td>DateTime / ISO Text</td></tr>
+  <tr><th>Return type</th><td>Number</td></tr>
+  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+</tbody></table>
 
-## 6. Optional Parameters
-None
+## Examples
 
-## 7. Supported Types
-DateTime / ISO Text
+### Basic example
 
-## 8. Return Type
-Number
-
-## 9. Evaluation Semantics
-Returns the second (0-59).
-
-## 10. Behavior with BLANK
-BLANK returns BLANK.
-
-## 11. Null and Empty Value Handling
-Ravel represents missing/null values as BLANK; empty strings ("") are distinct from BLANK.
-
-## 12. Type Conversions
-Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.
-
-## 13. Error Behavior
-Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.
-
-## 14. Evaluation Context Interaction
-Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.
-
-## 15. Restrictions
-Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).
-
-## 16. Basic Example
 ```dax
 SECOND("2025-01-01T14:30:45")
 ```
 
-## 17. Practical Example
+<div class="fn-io-grid">
+  <div class="fn-io-box"><span class="fn-io-label">Input</span><code>&quot;2025-01-01T14:30:45&quot;</code></div>
+  <div class="fn-io-box"><span class="fn-io-label">Expected result</span><code>45</code></div>
+</div>
+
+### Practical example
+
 ```dax
 SECOND(TIME(9, 15, 45))
 ```
 
-## 18. Input Data
-`"2025-01-01T14:30:45"`
+## Behavior & semantics
 
-## 19. Expected Result
-`45`
+<table class="fn-kv-table"><tbody>
+  <tr><th>BLANK handling</th><td>BLANK returns BLANK.</td></tr>
+  <tr><th>Null & empty</th><td>Ravel represents missing/null values as BLANK; empty strings (&quot;&quot;) are distinct from BLANK.</td></tr>
+  <tr><th>Type coercion</th><td>Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.</td></tr>
+  <tr><th>Errors</th><td>Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.</td></tr>
+  <tr><th>Filter / row context</th><td>Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.</td></tr>
+  <tr><th>Engine limits</th><td>Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).</td></tr>
+  <tr><th>DAX compatibility</th><td>Text inputs require ISO format.</td></tr>
+</tbody></table>
 
-## 20. Edge Cases
-See Ravel unit and integration tests for boundary behavior.
+<details class="fn-refs">
+<summary>Internal implementation & test references</summary>
 
-## 21. Known Differences vs Microsoft DAX
-Text inputs require ISO format.
-
-## 22. Related Functions
-None
-
-## 23. Support Status
-`KNOWN_DIVERGENCE` (Implementation status: `implemented`)
-
-## 24. Version Introduced
-`0.4.0-alpha.1`
-
-## 25. Internal Implementation and Test References
 - Source: `src/runtime/mod.rs:495`
 - Tests: `tests/suite/time_function.rs`
+
+</details>

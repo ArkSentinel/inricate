@@ -5,84 +5,61 @@ sidebar:
   label: SUMX
 ---
 
-## 1. Name
-`SUMX`
+<p class="fn-lead">Sums expression over table rows.</p>
 
-## 2. Category
-Aggregation & Statistical
+<div class="fn-badges">
+  <span class="fn-badge"><strong>Category:</strong> Aggregation &amp; Statistical</span>
+  <span class="fn-badge"><strong>Returns:</strong> Number / Decimal / BLANK</span>
+  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
+</div>
 
-## 3. Description
-Sums expression over table rows.
+## Syntax
 
-## 4. Exact Syntax
 ```dax
 SUMX(Table, Expression)
 ```
 
-## 5. Parameters
-Table, Expression
+<table class="fn-kv-table"><tbody>
+  <tr><th>Parameters</th><td>Table, Expression</td></tr>
+  <tr><th>Optional</th><td>None</td></tr>
+  <tr><th>Input types</th><td>Table + Scalar Expr</td></tr>
+  <tr><th>Return type</th><td>Number / Decimal / BLANK</td></tr>
+  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+</tbody></table>
 
-## 6. Optional Parameters
-None
+## Examples
 
-## 7. Supported Types
-Table + Scalar Expr
+### Row-by-row extended revenue
 
-## 8. Return Type
-Number / Decimal / BLANK
-
-## 9. Evaluation Semantics
-Sums expression over table rows.
-
-## 10. Behavior with BLANK
-Ignores BLANK results (except MEDIANX treats BLANK as 0).
-
-## 11. Null and Empty Value Handling
-Ravel represents missing/null values as BLANK; empty strings ("") are distinct from BLANK.
-
-## 12. Type Conversions
-Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.
-
-## 13. Error Behavior
-Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.
-
-## 14. Evaluation Context Interaction
-Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.
-
-## 15. Restrictions
-Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).
-
-## 16. Basic Example
 ```dax
-SUMX(Sales, Sales[Quantity] * RELATED(Products[UnitPrice]))
+Total Revenue =
+SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice])
 ```
 
-## 17. Practical Example
-```dax
-SUMX(FILTER(Sales, Sales[Quantity] > 1), Sales[Amount])
-```
+<div class="fn-io-grid">
+  <div class="fn-io-box"><span class="fn-io-label">Input</span><code>FactSales (Quantity, UnitPrice)</code></div>
+  <div class="fn-io-box"><span class="fn-io-label">Expected result</span><code>Sum of Quantity * UnitPrice across visible rows</code></div>
+</div>
 
-## 18. Input Data
-`Sales table`
+Evaluates the expression in row context for every row of FactSales, then sums the results.
 
-## 19. Expected Result
-`Numeric`
+## Behavior & semantics
 
-## 20. Edge Cases
-See Ravel unit and integration tests for boundary behavior.
+<table class="fn-kv-table"><tbody>
+  <tr><th>BLANK handling</th><td>Ignores BLANK results (except MEDIANX treats BLANK as 0).</td></tr>
+  <tr><th>Null & empty</th><td>Ravel represents missing/null values as BLANK; empty strings (&quot;&quot;) are distinct from BLANK.</td></tr>
+  <tr><th>Type coercion</th><td>Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.</td></tr>
+  <tr><th>Errors</th><td>Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.</td></tr>
+  <tr><th>Filter / row context</th><td>Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.</td></tr>
+  <tr><th>Engine limits</th><td>Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).</td></tr>
+  <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
+</tbody></table>
 
-## 21. Known Differences vs Microsoft DAX
-No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.
+<details class="fn-refs">
+<summary>Internal implementation & test references</summary>
 
-## 22. Related Functions
-None
-
-## 23. Support Status
-`SUPPORTED_VERIFIED` (Implementation status: `implemented`)
-
-## 24. Version Introduced
-`0.4.0-alpha.1`
-
-## 25. Internal Implementation and Test References
 - Source: `src/model/eval_scoped/iterators.rs`
 - Tests: `tests/suite/statistical_iterators.rs`
+
+</details>

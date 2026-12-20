@@ -5,84 +5,64 @@ sidebar:
   label: FIXED
 ---
 
-## 1. Name
-`FIXED`
+<p class="fn-lead">Rounds Number to Decimals (default 2) and returns formatted text.</p>
 
-## 2. Category
-Text
+<div class="fn-badges">
+  <span class="fn-badge"><strong>Category:</strong> Text</span>
+  <span class="fn-badge"><strong>Returns:</strong> Text</span>
+  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
+</div>
 
-## 3. Description
-Rounds Number to Decimals (default 2) and returns formatted text.
+## Syntax
 
-## 4. Exact Syntax
 ```dax
 FIXED(Number[, Decimals][, NoCommas])
 ```
 
-## 5. Parameters
-Number
+<table class="fn-kv-table"><tbody>
+  <tr><th>Parameters</th><td>Number</td></tr>
+  <tr><th>Optional</th><td>Decimals, NoCommas</td></tr>
+  <tr><th>Input types</th><td>Number / Decimal</td></tr>
+  <tr><th>Return type</th><td>Text</td></tr>
+  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+</tbody></table>
 
-## 6. Optional Parameters
-Decimals, NoCommas
+## Examples
 
-## 7. Supported Types
-Number / Decimal
+### Basic example
 
-## 8. Return Type
-Text
-
-## 9. Evaluation Semantics
-Rounds Number to Decimals (default 2) and returns formatted text.
-
-## 10. Behavior with BLANK
-BLANK Number renders as "0.00" (with default decimals).
-
-## 11. Null and Empty Value Handling
-Ravel represents missing/null values as BLANK; empty strings ("") are distinct from BLANK.
-
-## 12. Type Conversions
-Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.
-
-## 13. Error Behavior
-Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.
-
-## 14. Evaluation Context Interaction
-Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.
-
-## 15. Restrictions
-Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).
-
-## 16. Basic Example
 ```dax
 FIXED(1234.567, 2)
 ```
 
-## 17. Practical Example
+<div class="fn-io-grid">
+  <div class="fn-io-box"><span class="fn-io-label">Input</span><code>1234.567, 2</code></div>
+  <div class="fn-io-box"><span class="fn-io-label">Expected result</span><code>&quot;1,234.57&quot;</code></div>
+</div>
+
+### Practical example
+
 ```dax
 FIXED(1234.5, 1, TRUE())
 ```
 
-## 18. Input Data
-`1234.567, 2`
+## Behavior & semantics
 
-## 19. Expected Result
-`"1,234.57"`
+<table class="fn-kv-table"><tbody>
+  <tr><th>BLANK handling</th><td>BLANK Number renders as &quot;0.00&quot; (with default decimals).</td></tr>
+  <tr><th>Null & empty</th><td>Ravel represents missing/null values as BLANK; empty strings (&quot;&quot;) are distinct from BLANK.</td></tr>
+  <tr><th>Type coercion</th><td>Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.</td></tr>
+  <tr><th>Errors</th><td>Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.</td></tr>
+  <tr><th>Filter / row context</th><td>Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.</td></tr>
+  <tr><th>Engine limits</th><td>Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).</td></tr>
+  <tr><th>DAX compatibility</th><td>Uses fixed en-US separators.</td></tr>
+</tbody></table>
 
-## 20. Edge Cases
-See Ravel unit and integration tests for boundary behavior.
+<details class="fn-refs">
+<summary>Internal implementation & test references</summary>
 
-## 21. Known Differences vs Microsoft DAX
-Uses fixed en-US separators.
-
-## 22. Related Functions
-None
-
-## 23. Support Status
-`KNOWN_DIVERGENCE` (Implementation status: `implemented`)
-
-## 24. Version Introduced
-`0.4.0-alpha.1`
-
-## 25. Internal Implementation and Test References
 - Source: `src/runtime/mod.rs:471, src/runtime/text.rs:374`
 - Tests: `tests/suite/fixed.rs`
+
+</details>
