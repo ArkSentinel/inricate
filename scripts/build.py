@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 PAGES_DIR = CONTENT_DIR / "pages"
-BASE_URL = os.environ.get("SITE_BASE_URL", "https://arksentinel.github.io/inricate").rstrip("/")
-TODAY = "2026-12-06"
+BASE_URL = os.environ.get("SITE_BASE_URL", "https://inricate.xyz").rstrip("/")
+TODAY = "2026-12-20"
 
 UI = {
     "en": {
