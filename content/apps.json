@@ -1,7 +1,7 @@
 [
   {
     "id": "bi-studio",
-    "route_base": "products/bi-studio",
+    "route_base": "products/decode-bi",
     "name": "Decode BI",
     "commercialName": "Decode BI",
     "platform": "macOS 14.0+",
@@ -11,8 +11,8 @@
     },
     "icon": "assets/icons/bi-studio-mark.svg",
     "status": {
-      "en": "v0.1.0 (Notarized)",
-      "es": "v0.1.0 (Notarizada)"
+      "en": "v1.0.0 (Notarized)",
+      "es": "v1.0.0 (Notarizada)"
     },
     "summary": {
       "en": "Local-first Business Intelligence for macOS with a clean-room DAX engine (Ravel), Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",
@@ -20,20 +20,68 @@
     },
     "subnav": {
       "en": [
-        { "key": "overview", "label": "Overview", "suffix": "" },
-        { "key": "features", "label": "Capabilities", "suffix": "features/" },
-        { "key": "reference", "label": "Technical Reference", "suffix": "reference/" },
-        { "key": "licensing", "label": "Licensing", "suffix": "licensing/" },
-        { "key": "download", "label": "Download", "suffix": "download/" },
-        { "key": "docs", "label": "Documentation", "suffix": "EXT:docs/bi/en/" }
+        {
+          "key": "overview",
+          "label": "Overview",
+          "suffix": ""
+        },
+        {
+          "key": "features",
+          "label": "Capabilities",
+          "suffix": "features/"
+        },
+        {
+          "key": "reference",
+          "label": "Technical Reference",
+          "suffix": "reference/"
+        },
+        {
+          "key": "licensing",
+          "label": "Licensing",
+          "suffix": "licensing/"
+        },
+        {
+          "key": "download",
+          "label": "Download",
+          "suffix": "download/"
+        },
+        {
+          "key": "docs",
+          "label": "Documentation",
+          "suffix": "EXT:docs/bi/en/"
+        }
       ],
       "es": [
-        { "key": "overview", "label": "Descripción", "suffix": "" },
-        { "key": "features", "label": "Capacidades", "suffix": "features/" },
-        { "key": "reference", "label": "Referencia técnica", "suffix": "reference/" },
-        { "key": "licensing", "label": "Licenciamiento", "suffix": "licensing/" },
-        { "key": "download", "label": "Descarga", "suffix": "download/" },
-        { "key": "docs", "label": "Documentación", "suffix": "EXT:docs/bi/es/" }
+        {
+          "key": "overview",
+          "label": "Descripción",
+          "suffix": ""
+        },
+        {
+          "key": "features",
+          "label": "Capacidades",
+          "suffix": "features/"
+        },
+        {
+          "key": "reference",
+          "label": "Referencia técnica",
+          "suffix": "reference/"
+        },
+        {
+          "key": "licensing",
+          "label": "Licenciamiento",
+          "suffix": "licensing/"
+        },
+        {
+          "key": "download",
+          "label": "Descarga",
+          "suffix": "download/"
+        },
+        {
+          "key": "docs",
+          "label": "Documentación",
+          "suffix": "EXT:docs/bi/es/"
+        }
       ]
     }
   },
