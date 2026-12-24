@@ -41,7 +41,7 @@ Then open `http://localhost:8080/`.
 
 - **Repository:** `https://github.com/ArkSentinel/inricate` (public)
 - **Production branch:** `main`
-- **Build command:** `SITE_BASE_URL="$CF_PAGES_URL" python3 scripts/build.py`
+- **Build command:** `python3 scripts/build.py` (defaults to `SITE_BASE_URL=https://inricate.xyz`; do not override it with `$CF_PAGES_URL` or canonicals would point to the deployment URL)
 - **Build output directory:** `.`
 - Security and cache headers are configured in `_headers`.
 
