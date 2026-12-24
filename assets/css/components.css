@@ -104,9 +104,6 @@
   text-decoration: none;
 }
 
-.lang-switch:active {
-  transform: scale(0.97);
-}
 
 .nav-toggle {
   display: none;
@@ -121,8 +118,7 @@
   color: var(--text);
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-press) var(--ease-out);
+              background-color var(--duration-fast) var(--ease-out);
 }
 
 .nav-toggle:hover {
@@ -130,14 +126,10 @@
   background: var(--bg-elevated);
 }
 
-.nav-toggle:active {
-  transform: scale(0.96);
-}
 
 @keyframes navDrawerIn {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -215,6 +207,45 @@
 .hero--compact {
   padding-block: 48px 36px;
   border-bottom: 1px solid var(--border);
+}
+
+.hero--home {
+  padding-block: 40px 28px;
+}
+
+.section--compact-apps {
+  padding-block: 36px 48px;
+}
+
+.section-header--compact {
+  margin-bottom: 20px;
+}
+
+.compact-apps-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.product-card--compact {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+}
+
+.product-card--compact + .product-card--compact {
+  margin-top: 0;
+}
+
+.product-card__compact-body {
+  min-width: 0;
+}
+
+.product-card__one-liner {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
 }
 
 .eyebrow {
@@ -295,6 +326,29 @@
   .hero {
     padding-block: 44px 36px;
   }
+  .hero--home {
+    padding-block: 24px 20px;
+  }
+  .hero--home .hero-actions {
+    margin-top: 16px;
+  }
+  .section--compact-apps {
+    padding-block: 24px 36px;
+  }
+  .product-card--compact {
+    grid-template-columns: 44px 1fr;
+    gap: 12px 14px;
+    padding: 14px 16px;
+  }
+  .product-card--compact .app-icon--sm {
+    width: 44px;
+    height: 44px;
+  }
+  .product-card--compact .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
   .product-hero {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -329,17 +383,13 @@
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out),
-              transform var(--duration-press) var(--ease-out);
+              color var(--duration-fast) var(--ease-out);
 }
 
 .btn:hover {
   text-decoration: none;
 }
 
-.btn:not(.btn--disabled):active {
-  transform: scale(0.97);
-}
 
 .btn--primary {
   background: var(--accent);
@@ -424,13 +474,6 @@
   background: var(--bg-elevated);
 }
 
-.product-card__media img {
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.product-card:hover .product-card__media img {
-  transform: scale(1.015);
-}
 
 @media (max-width: 860px) {
   .product-card {
@@ -526,7 +569,7 @@
   overflow: hidden;
   background: var(--bg-subtle);
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .gallery-thumb:hover {

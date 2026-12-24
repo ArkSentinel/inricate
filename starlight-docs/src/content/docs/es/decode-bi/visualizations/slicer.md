@@ -1,28 +1,19 @@
 ---
 title: Segmentador
-description: Referencia del visual Segmentador (VisualKind::Slicer) en Decode BI, cubriendo las cinco presentaciones (Tile, List, Dropdown, Range, RelativeDate), DROPDOWN_THRESHOLD = 20 y SlicerSyncGroup.
+description: "Referencia del visual Segmentador (tipoSlicer) en Decode BI, cubriendo las cinco presentaciones (Tile, List, Dropdown, Range, RelativeDate), DROPDOWN_THRESHOLD = 20 y grupo de segmentadores sincronizados."
 sidebar:
   label: Segmentador
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Slicer` |
-| Nombre en formato | `slicer` |
-| Categoría | Control de filtro |
-| `is_categorical` | `true` |
-| `is_queryable` | `false` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
-El visual **Segmentador** proporciona un control interactivo de filtro de página vinculado a una única columna del modelo. A diferencia de los gráficos, un segmentador no consulta al motor de agregación Ravel (`is_queryable() == false`): lee los valores distintos de las filas cargadas y genera predicados `Filter` de ámbito de página (`F_slicers`) que filtran los visuales consultables de la página (y entre páginas mediante `SlicerSyncGroup`).
+El visual **Segmentador** proporciona un control interactivo de filtro de página vinculado a una única columna del modelo. A diferencia de los gráficos, un segmentador no consulta al motor de agregación Ravel (`consulta datos() == false`): lee los valores distintos de las filas cargadas y genera predicados `Filter` de ámbito de página (`F_slicers`) que filtran los visuales consultables de la página (y entre páginas mediante `grupo de segmentadores sincronizados`).
 
 ## Datos requeridos y campos admitidos
 
 - **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas.
-- **Medidas:** Debe tener **0** medidas (`measures.is_empty()`). Pasar cualquier medida a `Visual::set_measures` devuelve un error de invariante (`"a slicer takes no measure; it filters by its column"`).
+- **Medidas:** Debe tener **0** medidas (`measures.is_empty()`). Pasar cualquier medida a `Visual::set_measures` no está permitido (`"a slicer takes no measure; it filters by its column"`).
 - **Completitud (`Visual::is_complete`):** Devuelve `true` en cuanto `dimension.is_some()`.
 - **Especificación del segmentador (`SlicerSpec`):** Se configura mediante `Visual::set_slicer(spec, data_type)`, que valida la compatibilidad con el `FilterDataType` de la columna.
 
@@ -50,8 +41,8 @@ El visual **Segmentador** proporciona un control interactivo de filtro de págin
   - `SlicerSelection::None`: Sin filtro aplicado (`Todos los valores`).
   - `SlicerSelection::Values(vec![])`: Selección vacía explícita que no coincide con ninguna fila (`Ningún valor`), diferenciada intencionadamente de `None`.
   - `SlicerSelection::Values(vec![...])`: Filtro de pertenencia canónico, ordenado y sin duplicados.
-- **Sincronización entre páginas (`SlicerSyncGroup`):** Agrupa entradas `SlicerSyncMember { page, visual }` entre páginas que comparten el mismo `ColumnRef` (sin distinción de mayúsculas en la columna) y `FilterDataType`. Se rechazan miembros duplicados, grupos vacíos o segmentadores vinculados a otra columna o tipo (`SlicerError`).
-- **`CrossFilter` / `CrossHighlight` / `None`:** El segmentador aporta filtros de página (`F_slicers`) en lugar de emitir `CrossSelection` visual-a-visual.
+- **Sincronización entre páginas (`grupo de segmentadores sincronizados`):** Agrupa entradas `SlicerSyncMember { page, visual }` entre páginas que comparten el mismo `ColumnRef` (sin distinción de mayúsculas en la columna) y `FilterDataType`. Se rechazan miembros duplicados, grupos vacíos o segmentadores vinculados a otra columna o tipo (`SlicerError`).
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** El segmentador aporta filtros de página (`F_slicers`) en lugar de emitir `selección` visual-a-visual.
 - **Marcadores:** `Bookmark::page_filters` captura el estado de filtro de los segmentadores en las páginas.
 
 ## Filtros, restricciones y límites

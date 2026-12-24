@@ -1,18 +1,18 @@
 ---
 title: Funnel chart
-description: Reference for the Funnel chart visual (VisualKind::Funnel) in Decode BI, covering proportional centered conversion stages, formatting, interactions, and limits.
+description: "Reference for the Funnel chart visual (tipoFunnel) in Decode BI, covering proportional centered conversion stages, formatting, interactions, and limits."
 sidebar:
   label: Funnel chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Funnel` |
+| `VisualKind` | `tipoFunnel` |
 | Wire Name | `funnel` |
 | Category | Part-to-whole |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -34,15 +34,15 @@ The **Funnel chart** visual displays sequential conversion or pipeline stages as
   - Stage labels render centered inside each bar in `Color::WHITE` at font size `10.0`.
 - **Locale formatting:** Numeric stage keys render via `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each stage bar indexes a `DatumIdentity` carrying `FilterValue::Text(label)` and `series_idx: idx`.
-- **`CrossFilter` (default):** Clicking a funnel stage filters target visuals on the page by that stage; the funnel chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full funnel when acting as the selection source.
+- **Hit-testing:** Each stage bar indexes a `punto de datos` carrying `valor de filtro::Text(label)` and `series_idx: idx`.
+- **`filtro cruzado` (default):** Clicking a funnel stage filters target visuals on the page by that stage; the funnel chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full funnel when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

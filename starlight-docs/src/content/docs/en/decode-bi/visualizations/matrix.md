@@ -1,18 +1,18 @@
 ---
 title: Matrix
-description: Reference for the Matrix visual (VisualKind::Matrix) in Decode BI, covering two-key pivoting, non-additive Ravel grand totals, overflow column counts, and limits.
+description: "Reference for the Matrix visual (tipoMatrix) in Decode BI, covering two-key pivoting, non-additive Ravel grand totals, overflow column counts, and limits."
 sidebar:
   label: Matrix
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Matrix` |
+| `VisualKind` | `tipoMatrix` |
 | Wire Name | `matrix` |
 | Category | Tabular |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -23,7 +23,7 @@ The **Matrix** visual displays a cross-tabulated grid with category keys down th
 
 - **Dimensions:** Requires **1 or 2** grouping columns (`Dimension` with 1 or 2 columns):
   - **1 column:** Rows correspond to categories and columns correspond to the visual's measures (`measures`).
-  - **2 columns (`Dimension::tuple`):** The first column defines row headers and the second column pivots into column headers. In two-column mode, `shape_matrix` requires **exactly 1 measure** (`measures.len() > 1` returns `ShapeError::UnsupportedShape`).
+  - **2 columns (`Dimension::tuple`):** The first column defines row headers and the second column pivots into column headers. In two-column mode, `shape_matrix` requires **exactly 1 measure** (`measures.len() > 1` returns `error de visualización::UnsupportedShape`).
 - **Measures:** Requires **at least 1** `MeasureRequest` (exactly 1 when grouped by 2 columns).
 - **Completeness (`Visual::is_complete`):** Returns `true` when `dimension.is_some()` and `!measures.is_empty()`.
 - **Visual-scoped filters:** Accepts `Filter` entries with `FilterScope::Visual`.
@@ -34,19 +34,19 @@ The **Matrix** visual displays a cross-tabulated grid with category keys down th
 - **Grand total row (`shape_matrix_with_total`):** `Page::plan_visual_query` emits an unaggregated `grand_total` query (`dimension = None`) so non-additive measures (such as ratios or distinct counts) display an exact total computed by Ravel.
 - **Locale formatting:** Numeric cells use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). `BLANK` and non-finite values render as `—`; booleans render as `TRUE`/`FALSE` (`shape_matrix`) or Rust bool strings (`shape_matrix_with_total`). Long headers and labels truncate with Unicode-safe ellipsis (`…`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each populated body cell indexes a `DatumIdentity` carrying `[row_key]` (single-key mode, with `series_idx` identifying the measure column) or `[row_key, col_key]` (two-key mode). Missing cells draw nothing and are not indexed.
-- **`CrossFilter` (default):** Clicking a cell filters target visuals on the page by its row key or `(row_key, col_key)` tuple; the matrix never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full base matrix when acting as the selection source.
+- **Hit-testing:** Each populated body cell indexes a `punto de datos` carrying `[row_key]` (single-key mode, with `series_idx` identifying the measure column) or `[row_key, col_key]` (two-key mode). Missing cells draw nothing and are not indexed.
+- **`filtro cruzado` (default):** Clicking a cell filters target visuals on the page by its row key or `(row_key, col_key)` tuple; the matrix never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full base matrix when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 
-- **Two-key measure restriction:** Combining a 2-column `Dimension` with `measures().len() > 1` returns `ShapeError::UnsupportedShape("a matrix with a two-column grouping shows one measure per cell")`.
+- **Two-key measure restriction:** Combining a 2-column `Dimension` with `measures().len() > 1` returns `error de visualización::UnsupportedShape("a matrix with a two-column grouping shows one measure per cell")`.
 - **Row and column clipping:** Columns narrower than `56.0` logical units trigger `+N more` overflow; rows are clipped cleanly to available vertical space (`ROW_HEIGHT = 22.0`).
 - **Geometry bounds:** Minimum size `40.0 x 40.0` logical units on a `1280.0 x 800.0` page.
 

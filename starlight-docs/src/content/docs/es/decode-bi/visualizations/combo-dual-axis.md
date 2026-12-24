@@ -1,19 +1,10 @@
 ---
 title: Combinado (doble eje)
-description: Referencia del visual Combinado (doble eje) (VisualKind::ComboDualAxis) en Decode BI, cubriendo DualLinearScale, barras + línea, formato y límites.
+description: "Referencia del visual Combinado (doble eje) (tipoComboDualAxis) en Decode BI, cubriendo DualLinearScale, barras + línea, formato y límites."
 sidebar:
   label: Combinado (doble eje)
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::ComboDualAxis` |
-| Nombre en formato | `combo_dual_axis` |
-| Categoría | Comparación |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -21,7 +12,7 @@ El visual **Combinado (doble eje)** superpone dos medidas con escalas o unidades
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` devuelve un error de invariante).
+- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` no está permitido).
 - **Medidas:** Requiere **al menos 1** `MeasureRequest` (se recomiendan 2 medidas):
   - 1.ª medida (`row.values.first()`): se dibuja como barras verticales (`Color::series(0)`) escaladas al eje Y izquierdo.
   - 2.ª medida (`row.values.get(1)`): se dibuja como línea con marcadores cuadrados de `6.0 x 6.0` (`Color::series(1)`) escalados al eje Y derecho. Si solo hay 1 medida, se dibujan únicamente las barras.
@@ -34,15 +25,15 @@ El visual **Combinado (doble eje)** superpone dos medidas con escalas o unidades
 - **Saltos por blancos:** Los valores secundarios faltantes o no finitos cortan el segmento de línea (`prev_line = None`) sin interpolar.
 - **Formato regional:** Las marcas de ambos ejes Y y las claves numéricas de categoría usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada barra principal indexa un `DatumIdentity` con `[cat]` (`series_idx: 0`).
-- **`CrossFilter` (predeterminado):** Al hacer clic en una barra, filtra los visuales destino de la página por esa categoría; el gráfico combinado nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el gráfico de doble eje completo cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada barra principal indexa un `punto de datos` con `[cat]` (`series_idx: 0`).
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una barra, filtra los visuales destino de la página por esa categoría; el gráfico combinado nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el gráfico de doble eje completo cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

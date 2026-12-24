@@ -1,19 +1,10 @@
 ---
 title: Diagrama de caja
-description: Referencia del visual Diagrama de caja (VisualKind::Boxplot) en Decode BI, cubriendo cuartiles R-7, cercos de 1.5*IQR, marcadores de valores atípicos y límites.
+description: "Referencia del visual Diagrama de caja (tipoBoxplot) en Decode BI, cubriendo cuartiles R-7, cercos de 1.5*IQR, marcadores de valores atípicos y límites."
 sidebar:
   label: Diagrama de caja
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Boxplot` |
-| Nombre en formato | `boxplot` |
-| Categoría | Distribución |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -35,15 +26,15 @@ El visual **Diagrama de caja** presenta un resumen estadístico de cinco número
 - **Escala y geometría de caja:** Usa `Scale::new(min_v, max_v, ...)` (no anclada en cero) con 5 marcas en el eje Y. El ancho de caja se limita a `8.0..=48.0` unidades lógicas (`(band_w * 0.5).clamp(8.0, 48.0)`).
 - **Formato regional:** Las marcas del eje Y y las claves numéricas de categoría usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada rectángulo de caja indexa un `DatumIdentity` con la etiqueta del grupo (`FilterValue::Text(label)`).
-- **`CrossFilter` (predeterminado):** Al hacer clic en una caja, filtra los visuales destino de la página; el diagrama de caja nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Muestra el subconjunto resaltado cuando es destino, o conserva las cajas base completas cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada rectángulo de caja indexa un `punto de datos` con la etiqueta del grupo (`valor de filtro::Text(label)`).
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una caja, filtra los visuales destino de la página; el diagrama de caja nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Muestra el subconjunto resaltado cuando es destino, o conserva las cajas base completas cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

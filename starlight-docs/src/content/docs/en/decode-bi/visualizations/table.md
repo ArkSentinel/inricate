@@ -1,18 +1,18 @@
 ---
 title: Table
-description: Reference for the Table visual (VisualKind::Table) in Decode BI, covering multi-measure tabular layout, grand totals, formatting, interactions, and limits.
+description: "Reference for the Table visual (tipoTable) in Decode BI, covering multi-measure tabular layout, grand totals, formatting, interactions, and limits."
 sidebar:
   label: Table
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Table` |
+| `VisualKind` | `tipoTable` |
 | Wire Name | `table` |
 | Category | Tabular |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -33,16 +33,16 @@ The **Table** visual renders a structured, row-by-row tabular listing with one g
 - **Locale formatting:** Numeric cells use `format_number(..., locale, NumberPolicy::Axis)` across `en-US`, `en-GB`, and `es-ES` (up to 4 decimals, trailing zeros trimmed, scientific notation outside `1e-4..1e9`). Unknown locale tags fall back to `en-US`.
 - **Boolean and blank formatting:** Booleans render as `TRUE` or `FALSE`; `BLANK` and non-finite numbers render as `—`.
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`. Literal text values such as `"12%"` remain verbatim text.
-- **Analytics overlays:** Attempting to apply `VisualAnalyticsSpec` via `shape_with_analytics` returns `AnalyticsSceneError::UnsupportedVisual`.
+- **Analytics overlays:** Attempting to apply `VisualAnalyticsSpec` via `shape_with_analytics` returns `AnalyticsescenaError::UnsupportedVisual`.
 
 ## Interactions
 
-- **Hit-testing:** Each visible row indexes the entire horizontal row band (`DatumIdentity` with the row's `group_keys`) so clicking anywhere on a row emits a `CrossSelection`.
-- **`CrossFilter` (default):** Selecting a row filters other target visuals on the page via `F_cross`; the table itself never self-filters (`S -> S`).
-- **`CrossHighlight`:** Because `Table` does not use dual-opacity dimming (`0.25`/`1.0`), when targeted by a `CrossHighlight` selection it renders the highlighted subset directly; when acting as the selection source, it retains its full base result.
+- **Hit-testing:** Each visible row indexes the entire horizontal row band (`punto de datos` with the row's `group_keys`) so clicking anywhere on a row emits a `selección`.
+- **`filtro cruzado` (default):** Selecting a row filters other target visuals on the page via `F_cross`; the table itself never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Because `Table` does not use dual-opacity dimming (`0.25`/`1.0`), when targeted by a `resaltado cruzado` selection it renders the highlighted subset directly; when acting as the selection source, it retains its full base result.
 - **`None`:** Ignores selections from the configured source visual.
 - **Grand total query (`VisualQueryPlan::grand_total`):** `Page::plan_visual_query` emits an unaggregated `grand_total` `QueryRequest` (`dimension = None`) alongside `base` so non-additive measures (such as `DISTINCTCOUNT` or ratios) are computed by Ravel rather than summed in UI code.
-- **Slicers, drill-down, and bookmarks:** Receives page-level `Slicer` filters and `SlicerSyncGroup` selections. Supports `DrillHierarchy` / `DrillState` (replacing the active grouping column and pinning ancestor `path_filters`) and participates in `Bookmark` snapshots (`page_filters`, `drill_states`, `hidden_visuals`).
+- **Slicers, drill-down, and bookmarks:** Receives page-level `Slicer` filters and `grupo de segmentadores sincronizados` selections. Supports `DrillHierarchy` / `DrillState` (replacing the active grouping column and pinning ancestor `path_filters`) and participates in `Bookmark` snapshots (`page_filters`, `drill_states`, `hidden_visuals`).
 
 ## Filters, Restrictions, and Limits
 

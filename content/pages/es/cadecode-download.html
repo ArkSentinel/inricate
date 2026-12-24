@@ -1,0 +1,74 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">CADecode</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Descarga y estado</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CADecode &middot; Prelanzamiento</p>
+        <h1>Descarga y Estado de Compilación</h1>
+        <p class="hero-lead">
+          Preparación actual de lanzamiento, requisitos del sistema y estado de ingeniería de CADecode en macOS e iOS/iPadOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:28px;">
+          <strong id="status-heading">Prelanzamiento (En desarrollo):</strong> Todavía no se ha publicado un DMG notarizado público ni la compilación en App Store. Las compilaciones locales ad-hoc para macOS (<code>InricateCAD.app</code>) y las compilaciones de iOS/iPadOS están activas en desarrollo mientras se completan la firma Developer ID, la notarización y la verificación final V0.
+        </div>
+
+        <div class="product-hero__actions" style="margin-bottom:32px;">
+          <a class="btn btn--primary" href="../../../../docs/cad/es/getting-started/">Guía de inicio</a>
+          <a class="btn btn--secondary" href="../licensing/">Modelo de licenciamiento</a>
+          <a class="btn btn--secondary" href="../../../../docs/cad/es/support/">Soporte y límites</a>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Propiedad</th>
+                <th scope="col">Objetivo / Estado actual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nombre de la aplicación</th>
+                <td>CADecode (nombre en clave PLANO)</td>
+              </tr>
+              <tr>
+                <th scope="row">Versión objetivo de macOS</th>
+                <td>macOS 14.0+ (Sonoma o posterior)</td>
+              </tr>
+              <tr>
+                <th scope="row">Plataformas móviles objetivo</th>
+                <td>iOS e iPadOS (capa compartida SwiftUI <code>CadShellShared</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Arquitectura objetivo</th>
+                <td>Apple Silicon (arm64)</td>
+              </tr>
+              <tr>
+                <th scope="row">Motor por defecto</th>
+                <td>Núcleo nativo Rust (<code>cad-ffi</code>, <code>cad-io-adapter</code>, <code>Engines/Geometry</code>, <code>Engines/Constraint</code>, <code>Engines/Vector</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Firma y notarización</th>
+                <td>Firma local ad-hoc activa; Developer ID y notarización de Apple pendientes</td>
+              </tr>
+              <tr>
+                <th scope="row">Objetivo de precio</th>
+                <td>29,99 USD perpetua (sin suscripción)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

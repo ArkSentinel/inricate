@@ -1,18 +1,18 @@
 ---
 title: Small multiples
-description: Reference for the Small multiples visual (VisualKind::SmallMultiples) in Decode BI, covering grid panel layout, shared vs. per-panel scales, and V1 limits (12 columns, 24 panels, 2000 marks).
+description: "Reference for the Small multiples visual (tipoSmallMultiples) in Decode BI, covering grid panel layout, shared vs. per-panel scales, and V1 limits (12 columns, 24 panels, 2000 marks)."
 sidebar:
   label: Small multiples
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::SmallMultiples` |
+| `VisualKind` | `tipoSmallMultiples` |
 | Wire Name | `small_multiples` |
 | Category | Trend |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -37,19 +37,19 @@ The **Small multiples** visual arranges a grid of comparable trend panels inside
 - **Blank gaps:** `BLANK` and non-finite values break the line inside a panel instead of plotting `0`.
 - **Locale formatting:** Panel accessibility nodes format values with `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each point inside each panel indexes a `DatumIdentity` carrying `[panel_key, point_key]`.
-- **`CrossFilter` (default):** Clicking a point filters target visuals on the page by `(panel, point)`; the small-multiples visual never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full panel grid when acting as the selection source.
+- **Hit-testing:** Each point inside each panel indexes a `punto de datos` carrying `[panel_key, point_key]`.
+- **`filtro cruzado` (default):** Clicking a point filters target visuals on the page by `(panel, point)`; the small-multiples visual never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full panel grid when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 
-All V1 limits from `bi-visuals/src/sparkline.rs` apply identically to `SmallMultiples`:
+All V1 limits from `motor de visuales/src/sparkline.rs` apply identically to `SmallMultiples`:
 
 - **`MAX_SPARKLINE_COLUMNS = 12`:** Valid grid column count `1..=12` (`SparklineError::InvalidColumns`).
 - **`MAX_SPARKLINE_PANELS = 24`:** Maximum panels per visual (`SparklineError::TooManyPanels`).

@@ -1,18 +1,18 @@
 ---
 title: Button
-description: Reference for the Button static chrome visual (VisualKind::Button) in Decode BI, covering ControlSpec, typed ActionSpec navigation/bookmark actions, and limits.
+description: "Reference for the Button static chrome visual (tipoButton) in Decode BI, covering ControlSpec, typed ActionSpec navigation/bookmark actions, and limits."
 sidebar:
   label: Button
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Button` |
+| `VisualKind` | `tipoButton` |
 | Wire Name | `button` |
 | Category | Static chrome |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `false` |
+| `elemento estático` | `true` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -28,7 +28,7 @@ The **Button** visual renders an interactive navigation control on a report page
 
 ## Configuration and Formatting
 
-- **`ControlSpec` fields (`bi-domain/src/chrome.rs`):**
+- **`ControlSpec` fields (`modelo de datos/src/chrome.rs`):**
   - `label`: non-empty visible text up to `MAX_CONTROL_LABEL_CHARS = 120` characters, with no control characters (`char::is_control`). Labels are displayed verbatim without formula or markup interpretation.
   - `action` (`ActionSpec`):
     - `None` (`"none"`, default): control is drawn disabled (`theme.disabled`).
@@ -37,12 +37,12 @@ The **Button** visual renders an interactive navigation control on a report page
     - `Back` (`"back"`): returns to the previously visited page.
     - `Forward` (`"forward"`): advances to the page left via `Back`.
 - **Visual rendering (`draw_control(..., button = true)`):** Draws a raised-surface rectangle (`theme.button` when enabled, `theme.fill` when disabled) with a top white highlight edge, centered `13.0`-unit label, and optional `action_diagnostic` text when disabled.
-- **Locale and `Measure.format` note:** `Button` is static chrome (`is_queryable() == false`) and performs no locale number formatting.
+- **Locale and `Measure.format` note:** `Button` is static chrome (`consulta datos() == false`) and performs no locale number formatting.
 - **Analytics overlays:** Not supported.
 
 ## Interactions
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Buttons do not emit `CrossSelection` data filters and do not receive cross-filters or slicer updates.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Buttons do not emit `selección` data filters and do not receive cross-filters or slicer updates.
 - **Target lifecycle:** When a referenced `PageId` or `Bookmark` is deleted from the report, `Visual::forget_action_page` / `forget_action_bookmark` automatically resets the button's action to `ActionSpec::None` (disabled) rather than leaving a dangling reference.
 - **Bookmarks and visibility:** Can be hidden or shown via `Bookmark::hidden_visuals`.
 

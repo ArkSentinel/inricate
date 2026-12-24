@@ -1,18 +1,18 @@
 ---
 title: Line chart
-description: Reference for the Line chart visual (VisualKind::Line) in Decode BI, covering trend scales, blank gaps, M4 reduction, analytics overlays, and CrossHighlight.
+description: "Reference for the Line chart visual (tipoLine) in Decode BI, covering trend scales, blank gaps, M4 reduction, analytics overlays, and resaltado cruzado."
 sidebar:
   label: Line chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Line` |
+| `VisualKind` | `tipoLine` |
 | Wire Name | `line` |
 | Category | Trend |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Supported (`ConstantLine`, `MeasureLine`, `ErrorBars`, `Forecast`, `Anomaly`) |
 
 ## Purpose
@@ -29,7 +29,7 @@ The **Line chart** visual plots a measure as connected points across an ordered 
 ## Configuration and Formatting
 
 - **Value scale (`Scale::new`):** Fitted to the observed `[min, max]` range rather than forced to `0`.
-- **Blank and non-finite gaps:** `QueryValue::Blank` or non-finite values break the line segment (`previous = None`) instead of interpolating across missing observations. Each finite point draws a `4.0 x 4.0` square marker with a `10.0 x 10.0` hit box (`MARKER_HIT`).
+- **Blank and non-finite gaps:** `valor de consulta::Blank` or non-finite values break the line segment (`previous = None`) instead of interpolating across missing observations. Each finite point draws a `4.0 x 4.0` square marker with a `10.0 x 10.0` hit box (`MARKER_HIT`).
 - **Locale formatting:** Y-axis ticks use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
 - **Analytics overlays (`VisualAnalyticsSpec`, schema version `1`):** Supported via `shape_with_analytics`:
@@ -42,11 +42,11 @@ The **Line chart** visual plots a measure as connected points across an ordered 
 
 ## Interactions
 
-- **Hit-testing:** Each point indexes a `10.0 x 10.0` `DatumIdentity` hit box carrying the row's `group_keys`.
-- **`CrossFilter` (default):** Clicking a point filters target visuals on the page; the line chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Supported with dual-opacity rendering (`shape_dimmed_marks`): non-highlighted markers and segments dim to `0.25` opacity (`alpha = 64`), while highlighted markers and segments where both endpoints are highlighted render at `1.0` opacity (`alpha = 255`).
+- **Hit-testing:** Each point indexes a `10.0 x 10.0` `punto de datos` hit box carrying the row's `group_keys`.
+- **`filtro cruzado` (default):** Clicking a point filters target visuals on the page; the line chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Supported with dual-opacity rendering (`shape_dimmed_marks`): non-highlighted markers and segments dim to `0.25` opacity (`alpha = 64`), while highlighted markers and segments where both endpoints are highlighted render at `1.0` opacity (`alpha = 255`).
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

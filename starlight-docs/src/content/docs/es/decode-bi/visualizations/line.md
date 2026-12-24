@@ -1,19 +1,10 @@
 ---
 title: Gráfico de líneas
-description: Referencia del visual Gráfico de líneas (VisualKind::Line) en Decode BI, incluyendo escala de tendencia, saltos por blancos, reducción M4, capas analíticas y CrossHighlight.
+description: "Referencia del visual Gráfico de líneas (tipoLine) en Decode BI, incluyendo escala de tendencia, saltos por blancos, reducción M4, capas analíticas y resaltado cruzado."
 sidebar:
   label: Gráfico de líneas
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Line` |
-| Nombre en formato | `line` |
-| Categoría | Tendencia |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | Admitidas (`ConstantLine`, `MeasureLine`, `ErrorBars`, `Forecast`, `Anomaly`) |
 
 ## Propósito
 
@@ -21,7 +12,7 @@ El visual **Gráfico de líneas** traza una medida como puntos conectados sobre 
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` devuelve un error de invariante).
+- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` no está permitido).
 - **Medidas:** Requiere **al menos 1** `MeasureRequest`. `shape_line` traza la primera medida (`row.values.first()`).
 - **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `dimension.is_some()` y `!measures.is_empty()`.
 - **Filtros de ámbito visual:** Acepta entradas `Filter` con `FilterScope::Visual`.
@@ -29,7 +20,7 @@ El visual **Gráfico de líneas** traza una medida como puntos conectados sobre 
 ## Configuración y formato
 
 - **Escala de valores (`Scale::new`):** Ajustada al rango observado `[min, max]` en lugar de forzar el `0`.
-- **Saltos por blancos y valores no finitos:** `QueryValue::Blank` o los valores no finitos interrumpen el segmento (`previous = None`) en lugar de interpolar observaciones inexistentes. Cada punto finito dibuja un marcador cuadrado de `4.0 x 4.0` con una zona de clic de `10.0 x 10.0` (`MARKER_HIT`).
+- **Saltos por blancos y valores no finitos:** `valor de consulta::Blank` o los valores no finitos interrumpen el segmento (`previous = None`) en lugar de interpolar observaciones inexistentes. Cada punto finito dibuja un marcador cuadrado de `4.0 x 4.0` con una zona de clic de `10.0 x 10.0` (`MARKER_HIT`).
 - **Formato regional:** Las marcas del eje Y usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
 - **Capas analíticas (`VisualAnalyticsSpec`, versión de esquema `1`):** Admitidas mediante `shape_with_analytics`:
@@ -42,11 +33,11 @@ El visual **Gráfico de líneas** traza una medida como puntos conectados sobre 
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada punto indexa una caja de clic de `10.0 x 10.0` (`DatumIdentity`) con los `group_keys` de la fila.
-- **`CrossFilter` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página; el propio gráfico de líneas nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Compatible con renderizado de opacidad dual (`shape_dimmed_marks`): los marcadores y segmentos no resaltados se atenúan a `0.25` de opacidad (`alpha = 64`), mientras que los marcadores resaltados y los segmentos cuyos dos extremos están resaltados se dibujan a `1.0` (`alpha = 255`).
+- **Detección de clics (hit-testing):** Cada punto indexa una caja de clic de `10.0 x 10.0` (`punto de datos`) con los `group_keys` de la fila.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página; el propio gráfico de líneas nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Compatible con renderizado de opacidad dual (`shape_dimmed_marks`): los marcadores y segmentos no resaltados se atenúan a `0.25` de opacidad (`alpha = 64`), mientras que los marcadores resaltados y los segmentos cuyos dos extremos están resaltados se dibujan a `1.0` (`alpha = 255`).
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

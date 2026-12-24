@@ -1,0 +1,122 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">CADecode</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Referencia de comandos</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CADecode &middot; CommandRegistry</p>
+        <h1>144 Comandos Registrados y Superficies</h1>
+        <p class="hero-lead">
+          Los 144 comandos de <code>cad-application</code> están registrados en un único <code>CommandRegistry</code> y son accesibles desde la línea de comandos de SwiftUI/AppKit, <code>cad-cli</code> y <code>cad-mcp-server</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="categories-heading">Categorías de comandos (144 en total)</h2>
+          <p>
+            Cada comando define su esquema de parámetros tipados, nivel de permisos, marca de historial/deshacer y manejador determinista.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Categoría</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Comandos representativos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Session</th>
+                <td>45</td>
+                <td><code>entity.add_line</code>, <code>entity.add_circle</code>, <code>entity.add_arc</code>, <code>entity.add_lwpolyline</code>, <code>entity.add_ellipse</code>, <code>constraint.add</code>, <code>document.delete_selection</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Transform</th>
+                <td>34</td>
+                <td>Move, Copy, Rotate, Scale, Mirror, Offset, Trim, Extend, Fillet, Chamfer, Array, Break, Join, Stretch, Explode, Lengthen</td>
+              </tr>
+              <tr>
+                <th scope="row">Table</th>
+                <td>31</td>
+                <td><code>block.create</code>, <code>block.redefine</code>, <code>block.rename</code>, <code>block.delete</code>, <code>dimstyle.create</code>, <code>dimstyle.set_current</code>, <code>layer.set_lineweight</code>, <code>linetype.create</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Project</th>
+                <td>11</td>
+                <td><code>document.new</code>, <code>document.open_dxf</code>, <code>document.export_dxf</code>, <code>document.load_project</code>, <code>document.save_project</code>, <code>xref.attach</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Measure</th>
+                <td>8</td>
+                <td>Distancia, Longitud, Área, Ángulo, Radio, Consulta de coordenadas</td>
+              </tr>
+              <tr>
+                <th scope="row">Query</th>
+                <td>6</td>
+                <td><code>entity.list</code>, <code>constraint.list</code>, consultas de selección y propiedades</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspect</th>
+                <td>5</td>
+                <td><code>command.parse_line</code>, <code>document.import_report</code>, <code>document.layouts</code>, <code>document.validate</code></td>
+              </tr>
+              <tr>
+                <th scope="row">History</th>
+                <td>2</td>
+                <td><code>undo</code>, <code>redo</code> (pila transaccional delta-undo)</td>
+              </tr>
+              <tr>
+                <th scope="row">Page</th>
+                <td>1</td>
+                <td><code>document.plot_pdf</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Visual</th>
+                <td>1</td>
+                <td>Control de estado visual del viewport</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="product-hero__actions" style="margin-top:24px;">
+          <a class="btn btn--primary btn--with-icon" href="../../../../docs/cad/es/commands-and-shortcuts/"><img class="ui-icon" src="../../../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Guía completa de comandos y atajos</a>
+          <a class="btn btn--secondary btn--with-icon" href="../../../../docs/cad/es/cli-and-mcp/"><img class="ui-icon" src="../../../../assets/icons/ui/terminal.svg" alt="" width="16" height="16">Guía de despacho CLI y MCP</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="surfaces-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="surfaces-heading">Superficies de ejecución</h2>
+          <p>Cómo se invocan los comandos en entornos interactivos y headless.</p>
+        </div>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <h3>Línea de comandos y alias</h3>
+            <p>Escribe nombres completos, alias (<code>L</code>, <code>C</code>, <code>PL</code>) o argumentos posicionales en la barra inferior; procesados con <code>command.parse_line</code>.</p>
+          </div>
+          <div class="icon-card">
+            <h3><code>cad-cli</code></h3>
+            <p>Ejecuta <code>cad-cli dispatch &lt;COMMAND&gt; '&lt;JSON-PARAMS&gt;'</code> para cualquiera de los 144 comandos, además de subcomandos dedicados para validación DXF.</p>
+          </div>
+          <div class="icon-card">
+            <h3><code>cad-mcp-server</code></h3>
+            <p>Expone <code>cad_dispatch</code> y herramientas <code>command_&lt;id&gt;</code> sobre Model Context Protocol con confinamiento de rutas.</p>
+          </div>
+        </div>
+      </div>
+    </section>

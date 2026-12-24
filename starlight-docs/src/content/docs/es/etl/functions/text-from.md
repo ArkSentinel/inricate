@@ -35,7 +35,7 @@ Ninguno
 Formatea un valor M como texto UTF-8, devolviendo `null` para `null`.
 
 ## 10. Comportamiento con BLANK / null
-Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun `m_eval.rs`.
+Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun el motor M local.
 
 ## 11. Tratamiento de valores nulos o vacios
 Las listas y tablas vacias devuelven estructuras vacias o `0`/`null` segun la funcion.
@@ -72,23 +72,20 @@ in
 Valores `MValue` en memoria acordes a la firma de parametros.
 
 ## 19. Resultado esperado
-Value of type `nullable text` (verified in `m_eval.rs` unit/integration suite)
+Value of type `nullable text` 
 
 ## 20. Casos limite
-Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` y `m_and_session.rs`.
+El comportamiento en casos límite sigue la documentación de compatibilidad M.
 
 ## 21. Diferencias conocidas respecto a Microsoft Power Query M
-Estado de compatibilidad: `PARTIAL`. Optional `culture` second parameter is ignored; uses `format_mvalue_text`.
+Disponibilidad: `Soporte parcial`. Optional `culture` second parameter is ignored; uses `format_mvalue_text`.
 
 ## 22. Funciones relacionadas
 Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
-`PARTIAL` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)
+`Soporte parcial`
 
 ## 24. Version de introduccion
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
-## 25. Referencias internas a implementacion y pruebas
-- Codigo fuente: `Engines/ETL/crates/etl-transform/src/m_eval.rs:2276`
-- Pruebas: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`

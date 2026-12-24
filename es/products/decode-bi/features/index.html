@@ -95,7 +95,7 @@
         <p class="eyebrow">Decode BI &middot; 1.0.0</p>
         <h1>Capacidades técnicas</h1>
         <p class="hero-lead">
-          Especificación verificada de conectores, operadores de transformación ETL, evaluación independiente del subconjunto M, funciones DAX de Ravel, primitivas de visualización, criptografía documental, versionado y límites de formato.
+          Todo lo que puedes hacer con Decode BI: conectores de datos, preparación ETL, modelado y medidas DAX, visualizaciones, seguridad, versionado y formatos de exportación.
         </p>
       </div>
     </section>
@@ -223,14 +223,14 @@
     <section class="section section--bordered" aria-labelledby="ravel-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="ravel-heading"><img src="../../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Motor DAX clean-room Ravel (352 funciones)</h2>
+          <h2 id="ravel-heading"><img src="../../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Motor DAX motor DAX local (352 funciones)</h2>
           <p>
             Ravel evalúa medidas DAX, transiciones de contexto de fila y filtro, relaciones varios-a-uno / varios-a-varios / uno-a-uno, inteligencia de tiempo, grupos de cálculo y consultas <code>DEFINE</code> / <code>EVALUATE</code>.
           </p>
         </div>
 
         <div class="notice-box" style="margin-bottom:24px;">
-          <strong>Límite de verificación:</strong> De <code>352</code> funciones implementadas en 18 familias, <code>169</code> figuran como <code>SUPPORTED_VERIFIED</code>, <code>141</code> como <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> como <code>KNOWN_DIVERGENCE</code>, <code>3</code> como <code>RAVEL_EXTENSION</code> y <code>1</code> como <code>PARTIAL</code>. <code>SUPPORTED_VERIFIED</code> indica verificación local frente a expectativas documentadas y suites de regresión; no implica certificación diferencial en vivo frente a Microsoft Power BI Desktop ni SSAS Tabular (<code>live_engine_differential_verified = false</code>).
+          <strong>Compatibilidad práctica:</strong> las 352 funciones cubren las operaciones habituales de agregación, lógica, texto, fechas, estadística, finanzas y contexto de filtro. Algunas funciones avanzadas tienen soporte parcial o diferencias documentadas; consulta la etiqueta de disponibilidad y los ejemplos en la <a href="../reference/">referencia interactiva</a> o en la <a href="../../../../docs/bi/es/ravel/functions/">referencia DAX</a>.
         </div>
 
         <p>
@@ -292,7 +292,6 @@
             <tbody>
               <tr><th scope="row"><code>.prisma</code></th><td>Sí</td><td>Sí</td><td>Directorio nativo sin pérdida o contenedor ZIP (<code>prisma.json</code> v4 + Parquet).</td></tr>
               <tr><th scope="row"><code>.prismat</code></th><td>Sí</td><td>Sí</td><td>Esquema, medidas, relaciones, diseño y grafo de transformación sin pérdida ni filas de datos.</td></tr>
-              <tr><th scope="row"><code>.obid</code> (Borrador)</th><td>Sí</td><td>Sí</td><td>Archivo local <code>0.1.0-draft</code> validado frente a JSON Schema 2020-12.</td></tr>
               <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Sí</td><td>Sí</td><td>Sin pérdida para tablas básicas, tipos gruesos, medidas y relaciones M:1 (solo pruebas internas).</td></tr>
               <tr><th scope="row">PBIP / PBIR</th><td>Parcial</td><td>Sí</td><td>Exportación PBIP/TMDL determinista para Git; los visuales PBIR importados pasan a <code>VisualKind::Table</code>.</td></tr>
               <tr><th scope="row"><code>.pbit</code></th><td>Parcial</td><td>Sí</td><td>Importa únicamente <code>DataModelSchema</code> BIM; se omiten <code>Report/Layout</code> y <code>DataMashup</code>.</td></tr>
@@ -319,6 +318,7 @@
           <p class="footer-title">Productos</p>
           <ul class="footer-links">
             <li><a href="../../../../es/products/decode-bi/">Decode BI</a></li>
+            <li><a href="../../../../es/products/cadecode/">CADecode</a></li>
             <li><a href="../../../../es/archivum/">Archivum – File Manager</a></li>
             <li><a href="../../../../es/dateorigin/">DateOrigin</a></li>
           </ul>

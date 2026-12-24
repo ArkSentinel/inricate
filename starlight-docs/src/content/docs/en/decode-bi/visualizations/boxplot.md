@@ -1,18 +1,18 @@
 ---
 title: Boxplot
-description: Reference for the Boxplot visual (VisualKind::Boxplot) in Decode BI, covering R-7 quartiles, 1.5*IQR whisker fences, outlier markers, and limits.
+description: "Reference for the Boxplot visual (tipoBoxplot) in Decode BI, covering R-7 quartiles, 1.5*IQR whisker fences, outlier markers, and limits."
 sidebar:
   label: Boxplot
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Boxplot` |
+| `VisualKind` | `tipoBoxplot` |
 | Wire Name | `boxplot` |
 | Category | Distribution |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -35,15 +35,15 @@ The **Boxplot** visual displays a five-number statistical summary (`whisker_low`
 - **Scale & box geometry:** Uses `Scale::new(min_v, max_v, ...)` (not zero-anchored) with 5 Y-axis ticks. Box widths clamp to `8.0..=48.0` logical units (`(band_w * 0.5).clamp(8.0, 48.0)`).
 - **Locale formatting:** Y-axis ticks and numeric category keys use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each box rectangle indexes a `DatumIdentity` carrying the group label (`FilterValue::Text(label)`).
-- **`CrossFilter` (default):** Clicking a box filters target visuals on the page; the boxplot never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its base boxes when acting as the selection source.
+- **Hit-testing:** Each box rectangle indexes a `punto de datos` carrying the group label (`valor de filtro::Text(label)`).
+- **`filtro cruzado` (default):** Clicking a box filters target visuals on the page; the boxplot never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its base boxes when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

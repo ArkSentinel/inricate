@@ -17,15 +17,15 @@
   const LABELS = {
     en: {
       allFamilies: 'All families',
-      allStatuses: 'All statuses',
+      allStatuses: 'All availability',
       showing: 'Showing',
       of: 'of',
       items: 'entries',
       loading: 'Loading catalog...',
       error: 'Failed to load catalog.',
       cols: {
-        dax: ['Name', 'Family', 'Return Type', 'Compatibility', 'Signature'],
-        m: ['Name', 'Family', 'Return Type', 'Status', 'Compatibility'],
+        dax: ['Name', 'Family', 'Return Type', 'Availability', 'Signature'],
+        m: ['Name', 'Family', 'Return Type', 'Availability', 'Compatibility'],
         etl: ['Operation', 'Category', 'Engine', 'macOS UI', 'Notes'],
         visuals: ['Visual', 'Wire ID', 'Category', 'Measures / Dims'],
         cli: ['Binary', 'Command / Mode', 'Description'],
@@ -36,15 +36,15 @@
     },
     es: {
       allFamilies: 'Todas las familias',
-      allStatuses: 'Todos los estados',
+      allStatuses: 'Todas las disponibilidades',
       showing: 'Mostrando',
       of: 'de',
       items: 'elementos',
       loading: 'Cargando catálogo...',
       error: 'Error al cargar el catálogo.',
       cols: {
-        dax: ['Nombre', 'Familia', 'Retorno', 'Compatibilidad', 'Sintaxis'],
-        m: ['Nombre', 'Familia', 'Retorno', 'Estado', 'Compatibilidad'],
+        dax: ['Nombre', 'Familia', 'Retorno', 'Disponibilidad', 'Sintaxis'],
+        m: ['Nombre', 'Familia', 'Retorno', 'Disponibilidad', 'Compatibilidad'],
         etl: ['Operación', 'Categoría', 'Motor', 'UI macOS', 'Notas'],
         visuals: ['Visualización', 'ID', 'Categoría', 'Medidas / Dims'],
         cli: ['Binario', 'Comando / Modo', 'Descripción'],
@@ -54,6 +54,35 @@
       }
     }
   }[lang];
+
+  const STATUS_LABELS = {
+    es: {
+      SUPPORTED_VERIFIED: 'Disponible',
+      SUPPORTED_LOCAL_ONLY: 'Disponible',
+      PARTIAL: 'Soporte parcial',
+      KNOWN_DIVERGENCE: 'Diferencia conocida',
+      RAVEL_EXTENSION: 'Extensión de Decode BI',
+      UNSUPPORTED: 'No disponible',
+      UNVERIFIED: 'No disponible',
+      implemented: 'Disponible',
+      partial: 'Soporte parcial'
+    },
+    en: {
+      SUPPORTED_VERIFIED: 'Available',
+      SUPPORTED_LOCAL_ONLY: 'Available',
+      PARTIAL: 'Partial support',
+      KNOWN_DIVERGENCE: 'Known difference',
+      RAVEL_EXTENSION: 'Decode BI extension',
+      UNSUPPORTED: 'Not available',
+      UNVERIFIED: 'Not available',
+      implemented: 'Available',
+      partial: 'Partial support'
+    }
+  }[lang];
+
+  function availabilityLabel(code) {
+    return STATUS_LABELS[code] || code || (lang === 'es' ? 'No disponible' : 'Not available');
+  }
 
   const cache = {};
   let currentRows = [];
@@ -69,11 +98,11 @@
       return (json.functions || []).map((f) => ({
         name: f.name,
         family: f.family || 'Other',
-        status: f.compatibility_status || 'UNVERIFIED',
+        status: availabilityLabel(f.compatibility_status || 'UNVERIFIED'),
         returnType: f.return_type || 'Any',
         sig: f.signature || '',
         href: docsBase + 'ravel/functions/' + f.slug + '/',
-        search: `${f.name} ${f.family} ${f.signature} ${f.compatibility_status} ${f.return_type}`.toLowerCase()
+        search: `${f.name} ${f.family} ${f.signature} ${f.compatibility_status} ${availabilityLabel(f.compatibility_status)} ${f.return_type}`.toLowerCase()
       }));
     }
     if (kind === 'm') {
@@ -82,8 +111,8 @@
         return {
           name: f.name,
           family: f.family || 'Other',
-          status: f.compatibility_status || 'PARTIAL',
-          impl: f.implementation_status || 'implemented',
+          status: availabilityLabel(f.compatibility_status || 'PARTIAL'),
+          impl: availabilityLabel(f.implementation_status || 'implemented'),
           returnType: f.return_type || 'any',
           href: docsBase + 'etl/functions/' + slug + '/',
           search: `${f.name} ${f.family} ${f.implementation_status} ${f.compatibility_status}`.toLowerCase()

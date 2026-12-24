@@ -1,18 +1,18 @@
 ---
 title: Map
-description: Reference for the Map visual (VisualKind::Map) in Decode BI, covering offline WGS84 GeoJSON assets, Choropleth and Outline modes, NFC join diagnostics, and V1 limits.
+description: "Reference for the Map visual (tipoMap) in Decode BI, covering offline WGS84 GeoJSON assets, Choropleth and Outline modes, NFC join diagnostics, and V1 limits."
 sidebar:
   label: Map
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Map` |
+| `VisualKind` | `tipoMap` |
 | Wire Name | `map` |
 | Category | Geospatial |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -42,15 +42,15 @@ The **Map** visual renders offline geographic boundaries from a local WGS84 GeoJ
   - Emits structured `MapDiagnostics` (`feature_count`, `matched_features`, `unmatched_model_values`, `unmatched_feature_keys`) so unjoined rows or regions are always visible.
 - **Locale formatting:** Legend bounds and accessibility node values (`role: "map"`) use `format_number(..., locale, NumberPolicy::Axis)` / `NumberPolicy::Grid` across `en-US`, `en-GB`, and `es-ES`.
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each feature indexes its bounding box (`DatumIdentity`) carrying the matched model `FilterValue` (or feature key text when unmatched).
-- **`CrossFilter` (default):** Clicking a map region filters target visuals on the page; the map never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full base geometry when acting as the selection source.
+- **Hit-testing:** Each feature indexes its bounding box (`punto de datos`) carrying the matched model `valor de filtro` (or feature key text when unmatched).
+- **`filtro cruzado` (default):** Clicking a map region filters target visuals on the page; the map never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full base geometry when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

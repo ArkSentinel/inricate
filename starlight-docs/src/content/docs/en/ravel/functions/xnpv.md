@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Financial</span>
   <span class="fn-badge"><strong>Returns:</strong> Number</span>
-  <span class="fn-badge fn-badge--local">SUPPORTED_LOCAL_ONLY</span>
+  <span class="fn-badge fn-badge--local">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ XNPV(Table, Values, Dates, Rate)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Table + Expressions</td></tr>
   <tr><th>Return type</th><td>Number</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_LOCAL_ONLY</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ XNPV(CashFlows, CashFlows[Amt], CashFlows[Date], 0.1)
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/model/eval_scoped/iterators.rs:724`
-- Tests: `tests/suite/financial.rs`
-
-</details>

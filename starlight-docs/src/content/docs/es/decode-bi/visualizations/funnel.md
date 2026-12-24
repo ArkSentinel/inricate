@@ -1,19 +1,10 @@
 ---
 title: Gráfico de embudo
-description: Referencia del visual Gráfico de embudo (VisualKind::Funnel) en Decode BI, cubriendo barras proporcionales centradas por etapa, formato, interacciones y límites.
+description: "Referencia del visual Gráfico de embudo (tipoFunnel) en Decode BI, cubriendo barras proporcionales centradas por etapa, formato, interacciones y límites."
 sidebar:
   label: Gráfico de embudo
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Funnel` |
-| Nombre en formato | `funnel` |
-| Categoría | Parte-todo |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -21,7 +12,7 @@ El visual **Gráfico de embudo** muestra etapas secuenciales de conversión o em
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`) que representa las etapas del embudo. Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` devuelve un error de invariante).
+- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`) que representa las etapas del embudo. Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` no está permitido).
 - **Medidas:** Requiere **al menos 1** `MeasureRequest`. `shape_gauge_or_funnel` evalúa la primera medida (`row.values.first()`).
 - **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `dimension.is_some()` y `!measures.is_empty()`.
 - **Filtros de ámbito visual:** Acepta entradas `Filter` con `FilterScope::Visual`.
@@ -34,15 +25,15 @@ El visual **Gráfico de embudo** muestra etapas secuenciales de conversión o em
   - Las etiquetas de etapa se centran dentro de cada barra en `Color::WHITE` con tamaño `10.0`.
 - **Formato regional:** Las claves numéricas de etapa usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada barra de etapa indexa un `DatumIdentity` con `FilterValue::Text(label)` y `series_idx: idx`.
-- **`CrossFilter` (predeterminado):** Al hacer clic en una etapa, filtra los visuales destino de la página por esa etapa; el gráfico de embudo nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el embudo completo cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada barra de etapa indexa un `punto de datos` con `valor de filtro::Text(label)` y `series_idx: idx`.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una etapa, filtra los visuales destino de la página por esa etapa; el gráfico de embudo nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el embudo completo cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

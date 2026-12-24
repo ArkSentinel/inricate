@@ -1,72 +1,49 @@
 ---
-title: Matriz de compatibilidad Power Query M
-description: Matriz de compatibilidad verificable para el evaluador de subconjunto M en etl-transform, detallando funciones soportadas, implementaciones parciales, divergencias conocidas y stubs.
+title: "Compatibilidad de Power Query M"
+description: "Qué funciones M puedes usar en Decode BI, qué significan las etiquetas y qué diferencias debes conocer."
 sidebar:
-  label: Matriz de compatibilidad
+  label: "Compatibilidad M"
 ---
 
-Esta matriz refleja la implementación verificada del analizador de subconjunto M (`Engines/ETL/crates/etl-transform/src/m_lang.rs`) y del evaluador (`Engines/ETL/crates/etl-transform/src/m_eval.rs`) en el commit `936787940edff00c7c1cc1fbdba7f7d058f3b62c`.
+Decode BI incluye un evaluador local de un subconjunto de **Power Query M** para preparar y transformar datos sin salir de la app. Esta guía explica qué puedes esperar y qué límites conviene conocer.
 
-> **Inventario completo legible por máquina:** Consulte [m-functions.json](/assets/data/m-functions.json) para ver las 93 funciones integradas declaradas con firmas de parámetros, restricciones y números de línea en el código fuente.
+## Qué significan las etiquetas
 
-## Taxonomía de estados de soporte
-
-| Estado | Significado |
+| Etiqueta | Qué significa para ti |
 |---|---|
-| `SUPPORTED_LOCAL_ONLY` | Implementada y coincide con la semántica base de Power Query M localmente en `MContext` (sin conector remoto ni query folding). |
-| `PARTIAL` | Implementada para los casos habituales, pero ignora argumentos opcionales (como `culture`, `comparer`, `missingField`, `columnType`, `roundingMode`) u omite sobrecargas avanzadas. |
-| `KNOWN_DIVERGENCE` | Implementada con una diferencia de comportamiento observable respecto a Microsoft Power Query M. |
-| `UNSUPPORTED` | Stub declarado o sintaxis no implementada; produce error de sintaxis o `Expression.Error: built-in '...' is not implemented yet`. |
+| **Disponible** | Puedes usar la función en tus consultas de preparación de datos. |
+| **Soporte parcial** | Funciona en los casos habituales; algunos argumentos opcionales o variantes avanzadas pueden ignorarse o no estar disponibles. |
+| **Diferencia conocida** | Funciona, pero en algún caso concreto se comporta de forma distinta a Power Query M. La ficha de la función lo explica. |
+| **No disponible** | La función aún no está implementada; devuelve un error si se invoca. |
 
-## Resumen de cobertura de funciones integradas (93 declaradas)
+Hay **93 funciones M** declaradas: la mayoría están disponibles para el trabajo diario (tablas, listas, texto, números, fechas y registros) y un grupo pequeño queda fuera o tiene diferencias documentadas.
 
-| Familia | Total declaradas | Implementadas / Parciales | Stubs (`UNSUPPORTED`) | Divergencias conocidas |
-|---|---|---|---|---|
-| `Table` | 38 | 30 | 8 | 3 (`Table.FromRows`, `Table.Join`, `Table.NestedJoin`) |
-| `List` | 13 | 13 | 0 | 0 |
-| `Text` | 14 | 14 | 0 | 0 |
-| `Number/Decimal/Int64` | 8 | 8 | 0 | 0 |
-| `Date/DateTime` | 9 | 9 | 0 | 0 |
-| `Record` | 6 | 6 | 0 | 1 (`Record.Field`) |
-| `Splitter/Combiner/Replacer/Error` | 5 | 3 | 2 | 0 |
-| **Total** | **93** | **83** | **10** | **4** |
+## Diferencias que conviene conocer
 
-## Divergencias conocidas respecto a Power Query M
+| Función / caso | Qué ocurre en Decode BI | Qué hacer |
+|---|---|---|
+| `Table.FromRows` | Espera primero las columnas y después las filas (igual que `#table`) | Revisa el orden de los argumentos o usa `#table` |
+| `Table.Join` | Solo distingue `Inner`, `LeftOuter`, `RightOuter` y `FullOuter`; los tipos `Semi`/`Anti` se comportan como `Inner` | Usa un filtro previo si necesitas semi/anti |
+| `Table.NestedJoin` | Aplana las columnas de la tabla derecha en vez de crear una columna de tabla anidada | Usa `Table.Join` o prepara las columnas antes |
+| `Record.Field` con campo inexistente | Devuelve un error en lugar de un valor capturable con `try … otherwise` | Comprueba que el campo exista antes de acceder |
+| `Number.Round` | Redondea el 0,5 alejándose de cero; ignora el modo de redondeo opcional | Si necesitas redondeo bancario, ajusta el cálculo |
+| `Table.ReplaceValue` | Acepta el cuarto argumento pero compara valores de forma simple | Prueba primero con una muestra |
+| `Text.Range` | Ajusta desplazamientos fuera de rango en vez de lanzar un error | Revisa el resultado si el texto puede ser corto |
+| `Table.Distinct`, `Table.Group`, `Table.Join` | Comparan claves como texto formateado, no con igualdad estructural exacta | Revisa tipos mixtos o decimales antes de agrupar |
 
-| Elemento | Comportamiento en Power Query M | Comportamiento en `etl-transform` (`MContext`) | Referencia en código |
-|---|---|---|---|
-| `Table.FromRows` | La firma es `Table.FromRows(rows, optional columns)` (`rows` primero) | Comparte la rama de `#table` y espera `Table.FromRows(columns, rows)` (`columns` primero) | `m_eval.rs:1625-1638` |
-| `Table.Join` | Soporta los 8 valores `JoinKind` (`LeftSemi`, `RightSemi`, `LeftAnti`, `RightAnti`, etc.) y falla ante colisiones de nombres sin prefijo | Maneja únicamente `Inner` (0), `Left` (1), `Right` (2), `Full` (3); `LeftAnti` (4), `RightAnti` (5), `LeftSemi` (6) y `RightSemi` (7) degradan silenciosamente a `Inner`; las columnas derechas en colisión reciben prefijo `right.` | `m_eval.rs:2074-2091, 2914-2922` |
-| `Table.NestedJoin` | Agrega una columna de tipo `Table` anidada llamada `newColumnName` con las filas derechas coincidentes | Ignora `newColumnName` y aplana las columnas derechas de inmediato (prefijando colisiones con `right.`), con la misma degradación de 4 tipos que `Table.Join` | `m_eval.rs:2074-2091` |
-| `Record.Field` | Un campo faltante genera un `Expression.Error` capturable (`try Record.Field([a=1], "b") otherwise 0` -> `0`) | Un campo faltante devuelve `Err(TransformError::InvalidInput(...))` en lugar de `MValue::Error`, saltando `try ... otherwise` | `m_eval.rs:2580-2593` |
+## Funciones aún no disponibles
 
-### Notas semánticas adicionales (`PARTIAL`)
+Estas funciones de la lista estándar todavía no están implementadas o no se pueden usar directamente en consultas M:
 
-- **`Number.Round`**: Usa `f64::round()` de Rust (mitad alejándose de cero) en lugar del predeterminado `RoundingMode.ToEven` de Power Query, e ignora el tercer argumento `roundingMode` (`m_eval.rs:2280-2290`).
-- **`Table.ReplaceValue`**: Acepta el cuarto argumento `replacer` (como `Replacer.ReplaceValue`) por compatibilidad de llamada, pero lo ignora y compara celdas con `mvalue_eq` (`m_eval.rs:2782-2806`).
-- **`Text.Range`**: Acota limpiamente `offset` o `count` fuera de rango en lugar de lanzar `Expression.Error` (`m_eval.rs:2548-2563`).
-- **`Table.Distinct` / `Table.Group` / `Table.Join`**: La comparación de claves convierte las celdas mediante `format_mvalue_text` en lugar de igualdad estructural M (`m_eval.rs:2025, 2750, 2931`).
+`Table.TransformColumns`, `Table.ReplaceErrorValues`, `Table.SplitColumn`, `Table.CombineColumns`, `Table.ExpandTableColumn`, `Table.ExpandListColumn`, `Table.Pivot`, `Table.Transpose`, `Replacer.ReplaceValue`, `Replacer.ReplaceText`.
 
-## Stubs declarados no implementados (`10` funciones integradas)
+Varias de ellas sí están disponibles como pasos del **editor visual de preparación de datos** (por ejemplo, dividir/expandir columnas, pivotar o transponer). Si necesitas una función no disponible, puedes plantear una alternativa con los pasos visuales o consultar con soporte.
 
-Los siguientes 10 identificadores existen en `BUILTINS` (`m_eval.rs:401-495`) y resuelven a `MFunction::Builtin`, pero su invocación devuelve `MValue::Error` (`Expression.Error: built-in '<name>' is not implemented yet`):
+## Construcciones no soportadas
 
-1. `Table.TransformColumns` (`m_eval.rs:421`)
-2. `Table.ReplaceErrorValues` (`m_eval.rs:423`)
-3. `Table.SplitColumn` (`m_eval.rs:426`) — disponible en DAG IR como `TransformOp::SplitColumn`
-4. `Table.CombineColumns` (`m_eval.rs:427`) — disponible en DAG IR como `TransformOp::CombineColumns`
-5. `Table.ExpandTableColumn` (`m_eval.rs:432`)
-6. `Table.ExpandListColumn` (`m_eval.rs:434`) — disponible en DAG IR como `TransformOp::ExpandListColumn`
-7. `Table.Pivot` (`m_eval.rs:436`) — disponible en DAG IR como `TransformOp::Pivot`
-8. `Table.Transpose` (`m_eval.rs:439`) — disponible en DAG IR como `TransformOp::Transpose`
-9. `Replacer.ReplaceValue` (`m_eval.rs:492`) — utilizable solo como 4.º argumento ignorado en `Table.ReplaceValue`
-10. `Replacer.ReplaceText` (`m_eval.rs:493`)
+- `try … catch` (la captura de errores con `catch` no está disponible).
+- Acceso a una fila de tabla por clave `tabla{[Clave = 1]}`.
+- Proyección de columnas `tabla[[A], [B]]`; usa **Seleccionar columnas** o `Table.SelectColumns`.
+- Literales con `#datetimezone(...)` y `#binary(...)`.
 
-## Construcciones de lenguaje no implementadas (`UNSUPPORTED`)
-
-- `try ... catch (...) => ...` (la sintaxis `catch` no se analiza)
-- Selección de fila de tabla por clave `table{[Key = 1]}` (devuelve `Expression.Error: invalid table item selector`)
-- Proyección de columnas en tabla `table[[A], [B]]` (devuelve `Type.Error: cannot project fields on Table`; usar `Table.SelectColumns`)
-- Literales con almohadilla `#datetimezone(...)` y `#binary(...)`
-- Funciones de conectores externos (`Web.Contents`, `File.Contents`, `Sql.Database`, `Csv.Document`, `Excel.Workbook`); las fuentes se inyectan mediante `MContext::add_source` o `TransformSession::register_source`
-- Adjunto de metadatos en tiempo de ejecución (`meta` analiza y evalúa ambos operandos y devuelve el izquierdo sin cambios)
+> **Nota de transparencia:** Decode BI no está certificado por Microsoft ni afiliado a Power Query. Las referencias a Power Query M solo describen el lenguaje de fórmulas admitido.

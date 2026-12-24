@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Logical</span>
   <span class="fn-badge"><strong>Returns:</strong> Error</span>
-  <span class="fn-badge fn-badge--local">SUPPORTED_LOCAL_ONLY</span>
+  <span class="fn-badge fn-badge--local">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ ERROR(Message)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Text</td></tr>
   <tr><th>Return type</th><td>Error</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_LOCAL_ONLY</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -63,10 +63,3 @@ IF([Qty] < 0, ERROR("Negative quantity"), [Qty])
 
 [`IFERROR`](../iferror/), [`ISERROR`](../iserror/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:469, src/runtime/logic.rs:175`
-- Tests: `tests/suite/structured_errors.rs`
-
-</details>

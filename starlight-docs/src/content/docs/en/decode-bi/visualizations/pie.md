@@ -1,18 +1,18 @@
 ---
 title: Pie chart
-description: Reference for the Pie chart visual (VisualKind::Pie) in Decode BI, covering polar sector geometry, negative value rejection, formatting, interactions, and limits.
+description: "Reference for the Pie chart visual (tipoPie) in Decode BI, covering polar sector geometry, negative value rejection, formatting, interactions, and limits."
 sidebar:
   label: Pie chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Pie` |
+| `VisualKind` | `tipoPie` |
 | Wire Name | `pie` |
 | Category | Part-to-whole |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -30,23 +30,23 @@ The **Pie chart** visual represents part-to-whole shares of a positive measure a
 
 - **Polar geometry (`shape_pie_or_donut`):** Starting at `-π/2` (12 o'clock), each category with a finite positive value (`> 0.0`) receives a sweep angle `(val / total) * 2π`, rendered deterministically with radial lines and arc chord segments (`outer_r = (plot.width.min(plot.height) * 0.42).max(12.0)`).
 - **Negative and zero values:**
-  - Any finite negative value (`< 0.0`) is explicitly refused with `ShapeError::NonNumericMeasure { kind: "negative", ... }`, because negative magnitudes have no valid angular proportion.
+  - Any finite negative value (`< 0.0`) is explicitly refused with `error de visualización::NonNumericMeasure { kind: "negative", ... }`, because negative magnitudes have no valid angular proportion.
   - Exact zero (`0.0`), blank, or non-finite values are omitted; if no positive slices remain, `EmptyReason::AllBlank` is rendered.
 - **Labels and locale formatting:** Category labels are placed at `outer_r + 12.0` along each slice's midpoint angle; numeric category keys use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each slice indexes a `16.0 x 16.0` centroid `DatumIdentity` box carrying `FilterValue::Text(label)` and `series_idx`.
-- **`CrossFilter` (default):** Clicking a slice filters target visuals on the page; the pie chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full pie when acting as the selection source.
+- **Hit-testing:** Each slice indexes a `16.0 x 16.0` centroid `punto de datos` box carrying `valor de filtro::Text(label)` and `series_idx`.
+- **`filtro cruzado` (default):** Clicking a slice filters target visuals on the page; the pie chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full pie when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 
-- **No negative values:** Negative measure rows fail shaping with `ShapeError::NonNumericMeasure`.
+- **No negative values:** Negative measure rows fail shaping with `error de visualización::NonNumericMeasure`.
 - **Geometry bounds:** Minimum size `40.0 x 40.0` logical units on a `1280.0 x 800.0` page.
 
 ## Usage Examples and Common Issues

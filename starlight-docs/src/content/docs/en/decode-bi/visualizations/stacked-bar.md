@@ -1,18 +1,18 @@
 ---
 title: Stacked bar chart
-description: Reference for the Stacked bar chart visual (VisualKind::StackedBar) in Decode BI, covering horizontal stacked layout, StackPosNeg accumulation, two-key series, and limits.
+description: "Reference for the Stacked bar chart visual (tipoStackedBar) in Decode BI, covering horizontal stacked layout, StackPosNeg accumulation, two-key series, and limits."
 sidebar:
   label: Stacked bar chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::StackedBar` |
+| `VisualKind` | `tipoStackedBar` |
 | Wire Name | `stacked_bar` |
 | Category | Comparison |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -34,15 +34,15 @@ The **Stacked bar chart** visual compares both category totals and part-to-whole
 - **Zero-anchored horizontal scale:** X axis uses `Scale::anchored_at_zero(min_v, max_v, plot.x, plot.right())` across cumulative positive and negative totals.
 - **Locale formatting:** X-axis ticks and numeric category keys use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). Blank keys render as `—`.
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each stacked segment indexes a `DatumIdentity` carrying `[cat, ser_name]` and `series_idx`.
-- **`CrossFilter` (default):** Clicking a segment filters target visuals on the page by the `(category, series)` tuple; the chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full stacked chart when acting as the selection source.
+- **Hit-testing:** Each stacked segment indexes a `punto de datos` carrying `[cat, ser_name]` and `series_idx`.
+- **`filtro cruzado` (default):** Clicking a segment filters target visuals on the page by the `(category, series)` tuple; the chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full stacked chart when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

@@ -1,23 +1,23 @@
 ---
 title: Slicer
-description: Reference for the Slicer visual (VisualKind::Slicer) in Decode BI, covering all five presentations (Tile, List, Dropdown, Range, RelativeDate), DROPDOWN_THRESHOLD = 20, and SlicerSyncGroup.
+description: "Reference for the Slicer visual (tipoSlicer) in Decode BI, covering all five presentations (Tile, List, Dropdown, Range, RelativeDate), DROPDOWN_THRESHOLD = 20, and grupo de segmentadores sincronizados."
 sidebar:
   label: Slicer
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Slicer` |
+| `VisualKind` | `tipoSlicer` |
 | Wire Name | `slicer` |
 | Category | Filter control |
-| `is_categorical` | `true` |
-| `is_queryable` | `false` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `false` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
 
-The **Slicer** visual presents an interactive page-filter control bound to a single model column. Unlike chart visuals, a slicer does not query the Ravel aggregation engine (`is_queryable() == false`): it reads distinct values from loaded table rows and writes page-level `Filter` predicates (`F_slicers`) that filter queryable visuals on the page (and across pages when linked via `SlicerSyncGroup`).
+The **Slicer** visual presents an interactive page-filter control bound to a single model column. Unlike chart visuals, a slicer does not query the Ravel aggregation engine (`consulta datos() == false`): it reads distinct values from loaded table rows and writes page-level `Filter` predicates (`F_slicers`) that filter queryable visuals on the page (and across pages when linked via `grupo de segmentadores sincronizados`).
 
 ## Required Data and Supported Fields
 
@@ -50,8 +50,8 @@ The **Slicer** visual presents an interactive page-filter control bound to a sin
   - `SlicerSelection::None`: No filter applied (`All values` / `Todos los valores`).
   - `SlicerSelection::Values(vec![])`: Explicit empty selection matching zero rows (`No values` / `Ningún valor`), deliberately distinct from `None`.
   - `SlicerSelection::Values(vec![...])`: Canonical sorted, deduplicated membership filter.
-- **Cross-page synchronization (`SlicerSyncGroup`):** Groups `SlicerSyncMember { page, visual }` entries across report pages that share the same `ColumnRef` (case-insensitive column match) and `FilterDataType`. Duplicate members, empty groups, or slicers bound to a different column/type are refused (`SlicerError`).
-- **`CrossFilter` / `CrossHighlight` / `None`:** A slicer drives page filters (`F_slicers`) rather than visual-to-visual `CrossSelection`.
+- **Cross-page synchronization (`grupo de segmentadores sincronizados`):** Groups `SlicerSyncMember { page, visual }` entries across report pages that share the same `ColumnRef` (case-insensitive column match) and `FilterDataType`. Duplicate members, empty groups, or slicers bound to a different column/type are refused (`SlicerError`).
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** A slicer drives page filters (`F_slicers`) rather than visual-to-visual `selección`.
 - **Bookmarks:** `Bookmark::page_filters` captures active slicer filter state across pages.
 
 ## Filters, Restrictions, and Limits

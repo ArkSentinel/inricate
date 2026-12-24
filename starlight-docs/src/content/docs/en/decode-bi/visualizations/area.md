@@ -1,18 +1,18 @@
 ---
 title: Area chart
-description: Reference for the Area chart visual (VisualKind::Area) in Decode BI, covering zero-anchored fill, gap preservation, formatting, interactions, and limits.
+description: "Reference for the Area chart visual (tipoArea) in Decode BI, covering zero-anchored fill, gap preservation, formatting, interactions, and limits."
 sidebar:
   label: Area chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Area` |
+| `VisualKind` | `tipoArea` |
 | Wire Name | `area` |
 | Category | Trend |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -30,22 +30,22 @@ The **Area chart** visual emphasizes cumulative magnitude over a category sequen
 
 - **Zero-anchored value axis (`Scale::anchored_at_zero`):** Always includes `0.0` so filled areas do not distort relative magnitude. The zero baseline is drawn after the fill strips so the baseline stays crisp.
 - **Vertical fill strips (`fill_strips`):** Fills the band between the trend segment and the zero baseline using one-logical-unit vertical strips (up to `1024` steps per segment), skipping sub-`0.5`-unit strips.
-- **Blank and non-finite gaps:** Any `QueryValue::Blank` or non-finite value breaks both the line and the filled area (`None` point), never interpolating across missing observations.
+- **Blank and non-finite gaps:** Any `valor de consulta::Blank` or non-finite value breaks both the line and the filled area (`None` point), never interpolating across missing observations.
 - **Locale formatting:** Y-axis ticks use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each finite point indexes a `10.0 x 10.0` `DatumIdentity` click box (`marker_hit_box`) carrying the row's `group_keys`.
-- **`CrossFilter` (default):** Clicking a point filters target visuals on the page; the area chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Because `Area` does not have a dual-opacity renderer, when targeted by `CrossHighlight` it renders the highlighted subset directly; when acting as the selection source, it retains its full base chart.
+- **Hit-testing:** Each finite point indexes a `10.0 x 10.0` `punto de datos` click box (`marker_hit_box`) carrying the row's `group_keys`.
+- **`filtro cruzado` (default):** Clicking a point filters target visuals on the page; the area chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Because `Area` does not have a dual-opacity renderer, when targeted by `resaltado cruzado` it renders the highlighted subset directly; when acting as the selection source, it retains its full base chart.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 
-- **Non-numeric measures:** Non-numeric, non-blank measure values return `ShapeError::NonNumericMeasure`.
+- **Non-numeric measures:** Non-numeric, non-blank measure values return `error de visualización::NonNumericMeasure`.
 - **Strip steps per segment:** Clamped to `1.0..=1024.0` steps per segment in `fill_strips`.
 - **Geometry bounds:** Minimum size `40.0 x 40.0` logical units on a `1280.0 x 800.0` page.
 

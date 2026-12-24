@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Text</span>
   <span class="fn-badge"><strong>Returns:</strong> Number / Any</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ SEARCH(FindText, WithinText[, StartNum][, NotFoundValue])
   <tr><th>Optional</th><td>StartNum, NotFoundValue</td></tr>
   <tr><th>Input types</th><td>Text + Number</td></tr>
   <tr><th>Return type</th><td>Number / Any</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ SEARCH("xyz", "Laptop Pro", 1, 0)
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:485, src/runtime/text.rs:609`
-- Tests: `tests/suite/text_fold_pairs.rs`
-
-</details>

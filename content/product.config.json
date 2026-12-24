@@ -29,8 +29,8 @@
     "status": "NOTARIZED",
     "public_download_enabled": true,
     "label": {
-      "en": "v1.0.0 (Notarized)",
-      "es": "v1.0.0 (Notarizada)"
+      "en": "Gumroad build (Developer ID signed)",
+      "es": "build de Gumroad (firma Developer ID)"
     },
     "note": {
       "en": "Decode BI 1.0.0 is signed with Developer ID and Apple-notarized (Decode BI.dmg) for Apple Silicon Macs, available directly on Gumroad.",
@@ -69,7 +69,7 @@
     "dmg_filename": "Decode BI.dmg",
     "dmg_size_bytes": 62224559,
     "dmg_sha256": "41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f",
-    "signing": "Developer ID Application + Apple Notarized",
+    "signing": "Developer ID Application (Gumroad build)",
     "engine_commit": "2fb85666ad5f36061ef051319c41b93823e4269d",
     "ravel_head": "c7de256c16ad081c35158f66790b78a23032ffbb"
   }

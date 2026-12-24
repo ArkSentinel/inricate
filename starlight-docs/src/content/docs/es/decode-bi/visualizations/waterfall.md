@@ -1,19 +1,10 @@
 ---
 title: Gráfico de cascada
-description: Referencia del visual Gráfico de cascada (VisualKind::Waterfall) en Decode BI, cubriendo intervalos acumulados, barra Total anclada en cero, formato y límites.
+description: "Referencia del visual Gráfico de cascada (tipoWaterfall) en Decode BI, cubriendo intervalos acumulados, barra Total anclada en cero, formato y límites."
 sidebar:
   label: Gráfico de cascada
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Waterfall` |
-| Nombre en formato | `waterfall` |
-| Categoría | Comparación |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -35,15 +26,15 @@ El visual **Gráfico de cascada** ilustra cómo se acumulan contribuciones posit
 - **Valores en blanco y no finitos:** Las filas cuya medida es `BLANK` o no finita se excluyen antes de acumular (`compute_waterfall`); si no quedan elementos finitos, se muestra `EmptyReason::AllBlank`.
 - **Formato regional:** Las marcas del eje Y y las claves numéricas de categoría usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada barra (incluida la barra `"Total"`) indexa un `DatumIdentity` con `FilterValue::Text(bar.label)`.
-- **`CrossFilter` (predeterminado):** Al hacer clic en una barra de variación, filtra los visuales destino de la página; el gráfico de cascada nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el gráfico acumulado completo cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada barra (incluida la barra `"Total"`) indexa un `punto de datos` con `valor de filtro::Text(bar.label)`.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una barra de variación, filtra los visuales destino de la página; el gráfico de cascada nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el gráfico acumulado completo cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

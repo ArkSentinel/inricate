@@ -1,18 +1,18 @@
 ---
 title: Text
-description: Reference for the Text static chrome visual (VisualKind::Text) in Decode BI, covering verbatim plain text rendering, font bounds, alignment, and limits.
+description: "Reference for the Text static chrome visual (tipoText) in Decode BI, covering verbatim plain text rendering, font bounds, alignment, and limits."
 sidebar:
   label: Text
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Text` |
+| `VisualKind` | `tipoText` |
 | Wire Name | `text` |
 | Category | Static chrome |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `false` |
+| `elemento estático` | `true` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -28,18 +28,18 @@ The **Text** visual places static headings, annotations, or explanatory prose on
 
 ## Configuration and Formatting
 
-- **`TextSpec` fields (`bi-domain/src/chrome.rs`):**
+- **`TextSpec` fields (`modelo de datos/src/chrome.rs`):**
   - `text`: UTF-8 string up to `MAX_CHROME_TEXT_CHARS = 10_000` characters. Control characters are refused except newline (`\n`) and tab (`\t`); NUL (`\0`) is always rejected.
   - `size`: font size in logical units within `MIN_CHROME_FONT_SIZE..=MAX_CHROME_FONT_SIZE` (`8.0..=96.0`, default `16.0`).
   - `align` (`TextAlign`): `Left` (`"left"`, default), `Center` (`"center"`), or `Right` (`"right"`).
   - `color`: optional `Rgb` hex color (`#rrggbb`), falling back to `ChromeTheme::text` when `None`.
 - **Wrapping (`draw_text`):** Wraps text word-by-word inside `(width - 16.0) x (height - 16.0)` without mutating characters.
-- **Locale and `Measure.format` note:** `Text` issues no queries (`is_queryable() == false`) and performs no locale number formatting or `Measure.format` evaluation.
+- **Locale and `Measure.format` note:** `Text` issues no queries (`consulta datos() == false`) and performs no locale number formatting or `Measure.format` evaluation.
 - **Analytics overlays:** Not supported.
 
 ## Interactions
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** As static chrome (`is_queryable() == false`), `Text` neither emits `CrossSelection` events nor receives cross-filters, slicers, or `SlicerSyncGroup` updates.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** As static chrome (`consulta datos() == false`), `Text` neither emits `selección` events nor receives cross-filters, slicers, or `grupo de segmentadores sincronizados` updates.
 - **Drill-down and bookmarks:** Does not support `DrillHierarchy`. Can be shown or hidden per `Bookmark` via `Page::hidden_visuals`.
 
 ## Filters, Restrictions, and Limits

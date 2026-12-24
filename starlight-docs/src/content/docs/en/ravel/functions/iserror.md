@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Logical</span>
   <span class="fn-badge"><strong>Returns:</strong> Boolean</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ ISERROR(Value)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Any</td></tr>
   <tr><th>Return type</th><td>Boolean</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -63,10 +63,3 @@ ISERROR(ERROR("bad"))
 
 [`IFERROR`](../iferror/), [`ERROR`](../error/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:468, src/runtime/logic.rs:170`
-- Tests: `tests/suite/structured_errors.rs`
-
-</details>

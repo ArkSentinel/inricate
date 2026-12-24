@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Table Manipulation</span>
   <span class="fn-badge"><strong>Returns:</strong> Table</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ DATATABLE(ColName, Type, ..., {rows})
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Table / Column / Expression</td></tr>
   <tr><th>Return type</th><td>Table</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -44,10 +44,3 @@ No extended example is registered yet for this function. Refer to the syntax sig
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/model/table_rows/rows.rs:383`
-- Tests: `tests/suite/table_expr_edges.rs`
-
-</details>

@@ -1,18 +1,18 @@
 ---
 title: Shape
-description: Reference for the Shape static chrome visual (VisualKind::Shape) in Decode BI, covering Rectangle, Ellipse, and Line primitives, stroke/fill rules, and limits.
+description: "Reference for the Shape static chrome visual (tipoShape) in Decode BI, covering Rectangle, Ellipse, and Line primitives, stroke/fill rules, and limits."
 sidebar:
   label: Shape
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Shape` |
+| `VisualKind` | `tipoShape` |
 | Wire Name | `shape` |
 | Category | Static chrome |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `false` |
+| `elemento estático` | `true` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -37,12 +37,12 @@ The **Shape** visual draws simple geometric containers, dividers, or callout bac
   - `stroke`: optional `Rgb` (`#rrggbb`). Default for `Line` is `#787e86`.
   - `stroke_width`: must satisfy `0.0 < stroke_width <= MAX_STROKE_WIDTH` (`24.0` logical units) whenever `stroke.is_some()`.
   - At least one of `fill` or `stroke` must be `Some(...)` (`"a shape needs a fill, a stroke, or both"`).
-- **Locale and `Measure.format` note:** `Shape` is static chrome (`is_queryable() == false`) and performs no data formatting.
+- **Locale and `Measure.format` note:** `Shape` is static chrome (`consulta datos() == false`) and performs no data formatting.
 - **Analytics overlays:** Not supported.
 
 ## Interactions
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Static shapes neither emit `CrossSelection` events nor receive cross-filters or slicer filters.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Static shapes neither emit `selección` events nor receive cross-filters or slicer filters.
 - **Drill-down and bookmarks:** Does not support `DrillHierarchy`. Can be shown or hidden per `Bookmark` via `Page::hidden_visuals`.
 
 ## Filters, Restrictions, and Limits

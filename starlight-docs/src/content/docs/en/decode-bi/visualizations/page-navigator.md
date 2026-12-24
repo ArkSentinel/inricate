@@ -1,18 +1,18 @@
 ---
 title: Page navigator
-description: Reference for the Page navigator static chrome visual (VisualKind::PageNavigator) in Decode BI, covering chevron navigation chrome, ControlSpec, ActionSpec, and limits.
+description: "Reference for the Page navigator static chrome visual (tipoPageNavigator) in Decode BI, covering chevron navigation chrome, ControlSpec, ActionSpec, and limits."
 sidebar:
   label: Page navigator
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::PageNavigator` |
+| `VisualKind` | `tipoPageNavigator` |
 | Wire Name | `page_navigator` |
 | Category | Static chrome |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `false` |
+| `elemento estático` | `true` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -28,16 +28,16 @@ The **Page navigator** visual provides dedicated report navigation chrome with l
 
 ## Configuration and Formatting
 
-- **`ControlSpec` fields (`bi-domain/src/chrome.rs`):**
+- **`ControlSpec` fields (`modelo de datos/src/chrome.rs`):**
   - `label`: non-empty visible label up to `MAX_CONTROL_LABEL_CHARS = 120` characters, with no control characters.
   - `action` (`ActionSpec`): `None` (`"none"`, disabled), `NavigatePage(PageId)` (`"navigate_page"`), `NavigateBookmark(String)` (`"navigate_bookmark"`), `Back` (`"back"`), or `Forward` (`"forward"`).
 - **Visual rendering (`draw_control(..., button = false)`):** Draws a framed control box with left and right directional chevrons (`draw_chevrons`), centered `13.0`-unit label, and optional `action_diagnostic` text when disabled.
-- **Locale and `Measure.format` note:** `PageNavigator` is static chrome (`is_queryable() == false`) and performs no locale number formatting.
+- **Locale and `Measure.format` note:** `PageNavigator` is static chrome (`consulta datos() == false`) and performs no locale number formatting.
 - **Analytics overlays:** Not supported.
 
 ## Interactions
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Page navigators do not emit `CrossSelection` data filters and do not receive cross-filters or slicer updates.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Page navigators do not emit `selección` data filters and do not receive cross-filters or slicer updates.
 - **Target lifecycle:** Deleting a target `PageId` or `Bookmark` from the report automatically resets the navigator's action to `ActionSpec::None` (`forget_action_page` / `forget_action_bookmark`) so no broken navigation links remain.
 - **Bookmarks and visibility:** Can be shown or hidden per `Bookmark` via `Page::hidden_visuals`.
 
@@ -70,7 +70,7 @@ The **Page navigator** visual provides dedicated report navigation chrome with l
 | Symptom | Cause | Resolution |
 |---|---|---|
 | Navigator appears disabled after deleting a page | `forget_action_page` automatically cleared the deleted `PageId` to `ActionSpec::None` | Reconfigure `action` to point to an existing page or bookmark |
-| `set_chrome` returns kind mismatch error | A `ChromeSpec::Button` was passed to a `PageNavigator` visual (or vice versa) | Pass `ChromeSpec::Navigator(ControlSpec)` for `VisualKind::PageNavigator` |
+| `set_chrome` returns kind mismatch error | A `ChromeSpec::Button` was passed to a `PageNavigator` visual (or vice versa) | Pass `ChromeSpec::Navigator(ControlSpec)` for `tipoPageNavigator` |
 
 ## Related Documentation
 

@@ -1,0 +1,142 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">CADecode</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Capabilities</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CADecode &middot; Pre-Release</p>
+        <h1>Technical Capabilities</h1>
+        <p class="hero-lead">
+          Verified specification of DXF interchange, canonical entity model, 144-command registry, 2D parametric constraints, Metal viewport rendering, and V1 scope boundaries.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="interchange-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="interchange-heading">1. DXF Interchange &amp; Supported Entities</h2>
+          <p>
+            CADecode uses an in-house DXF-first pipeline via <code>cad-io-adapter</code> (<code>inricate-cad-io</code>) with explicit import reporting (<code>document.import_report</code>) so unsupported or skipped records are never silently dropped.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Surface</th>
+                <th scope="col">Supported Scope</th>
+                <th scope="col">Verified Boundaries</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">DXF Versions</th>
+                <td><code>R2000</code> (AC1015), <code>R2010</code> (AC1024), <code>R2018</code> (AC1032)</td>
+                <td>Read and write via <code>document.open_dxf</code> and <code>document.export_dxf</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">V1 Entities</th>
+                <td><code>LINE</code>, <code>CIRCLE</code>, <code>ARC</code>, <code>LWPOLYLINE</code>, <code>TEXT</code>, <code>MTEXT</code>, <code>DIMENSION</code>, <code>HATCH</code>, <code>INSERT</code>, <code>SPLINE</code>, <code>ELLIPSE</code>, <code>POINT</code>, <code>RAY</code>, <code>XLINE</code></td>
+                <td>Stored in canonical <code>f64</code> y-up coordinates inside <code>cad-domain</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Tables &amp; References</th>
+                <td>Layers, Blocks, Linetypes, DimStyles, XRefs, Layouts, PDF Plot</td>
+                <td>Full table CRUD and inspection through registered commands and inspectors.</td>
+              </tr>
+              <tr>
+                <th scope="row">DWG Policy</th>
+                <td>Excluded from V1 commitment</td>
+                <td>No license-clean DWG candidate is proven yet (ADR-0001). DWG support requires a separate legal/engineering decision.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="engine-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="engine-heading">2. Shared Command Core &amp; Engine Reuse</h2>
+            <p>
+              Every document mutation, transform, measurement, and export runs through <code>cad-application</code> and its 144-command <code>CommandRegistry</code>, backed by delta-undo transactions and a spatial index rebuilt deterministically from document truth.
+            </p>
+            <p>
+              Rather than duplicating geometry logic in the UI, the Swift shell communicates over <code>cad-ffi</code> while <code>cad-cli</code> and <code>cad-mcp-server</code> dispatch against the exact same registry.
+            </p>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Engine / Library</th>
+                  <th scope="col">Role in CADecode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>Engines/Geometry</code></th>
+                  <td>Core geometric primitives and spatial math</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Engines/Vector</code></th>
+                  <td>2D boolean operations and hatch boundary processing</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Engines/Constraint</code></th>
+                  <td>Parametric 2D sketch constraint solver</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Engines/GIS</code></th>
+                  <td>Spatial indexing adapted for fast hit-testing and viewport queries</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Engines/Scripting</code></th>
+                  <td>Embedded VM for automated CAD host scripts</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Libraries/Persistence</code></th>
+                  <td>Atomic staged writes, versioned envelopes, and crash recovery</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="viewport-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="viewport-heading">3. Metal Viewport &amp; Precision</h2>
+          <p>
+            The viewport uses <code>MTKView</code> with draw-on-invalidate rendering, camera-relative <code>f64</code> coordinate transformation, and precompiled shaders to maintain responsive 60 fps panning and zooming even on large 2D drawings.
+          </p>
+        </div>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <h3>Drafting Aids</h3>
+            <p>Toggleable <code>OSNAP</code> (F3), <code>GRID</code> (F7), <code>ORTHO</code> (F8), <code>SNAP</code> (F9), <code>POLAR</code> (F10), <code>OTRACK</code> (F11), and <code>DYN</code> (F12).</p>
+          </div>
+          <div class="icon-card">
+            <h3>Templates</h3>
+            <p>Built-in Blank, Metric Drafting (1-unit snap, 15-degree polar), Imperial Drafting (0.1 snap), and Freehand templates.</p>
+          </div>
+          <div class="icon-card">
+            <h3>PDF Plotting</h3>
+            <p>Direct export to PDF via <code>document.plot_pdf</code> from Model and Layout spaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>

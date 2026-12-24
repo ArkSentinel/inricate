@@ -1,19 +1,10 @@
 ---
 title: Mapa
-description: Referencia del visual Mapa (VisualKind::Map) en Decode BI, cubriendo activos GeoJSON WGS84 sin conexión, modos Choropleth y Outline, diagnósticos de unión NFC y límites V1.
+description: "Referencia del visual Mapa (tipoMap) en Decode BI, cubriendo activos GeoJSON WGS84 sin conexión, modos Choropleth y Outline, diagnósticos de unión NFC y límites V1."
 sidebar:
   label: Mapa
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Map` |
-| Nombre en formato | `map` |
-| Categoría | Geoespacial |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -22,7 +13,7 @@ El visual **Mapa** renderiza límites geográficos sin conexión a partir de un 
 ## Datos requeridos y campos admitidos
 
 - **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`) usada como clave de unión frente a la propiedad GeoJSON. Las agrupaciones de dos columnas son rechazadas.
-- **Medidas:** Requiere **exactamente 1** `MeasureRequest` (`measures.len() == 1`). Pasar 0 o 2+ medidas devuelve un error de invariante (`"a map fills exactly one measure"`).
+- **Medidas:** Requiere **exactamente 1** `MeasureRequest` (`measures.len() == 1`). Pasar 0 o 2+ medidas no está permitido (`"a map fills exactly one measure"`).
 - **Configuración de mapa (`MapSpec`):** Requerida mediante `Visual::set_map(Some(MapSpec))`:
   - `asset`: `MapAssetId` que referencia un `MapAsset` importado en el proyecto.
   - `feature_property`: nombre de propiedad GeoJSON no vacío y sin caracteres de control que coincide con la columna de dimensión.
@@ -42,15 +33,15 @@ El visual **Mapa** renderiza límites geográficos sin conexión a partir de un 
   - Emite `MapDiagnostics` estructurados (`feature_count`, `matched_features`, `unmatched_model_values`, `unmatched_feature_keys`) para que las filas o regiones sin coincidencia sean siempre visibles.
 - **Formato regional:** Los límites de la leyenda y los valores de accesibilidad (`role: "map"`) usan `format_number(..., locale, NumberPolicy::Axis)` / `NumberPolicy::Grid` en `en-US`, `en-GB` y `es-ES`.
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada entidad indexa su caja delimitadora (`DatumIdentity`) con el `FilterValue` del modelo coincidente (o el texto de la clave de entidad si no hubo coincidencia).
-- **`CrossFilter` (predeterminado):** Al hacer clic en una región, filtra los visuales destino de la página; el mapa nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva toda la geometría base cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada entidad indexa su caja delimitadora (`punto de datos`) con el `valor de filtro` del modelo coincidente (o el texto de la clave de entidad si no hubo coincidencia).
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una región, filtra los visuales destino de la página; el mapa nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva toda la geometría base cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

@@ -1,19 +1,10 @@
 ---
 title: Múltiplos pequeños
-description: Referencia del visual Múltiplos pequeños (VisualKind::SmallMultiples) en Decode BI, cubriendo cuadrícula de paneles, escalas compartidas o por panel y límites V1 (12 columnas, 24 paneles, 2000 marcas).
+description: "Referencia del visual Múltiplos pequeños (tipoSmallMultiples) en Decode BI, cubriendo cuadrícula de paneles, escalas compartidas o por panel y límites V1 (12 columnas, 24 paneles, 2000 marcas)."
 sidebar:
   label: Múltiplos pequeños
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::SmallMultiples` |
-| Nombre en formato | `small_multiples` |
-| Categoría | Tendencia |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -37,19 +28,19 @@ El visual **Múltiplos pequeños** organiza una cuadrícula de paneles de tenden
 - **Huecos por blancos:** Los valores `BLANK` y no finitos cortan la línea del panel en lugar de trazar `0`.
 - **Formato regional:** Los nodos de accesibilidad de cada panel formatean valores con `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada punto de cada panel indexa un `DatumIdentity` con `[panel_key, point_key]`.
-- **`CrossFilter` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página por `(panel, punto)`; el visual nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva toda la cuadrícula cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada punto de cada panel indexa un `punto de datos` con `[panel_key, point_key]`.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página por `(panel, punto)`; el visual nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva toda la cuadrícula cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 
-Todos los límites V1 de `bi-visuals/src/sparkline.rs` aplican de forma idéntica a `SmallMultiples`:
+Todos los límites V1 de `motor de visuales/src/sparkline.rs` aplican de forma idéntica a `SmallMultiples`:
 
 - **`MAX_SPARKLINE_COLUMNS = 12`:** Columnas de cuadrícula válidas `1..=12` (`SparklineError::InvalidColumns`).
 - **`MAX_SPARKLINE_PANELS = 24`:** Máximo de paneles por visual (`SparklineError::TooManyPanels`).

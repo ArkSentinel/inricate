@@ -35,7 +35,7 @@ Ninguno
 Promueve la primera fila de una tabla como encabezados de columna y la retira de los datos.
 
 ## 10. Comportamiento con BLANK / null
-Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun `m_eval.rs`.
+Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun el motor M local.
 
 ## 11. Tratamiento de valores nulos o vacios
 Las listas y tablas vacias devuelven estructuras vacias o `0`/`null` segun la funcion.
@@ -72,23 +72,20 @@ in
 Valores `MValue` en memoria acordes a la firma de parametros.
 
 ## 19. Resultado esperado
-Value of type `table` (verified in `m_eval.rs` unit/integration suite)
+Value of type `table` 
 
 ## 20. Casos limite
-Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` y `m_and_session.rs`.
+El comportamiento en casos límite sigue la documentación de compatibilidad M.
 
 ## 21. Diferencias conocidas respecto a Microsoft Power Query M
-Estado de compatibilidad: `PARTIAL`. Optional `options` record (`[PromoteAllScalars=true]`) is ignored; scalar values are converted via `format_mvalue_text` and empty cells become `Column{i+1}`.
+Disponibilidad: `Soporte parcial`. Optional `options` record (`[PromoteAllScalars=true]`) is ignored; scalar values are converted via `format_mvalue_text` and empty cells become `Column{i+1}`.
 
 ## 22. Funciones relacionadas
 Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
-`PARTIAL` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)
+`Soporte parcial`
 
 ## 24. Version de introduccion
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
-## 25. Referencias internas a implementacion y pruebas
-- Codigo fuente: `Engines/ETL/crates/etl-transform/src/m_eval.rs:1850`
-- Pruebas: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`

@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Aggregation &amp; Statistical</span>
   <span class="fn-badge"><strong>Returns:</strong> Number / Date / BLANK</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ COUNTBLANK(Table[Column])
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Column</td></tr>
   <tr><th>Return type</th><td>Number / Date / BLANK</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -53,10 +53,3 @@ COUNTBLANK(Sales[Discount])
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/model/eval_scoped/aggregates.rs`
-- Tests: `tests/suite/dax_scenarios.rs`
-
-</details>

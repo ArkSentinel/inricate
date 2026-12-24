@@ -1,19 +1,10 @@
 ---
 title: Mapa de árbol
-description: Referencia del visual Mapa de árbol (VisualKind::Treemap) en Decode BI, cubriendo disposición squarified O(N log N), aviso de exclusión de valores no positivos, formato y límites.
+description: "Referencia del visual Mapa de árbol (tipoTreemap) en Decode BI, cubriendo disposición squarified O(N log N), aviso de exclusión de valores no positivos, formato y límites."
 sidebar:
   label: Mapa de árbol
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Treemap` |
-| Nombre en formato | `treemap` |
-| Categoría | Parte-todo |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -34,15 +25,15 @@ El visual **Mapa de árbol** representa proporciones parte-todo mediante rectán
 - **Etiquetado de mosaicos:** Las etiquetas se dibujan dentro de los rectángulos solo cuando `tile.rect.width > 36.0` y `tile.rect.height > 18.0`, truncando con `"..."` si excede el ancho disponible.
 - **Formato regional:** Las claves numéricas de categoría usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada mosaico indexa un `DatumIdentity` con `FilterValue::Text(tile.label)`.
-- **`CrossFilter` (predeterminado):** Al hacer clic en un mosaico, filtra los visuales destino de la página por esa categoría; el mapa de árbol nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el mapa completo cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada mosaico indexa un `punto de datos` con `valor de filtro::Text(tile.label)`.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en un mosaico, filtra los visuales destino de la página por esa categoría; el mapa de árbol nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva el mapa completo cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

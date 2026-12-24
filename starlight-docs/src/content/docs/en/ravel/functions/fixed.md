@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Text</span>
   <span class="fn-badge"><strong>Returns:</strong> Text</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ FIXED(Number[, Decimals][, NoCommas])
   <tr><th>Optional</th><td>Decimals, NoCommas</td></tr>
   <tr><th>Input types</th><td>Number / Decimal</td></tr>
   <tr><th>Return type</th><td>Text</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ FIXED(1234.5, 1, TRUE())
   <tr><th>DAX compatibility</th><td>Uses fixed en-US separators.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:471, src/runtime/text.rs:374`
-- Tests: `tests/suite/fixed.rs`
-
-</details>

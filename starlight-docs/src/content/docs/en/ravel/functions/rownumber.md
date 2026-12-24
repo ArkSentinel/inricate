@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Ranking &amp; Window</span>
   <span class="fn-badge"><strong>Returns:</strong> Number or Table</span>
-  <span class="fn-badge fn-badge--local">SUPPORTED_LOCAL_ONLY</span>
+  <span class="fn-badge fn-badge--local">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ ROWNUMBER([Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Window Spec</td></tr>
   <tr><th>Return type</th><td>Number or Table</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_LOCAL_ONLY</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -44,10 +44,3 @@ No extended example is registered yet for this function. Refer to the syntax sig
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/model/window/spec.rs:162`
-- Tests: `tests/suite/window_functions.rs`
-
-</details>

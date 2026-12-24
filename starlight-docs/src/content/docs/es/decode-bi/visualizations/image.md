@@ -1,19 +1,10 @@
 ---
 title: Imagen
-description: Referencia del visual de cromo estático Imagen (VisualKind::Image) en Decode BI, cubriendo activos locales PNG/JPEG, límites de bytes y píxeles (8 MiB, 8192 px, 32M píxeles) y texto alternativo.
+description: "Referencia del visual de cromo estático Imagen (tipoImage) en Decode BI, cubriendo activos locales PNG/JPEG, límites de bytes y píxeles (8 MiB, 8192 px, 32M píxeles) y texto alternativo."
 sidebar:
   label: Imagen
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Image` |
-| Nombre en formato | `image` |
-| Categoría | Cromo estático |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -28,19 +19,19 @@ El visual **Imagen** muestra un gráfico local PNG o JPEG (como un logotipo o di
 
 ## Configuración y formato
 
-- **Campos de `ImageSpec` (`bi-domain/src/chrome.rs`):**
+- **Campos de `ImageSpec` (`modelo de datos/src/chrome.rs`):**
   - `asset`: ruta relativa dentro de `IMAGE_ASSET_DIR` (`"assets/<archivo>"`), validada por `validate_asset_path` (sin barras invertidas, sin `..`, sin rutas absolutas ni URLs).
   - `width`, `height`: dimensiones declaradas en píxeles de la imagen.
   - `byte_len`: tamaño admitido en bytes del activo.
   - `alt`: texto alternativo opcional para VoiceOver y marcadores de posición, limitado a `MAX_CONTROL_LABEL_CHARS = 120` y sin caracteres de control.
 - **Formatos admitidos:** Únicamente **PNG** y **JPEG** (`ImageError::UnsupportedFormat` para otros formatos).
 - **Manejo de activo ausente (`draw_image`):** Cuando `ChromeContext::image_available` es `false`, `shape_chrome` dibuja un marcador de posición con líneas cruzadas y el texto `"Image unavailable"` en lugar de hacer fallar el renderizado de la página.
-- **Nota sobre idioma y `Measure.format`:** `Image` es cromo estático (`is_queryable() == false`) y no realiza formateo numérico.
+- **Nota sobre idioma y `Measure.format`:** `Image` es cromo estático (`consulta datos() == false`) y no realiza formateo numérico.
 - **Capas analíticas:** No admitidas.
 
 ## Interacciones
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Las imágenes estáticas no emiten `CrossSelection` ni reciben filtros cruzados o de segmentadores.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Las imágenes estáticas no emiten `selección` ni reciben filtros cruzados o de segmentadores.
 - **Drill-down y marcadores:** No admite `DrillHierarchy`. Puede mostrarse u ocultarse por `Bookmark` mediante `Page::hidden_visuals`.
 
 ## Filtros, restricciones y límites

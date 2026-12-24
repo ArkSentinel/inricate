@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Logical</span>
   <span class="fn-badge"><strong>Returns:</strong> Any</span>
-  <span class="fn-badge fn-badge--local">SUPPORTED_LOCAL_ONLY</span>
+  <span class="fn-badge fn-badge--local">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ IF.EAGER(LogicalTest, ValueIfTrue[, ValueIfFalse])
   <tr><th>Optional</th><td>ValueIfFalse</td></tr>
   <tr><th>Input types</th><td>Any</td></tr>
   <tr><th>Return type</th><td>Any</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_LOCAL_ONLY</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -63,10 +63,3 @@ IF.EAGER([Flag], [MeasureA], [MeasureB])
 
 [`IF`](../if/), [`SWITCH`](../switch/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:463, src/runtime/logic.rs:79`
-- Tests: `tests/suite/dax_syntax.rs`
-
-</details>

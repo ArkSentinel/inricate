@@ -1,19 +1,10 @@
 ---
 title: Gráfico de dispersión
-description: Referencia del visual Gráfico de dispersión (VisualKind::Scatter) en Decode BI, cubriendo asignación XY de dos medidas, reducción LTTB, capas analíticas y CrossHighlight.
+description: "Referencia del visual Gráfico de dispersión (tipoScatter) en Decode BI, cubriendo asignación XY de dos medidas, reducción LTTB, capas analíticas y resaltado cruzado."
 sidebar:
   label: Gráfico de dispersión
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Scatter` |
-| Nombre en formato | `scatter` |
-| Categoría | Correlación |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | Admitidas (`ConstantLine`, `MeasureLine`, `ErrorBars`, `Forecast`, `Anomaly`) |
 
 ## Propósito
 
@@ -21,7 +12,7 @@ El visual **Gráfico de dispersión** representa un punto por categoría sobre u
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` devuelve un error de invariante).
+- **Dimensiones:** Requiere **1** columna de agrupación (`Dimension` con `columns().len() == 1`). Las agrupaciones de dos columnas son rechazadas (`Visual::set_dimension` no está permitido).
 - **Medidas:** Requiere **exactamente 2** entradas `MeasureRequest` (`measures.len() == 2`):
   - 1.ª medida: eje horizontal X.
   - 2.ª medida: eje vertical Y.
@@ -32,7 +23,7 @@ El visual **Gráfico de dispersión** representa un punto por categoría sobre u
 ## Configuración y formato
 
 - **Escala de ejes y líneas de cero (`shape_scatter`):** Ambos ejes usan `Scale::new(min, max, ...)` sobre pares finitos `(x, y)`. Cuando `0.0` está dentro del rango X o Y, se dibuja una línea de referencia de cero más oscura (`Color::TEXT`) para destacar los cuadrantes.
-- **Pares en blanco y no finitos:** Cualquier fila donde X o Y sea `QueryValue::Blank`, no numérico o no finito se omite para no trazar observaciones inventadas.
+- **Pares en blanco y no finitos:** Cualquier fila donde X o Y sea `valor de consulta::Blank`, no numérico o no finito se omite para no trazar observaciones inventadas.
 - **Marcadores de puntos:** Se dibujan como cuadrados de `4.0 x 4.0` (`MARKER_SIZE`) con cajas de clic de `10.0 x 10.0` (`MARKER_HIT`). Los puntos no muestran etiquetas individuales para evitar colisiones.
 - **Formato regional:** Las marcas de los ejes X e Y utilizan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
@@ -43,11 +34,11 @@ El visual **Gráfico de dispersión** representa un punto por categoría sobre u
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada punto indexa una caja de `10.0 x 10.0` (`DatumIdentity`) con los `group_keys` de la categoría.
-- **`CrossFilter` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página por esa categoría; el gráfico de dispersión nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Compatible con renderizado de opacidad dual (`shape_dimmed_marks`): los puntos no resaltados se atenúan a `0.25` de opacidad (`alpha = 64`), mientras que los resaltados se dibujan a `1.0` (`alpha = 255`).
+- **Detección de clics (hit-testing):** Cada punto indexa una caja de `10.0 x 10.0` (`punto de datos`) con los `group_keys` de la categoría.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en un punto, filtra los visuales destino de la página por esa categoría; el gráfico de dispersión nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Compatible con renderizado de opacidad dual (`shape_dimmed_marks`): los puntos no resaltados se atenúan a `0.25` de opacidad (`alpha = 64`), mientras que los resaltados se dibujan a `1.0` (`alpha = 255`).
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

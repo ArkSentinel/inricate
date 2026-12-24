@@ -1,19 +1,10 @@
 ---
 title: Tarjeta (KPI)
-description: Referencia del visual Tarjeta / KPI (VisualKind::KpiCard) en Decode BI, incluyendo visualización de cifra principal, manejo de BLANK, formato regional y límites.
+description: "Referencia del visual Tarjeta / KPI (tarjeta KPI) en Decode BI, incluyendo visualización de cifra principal, manejo de BLANK, formato regional y límites."
 sidebar:
   label: Tarjeta (KPI)
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::KpiCard` |
-| Nombre en formato | `kpi` |
-| Categoría | KPI |
-| `is_categorical` | `false` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -21,25 +12,25 @@ El visual **Tarjeta (KPI)** muestra un único número titular sin agrupar centra
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** No debe tener dimensión de agrupación (`dimension == None`). Asignar cualquier `Dimension` devuelve un error de invariante (`"a KPI card must not group by a dimension"`).
+- **Dimensiones:** No debe tener dimensión de agrupación (`dimension == None`). Asignar cualquier `Dimension` no está permitido (`"a KPI card must not group by a dimension"`).
 - **Medidas:** Requiere **al menos 1** `MeasureRequest` (`measures().len() >= 1`). `shape_kpi` lee el primer valor de medida de la primera fila (`result.rows().first().and_then(|row| row.values.first())`) y muestra la etiqueta de la primera medida en la parte inferior.
-- **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `!measures.is_empty()` (`is_categorical()` es `false`).
+- **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `!measures.is_empty()` (`agrupación por categorías()` es `false`).
 - **Filtros de ámbito visual:** Acepta entradas `Filter` con `FilterScope::Visual`.
 
 ## Configuración y formato
 
 - **Renderizado titular (`shape_kpi`):** Dibuja el título opcional arriba a la izquierda, la cifra principal centrada con tamaño `KPI_SIZE = 34.0` unidades lógicas y la etiqueta de la medida centrada cerca del borde inferior.
 - **Formato regional:** Los números finitos se formatean con `format_number(n, locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). Los números dentro de `1e-4..1e9` conservan todos sus dígitos enteros con separadores regionales de miles y hasta 4 decimales sin ceros finales; fuera de ese rango cambian a notación científica.
-- **Comportamiento con BLANK y no finitos:** `QueryValue::Blank`, `None` (resultado vacío) o números no finitos se muestran como un guion largo (`—`), **nunca** `0`, diferenciando la ausencia de datos de un cero medido.
-- **Valores de texto y booleanos:** `QueryValue::Text` se muestra literalmente; `QueryValue::Boolean` se muestra como `TRUE` o `FALSE`.
+- **Comportamiento con BLANK y no finitos:** `valor de consulta::Blank`, `None` (resultado vacío) o números no finitos se muestran como un guion largo (`—`), **nunca** `0`, diferenciando la ausencia de datos de un cero medido.
+- **Valores de texto y booleanos:** `valor de consulta::Text` se muestra literalmente; `valor de consulta::Boolean` se muestra como `TRUE` o `FALSE`.
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Emisión de selecciones:** Dado que `KpiCard` no es categórico (`is_categorical() == false`) y no indexa `DatumIdentity` por categoría en `shape_kpi`, no emite eventos `CrossSelection`.
-- **Recepción de `CrossFilter` (predeterminado):** Reacciona a filtros de página, segmentadores (`SlicerSyncGroup`) y filtros cruzados de visuales categóricos de la misma página.
-- **Recepción de `CrossHighlight`:** Muestra el resultado escalar filtrado o resaltado cuando es destino de un origen `CrossHighlight`.
+- **Emisión de selecciones:** Dado que `KpiCard` no es categórico (`agrupación por categorías() == false`) y no indexa `punto de datos` por categoría en `shape_kpi`, no emite eventos `selección`.
+- **Recepción de `filtro cruzado` (predeterminado):** Reacciona a filtros de página, segmentadores (`grupo de segmentadores sincronizados`) y filtros cruzados de visuales categóricos de la misma página.
+- **Recepción de `resaltado cruzado`:** Muestra el resultado escalar filtrado o resaltado cuando es destino de un origen `resaltado cruzado`.
 - **`None`:** Ignora las selecciones del visual origen configurado.
 - **Drill-down y marcadores:** No admite `DrillHierarchy` (sin dimensión), pero respeta los filtros de página y la visibilidad `hidden_visuals` de un `Bookmark`.
 

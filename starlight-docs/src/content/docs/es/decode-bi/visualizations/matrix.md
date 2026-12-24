@@ -1,19 +1,10 @@
 ---
 title: Matriz
-description: Referencia del visual Matriz (VisualKind::Matrix) en Decode BI, cubriendo pivoteo con dos claves, totales generales no aditivos de Ravel, desbordamiento de columnas y límites.
+description: "Referencia del visual Matriz (tipoMatrix) en Decode BI, cubriendo pivoteo con dos claves, totales generales no aditivos de Ravel, desbordamiento de columnas y límites."
 sidebar:
   label: Matriz
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Matrix` |
-| Nombre en formato | `matrix` |
-| Categoría | Tabular |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -23,7 +14,7 @@ El visual **Matriz** muestra una cuadrícula de tabulación cruzada con claves d
 
 - **Dimensiones:** Requiere **1 o 2** columnas de agrupación (`Dimension` de 1 o 2 columnas):
   - **1 columna:** Las filas representan categorías y las columnas corresponden a las medidas del visual (`measures`).
-  - **2 columnas (`Dimension::tuple`):** La primera columna define los encabezados de fila y la segunda pivota como encabezados de columna. En modo de dos columnas, `shape_matrix` exige **exactamente 1 medida** (`measures.len() > 1` devuelve `ShapeError::UnsupportedShape`).
+  - **2 columnas (`Dimension::tuple`):** La primera columna define los encabezados de fila y la segunda pivota como encabezados de columna. En modo de dos columnas, `shape_matrix` exige **exactamente 1 medida** (`measures.len() > 1` devuelve `error de visualización::UnsupportedShape`).
 - **Medidas:** Requiere **al menos 1** `MeasureRequest` (exactamente 1 cuando se agrupa por 2 columnas).
 - **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `dimension.is_some()` y `!measures.is_empty()`.
 - **Filtros de ámbito visual:** Acepta entradas `Filter` con `FilterScope::Visual`.
@@ -34,19 +25,19 @@ El visual **Matriz** muestra una cuadrícula de tabulación cruzada con claves d
 - **Fila de total general (`shape_matrix_with_total`):** `Page::plan_visual_query` emite una consulta `grand_total` sin agrupar (`dimension = None`) para que las medidas no aditivas (como ratios o recuentos distintos) muestren el total exacto calculado por Ravel.
 - **Formato regional:** Las celdas numéricas utilizan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). `BLANK` y los valores no finitos se muestran como `—`; los encabezados y etiquetas largas se truncan con puntos suspensivos Unicode (`…`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada celda poblada indexa un `DatumIdentity` con `[row_key]` (modo de una clave, con `series_idx` identificando la columna de medida) o `[row_key, col_key]` (modo de dos claves). Las celdas vacías no dibujan ni indexan nada.
-- **`CrossFilter` (predeterminado):** Al hacer clic en una celda, filtra los visuales destino por la clave de fila o la tupla `(row_key, col_key)`; la matriz nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Muestra el subconjunto resaltado cuando es destino, o conserva su matriz base completa cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada celda poblada indexa un `punto de datos` con `[row_key]` (modo de una clave, con `series_idx` identificando la columna de medida) o `[row_key, col_key]` (modo de dos claves). Las celdas vacías no dibujan ni indexan nada.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en una celda, filtra los visuales destino por la clave de fila o la tupla `(row_key, col_key)`; la matriz nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Muestra el subconjunto resaltado cuando es destino, o conserva su matriz base completa cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 
-- **Restricción de medida con dos claves:** Combinar una `Dimension` de 2 columnas con `measures().len() > 1` devuelve `ShapeError::UnsupportedShape("a matrix with a two-column grouping shows one measure per cell")`.
+- **Restricción de medida con dos claves:** Combinar una `Dimension` de 2 columnas con `measures().len() > 1` devuelve `error de visualización::UnsupportedShape("a matrix with a two-column grouping shows one measure per cell")`.
 - **Recorte de filas y columnas:** Columnas más estrechas que `56.0` unidades activan `+N more`; las filas se recortan al espacio vertical disponible (`ROW_HEIGHT = 22.0`).
 - **Límites geométricos:** Tamaño mínimo `40.0 x 40.0` unidades lógicas en una página de `1280.0 x 800.0`.
 

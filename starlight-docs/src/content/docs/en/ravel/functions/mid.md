@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Text</span>
   <span class="fn-badge"><strong>Returns:</strong> Text</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ MID(Text, StartNum, NumChars)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Text + Number</td></tr>
   <tr><th>Return type</th><td>Text</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ MID("2025-03-15", 6, 2)
   <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:484, src/runtime/text.rs:595`
-- Tests: `tests/suite/text_fold_pairs.rs`
-
-</details>

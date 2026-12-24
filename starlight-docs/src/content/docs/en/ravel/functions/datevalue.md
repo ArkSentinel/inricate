@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Date &amp; Time</span>
   <span class="fn-badge"><strong>Returns:</strong> Date</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ DATEVALUE(DateText)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>ISO Text</td></tr>
   <tr><th>Return type</th><td>Date</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ DATEVALUE("2025-04-10")
   <tr><th>DAX compatibility</th><td>ISO format only; no regional date strings.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:492`
-- Tests: `tests/suite/datevalue.rs`
-
-</details>

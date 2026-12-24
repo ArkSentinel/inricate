@@ -1,18 +1,18 @@
 ---
 title: Combo (dual axis)
-description: Reference for the Combo (dual axis) visual (VisualKind::ComboDualAxis) in Decode BI, covering DualLinearScale, bar + line series, formatting, and limits.
+description: "Reference for the Combo (dual axis) visual (tipoComboDualAxis) in Decode BI, covering DualLinearScale, bar + line series, formatting, and limits."
 sidebar:
   label: Combo (dual axis)
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::ComboDualAxis` |
+| `VisualKind` | `tipoComboDualAxis` |
 | Wire Name | `combo_dual_axis` |
 | Category | Comparison |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -34,15 +34,15 @@ The **Combo (dual axis)** visual overlays two measures with different scales or 
 - **Blank gaps:** Missing or non-finite secondary values break the line segment (`prev_line = None`) instead of interpolating.
 - **Locale formatting:** Left and right Y-axis ticks and numeric category keys use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each primary bar indexes a `DatumIdentity` carrying `[cat]` (`series_idx: 0`).
-- **`CrossFilter` (default):** Clicking a bar filters target visuals on the page by that category; the combo chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full dual-axis chart when acting as the selection source.
+- **Hit-testing:** Each primary bar indexes a `punto de datos` carrying `[cat]` (`series_idx: 0`).
+- **`filtro cruzado` (default):** Clicking a bar filters target visuals on the page by that category; the combo chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full dual-axis chart when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Text</span>
   <span class="fn-badge"><strong>Returns:</strong> Text</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ FORMAT(Value, FormatString[, LocaleName])
   <tr><th>Optional</th><td>LocaleName</td></tr>
   <tr><th>Input types</th><td>Any + Text</td></tr>
   <tr><th>Return type</th><td>Text</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ FORMAT(DATE(2025, 3, 15), "yyyy-mm-dd")
   <tr><th>DAX compatibility</th><td>Fixed en-US profile only; rejects locales other than &quot;en-US&quot;.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:470, src/runtime/text.rs:392`
-- Tests: `tests/suite/format.rs`
-
-</details>

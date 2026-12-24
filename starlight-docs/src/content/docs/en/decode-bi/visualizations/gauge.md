@@ -1,18 +1,18 @@
 ---
 title: Gauge
-description: Reference for the Gauge visual (VisualKind::Gauge) in Decode BI, covering bounded progress meter against target, non-categorical behavior, formatting, and limits.
+description: "Reference for the Gauge visual (tipoGauge) in Decode BI, covering bounded progress meter against target, non-categorical behavior, formatting, and limits."
 sidebar:
   label: Gauge
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Gauge` |
+| `VisualKind` | `tipoGauge` |
 | Wire Name | `gauge` |
 | Category | KPI |
-| `is_categorical` | `false` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -21,7 +21,7 @@ The **Gauge** visual compares a single scalar actual measure against a target sc
 
 ## Required Data and Supported Fields
 
-- **Dimensions:** Must have **no** grouping dimension (`dimension == None`). Assigning any `Dimension` returns an invariant error because `is_categorical()` is `false`.
+- **Dimensions:** Must have **no** grouping dimension (`dimension == None`). Assigning any `Dimension` returns an invariant error because `agrupación por categorías()` is `false`.
 - **Measures:** Requires **at least 1** `MeasureRequest` (up to 2 used):
   - 1st measure (`row.values.first()`): current value (`val`).
   - 2nd measure (`row.values.get(1)`, optional): target maximum (`target`, must be finite and `> 0.0`). If omitted, non-finite, or `<= 0.0`, the target falls back to `val.abs().max(100.0)`.
@@ -34,13 +34,13 @@ The **Gauge** visual compares a single scalar actual measure against a target sc
 - **Locale formatting:** The scalar readout uses `format_number(val, locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Blank and non-finite handling:** If the primary measure value is `BLANK` or non-finite, `EmptyReason::AllBlank` is rendered.
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Indexes a `DatumIdentity` on the progress bar with `group_keys: vec![]` and `series_idx: 0`. Because `Gauge` has no category keys, it does not drive category-based cross-filtering on other visuals.
-- **`CrossFilter` (default):** Reacts to page filters, slicers (`SlicerSyncGroup`), and cross-filters from categorical visuals.
-- **`CrossHighlight`:** Renders the filtered scalar value/target when targeted.
+- **Hit-testing:** Indexes a `punto de datos` on the progress bar with `group_keys: vec![]` and `series_idx: 0`. Because `Gauge` has no category keys, it does not drive category-based cross-filtering on other visuals.
+- **`filtro cruzado` (default):** Reacts to page filters, slicers (`grupo de segmentadores sincronizados`), and cross-filters from categorical visuals.
+- **`resaltado cruzado`:** Renders the filtered scalar value/target when targeted.
 - **`None`:** Ignores selections from the configured source visual.
 - **Drill-down and bookmarks:** Does not support `DrillHierarchy` (no grouping dimension), but honors `Bookmark` page filters and `hidden_visuals`.
 
@@ -72,7 +72,7 @@ The **Gauge** visual compares a single scalar actual measure against a target sc
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| Setting a dimension fails | `Gauge` is non-categorical (`is_categorical() == false`) | Remove the grouping dimension or use [Bar chart](../bar/) for grouped targets |
+| Setting a dimension fails | `Gauge` is non-categorical (`agrupación por categorías() == false`) | Remove the grouping dimension or use [Bar chart](../bar/) for grouped targets |
 | Progress fill defaults to a `100` scale | No 2nd measure was supplied (or 2nd measure was `<= 0`) | Add a positive target measure as the 2nd item in `measures` |
 
 ## Related Documentation

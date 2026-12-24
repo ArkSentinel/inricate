@@ -1,19 +1,10 @@
 ---
 title: Forma
-description: Referencia del visual de cromo estático Forma (VisualKind::Shape) en Decode BI, cubriendo primitivas Rectangle, Ellipse y Line, reglas de relleno y trazo, y límites.
+description: "Referencia del visual de cromo estático Forma (tipoShape) en Decode BI, cubriendo primitivas Rectangle, Ellipse y Line, reglas de relleno y trazo, y límites."
 sidebar:
   label: Forma
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Shape` |
-| Nombre en formato | `shape` |
-| Categoría | Cromo estático |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -37,12 +28,12 @@ El visual **Forma** dibuja contenedores geométricos sencillos, separadores o fo
   - `stroke`: color `Rgb` opcional (`#rrggbb`). Por defecto `#787e86` en `Line`.
   - `stroke_width`: debe cumplir `0.0 < stroke_width <= MAX_STROKE_WIDTH` (`24.0` unidades lógicas) cuando `stroke.is_some()`.
   - Al menos uno de `fill` o `stroke` debe ser `Some(...)` (`"a shape needs a fill, a stroke, or both"`).
-- **Nota sobre idioma y `Measure.format`:** `Shape` es cromo estático (`is_queryable() == false`) y no realiza formateo de datos.
+- **Nota sobre idioma y `Measure.format`:** `Shape` es cromo estático (`consulta datos() == false`) y no realiza formateo de datos.
 - **Capas analíticas:** No admitidas.
 
 ## Interacciones
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Las formas estáticas no emiten `CrossSelection` ni reciben filtros cruzados o de segmentadores.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Las formas estáticas no emiten `selección` ni reciben filtros cruzados o de segmentadores.
 - **Drill-down y marcadores:** No admite `DrillHierarchy`. Puede mostrarse u ocultarse por `Bookmark` mediante `Page::hidden_visuals`.
 
 ## Filtros, restricciones y límites

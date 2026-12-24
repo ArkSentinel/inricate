@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Logical</span>
   <span class="fn-badge"><strong>Returns:</strong> BLANK</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ BLANK()
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>None</td></tr>
   <tr><th>Return type</th><td>BLANK</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -52,10 +52,3 @@ IF(Sales[Discount] = 0, BLANK(), Sales[Discount])
 
 [`ISBLANK`](../isblank/), [`COALESCE`](../coalesce/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:541, src/runtime/logic.rs:55`
-- Tests: `tests/suite/value.rs`
-
-</details>

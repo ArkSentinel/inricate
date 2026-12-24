@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Math</span>
   <span class="fn-badge"><strong>Returns:</strong> Number</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ BITAND(Number1, Number2)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Number</td></tr>
   <tr><th>Return type</th><td>Number</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ BITAND(6, 3)
   <tr><th>DAX compatibility</th><td>Bounded to 53-bit integers with Domain error on overflow.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:592`
-- Tests: `tests/suite/bitwise.rs`
-
-</details>

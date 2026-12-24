@@ -223,14 +223,14 @@
     <section class="section section--bordered" aria-labelledby="ravel-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="ravel-heading"><img src="../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Ravel Clean-Room DAX Engine (352 Functions)</h2>
+          <h2 id="ravel-heading"><img src="../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Local DAX Engine (352 Functions)</h2>
           <p>
             Ravel evaluates DAX measures, filter-context transitions, many-to-one / many-to-many / one-to-one relationships, time intelligence, calculation groups, and <code>DEFINE</code> / <code>EVALUATE</code> queries.
           </p>
         </div>
 
         <div class="notice-box" style="margin-bottom:24px;">
-          <strong>Verification Boundary:</strong> Of <code>352</code> implemented functions across 18 families, <code>169</code> are classified <code>SUPPORTED_VERIFIED</code>, <code>141</code> <code>SUPPORTED_LOCAL_ONLY</code>, <code>38</code> <code>KNOWN_DIVERGENCE</code>, <code>3</code> <code>RAVEL_EXTENSION</code>, and <code>1</code> <code>PARTIAL</code>. <code>SUPPORTED_VERIFIED</code> denotes verification against published reference-page expectations and local regression suites; live differential verification against Microsoft Power BI Desktop or SSAS Tabular is not claimed (<code>live_engine_differential_verified = false</code>).
+          <strong>Practical compatibility:</strong> the 352 functions cover everyday aggregation, logical, text, date, statistical, financial, and filter-context operations. Some advanced functions have partial support or documented differences; check the availability label and examples in the <a href="../reference/">interactive reference</a> or the <a href="../../../docs/bi/en/ravel/functions/">DAX reference</a>.
         </div>
 
         <p>
@@ -292,7 +292,6 @@
             <tbody>
               <tr><th scope="row"><code>.prisma</code></th><td>Yes</td><td>Yes</td><td>Lossless native project directory or ZIP container (<code>prisma.json</code> v4 + Parquet).</td></tr>
               <tr><th scope="row"><code>.prismat</code></th><td>Yes</td><td>Yes</td><td>Lossless schema, measures, relationships, layout, and transform DAG without data rows.</td></tr>
-              <tr><th scope="row"><code>.obid</code> (Draft)</th><td>Yes</td><td>Yes</td><td>Local-only <code>0.1.0-draft</code> archive validated against JSON Schema 2020-12.</td></tr>
               <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Yes</td><td>Yes</td><td>Lossless for core tables, coarse column types, measures, and M:1 relationships (internal tests only).</td></tr>
               <tr><th scope="row">PBIP / PBIR</th><td>Partial</td><td>Yes</td><td>Deterministic Git-friendly PBIP/TMDL export; imported PBIR visuals fall back to <code>VisualKind::Table</code>.</td></tr>
               <tr><th scope="row"><code>.pbit</code></th><td>Partial</td><td>Yes</td><td>Imports <code>DataModelSchema</code> BIM only; <code>Report/Layout</code> and <code>DataMashup</code> are ignored.</td></tr>
@@ -319,6 +318,7 @@
           <p class="footer-title">Products</p>
           <ul class="footer-links">
             <li><a href="../../../products/decode-bi/">Decode BI</a></li>
+            <li><a href="../../../products/cadecode/">CADecode</a></li>
             <li><a href="../../../archivum/">Archivum – File Manager</a></li>
             <li><a href="../../../dateorigin/">DateOrigin</a></li>
           </ul>

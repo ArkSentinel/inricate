@@ -1,0 +1,122 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">CADecode</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Command Reference</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CADecode &middot; CommandRegistry</p>
+        <h1>144 Registered Commands &amp; Surfaces</h1>
+        <p class="hero-lead">
+          All 144 commands in <code>cad-application</code> are registered in a single <code>CommandRegistry</code> and reachable from the SwiftUI/AppKit command line, <code>cad-cli</code>, and <code>cad-mcp-server</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="categories-heading">Command Categories (144 Total)</h2>
+          <p>
+            Every command carries a typed parameter schema, permission level, undo/history flag, and deterministic handler.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Count</th>
+                <th scope="col">Representative Commands</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Session</th>
+                <td>45</td>
+                <td><code>entity.add_line</code>, <code>entity.add_circle</code>, <code>entity.add_arc</code>, <code>entity.add_lwpolyline</code>, <code>entity.add_ellipse</code>, <code>constraint.add</code>, <code>document.delete_selection</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Transform</th>
+                <td>34</td>
+                <td>Move, Copy, Rotate, Scale, Mirror, Offset, Trim, Extend, Fillet, Chamfer, Array, Break, Join, Stretch, Explode, Lengthen</td>
+              </tr>
+              <tr>
+                <th scope="row">Table</th>
+                <td>31</td>
+                <td><code>block.create</code>, <code>block.redefine</code>, <code>block.rename</code>, <code>block.delete</code>, <code>dimstyle.create</code>, <code>dimstyle.set_current</code>, <code>layer.set_lineweight</code>, <code>linetype.create</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Project</th>
+                <td>11</td>
+                <td><code>document.new</code>, <code>document.open_dxf</code>, <code>document.export_dxf</code>, <code>document.load_project</code>, <code>document.save_project</code>, <code>xref.attach</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Measure</th>
+                <td>8</td>
+                <td>Distance, Length, Area, Angle, Radius, Coordinate inquiry</td>
+              </tr>
+              <tr>
+                <th scope="row">Query</th>
+                <td>6</td>
+                <td><code>entity.list</code>, <code>constraint.list</code>, selection and entity property queries</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspect</th>
+                <td>5</td>
+                <td><code>command.parse_line</code>, <code>document.import_report</code>, <code>document.layouts</code>, <code>document.validate</code></td>
+              </tr>
+              <tr>
+                <th scope="row">History</th>
+                <td>2</td>
+                <td><code>undo</code>, <code>redo</code> (delta-undo transaction stack)</td>
+              </tr>
+              <tr>
+                <th scope="row">Page</th>
+                <td>1</td>
+                <td><code>document.plot_pdf</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Visual</th>
+                <td>1</td>
+                <td>Viewport / visual state control</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="product-hero__actions" style="margin-top:24px;">
+          <a class="btn btn--primary btn--with-icon" href="../../../docs/cad/en/commands-and-shortcuts/"><img class="ui-icon" src="../../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Full Command &amp; Shortcut Guide</a>
+          <a class="btn btn--secondary btn--with-icon" href="../../../docs/cad/en/cli-and-mcp/"><img class="ui-icon" src="../../../assets/icons/ui/terminal.svg" alt="" width="16" height="16">CLI &amp; MCP Dispatch Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="surfaces-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="surfaces-heading">Dispatch Surfaces</h2>
+          <p>How commands are invoked across interactive and headless environments.</p>
+        </div>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <h3>Command Line &amp; Aliases</h3>
+            <p>Type full command names, aliases (<code>L</code>, <code>C</code>, <code>PL</code>), or positional arguments in the bottom command bar; parsed via <code>command.parse_line</code>.</p>
+          </div>
+          <div class="icon-card">
+            <h3><code>cad-cli</code></h3>
+            <p>Run <code>cad-cli dispatch &lt;COMMAND&gt; '&lt;JSON-PARAMS&gt;'</code> for any of the 144 commands, plus dedicated subcommands for DXF validation and entity operations.</p>
+          </div>
+          <div class="icon-card">
+            <h3><code>cad-mcp-server</code></h3>
+            <p>Exposes <code>cad_dispatch</code> and per-command <code>command_&lt;id&gt;</code> tools over Model Context Protocol with confined root security.</p>
+          </div>
+        </div>
+      </div>
+    </section>

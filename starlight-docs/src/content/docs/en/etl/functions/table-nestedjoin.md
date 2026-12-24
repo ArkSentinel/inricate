@@ -39,7 +39,7 @@ Dynamic `MValue` (`Null`, `Logical`, `Int64`, `Decimal`, `Number`, `Text`, `Date
 Performs a flattened join rather than returning a nested `Table` column, ignoring `newColumnName` and falling back Semi/Anti kinds to Inner.
 
 ## 10. Behavior with BLANK / null
-Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in `m_eval.rs`.
+Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in el motor M local.
 
 ## 11. Null and Empty Value Handling
 Empty lists/tables return empty structures or `0`/`null` depending on the function.
@@ -76,22 +76,22 @@ in
 In-memory `MValue` inputs matching parameter signature.
 
 ## 19. Expected Result
-Value of type `table` (verified in `m_eval.rs` unit/integration suite)
+Value of type `table` 
 
 ## 20. Edge Cases
-See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and `m_and_session.rs`.
+Edge-case behavior follows the M compatibility documentation.
 
 ## 21. Known Differences vs Microsoft Power Query M
-Compatibility status: `KNOWN_DIVERGENCE`. Shares the `Table.Join` arm and immediately flattens right-hand columns (prefixing collisions with `right.`) instead of producing a nested table column named `newColumnName`.; `JoinKind.LeftAnti`, `RightAnti`, `LeftSemi`, and `RightSemi` silently fall back to `Inner`.
+Availability: `Known difference`. Shares the `Table.Join` arm and immediately flattens right-hand columns (prefixing collisions with `right.`) instead of producing a nested table column named `newColumnName`.; `JoinKind.LeftAnti`, `RightAnti`, `LeftSemi`, and `RightSemi` silently fall back to `Inner`.
 
 ## 22. Related Functions
 See [ETL M Function Index](../).
 
 ## 23. Support Status
-`KNOWN_DIVERGENCE` (Implementation status: `partial`, Validation: `DECLARED_IMPLEMENTED`)
+`Known difference`
 
 ## 24. Version Introduced
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
 ## 25. Internal Implementation and Test References
 - Source: `Engines/ETL/crates/etl-transform/src/m_eval.rs:2074`

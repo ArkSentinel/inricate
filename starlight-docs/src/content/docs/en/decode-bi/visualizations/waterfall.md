@@ -1,18 +1,18 @@
 ---
 title: Waterfall chart
-description: Reference for the Waterfall chart visual (VisualKind::Waterfall) in Decode BI, covering cumulative delta intervals, zero-anchored total bar, formatting, and limits.
+description: "Reference for the Waterfall chart visual (tipoWaterfall) in Decode BI, covering cumulative delta intervals, zero-anchored total bar, formatting, and limits."
 sidebar:
   label: Waterfall chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Waterfall` |
+| `VisualKind` | `tipoWaterfall` |
 | Wire Name | `waterfall` |
 | Category | Comparison |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -35,15 +35,15 @@ The **Waterfall chart** visual illustrates how sequential positive and negative 
 - **Blank and non-finite values:** Rows whose measure value is `BLANK` or non-finite are excluded before accumulation (`compute_waterfall`); if no finite items remain, `EmptyReason::AllBlank` is rendered.
 - **Locale formatting:** Y-axis ticks and numeric category keys use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each bar (including the `"Total"` bar) indexes a `DatumIdentity` carrying `FilterValue::Text(bar.label)`.
-- **`CrossFilter` (default):** Clicking a delta bar filters target visuals on the page; the waterfall chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full cumulative chart when acting as the selection source.
+- **Hit-testing:** Each bar (including the `"Total"` bar) indexes a `punto de datos` carrying `valor de filtro::Text(bar.label)`.
+- **`filtro cruzado` (default):** Clicking a delta bar filters target visuals on the page; the waterfall chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full cumulative chart when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

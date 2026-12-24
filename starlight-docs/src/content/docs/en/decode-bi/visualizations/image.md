@@ -1,18 +1,18 @@
 ---
 title: Image
-description: Reference for the Image static chrome visual (VisualKind::Image) in Decode BI, covering local PNG/JPEG assets, pixel and byte limits (8 MiB, 8192 px, 32M pixels), and alt text.
+description: "Reference for the Image static chrome visual (tipoImage) in Decode BI, covering local PNG/JPEG assets, pixel and byte limits (8 MiB, 8192 px, 32M pixels), and alt text."
 sidebar:
   label: Image
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Image` |
+| `VisualKind` | `tipoImage` |
 | Wire Name | `image` |
 | Category | Static chrome |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `false` |
+| `elemento estático` | `true` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -28,19 +28,19 @@ The **Image** visual displays a local PNG or JPEG graphic (such as a company log
 
 ## Configuration and Formatting
 
-- **`ImageSpec` fields (`bi-domain/src/chrome.rs`):**
+- **`ImageSpec` fields (`modelo de datos/src/chrome.rs`):**
   - `asset`: relative path inside `IMAGE_ASSET_DIR` (`"assets/<filename>"`), validated by `validate_asset_path` (no backslashes, no `..`, no absolute paths, no URLs).
   - `width`, `height`: declared pixel dimensions of the image.
   - `byte_len`: admitted asset byte size.
   - `alt`: optional alternative text used for VoiceOver and placeholder rendering, bounded by `MAX_CONTROL_LABEL_CHARS = 120` with no control characters.
 - **Supported formats:** **PNG** and **JPEG** only (`ImageError::UnsupportedFormat` for other formats).
 - **Missing asset handling (`draw_image`):** When `ChromeContext::image_available` is `false`, `shape_chrome` draws a deterministic crossed-box placeholder displaying `"Image unavailable"` instead of failing the page render.
-- **Locale and `Measure.format` note:** `Image` is static chrome (`is_queryable() == false`) and performs no numeric formatting.
+- **Locale and `Measure.format` note:** `Image` is static chrome (`consulta datos() == false`) and performs no numeric formatting.
 - **Analytics overlays:** Not supported.
 
 ## Interactions
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Static images neither emit `CrossSelection` events nor receive cross-filters or slicer filters.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Static images neither emit `selección` events nor receive cross-filters or slicer filters.
 - **Drill-down and bookmarks:** Does not support `DrillHierarchy`. Can be shown or hidden per `Bookmark` via `Page::hidden_visuals`.
 
 ## Filters, Restrictions, and Limits

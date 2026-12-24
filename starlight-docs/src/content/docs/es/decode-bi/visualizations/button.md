@@ -1,19 +1,10 @@
 ---
 title: Botón
-description: Referencia del visual de cromo estático Botón (VisualKind::Button) en Decode BI, cubriendo ControlSpec, acciones tipadas ActionSpec de navegación y marcadores, y límites.
+description: "Referencia del visual de cromo estático Botón (tipoButton) en Decode BI, cubriendo ControlSpec, acciones tipadas ActionSpec de navegación y marcadores, y límites."
 sidebar:
   label: Botón
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Button` |
-| Nombre en formato | `button` |
-| Categoría | Cromo estático |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -28,7 +19,7 @@ El visual **Botón** dibuja un control interactivo de navegación en una página
 
 ## Configuración y formato
 
-- **Campos de `ControlSpec` (`bi-domain/src/chrome.rs`):**
+- **Campos de `ControlSpec` (`modelo de datos/src/chrome.rs`):**
   - `label`: texto visible no vacío de hasta `MAX_CONTROL_LABEL_CHARS = 120` caracteres, sin caracteres de control (`char::is_control`). Las etiquetas se muestran literalmente sin interpretar fórmulas ni marcado.
   - `action` (`ActionSpec`):
     - `None` (`"none"`, predeterminada): el control se dibuja deshabilitado (`theme.disabled`).
@@ -37,12 +28,12 @@ El visual **Botón** dibuja un control interactivo de navegación en una página
     - `Back` (`"back"`): vuelve a la página visitada anteriormente.
     - `Forward` (`"forward"`): avanza a la página dejada mediante `Back`.
 - **Renderizado visual (`draw_control(..., button = true)`):** Dibuja un rectángulo con relieve (`theme.button` habilitado, `theme.fill` deshabilitado) con borde superior iluminado en blanco, etiqueta centrada de tamaño `13.0` y texto opcional `action_diagnostic` cuando está deshabilitado.
-- **Nota sobre idioma y `Measure.format`:** `Button` es cromo estático (`is_queryable() == false`) y no realiza formateo numérico regional.
+- **Nota sobre idioma y `Measure.format`:** `Button` es cromo estático (`consulta datos() == false`) y no realiza formateo numérico regional.
 - **Capas analíticas:** No admitidas.
 
 ## Interacciones
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Los botones no emiten selecciones `CrossSelection` ni reciben filtros cruzados o de segmentadores.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Los botones no emiten selecciones `selección` ni reciben filtros cruzados o de segmentadores.
 - **Ciclo de vida del destino:** Cuando se elimina del informe una `PageId` o `Bookmark` referenciada, `Visual::forget_action_page` / `forget_action_bookmark` restablece automáticamente la acción a `ActionSpec::None` (deshabilitada) en lugar de mantener una referencia rota.
 - **Marcadores y visibilidad:** Puede ocultarse o mostrarse mediante `Bookmark::hidden_visuals`.
 

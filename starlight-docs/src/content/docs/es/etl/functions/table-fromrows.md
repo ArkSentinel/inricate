@@ -36,7 +36,7 @@ Ninguno
 Construye una tabla a partir de nombres de columna y listas de filas. El orden de parámetros es `(columns, rows)` en lugar de `(rows, optional columns)` de Power Query M.
 
 ## 10. Comportamiento con BLANK / null
-Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun `m_eval.rs`.
+Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun el motor M local.
 
 ## 11. Tratamiento de valores nulos o vacios
 Las listas y tablas vacias devuelven estructuras vacias o `0`/`null` segun la funcion.
@@ -51,7 +51,7 @@ Produce `TransformError` / `Expression.Error` ante discrepancia de tipos, aridad
 Evaluada en memoria fila por fila dentro de `MContext` independiente; no conectada directamente a `TransformEngine` ni `etl-cli`.
 
 ## 15. Restricciones
-Argument order is reversed relative to Power Query M: `m_eval.rs` shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`.
+Argument order is reversed relative to Power Query M: el motor M local shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`.
 
 ## 16. Ejemplo basico
 ```powerquery
@@ -73,23 +73,20 @@ in
 Valores `MValue` en memoria acordes a la firma de parametros.
 
 ## 19. Resultado esperado
-Value of type `table` (verified in `m_eval.rs` unit/integration suite)
+Value of type `table` 
 
 ## 20. Casos limite
-Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` y `m_and_session.rs`.
+El comportamiento en casos límite sigue la documentación de compatibilidad M.
 
 ## 21. Diferencias conocidas respecto a Microsoft Power Query M
-Estado de compatibilidad: `KNOWN_DIVERGENCE`. Argument order is reversed relative to Power Query M: `m_eval.rs` shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`.
+Disponibilidad: `Diferencia conocida`. Argument order is reversed relative to Power Query M: el motor M local shares the `#table` arm `(columns, rows)` instead of `(rows, optional columns)`.
 
 ## 22. Funciones relacionadas
 Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
-`KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)
+`Diferencia conocida`
 
 ## 24. Version de introduccion
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
-## 25. Referencias internas a implementacion y pruebas
-- Codigo fuente: `Engines/ETL/crates/etl-transform/src/m_eval.rs:1625`
-- Pruebas: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`

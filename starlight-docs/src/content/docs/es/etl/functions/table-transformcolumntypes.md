@@ -36,7 +36,7 @@ Ninguno
 Convierte las columnas especificadas a los tipos M indicados.
 
 ## 10. Comportamiento con BLANK / null
-Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun `m_eval.rs`.
+Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun el motor M local.
 
 ## 11. Tratamiento de valores nulos o vacios
 Las listas y tablas vacias devuelven estructuras vacias o `0`/`null` segun la funcion.
@@ -73,23 +73,20 @@ in
 Valores `MValue` en memoria acordes a la firma de parametros.
 
 ## 19. Resultado esperado
-Value of type `table` (verified in `m_eval.rs` unit/integration suite)
+Value of type `table` 
 
 ## 20. Casos limite
-Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` y `m_and_session.rs`.
+El comportamiento en casos límite sigue la documentación de compatibilidad M.
 
 ## 21. Diferencias conocidas respecto a Microsoft Power Query M
-Estado de compatibilidad: `PARTIAL`. Optional `culture` third parameter is ignored. Supports `Int64.Type`, `Number.Type`/`number`, `Decimal.Type`/`Currency.Type`, `Text.Type`/`text`, `Logical.Type`/`logical`, `Date.Type`/`date`, and `DateTime.Type`/`datetime`.
+Disponibilidad: `Soporte parcial`. Optional `culture` third parameter is ignored. Supports `Int64.Type`, `Number.Type`/`number`, `Decimal.Type`/`Currency.Type`, `Text.Type`/`text`, `Logical.Type`/`logical`, `Date.Type`/`date`, and `DateTime.Type`/`datetime`.
 
 ## 22. Funciones relacionadas
 Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
-`PARTIAL` (Estado de implementacion: `implemented`, Validacion: `DECLARED_IMPLEMENTED`)
+`Soporte parcial`
 
 ## 24. Version de introduccion
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
-## 25. Referencias internas a implementacion y pruebas
-- Codigo fuente: `Engines/ETL/crates/etl-transform/src/m_eval.rs:1967`
-- Pruebas: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`

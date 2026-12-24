@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Aggregation &amp; Statistical</span>
   <span class="fn-badge"><strong>Returns:</strong> Number</span>
-  <span class="fn-badge fn-badge--local">RAVEL_EXTENSION</span>
+  <span class="fn-badge fn-badge--local">Decode BI extension</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ CORREL(Table[X], Table[Y])
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Two numeric columns of same table</td></tr>
   <tr><th>Return type</th><td>Number</td></tr>
-  <tr><th>Status</th><td><code>RAVEL_EXTENSION</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Decode BI extension</td></tr>
 </tbody></table>
 
 ## Examples
@@ -59,10 +59,3 @@ CORREL(Financial[UnitsSold], Financial[Profit])
   <tr><th>DAX compatibility</th><td>Ravel-specific extension; not a standard DAX function.</td></tr>
 </tbody></table>
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/model/eval_scoped/aggregates.rs:25,361`
-- Tests: `tests/suite/correl.rs`
-
-</details>

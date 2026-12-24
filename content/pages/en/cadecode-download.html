@@ -1,0 +1,74 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">CADecode</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Download &amp; Status</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CADecode &middot; Pre-Release</p>
+        <h1>Download &amp; Build Status</h1>
+        <p class="hero-lead">
+          Current release readiness, system requirements, and honest engineering status for CADecode on macOS and iOS/iPadOS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:28px;">
+          <strong id="status-heading">Pre-Release (In Development):</strong> Public notarized DMG and App Store builds are not yet published. Local ad-hoc macOS bundles (<code>InricateCAD.app</code>) and iOS/iPadOS builds are active in development while Developer ID signing, notarization, and final V0 verification are completed.
+        </div>
+
+        <div class="product-hero__actions" style="margin-bottom:32px;">
+          <a class="btn btn--primary" href="../../../docs/cad/en/getting-started/">Getting Started Guide</a>
+          <a class="btn btn--secondary" href="../licensing/">Licensing Model</a>
+          <a class="btn btn--secondary" href="../../../docs/cad/en/support/">Support &amp; Boundaries</a>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Property</th>
+                <th scope="col">Current Target / Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Application Name</th>
+                <td>CADecode (codename PLANO)</td>
+              </tr>
+              <tr>
+                <th scope="row">Target macOS Version</th>
+                <td>macOS 14.0+ (Sonoma or later)</td>
+              </tr>
+              <tr>
+                <th scope="row">Target Mobile Platforms</th>
+                <td>iOS &amp; iPadOS (shared <code>CadShellShared</code> SwiftUI layer)</td>
+              </tr>
+              <tr>
+                <th scope="row">Target Architecture</th>
+                <td>Apple Silicon (arm64)</td>
+              </tr>
+              <tr>
+                <th scope="row">Default Engine Backend</th>
+                <td>Native Rust core (<code>cad-ffi</code>, <code>cad-io-adapter</code>, <code>Engines/Geometry</code>, <code>Engines/Constraint</code>, <code>Engines/Vector</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Signing &amp; Notarization</th>
+                <td>Ad-hoc local signing active; Developer ID &amp; Apple Notarization pending release</td>
+              </tr>
+              <tr>
+                <th scope="row">Pricing Target</th>
+                <td>USD 29.99 perpetual (no subscription)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

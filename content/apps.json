@@ -11,12 +11,12 @@
     },
     "icon": "assets/icons/bi-studio-mark.svg",
     "status": {
-      "en": "v1.0.0 (Notarized)",
-      "es": "v1.0.0 (Notarizada)"
+      "en": "Gumroad build (Developer ID signed)",
+      "es": "build de Gumroad (firma Developer ID)"
     },
     "summary": {
-      "en": "Local-first Business Intelligence for macOS with a clean-room DAX engine (Ravel), Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",
-      "es": "Business Intelligence local-first para macOS con motor DAX clean-room (Ravel), preparación ETL sobre Arrow/DataFusion, 27 visualizaciones y almacenamiento cifrado."
+      "en": "Local-first Business Intelligence for macOS with a local DAX engine, Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",
+      "es": "Business Intelligence local-first para macOS con motor DAX local, preparación ETL sobre Arrow/DataFusion, 27 visualizaciones y almacenamiento cifrado."
     },
     "subnav": {
       "en": [
@@ -81,6 +81,92 @@
           "key": "docs",
           "label": "Documentación",
           "suffix": "EXT:docs/bi/es/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cadecode",
+    "route_base": "products/cadecode",
+    "name": "CADecode",
+    "commercialName": "CADecode",
+    "platform": "macOS 14.0+ · iOS / iPadOS",
+    "arch": {
+      "en": "Apple Silicon (arm64)",
+      "es": "Apple Silicon (arm64)"
+    },
+    "icon": "assets/icons/cadecode-icon-256.png",
+    "status": {
+      "en": "Pre-Release (In Development)",
+      "es": "Prelanzamiento (En desarrollo)"
+    },
+    "summary": {
+      "en": "Native local-first 2D CAD for macOS and iPadOS/iOS with Metal viewport rendering, DXF R2000/R2010/R2018 interchange, 144 registered commands, parametric constraints, and headless CLI/MCP parity.",
+      "es": "CAD 2D nativo y local-first para macOS y iPadOS/iOS con viewport Metal, intercambio DXF R2000/R2010/R2018, 144 comandos registrados, restricciones paramétricas y paridad CLI/MCP."
+    },
+    "subnav": {
+      "en": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "suffix": ""
+        },
+        {
+          "key": "features",
+          "label": "Capabilities",
+          "suffix": "features/"
+        },
+        {
+          "key": "reference",
+          "label": "Command Reference",
+          "suffix": "reference/"
+        },
+        {
+          "key": "licensing",
+          "label": "Licensing",
+          "suffix": "licensing/"
+        },
+        {
+          "key": "download",
+          "label": "Download & Status",
+          "suffix": "download/"
+        },
+        {
+          "key": "docs",
+          "label": "Documentation",
+          "suffix": "EXT:docs/cad/en/"
+        }
+      ],
+      "es": [
+        {
+          "key": "overview",
+          "label": "Descripción",
+          "suffix": ""
+        },
+        {
+          "key": "features",
+          "label": "Capacidades",
+          "suffix": "features/"
+        },
+        {
+          "key": "reference",
+          "label": "Referencia de comandos",
+          "suffix": "reference/"
+        },
+        {
+          "key": "licensing",
+          "label": "Licenciamiento",
+          "suffix": "licensing/"
+        },
+        {
+          "key": "download",
+          "label": "Descarga y estado",
+          "suffix": "download/"
+        },
+        {
+          "key": "docs",
+          "label": "Documentación",
+          "suffix": "EXT:docs/cad/es/"
         }
       ]
     }

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADecode — CAD 2D nativo para macOS e iOS | Inricate</title>
+  <meta name="description" content="CAD 2D nativo y local-first para macOS e iPadOS/iOS construido con SwiftUI, AppKit y Metal sobre Rust. DXF R2000/R2010/R2018, comandos registrados y paridad CLI/MCP.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fafbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://inricate.xyz/es/products/cadecode/">
+  <link rel="alternate" hreflang="en" href="https://inricate.xyz/products/cadecode/">
+  <link rel="alternate" hreflang="es" href="https://inricate.xyz/es/products/cadecode/">
+  <link rel="alternate" hreflang="x-default" href="https://inricate.xyz/products/cadecode/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="CADecode para Mac e iOS — CAD 2D de precisión">
+  <meta property="og:description" content="Viewport Metal nativo, intercambio DXF, restricciones paramétricas y paridad CLI/MCP. Local-first y objetivo de licencia perpetua.">
+  <meta property="og:url" content="https://inricate.xyz/es/products/cadecode/">
+  <meta property="og:image" content="https://inricate.xyz/assets/images/cadecode/01-macos-workspace-dark.webp">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CADecode para Mac e iOS — CAD 2D de precisión">
+  <meta name="twitter:description" content="Viewport Metal nativo, intercambio DXF, restricciones paramétricas y paridad CLI/MCP. Local-first y objetivo de licencia perpetua.">
+  <meta name="twitter:image" content="https://inricate.xyz/assets/images/cadecode/01-macos-workspace-dark.webp">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/icons/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="../../../assets/icons/inricate-icon-256.png?v=2">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/components.css">
+  <link rel="stylesheet" href="../../../assets/css/bi-portal.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CADecode", "applicationCategory": "DesignApplication", "operatingSystem": "macOS 14.0+, iOS, iPadOS", "softwareVersion": "Prelanzamiento", "processorRequirements": "Apple Silicon (arm64)", "inLanguage": "es", "url": "https://inricate.xyz/es/products/cadecode/", "author": {"@type": "Organization", "name": "Inricate", "email": "inricate@gmail.com", "url": "https://inricate.xyz/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../../es/">
+        <img class="brand-mark" src="../../../assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../../es/">Inicio</a></li>
+          <li><a href="../../../es/#products-heading" aria-current="page">Apps</a></li>
+          <li><a href="../../../es/docs/">Documentación</a></li>
+          <li><a href="../../../es/support/">Soporte</a></li>
+        </ul>
+        <a class="lang-switch" href="../../../products/cadecode/" lang="en" hreflang="en" aria-label="EN — Switch language to English">
+          <span>EN</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <nav class="product-subnav" aria-label="CADecode">
+    <div class="container product-subnav__inner">
+      <a class="product-subnav__title" href="./">
+        <img src="../../../assets/icons/cadecode-icon-256.png" alt="" width="20" height="20">
+        <span>CADecode</span>
+      </a>
+      <ul class="product-subnav__links">
+          <li><a href="./" aria-current="page">Descripción</a></li>
+          <li><a href="../../../es/products/cadecode/features/">Capacidades</a></li>
+          <li><a href="../../../es/products/cadecode/reference/">Referencia de comandos</a></li>
+          <li><a href="../../../es/products/cadecode/licensing/">Licenciamiento</a></li>
+          <li><a href="../../../es/products/cadecode/download/">Descarga y estado</a></li>
+          <li><a href="../../../docs/cad/es/">Documentación</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="product-hero">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">CADecode</li>
+          </ol>
+        </nav>
+
+        <div class="product-hero__grid">
+          <div>
+            <p class="product-hero__kicker">
+              <img src="../../../assets/icons/cadecode-icon-256.png" alt="" width="20" height="20" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;">CAD 2D nativo para macOS e iPadOS / iOS
+            </p>
+            <h1 class="product-hero__title">Dibujo técnico preciso.<br>Sin suscripciones.</h1>
+            <p class="product-hero__lead">CADecode es una aplicación CAD nativa y local-first construida con SwiftUI, AppKit y Metal sobre un núcleo de geometría y comandos en Rust. Dibuja en 2D, intercambia archivos DXF, aplica restricciones paramétricas y automatiza mediante CLI o MCP, completamente sin conexión.</p>
+
+            <div class="product-hero__meta">
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/hard-drive.svg" alt="" width="16" height="16"><strong>Plataforma:</strong> macOS 14.0+ &middot; iOS / iPadOS</span>
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/cpu.svg" alt="" width="16" height="16"><strong>Arquitectura:</strong> Apple Silicon (arm64)</span>
+              <span class="meta-pill"><img class="ui-icon" src="../../../assets/icons/ui/wifi-off.svg" alt="" width="16" height="16"><strong>100% local</strong> &middot; cero telemetría</span>
+            </div>
+
+            <div class="product-hero__actions">
+              <a class="btn btn--primary btn--with-icon" href="download/"><img class="ui-icon" src="../../../assets/icons/ui/shield-check.svg" alt="" width="16" height="16">Estado de prelanzamiento</a>
+              <a class="btn btn--secondary btn--with-icon" href="features/"><img class="ui-icon" src="../../../assets/icons/ui/sliders-horizontal.svg" alt="" width="16" height="16">Capacidades</a>
+              <a class="btn btn--secondary btn--with-icon" href="../../../docs/cad/es/"><img class="ui-icon" src="../../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Documentación</a>
+            </div>
+            <p style="margin-top:12px;font-size:0.875rem;opacity:0.82;">Estado: Prelanzamiento (En desarrollo) &middot; Objetivo: licencia perpetua de 29,99 USD &middot; Apple Silicon (arm64).</p>
+
+            <div class="stat-strip" aria-label="Resumen rápido">
+              <div class="stat-tile"><div class="stat-tile__value">144</div><div class="stat-tile__label">Comandos registrados</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">3</div><div class="stat-tile__label">Versiones DXF (R2000–R2018)</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">f64</div><div class="stat-tile__label">Núcleo de coordenadas</div></div>
+              <div class="stat-tile"><div class="stat-tile__value">Metal</div><div class="stat-tile__label">Viewport MTKView a 60 fps</div></div>
+            </div>
+          </div>
+
+          <figure class="screenshot-frame">
+            <img src="../../../assets/images/cadecode/01-macos-workspace-dark.webp" alt="CADecode en macOS en modo oscuro mostrando la barra de herramientas, plantillas, inspectores de Capas y Bloques y barra de estado de dibujo" width="1440" height="945" loading="eager">
+            <figcaption class="screenshot-caption">
+              Espacio de trabajo nativo en macOS (modo oscuro): barra de herramientas, plantillas de dibujo, inspectores de Capas y Bloques y barra de estado (OSNAP F3, GRID F7, ORTHO F8, SNAP F9, POLAR F10, OTRACK F11, DYN F12).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="why-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="why-heading">Diseñado para ingenieros y proyectistas que prefieren poseer sus herramientas</h2>
+          <p>CADecode sustituye las suites pesadas por suscripción por una aplicación nativa rápida y predecible que respeta tu hardware, tus archivos y tu presupuesto.</p>
+        </div>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/lock.svg" alt="" width="18" height="18"></span>
+            <h3>Perpetua y sin conexión</h3>
+            <p>Diseñada con un objetivo de licencia perpetua de 29,99 USD, sin suscripciones recurrentes, sin cuenta en la nube obligatoria y sin telemetría.</p>
+          </div>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/zap.svg" alt="" width="18" height="18"></span>
+            <h3>Viewport nativo en Metal</h3>
+            <p>Interfaz SwiftUI y AppKit acompañada de un renderizador Metal (<code>MTKView</code>) con coordenadas <code>f64</code> relativas a cámara y redibujo bajo demanda.</p>
+          </div>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/layers.svg" alt="" width="18" height="18"></span>
+            <h3>Precisión DXF-first</h3>
+            <p>Intercambio DXF propio compatible con R2000 (AC1015), R2010 (AC1024) y R2018 (AC1032) con reporte explícito de pérdida en importación.</p>
+          </div>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/terminal.svg" alt="" width="18" height="18"></span>
+            <h3>Paridad GUI, CLI y MCP</h3>
+            <p>Cada acción pasa por un único <code>CommandRegistry</code> de 144 comandos, con comportamiento idéntico en la interfaz, <code>cad-cli</code> y <code>cad-mcp-server</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="how-it-works">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="how-it-works">Del boceto al plano en tres pasos locales</h2>
+          <p>Un flujo de trabajo CAD familiar adaptado a macOS e iPadOS/iOS, sin salir de tu dispositivo.</p>
+        </div>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/file-code-2.svg" alt="" width="18" height="18"></span>
+            <h3>1. Abre o inicia desde plantilla</h3>
+            <p>Comienza con plantillas En blanco, Métrica, Imperial o Mano alzada, o importa planos DXF R2000/R2010/R2018 con validación e informe de importación.</p>
+          </div>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/git-branch.svg" alt="" width="18" height="18"></span>
+            <h3>2. Dibuja, restringe y organiza</h3>
+            <p>Crea líneas, polilíneas, arcos, círculos, elipses, splines, sombreados y cotas. Gestiona capas, bloques, referencias externas y restricciones paramétricas 2D.</p>
+          </div>
+          <div class="icon-card">
+            <span class="ui-icon-badge"><img class="ui-icon" src="../../../assets/icons/ui/package.svg" alt="" width="18" height="18"></span>
+            <h3>3. Guarda, exporta e imprime</h3>
+            <p>Almacena proyectos nativos con guardado atómico y versionado, exporta archivos DXF limpios o genera PDF desde Espacio Modelo y Presentaciones.</p>
+          </div>
+        </div>
+        <div class="product-hero__actions" style="margin-top:20px;">
+          <a class="btn btn--primary btn--with-icon" href="features/"><img class="ui-icon" src="../../../assets/icons/ui/sliders-horizontal.svg" alt="" width="16" height="16">Ver capacidades completas</a>
+          <a class="btn btn--secondary btn--with-icon" href="reference/"><img class="ui-icon" src="../../../assets/icons/ui/terminal.svg" alt="" width="16" height="16">Explorar 144 comandos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="gallery-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="gallery-heading">Nativo en macOS, iPadOS e iOS</h2>
+          <p>Componentes compartidos en Swift (<code>CadShellShared</code>) sobre el mismo núcleo Rust FFI (<code>cad-ffi</code>) ofrecen dibujo consistente en escritorio y dispositivos táctiles.</p>
+        </div>
+
+        <div class="editorial-split">
+          <figure class="screenshot-frame">
+            <img src="../../../assets/images/cadecode/02-macos-workspace-light.webp" alt="CADecode en macOS en modo claro mostrando la cinta de herramientas, selector de plantillas e inspectores de Capas, Bloques y Propiedades" width="1440" height="945" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Apariencia clara en macOS: barra completa, Capas, Bloques, Referencias externas e inspector de Propiedades.
+            </figcaption>
+          </figure>
+          <figure class="screenshot-frame">
+            <img src="../../../assets/images/cadecode/05-macos-command-line-dark.webp" alt="CADecode en macOS con línea de comandos inferior interactiva y barra de estado de dibujo" width="1440" height="955" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Línea de comandos inferior interactiva con análisis de alias (<code>L</code>, <code>C</code>, <code>PL</code>) y conmutadores de estado.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="editorial-split" style="margin-top:24px;">
+          <figure class="screenshot-frame">
+            <img src="../../../assets/images/cadecode/03-ipad-workspace-dark.webp" alt="CADecode en iPadOS en modo oscuro mostrando la barra táctil, plantillas e inspector de Capas" width="1200" height="1600" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Espacio de trabajo en iPadOS (modo oscuro) con cinta completa, exportación DXF, impresión PDF y gestión de Capas.
+            </figcaption>
+          </figure>
+          <figure class="screenshot-frame">
+            <img src="../../../assets/images/cadecode/04-iphone-drawing-light.webp" alt="CADecode en iOS iPhone mostrando el comando Línea interactivo con entrada de coordenadas y barra lateral" width="720" height="1566" loading="lazy">
+            <figcaption class="screenshot-caption">
+              Vista de dibujo en iOS con paleta vertical, entrada de coordenadas en vivo y acciones rápidas Cerrar/Deshacer.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="capabilities-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="capabilities-heading">Capacidades Arquitectónicas Principales</h2>
+            <p>
+              CADecode separa su dominio CAD canónico en <code>f64</code> (<code>cad-domain</code>) y la capa de sesión de aplicación (<code>cad-application</code>) de la interfaz SwiftUI/AppKit/Metal mediante una frontera C-ABI versionada (<code>cad-ffi</code>).
+            </p>
+            <div class="icon-card-grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+              <div class="icon-card">
+                <h3>Intercambio DXF</h3>
+                <p>Compatible con R2000, R2010 y R2018 mediante <code>cad-io-adapter</code>. DWG está excluido en V1 (ver <a href="../../../docs/cad/es/dxf-interchange/">Política DXF y DWG</a>).</p>
+              </div>
+              <div class="icon-card">
+                <h3>Restricciones y 2D</h3>
+                <p>Restricciones geométricas 2D con <code>Engines/Constraint</code> y booleanas/sombreados 2D con <code>Engines/Vector</code>.</p>
+              </div>
+              <div class="icon-card">
+                <h3>Persistencia atómica</h3>
+                <p>Archivos de proyecto nativos versionados con escritura por etapas y recuperación ante fallos mediante <code>Libraries/Persistence</code>.</p>
+              </div>
+              <div class="icon-card">
+                <h3>Núcleo dual aislado</h3>
+                <p>Costura <code>cad-composition</code> sobre <code>cad-kernel-api</code> para operaciones sólidas, manteniendo valores nativos por defecto.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Subsistema</th>
+                  <th scope="col">Implementación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Interfaz Desktop y Móvil</th>
+                  <td>SwiftUI + AppKit + Metal (<code>MTKView</code>) en macOS 14.0+, iPadOS e iOS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dominio canónico</th>
+                  <td><code>cad-domain</code> (coordenadas <code>f64</code> y-up, entidades, tablas)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Núcleo de comandos</th>
+                  <td><code>cad-application</code> (144 especificaciones, transacciones delta-undo)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Intercambio DXF</th>
+                  <td><code>cad-io-adapter</code> (DXF R2000, R2010, R2018 + informe de importación)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Superficies de automatización</th>
+                  <td><code>cad-cli</code> (CLI headless) y <code>cad-mcp-server</code> (MCP)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Estado de distribución</th>
+                  <td>Prelanzamiento (compilaciones locales ad-hoc; firma y notarización pendientes)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>Estudio independiente de software para macOS.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+
+        <div>
+          <p class="footer-title">Productos</p>
+          <ul class="footer-links">
+            <li><a href="../../../es/products/decode-bi/">Decode BI</a></li>
+            <li><a href="./">CADecode</a></li>
+            <li><a href="../../../es/archivum/">Archivum – File Manager</a></li>
+            <li><a href="../../../es/dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-title">Recursos</p>
+          <ul class="footer-links">
+            <li><a href="../../../es/docs/">Documentación</a></li>
+            <li><a href="../../../es/support/">Centro de soporte</a></li>
+            <li><a href="../../../products/cadecode/" lang="en">English (US)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>Sin cookies de seguimiento. Sitio estático alojado en Cloudflare Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

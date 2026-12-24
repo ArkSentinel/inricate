@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Conversion</span>
   <span class="fn-badge"><strong>Returns:</strong> Target Datatype</span>
-  <span class="fn-badge fn-badge--warn">KNOWN_DIVERGENCE</span>
+  <span class="fn-badge fn-badge--warn">Known difference</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ CONVERT(Expression, Datatype)
   <tr><th>Optional</th><td>None</td></tr>
   <tr><th>Input types</th><td>Any + unquoted Datatype token</td></tr>
   <tr><th>Return type</th><td>Target Datatype</td></tr>
-  <tr><th>Status</th><td><code>KNOWN_DIVERGENCE</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Known difference</td></tr>
 </tbody></table>
 
 ## Examples
@@ -63,10 +63,3 @@ CONVERT("12.3456", CURRENCY)
 
 [`VALUE`](../value/), [`CURRENCY`](../currency/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:523, src/runtime/convert.rs:42`
-- Tests: `tests/suite/convert_matrix.rs`
-
-</details>

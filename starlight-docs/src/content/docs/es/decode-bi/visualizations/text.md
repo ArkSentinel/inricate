@@ -1,19 +1,10 @@
 ---
 title: Texto
-description: Referencia del visual de cromo estático Texto (VisualKind::Text) en Decode BI, cubriendo renderizado literal sin marcado, límites de fuente, alineación y restricciones.
+description: "Referencia del visual de cromo estático Texto (tipoText) en Decode BI, cubriendo renderizado literal sin marcado, límites de fuente, alineación y restricciones."
 sidebar:
   label: Texto
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Text` |
-| Nombre en formato | `text` |
-| Categoría | Cromo estático |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -21,25 +12,25 @@ El visual **Texto** coloca encabezados estáticos, anotaciones o texto explicati
 
 ## Datos requeridos y campos admitidos
 
-- **Dimensiones:** Debe tener **0** dimensiones. Asignar cualquier `Dimension` devuelve un error de invariante (`"a static element does not group by a dimension"`).
-- **Medidas:** Debe tener **0** medidas. Pasar cualquier medida devuelve un error de invariante (`"a static element takes no measure"`).
+- **Dimensiones:** Debe tener **0** dimensiones. Asignar cualquier `Dimension` no está permitido (`"a static element does not group by a dimension"`).
+- **Medidas:** Debe tener **0** medidas. Pasar cualquier medida no está permitido (`"a static element takes no measure"`).
 - **Especificación de cromo (`ChromeSpec::Text(TextSpec)`):** Requerida mediante `Visual::set_chrome`.
 - **Completitud (`Visual::is_complete`):** Devuelve `true` cuando `chrome.is_some()`.
 
 ## Configuración y formato
 
-- **Campos de `TextSpec` (`bi-domain/src/chrome.rs`):**
+- **Campos de `TextSpec` (`modelo de datos/src/chrome.rs`):**
   - `text`: cadena UTF-8 de hasta `MAX_CHROME_TEXT_CHARS = 10_000` caracteres. Se rechazan caracteres de control salvo salto de línea (`\n`) y tabulación (`\t`); el carácter NUL (`\0`) siempre se rechaza.
   - `size`: tamaño de fuente en unidades lógicas dentro de `MIN_CHROME_FONT_SIZE..=MAX_CHROME_FONT_SIZE` (`8.0..=96.0`, predeterminado `16.0`).
   - `align` (`TextAlign`): `Left` (`"left"`, predeterminada), `Center` (`"center"`) o `Right` (`"right"`).
   - `color`: color `Rgb` hexadecimal opcional (`#rrggbb`); si es `None`, usa `ChromeTheme::text`.
 - **Ajuste de línea (`draw_text`):** Ajusta el texto palabra por palabra dentro de `(width - 16.0) x (height - 16.0)` sin modificar ningún carácter.
-- **Nota sobre idioma y `Measure.format`:** `Text` no ejecuta consultas (`is_queryable() == false`) ni aplica formato numérico regional ni `Measure.format`.
+- **Nota sobre idioma y `Measure.format`:** `Text` no ejecuta consultas (`consulta datos() == false`) ni aplica formato numérico regional ni `Measure.format`.
 - **Capas analíticas:** No admitidas.
 
 ## Interacciones
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Como cromo estático (`is_queryable() == false`), `Text` no emite selecciones `CrossSelection` ni recibe filtros cruzados, segmentadores o actualizaciones de `SlicerSyncGroup`.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Como cromo estático (`consulta datos() == false`), `Text` no emite selecciones `selección` ni recibe filtros cruzados, segmentadores o actualizaciones de `grupo de segmentadores sincronizados`.
 - **Drill-down y marcadores:** No admite `DrillHierarchy`. Puede mostrarse u ocultarse por `Bookmark` mediante `Page::hidden_visuals`.
 
 ## Filtros, restricciones y límites

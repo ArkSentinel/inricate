@@ -1,19 +1,10 @@
 ---
 title: Histograma
-description: Referencia del visual Histograma (VisualKind::Histogram) en Decode BI, cubriendo intervalos de Freedman-Diaconis y Sturges, cálculo sobre el 100 % de los datos, formato y límites.
+description: "Referencia del visual Histograma (tipoHistogram) en Decode BI, cubriendo intervalos de Freedman-Diaconis y Sturges, cálculo sobre el 100 % de los datos, formato y límites."
 sidebar:
   label: Histograma
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::Histogram` |
-| Nombre en formato | `histogram` |
-| Categoría | Distribución |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -37,15 +28,15 @@ El visual **Histograma** resume la distribución empírica de frecuencias de una
 - **Eje de valores:** El eje de frecuencias se ancla en cero (`Scale::anchored_at_zero(0.0, max_count, ...)`).
 - **Formato regional:** Las marcas de frecuencia usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada barra de intervalo indexa un `DatumIdentity` cuyo `group_keys` contiene `FilterValue::Number(bin.start)`.
-- **`CrossFilter` (predeterminado):** Recibe filtros de página, segmentadores y filtros cruzados de otros visuales; hacer clic en una barra emite una selección con `bin.start`.
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva la distribución base completa cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada barra de intervalo indexa un `punto de datos` cuyo `group_keys` contiene `valor de filtro::Number(bin.start)`.
+- **`filtro cruzado` (predeterminado):** Recibe filtros de página, segmentadores y filtros cruzados de otros visuales; hacer clic en una barra emite una selección con `bin.start`.
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva la distribución base completa cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

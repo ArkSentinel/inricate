@@ -1,19 +1,10 @@
 ---
 title: Gráfico de columnas apiladas
-description: Referencia del visual Gráfico de columnas apiladas (VisualKind::StackedColumn) en Decode BI, cubriendo disposición vertical apilada, acumulación StackPosNeg, series de dos claves y límites.
+description: "Referencia del visual Gráfico de columnas apiladas (tipoStackedColumn) en Decode BI, cubriendo disposición vertical apilada, acumulación StackPosNeg, series de dos claves y límites."
 sidebar:
   label: Gráfico de columnas apiladas
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::StackedColumn` |
-| Nombre en formato | `stacked_column` |
-| Categoría | Comparación |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -34,15 +25,15 @@ El visual **Gráfico de columnas apiladas** compara totales por categoría y com
 - **Escala vertical anclada en cero:** El eje Y utiliza `Scale::anchored_at_zero(min_v, max_v, plot.bottom(), plot.y)` con 4 marcas.
 - **Formato regional:** Las marcas del eje Y y las claves numéricas de categoría usan `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). Las claves en blanco se muestran como `—`.
 - **Nota sobre `Measure.format`:** `Measure.format` es texto de metadatos almacenado y **no** se interpreta ni aplica como formato de moneda o porcentaje en `bi_domain::locale`.
-- **Capas analíticas:** No admitidas (`AnalyticsSceneError::UnsupportedVisual`).
+- **Capas analíticas:** No admitidas (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interacciones
 
-- **Detección de clics (hit-testing):** Cada segmento apilado indexa un `DatumIdentity` con `[cat, ser_name]` y `series_idx`.
-- **`CrossFilter` (predeterminado):** Al hacer clic en un segmento, filtra los visuales destino de la página por `(categoría, serie)`; el gráfico nunca se autofiltra (`S -> S`).
-- **`CrossHighlight`:** Dibuja el subconjunto resaltado cuando es destino, o conserva las columnas apiladas completas cuando actúa como origen.
+- **Detección de clics (hit-testing):** Cada segmento apilado indexa un `punto de datos` con `[cat, ser_name]` y `series_idx`.
+- **`filtro cruzado` (predeterminado):** Al hacer clic en un segmento, filtra los visuales destino de la página por `(categoría, serie)`; el gráfico nunca se autofiltra (`S -> S`).
+- **`resaltado cruzado`:** Dibuja el subconjunto resaltado cuando es destino, o conserva las columnas apiladas completas cuando actúa como origen.
 - **`None`:** Ignora las selecciones del visual origen configurado.
-- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `SlicerSyncGroup`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
+- **Segmentadores, drill-down y marcadores:** Recibe filtros de `Slicer` / `grupo de segmentadores sincronizados`, admite `DrillHierarchy` / `DrillState` y participa en instantáneas `Bookmark`.
 
 ## Filtros, restricciones y límites
 

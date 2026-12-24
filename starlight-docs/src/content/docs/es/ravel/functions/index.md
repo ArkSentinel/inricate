@@ -11,440 +11,440 @@ Referencia completa de 352 funciones DAX implementadas y extensiones de Ravel.
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`AVERAGE`](./average/) | `AVERAGE(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`AVERAGEA`](./averagea/) | `AVERAGEA(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`AVERAGEX`](./averagex/) | `AVERAGEX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`CONCATENATEX`](./concatenatex/) | `CONCATENATEX(Table, Expression[, Delimiter][, OrderExpr, Order...])` | `SUPPORTED_VERIFIED` |
-| [`CORREL`](./correl/) | `CORREL(Table[X], Table[Y])` | `RAVEL_EXTENSION` |
-| [`COUNT`](./count/) | `COUNT(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`COUNTA`](./counta/) | `COUNTA(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`COUNTAX`](./countax/) | `COUNTAX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`COUNTBLANK`](./countblank/) | `COUNTBLANK(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`COUNTROWS`](./countrows/) | `COUNTROWS(Table)` | `SUPPORTED_VERIFIED` |
-| [`COUNTX`](./countx/) | `COUNTX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`DISTINCTCOUNT`](./distinctcount/) | `DISTINCTCOUNT(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`DISTINCTCOUNTNOBLANK`](./distinctcountnoblank/) | `DISTINCTCOUNTNOBLANK(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`FIRSTNONBLANK`](./firstnonblank/) | `FIRSTNONBLANK(Column, Expression)` | `SUPPORTED_LOCAL_ONLY` |
-| [`FIRSTNONBLANKVALUE`](./firstnonblankvalue/) | `FIRSTNONBLANKVALUE(Column, Expression)` | `SUPPORTED_LOCAL_ONLY` |
-| [`GEOMEAN`](./geomean/) | `GEOMEAN(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`GEOMEANX`](./geomeanx/) | `GEOMEANX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`HARMEAN`](./harmean/) | `HARMEAN(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`HARMEANX`](./harmeanx/) | `HARMEANX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`LASTNONBLANK`](./lastnonblank/) | `LASTNONBLANK(Column, Expression)` | `SUPPORTED_LOCAL_ONLY` |
-| [`LASTNONBLANKVALUE`](./lastnonblankvalue/) | `LASTNONBLANKVALUE(Column, Expression)` | `SUPPORTED_LOCAL_ONLY` |
-| [`MAX`](./max/) | `MAX(Table[Column]) or MAX(n1, ...)` | `SUPPORTED_VERIFIED` |
-| [`MAXA`](./maxa/) | `MAXA(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`MAXX`](./maxx/) | `MAXX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`MEDIAN`](./median/) | `MEDIAN(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`MEDIANX`](./medianx/) | `MEDIANX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`MIN`](./min/) | `MIN(Table[Column]) or MIN(n1, ...)` | `SUPPORTED_VERIFIED` |
-| [`MINA`](./mina/) | `MINA(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`MINX`](./minx/) | `MINX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`PERCENTILE.EXC`](./percentile-exc/) | `PERCENTILE.EXC(Table[Column], k)` | `SUPPORTED_VERIFIED` |
-| [`PERCENTILE.INC`](./percentile-inc/) | `PERCENTILE.INC(Table[Column], k)` | `SUPPORTED_VERIFIED` |
-| [`PRODUCT`](./product/) | `PRODUCT(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`PRODUCTX`](./productx/) | `PRODUCTX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`STDEV.P`](./stdev-p/) | `STDEV.P(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`STDEV.S`](./stdev-s/) | `STDEV.S(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`STDEVX.P`](./stdevx-p/) | `STDEVX.P(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`STDEVX.S`](./stdevx-s/) | `STDEVX.S(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`SUM`](./sum/) | `SUM(Table[Column]) or SUM(n1, ...)` | `SUPPORTED_VERIFIED` |
-| [`SUMX`](./sumx/) | `SUMX(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`VAR.P`](./var-p/) | `VAR.P(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`VAR.S`](./var-s/) | `VAR.S(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`VARX.P`](./varx-p/) | `VARX.P(Table, Expression)` | `SUPPORTED_VERIFIED` |
-| [`VARX.S`](./varx-s/) | `VARX.S(Table, Expression)` | `SUPPORTED_VERIFIED` |
+| [`AVERAGE`](./average/) | `AVERAGE(Table[Column])` | `Disponible` |
+| [`AVERAGEA`](./averagea/) | `AVERAGEA(Table[Column])` | `Disponible` |
+| [`AVERAGEX`](./averagex/) | `AVERAGEX(Table, Expression)` | `Disponible` |
+| [`CONCATENATEX`](./concatenatex/) | `CONCATENATEX(Table, Expression[, Delimiter][, OrderExpr, Order...])` | `Disponible` |
+| [`CORREL`](./correl/) | `CORREL(Table[X], Table[Y])` | `Extensión de Decode BI` |
+| [`COUNT`](./count/) | `COUNT(Table[Column])` | `Disponible` |
+| [`COUNTA`](./counta/) | `COUNTA(Table[Column])` | `Disponible` |
+| [`COUNTAX`](./countax/) | `COUNTAX(Table, Expression)` | `Disponible` |
+| [`COUNTBLANK`](./countblank/) | `COUNTBLANK(Table[Column])` | `Disponible` |
+| [`COUNTROWS`](./countrows/) | `COUNTROWS(Table)` | `Disponible` |
+| [`COUNTX`](./countx/) | `COUNTX(Table, Expression)` | `Disponible` |
+| [`DISTINCTCOUNT`](./distinctcount/) | `DISTINCTCOUNT(Table[Column])` | `Disponible` |
+| [`DISTINCTCOUNTNOBLANK`](./distinctcountnoblank/) | `DISTINCTCOUNTNOBLANK(Table[Column])` | `Disponible` |
+| [`FIRSTNONBLANK`](./firstnonblank/) | `FIRSTNONBLANK(Column, Expression)` | `Disponible` |
+| [`FIRSTNONBLANKVALUE`](./firstnonblankvalue/) | `FIRSTNONBLANKVALUE(Column, Expression)` | `Disponible` |
+| [`GEOMEAN`](./geomean/) | `GEOMEAN(Table[Column])` | `Disponible` |
+| [`GEOMEANX`](./geomeanx/) | `GEOMEANX(Table, Expression)` | `Disponible` |
+| [`HARMEAN`](./harmean/) | `HARMEAN(Table[Column])` | `Disponible` |
+| [`HARMEANX`](./harmeanx/) | `HARMEANX(Table, Expression)` | `Disponible` |
+| [`LASTNONBLANK`](./lastnonblank/) | `LASTNONBLANK(Column, Expression)` | `Disponible` |
+| [`LASTNONBLANKVALUE`](./lastnonblankvalue/) | `LASTNONBLANKVALUE(Column, Expression)` | `Disponible` |
+| [`MAX`](./max/) | `MAX(Table[Column]) or MAX(n1, ...)` | `Disponible` |
+| [`MAXA`](./maxa/) | `MAXA(Table[Column])` | `Disponible` |
+| [`MAXX`](./maxx/) | `MAXX(Table, Expression)` | `Disponible` |
+| [`MEDIAN`](./median/) | `MEDIAN(Table[Column])` | `Disponible` |
+| [`MEDIANX`](./medianx/) | `MEDIANX(Table, Expression)` | `Disponible` |
+| [`MIN`](./min/) | `MIN(Table[Column]) or MIN(n1, ...)` | `Disponible` |
+| [`MINA`](./mina/) | `MINA(Table[Column])` | `Disponible` |
+| [`MINX`](./minx/) | `MINX(Table, Expression)` | `Disponible` |
+| [`PERCENTILE.EXC`](./percentile-exc/) | `PERCENTILE.EXC(Table[Column], k)` | `Disponible` |
+| [`PERCENTILE.INC`](./percentile-inc/) | `PERCENTILE.INC(Table[Column], k)` | `Disponible` |
+| [`PRODUCT`](./product/) | `PRODUCT(Table[Column])` | `Disponible` |
+| [`PRODUCTX`](./productx/) | `PRODUCTX(Table, Expression)` | `Disponible` |
+| [`STDEV.P`](./stdev-p/) | `STDEV.P(Table[Column])` | `Disponible` |
+| [`STDEV.S`](./stdev-s/) | `STDEV.S(Table[Column])` | `Disponible` |
+| [`STDEVX.P`](./stdevx-p/) | `STDEVX.P(Table, Expression)` | `Disponible` |
+| [`STDEVX.S`](./stdevx-s/) | `STDEVX.S(Table, Expression)` | `Disponible` |
+| [`SUM`](./sum/) | `SUM(Table[Column]) or SUM(n1, ...)` | `Disponible` |
+| [`SUMX`](./sumx/) | `SUMX(Table, Expression)` | `Disponible` |
+| [`VAR.P`](./var-p/) | `VAR.P(Table[Column])` | `Disponible` |
+| [`VAR.S`](./var-s/) | `VAR.S(Table[Column])` | `Disponible` |
+| [`VARX.P`](./varx-p/) | `VARX.P(Table, Expression)` | `Disponible` |
+| [`VARX.S`](./varx-s/) | `VARX.S(Table, Expression)` | `Disponible` |
 
 ## Calculation Groups (4)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ISSELECTEDMEASURE`](./isselectedmeasure/) | `ISSELECTEDMEASURE(M1, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`SELECTEDMEASURE`](./selectedmeasure/) | `SELECTEDMEASURE()` | `SUPPORTED_LOCAL_ONLY` |
-| [`SELECTEDMEASUREFORMATSTRING`](./selectedmeasureformatstring/) | `SELECTEDMEASUREFORMATSTRING()` | `SUPPORTED_LOCAL_ONLY` |
-| [`SELECTEDMEASURENAME`](./selectedmeasurename/) | `SELECTEDMEASURENAME()` | `SUPPORTED_LOCAL_ONLY` |
+| [`ISSELECTEDMEASURE`](./isselectedmeasure/) | `ISSELECTEDMEASURE(M1, ...)` | `Disponible` |
+| [`SELECTEDMEASURE`](./selectedmeasure/) | `SELECTEDMEASURE()` | `Disponible` |
+| [`SELECTEDMEASUREFORMATSTRING`](./selectedmeasureformatstring/) | `SELECTEDMEASUREFORMATSTRING()` | `Disponible` |
+| [`SELECTEDMEASURENAME`](./selectedmeasurename/) | `SELECTEDMEASURENAME()` | `Disponible` |
 
 ## Conversion (3)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`CONVERT`](./convert/) | `CONVERT(Expression, Datatype)` | `KNOWN_DIVERGENCE` |
-| [`CURRENCY`](./currency/) | `CURRENCY(Value)` | `SUPPORTED_LOCAL_ONLY` |
-| [`VALUE`](./value/) | `VALUE(Text)` | `KNOWN_DIVERGENCE` |
+| [`CONVERT`](./convert/) | `CONVERT(Expression, Datatype)` | `Diferencia conocida` |
+| [`CURRENCY`](./currency/) | `CURRENCY(Value)` | `Disponible` |
+| [`VALUE`](./value/) | `VALUE(Text)` | `Diferencia conocida` |
 
 ## Date & Time (26)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`DATE`](./date/) | `DATE(Year, Month, Day)` | `SUPPORTED_VERIFIED` |
-| [`DATEDIFF`](./datediff/) | `DATEDIFF(Date1, Date2, Interval)` | `SUPPORTED_VERIFIED` |
-| [`DATETRUNC`](./datetrunc/) | `DATETRUNC(Date, Granularity)` | `SUPPORTED_LOCAL_ONLY` |
-| [`DATEVALUE`](./datevalue/) | `DATEVALUE(DateText)` | `KNOWN_DIVERGENCE` |
-| [`DAY`](./day/) | `DAY(Date)` | `SUPPORTED_VERIFIED` |
-| [`EDATE`](./edate/) | `EDATE(StartDate, Months)` | `SUPPORTED_VERIFIED` |
-| [`EOMONTH`](./eomonth/) | `EOMONTH(StartDate, Months)` | `SUPPORTED_VERIFIED` |
-| [`HOUR`](./hour/) | `HOUR(DateTime)` | `KNOWN_DIVERGENCE` |
-| [`MINUTE`](./minute/) | `MINUTE(DateTime)` | `KNOWN_DIVERGENCE` |
-| [`MONTH`](./month/) | `MONTH(Date)` | `SUPPORTED_VERIFIED` |
-| [`NETWORKDAYS`](./networkdays/) | `NETWORKDAYS(StartDate, EndDate[, Weekend][, Holidays])` | `SUPPORTED_VERIFIED` |
-| [`NETWORKDAYS.INTL`](./networkdays-intl/) | `NETWORKDAYS.INTL(StartDate, EndDate[, Weekend][, Holidays])` | `SUPPORTED_VERIFIED` |
-| [`NOW`](./now/) | `NOW()` | `KNOWN_DIVERGENCE` |
-| [`QUARTER`](./quarter/) | `QUARTER(Date)` | `SUPPORTED_VERIFIED` |
-| [`SECOND`](./second/) | `SECOND(DateTime)` | `KNOWN_DIVERGENCE` |
-| [`TIME`](./time/) | `TIME(Hour, Minute, Second)` | `SUPPORTED_VERIFIED` |
-| [`TIMEVALUE`](./timevalue/) | `TIMEVALUE(TimeText)` | `KNOWN_DIVERGENCE` |
-| [`TODAY`](./today/) | `TODAY()` | `KNOWN_DIVERGENCE` |
-| [`UTCNOW`](./utcnow/) | `UTCNOW()` | `KNOWN_DIVERGENCE` |
-| [`UTCTODAY`](./utctoday/) | `UTCTODAY()` | `KNOWN_DIVERGENCE` |
-| [`WEEKDAY`](./weekday/) | `WEEKDAY(Date[, ReturnType])` | `SUPPORTED_VERIFIED` |
-| [`WEEKNUM`](./weeknum/) | `WEEKNUM(Date[, ReturnType])` | `SUPPORTED_VERIFIED` |
-| [`WORKDAY`](./workday/) | `WORKDAY(StartDate, Days[, Weekend][, Holidays])` | `SUPPORTED_LOCAL_ONLY` |
-| [`WORKDAY.INTL`](./workday-intl/) | `WORKDAY.INTL(StartDate, Days[, Weekend][, Holidays])` | `SUPPORTED_LOCAL_ONLY` |
-| [`YEAR`](./year/) | `YEAR(Date)` | `SUPPORTED_VERIFIED` |
-| [`YEARFRAC`](./yearfrac/) | `YEARFRAC(StartDate, EndDate[, Basis])` | `SUPPORTED_VERIFIED` |
+| [`DATE`](./date/) | `DATE(Year, Month, Day)` | `Disponible` |
+| [`DATEDIFF`](./datediff/) | `DATEDIFF(Date1, Date2, Interval)` | `Disponible` |
+| [`DATETRUNC`](./datetrunc/) | `DATETRUNC(Date, Granularity)` | `Disponible` |
+| [`DATEVALUE`](./datevalue/) | `DATEVALUE(DateText)` | `Diferencia conocida` |
+| [`DAY`](./day/) | `DAY(Date)` | `Disponible` |
+| [`EDATE`](./edate/) | `EDATE(StartDate, Months)` | `Disponible` |
+| [`EOMONTH`](./eomonth/) | `EOMONTH(StartDate, Months)` | `Disponible` |
+| [`HOUR`](./hour/) | `HOUR(DateTime)` | `Diferencia conocida` |
+| [`MINUTE`](./minute/) | `MINUTE(DateTime)` | `Diferencia conocida` |
+| [`MONTH`](./month/) | `MONTH(Date)` | `Disponible` |
+| [`NETWORKDAYS`](./networkdays/) | `NETWORKDAYS(StartDate, EndDate[, Weekend][, Holidays])` | `Disponible` |
+| [`NETWORKDAYS.INTL`](./networkdays-intl/) | `NETWORKDAYS.INTL(StartDate, EndDate[, Weekend][, Holidays])` | `Disponible` |
+| [`NOW`](./now/) | `NOW()` | `Diferencia conocida` |
+| [`QUARTER`](./quarter/) | `QUARTER(Date)` | `Disponible` |
+| [`SECOND`](./second/) | `SECOND(DateTime)` | `Diferencia conocida` |
+| [`TIME`](./time/) | `TIME(Hour, Minute, Second)` | `Disponible` |
+| [`TIMEVALUE`](./timevalue/) | `TIMEVALUE(TimeText)` | `Diferencia conocida` |
+| [`TODAY`](./today/) | `TODAY()` | `Diferencia conocida` |
+| [`UTCNOW`](./utcnow/) | `UTCNOW()` | `Diferencia conocida` |
+| [`UTCTODAY`](./utctoday/) | `UTCTODAY()` | `Diferencia conocida` |
+| [`WEEKDAY`](./weekday/) | `WEEKDAY(Date[, ReturnType])` | `Disponible` |
+| [`WEEKNUM`](./weeknum/) | `WEEKNUM(Date[, ReturnType])` | `Disponible` |
+| [`WORKDAY`](./workday/) | `WORKDAY(StartDate, Days[, Weekend][, Holidays])` | `Disponible` |
+| [`WORKDAY.INTL`](./workday-intl/) | `WORKDAY.INTL(StartDate, Days[, Weekend][, Holidays])` | `Disponible` |
+| [`YEAR`](./year/) | `YEAR(Date)` | `Disponible` |
+| [`YEARFRAC`](./yearfrac/) | `YEARFRAC(StartDate, EndDate[, Basis])` | `Disponible` |
 
 ## Filter & Context (22)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ALL`](./all/) | `ALL([Table | Column, ...])` | `SUPPORTED_VERIFIED` |
-| [`ALLCROSSFILTERED`](./allcrossfiltered/) | `ALLCROSSFILTERED(Table)` | `PARTIAL` |
-| [`ALLEXCEPT`](./allexcept/) | `ALLEXCEPT(Table, Column1, ...)` | `SUPPORTED_VERIFIED` |
-| [`ALLNOBLANKROW`](./allnoblankrow/) | `ALLNOBLANKROW(Table | Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ALLSELECTED`](./allselected/) | `ALLSELECTED([Table | Column, ...])` | `KNOWN_DIVERGENCE` |
-| [`CALCULATE`](./calculate/) | `CALCULATE(Expression[, Filter1, ...])` | `SUPPORTED_VERIFIED` |
-| [`CALCULATETABLE`](./calculatetable/) | `CALCULATETABLE(Table[, Filter1, ...])` | `SUPPORTED_VERIFIED` |
-| [`DISTINCT`](./distinct/) | `DISTINCT(Table | Column)` | `SUPPORTED_VERIFIED` |
-| [`EARLIER`](./earlier/) | `EARLIER(Column[, Number])` | `SUPPORTED_LOCAL_ONLY` |
-| [`EARLIEST`](./earliest/) | `EARLIEST(Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`FILTERS`](./filters/) | `FILTERS(Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`HASONEFILTER`](./hasonefilter/) | `HASONEFILTER(Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`HASONEVALUE`](./hasonevalue/) | `HASONEVALUE(Column)` | `SUPPORTED_VERIFIED` |
-| [`ISCROSSFILTERED`](./iscrossfiltered/) | `ISCROSSFILTERED(Table | Column)` | `SUPPORTED_VERIFIED` |
-| [`ISFILTERED`](./isfiltered/) | `ISFILTERED(Table | Column)` | `SUPPORTED_VERIFIED` |
-| [`ISINSCOPE`](./isinscope/) | `ISINSCOPE(Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ISSUBTOTAL`](./issubtotal/) | `ISSUBTOTAL(Column)` | `SUPPORTED_LOCAL_ONLY` |
-| [`KEEPFILTERS`](./keepfilters/) | `KEEPFILTERS(Filter)` | `SUPPORTED_VERIFIED` |
-| [`REMOVEFILTERS`](./removefilters/) | `REMOVEFILTERS([Table | Column, ...])` | `SUPPORTED_VERIFIED` |
-| [`SELECTEDVALUE`](./selectedvalue/) | `SELECTEDVALUE(Column[, AlternateResult])` | `SUPPORTED_VERIFIED` |
-| [`TREATAS`](./treatas/) | `TREATAS(Table, TargetColumn1, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`VALUES`](./values/) | `VALUES(Table | Column)` | `SUPPORTED_VERIFIED` |
+| [`ALL`](./all/) | `ALL([Table | Column, ...])` | `Disponible` |
+| [`ALLCROSSFILTERED`](./allcrossfiltered/) | `ALLCROSSFILTERED(Table)` | `Soporte parcial` |
+| [`ALLEXCEPT`](./allexcept/) | `ALLEXCEPT(Table, Column1, ...)` | `Disponible` |
+| [`ALLNOBLANKROW`](./allnoblankrow/) | `ALLNOBLANKROW(Table | Column)` | `Disponible` |
+| [`ALLSELECTED`](./allselected/) | `ALLSELECTED([Table | Column, ...])` | `Diferencia conocida` |
+| [`CALCULATE`](./calculate/) | `CALCULATE(Expression[, Filter1, ...])` | `Disponible` |
+| [`CALCULATETABLE`](./calculatetable/) | `CALCULATETABLE(Table[, Filter1, ...])` | `Disponible` |
+| [`DISTINCT`](./distinct/) | `DISTINCT(Table | Column)` | `Disponible` |
+| [`EARLIER`](./earlier/) | `EARLIER(Column[, Number])` | `Disponible` |
+| [`EARLIEST`](./earliest/) | `EARLIEST(Column)` | `Disponible` |
+| [`FILTERS`](./filters/) | `FILTERS(Column)` | `Disponible` |
+| [`HASONEFILTER`](./hasonefilter/) | `HASONEFILTER(Column)` | `Disponible` |
+| [`HASONEVALUE`](./hasonevalue/) | `HASONEVALUE(Column)` | `Disponible` |
+| [`ISCROSSFILTERED`](./iscrossfiltered/) | `ISCROSSFILTERED(Table | Column)` | `Disponible` |
+| [`ISFILTERED`](./isfiltered/) | `ISFILTERED(Table | Column)` | `Disponible` |
+| [`ISINSCOPE`](./isinscope/) | `ISINSCOPE(Column)` | `Disponible` |
+| [`ISSUBTOTAL`](./issubtotal/) | `ISSUBTOTAL(Column)` | `Disponible` |
+| [`KEEPFILTERS`](./keepfilters/) | `KEEPFILTERS(Filter)` | `Disponible` |
+| [`REMOVEFILTERS`](./removefilters/) | `REMOVEFILTERS([Table | Column, ...])` | `Disponible` |
+| [`SELECTEDVALUE`](./selectedvalue/) | `SELECTEDVALUE(Column[, AlternateResult])` | `Disponible` |
+| [`TREATAS`](./treatas/) | `TREATAS(Table, TargetColumn1, ...)` | `Disponible` |
+| [`VALUES`](./values/) | `VALUES(Table | Column)` | `Disponible` |
 
 ## Financial (53)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ACCRINT`](./accrint/) | `ACCRINT(Issue, FirstInterest, Settlement, Rate, Par, Frequency[, Basis][, CalcMethod])` | `SUPPORTED_LOCAL_ONLY` |
-| [`ACCRINTM`](./accrintm/) | `ACCRINTM(Issue, Settlement, Rate, Par[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`AMORDEGRC`](./amordegrc/) | `AMORDEGRC(Cost, DatePurchased, FirstPeriod, Salvage, Period, Rate[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`AMORLINC`](./amorlinc/) | `AMORLINC(Cost, DatePurchased, FirstPeriod, Salvage, Period, Rate[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPDAYBS`](./coupdaybs/) | `COUPDAYBS(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPDAYS`](./coupdays/) | `COUPDAYS(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPDAYSNC`](./coupdaysnc/) | `COUPDAYSNC(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPNCD`](./coupncd/) | `COUPNCD(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPNUM`](./coupnum/) | `COUPNUM(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`COUPPCD`](./couppcd/) | `COUPPCD(Settlement, Maturity, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`CUMIPMT`](./cumipmt/) | `CUMIPMT(Rate, Nper, Pv, StartPeriod, EndPeriod, Type)` | `SUPPORTED_LOCAL_ONLY` |
-| [`CUMPRINC`](./cumprinc/) | `CUMPRINC(Rate, Nper, Pv, StartPeriod, EndPeriod, Type)` | `SUPPORTED_LOCAL_ONLY` |
-| [`DB`](./db/) | `DB(Cost, Salvage, Life, Period[, Month])` | `SUPPORTED_LOCAL_ONLY` |
-| [`DDB`](./ddb/) | `DDB(Cost, Salvage, Life, Period[, Factor])` | `SUPPORTED_LOCAL_ONLY` |
-| [`DISC`](./disc/) | `DISC(Settlement, Maturity, Pr, Redemption[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`DOLLARDE`](./dollarde/) | `DOLLARDE(FractionalDollar, Fraction)` | `SUPPORTED_LOCAL_ONLY` |
-| [`DOLLARFR`](./dollarfr/) | `DOLLARFR(DecimalDollar, Fraction)` | `SUPPORTED_LOCAL_ONLY` |
-| [`DURATION`](./duration/) | `DURATION(Settlement, Maturity, Coupon, Yld, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`EFFECT`](./effect/) | `EFFECT(NominalRate, Npery)` | `SUPPORTED_LOCAL_ONLY` |
-| [`FV`](./fv/) | `FV(Rate, Nper, Pmt[, Pv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`INTRATE`](./intrate/) | `INTRATE(Settlement, Maturity, Investment, Redemption[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`IPMT`](./ipmt/) | `IPMT(Rate, Per, Nper, Pv[, Fv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`IRR`](./irr/) | `IRR(Table, Values[, Guess])` | `RAVEL_EXTENSION` |
-| [`ISPMT`](./ispmt/) | `ISPMT(Rate, Per, Nper, Pv)` | `SUPPORTED_LOCAL_ONLY` |
-| [`MDURATION`](./mduration/) | `MDURATION(Settlement, Maturity, Coupon, Yld, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`NOMINAL`](./nominal/) | `NOMINAL(EffectRate, Npery)` | `SUPPORTED_LOCAL_ONLY` |
-| [`NPER`](./nper/) | `NPER(Rate, Pmt, Pv[, Fv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`NPV`](./npv/) | `NPV(Table, Values, Rate)` | `RAVEL_EXTENSION` |
-| [`ODDFPRICE`](./oddfprice/) | `ODDFPRICE(Settlement, Maturity, Issue, FirstCoupon, Rate, Yld, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`ODDFYIELD`](./oddfyield/) | `ODDFYIELD(Settlement, Maturity, Issue, FirstCoupon, Rate, Pr, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`ODDLPRICE`](./oddlprice/) | `ODDLPRICE(Settlement, Maturity, LastInterest, Rate, Yld, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`ODDLYIELD`](./oddlyield/) | `ODDLYIELD(Settlement, Maturity, LastInterest, Rate, Pr, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PDURATION`](./pduration/) | `PDURATION(Rate, Pv, Fv)` | `SUPPORTED_LOCAL_ONLY` |
-| [`PMT`](./pmt/) | `PMT(Rate, Nper, Pv[, Fv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PPMT`](./ppmt/) | `PPMT(Rate, Per, Nper, Pv[, Fv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PRICE`](./price/) | `PRICE(Settlement, Maturity, Rate, Yld, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PRICEDISC`](./pricedisc/) | `PRICEDISC(Settlement, Maturity, Discount, Redemption[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PRICEMAT`](./pricemat/) | `PRICEMAT(Settlement, Maturity, Issue, Rate, Yld[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PV`](./pv/) | `PV(Rate, Nper, Pmt[, Fv][, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`RATE`](./rate/) | `RATE(Nper, Pmt, Pv[, Fv][, Type][, Guess])` | `SUPPORTED_LOCAL_ONLY` |
-| [`RECEIVED`](./received/) | `RECEIVED(Settlement, Maturity, Investment, Discount[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`RRI`](./rri/) | `RRI(Nper, Pv, Fv)` | `SUPPORTED_LOCAL_ONLY` |
-| [`SLN`](./sln/) | `SLN(Cost, Salvage, Life)` | `SUPPORTED_LOCAL_ONLY` |
-| [`SYD`](./syd/) | `SYD(Cost, Salvage, Life, Per)` | `SUPPORTED_LOCAL_ONLY` |
-| [`TBILLEQ`](./tbilleq/) | `TBILLEQ(Settlement, Maturity, Discount)` | `SUPPORTED_LOCAL_ONLY` |
-| [`TBILLPRICE`](./tbillprice/) | `TBILLPRICE(Settlement, Maturity, Discount)` | `SUPPORTED_LOCAL_ONLY` |
-| [`TBILLYIELD`](./tbillyield/) | `TBILLYIELD(Settlement, Maturity, Pr)` | `SUPPORTED_LOCAL_ONLY` |
-| [`VDB`](./vdb/) | `VDB(Cost, Salvage, Life, StartPeriod, EndPeriod[, Factor][, NoSwitch])` | `SUPPORTED_LOCAL_ONLY` |
-| [`XIRR`](./xirr/) | `XIRR(Table, Values, Dates[, Guess][, AltResult])` | `SUPPORTED_LOCAL_ONLY` |
-| [`XNPV`](./xnpv/) | `XNPV(Table, Values, Dates, Rate)` | `SUPPORTED_LOCAL_ONLY` |
-| [`YIELD`](./yield/) | `YIELD(Settlement, Maturity, Rate, Pr, Redemption, Frequency[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`YIELDDISC`](./yielddisc/) | `YIELDDISC(Settlement, Maturity, Pr, Redemption[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
-| [`YIELDMAT`](./yieldmat/) | `YIELDMAT(Settlement, Maturity, Issue, Rate, Pr[, Basis])` | `SUPPORTED_LOCAL_ONLY` |
+| [`ACCRINT`](./accrint/) | `ACCRINT(Issue, FirstInterest, Settlement, Rate, Par, Frequency[, Basis][, CalcMethod])` | `Disponible` |
+| [`ACCRINTM`](./accrintm/) | `ACCRINTM(Issue, Settlement, Rate, Par[, Basis])` | `Disponible` |
+| [`AMORDEGRC`](./amordegrc/) | `AMORDEGRC(Cost, DatePurchased, FirstPeriod, Salvage, Period, Rate[, Basis])` | `Disponible` |
+| [`AMORLINC`](./amorlinc/) | `AMORLINC(Cost, DatePurchased, FirstPeriod, Salvage, Period, Rate[, Basis])` | `Disponible` |
+| [`COUPDAYBS`](./coupdaybs/) | `COUPDAYBS(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`COUPDAYS`](./coupdays/) | `COUPDAYS(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`COUPDAYSNC`](./coupdaysnc/) | `COUPDAYSNC(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`COUPNCD`](./coupncd/) | `COUPNCD(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`COUPNUM`](./coupnum/) | `COUPNUM(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`COUPPCD`](./couppcd/) | `COUPPCD(Settlement, Maturity, Frequency[, Basis])` | `Disponible` |
+| [`CUMIPMT`](./cumipmt/) | `CUMIPMT(Rate, Nper, Pv, StartPeriod, EndPeriod, Type)` | `Disponible` |
+| [`CUMPRINC`](./cumprinc/) | `CUMPRINC(Rate, Nper, Pv, StartPeriod, EndPeriod, Type)` | `Disponible` |
+| [`DB`](./db/) | `DB(Cost, Salvage, Life, Period[, Month])` | `Disponible` |
+| [`DDB`](./ddb/) | `DDB(Cost, Salvage, Life, Period[, Factor])` | `Disponible` |
+| [`DISC`](./disc/) | `DISC(Settlement, Maturity, Pr, Redemption[, Basis])` | `Disponible` |
+| [`DOLLARDE`](./dollarde/) | `DOLLARDE(FractionalDollar, Fraction)` | `Disponible` |
+| [`DOLLARFR`](./dollarfr/) | `DOLLARFR(DecimalDollar, Fraction)` | `Disponible` |
+| [`DURATION`](./duration/) | `DURATION(Settlement, Maturity, Coupon, Yld, Frequency[, Basis])` | `Disponible` |
+| [`EFFECT`](./effect/) | `EFFECT(NominalRate, Npery)` | `Disponible` |
+| [`FV`](./fv/) | `FV(Rate, Nper, Pmt[, Pv][, Type])` | `Disponible` |
+| [`INTRATE`](./intrate/) | `INTRATE(Settlement, Maturity, Investment, Redemption[, Basis])` | `Disponible` |
+| [`IPMT`](./ipmt/) | `IPMT(Rate, Per, Nper, Pv[, Fv][, Type])` | `Disponible` |
+| [`IRR`](./irr/) | `IRR(Table, Values[, Guess])` | `Extensión de Decode BI` |
+| [`ISPMT`](./ispmt/) | `ISPMT(Rate, Per, Nper, Pv)` | `Disponible` |
+| [`MDURATION`](./mduration/) | `MDURATION(Settlement, Maturity, Coupon, Yld, Frequency[, Basis])` | `Disponible` |
+| [`NOMINAL`](./nominal/) | `NOMINAL(EffectRate, Npery)` | `Disponible` |
+| [`NPER`](./nper/) | `NPER(Rate, Pmt, Pv[, Fv][, Type])` | `Disponible` |
+| [`NPV`](./npv/) | `NPV(Table, Values, Rate)` | `Extensión de Decode BI` |
+| [`ODDFPRICE`](./oddfprice/) | `ODDFPRICE(Settlement, Maturity, Issue, FirstCoupon, Rate, Yld, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`ODDFYIELD`](./oddfyield/) | `ODDFYIELD(Settlement, Maturity, Issue, FirstCoupon, Rate, Pr, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`ODDLPRICE`](./oddlprice/) | `ODDLPRICE(Settlement, Maturity, LastInterest, Rate, Yld, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`ODDLYIELD`](./oddlyield/) | `ODDLYIELD(Settlement, Maturity, LastInterest, Rate, Pr, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`PDURATION`](./pduration/) | `PDURATION(Rate, Pv, Fv)` | `Disponible` |
+| [`PMT`](./pmt/) | `PMT(Rate, Nper, Pv[, Fv][, Type])` | `Disponible` |
+| [`PPMT`](./ppmt/) | `PPMT(Rate, Per, Nper, Pv[, Fv][, Type])` | `Disponible` |
+| [`PRICE`](./price/) | `PRICE(Settlement, Maturity, Rate, Yld, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`PRICEDISC`](./pricedisc/) | `PRICEDISC(Settlement, Maturity, Discount, Redemption[, Basis])` | `Disponible` |
+| [`PRICEMAT`](./pricemat/) | `PRICEMAT(Settlement, Maturity, Issue, Rate, Yld[, Basis])` | `Disponible` |
+| [`PV`](./pv/) | `PV(Rate, Nper, Pmt[, Fv][, Type])` | `Disponible` |
+| [`RATE`](./rate/) | `RATE(Nper, Pmt, Pv[, Fv][, Type][, Guess])` | `Disponible` |
+| [`RECEIVED`](./received/) | `RECEIVED(Settlement, Maturity, Investment, Discount[, Basis])` | `Disponible` |
+| [`RRI`](./rri/) | `RRI(Nper, Pv, Fv)` | `Disponible` |
+| [`SLN`](./sln/) | `SLN(Cost, Salvage, Life)` | `Disponible` |
+| [`SYD`](./syd/) | `SYD(Cost, Salvage, Life, Per)` | `Disponible` |
+| [`TBILLEQ`](./tbilleq/) | `TBILLEQ(Settlement, Maturity, Discount)` | `Disponible` |
+| [`TBILLPRICE`](./tbillprice/) | `TBILLPRICE(Settlement, Maturity, Discount)` | `Disponible` |
+| [`TBILLYIELD`](./tbillyield/) | `TBILLYIELD(Settlement, Maturity, Pr)` | `Disponible` |
+| [`VDB`](./vdb/) | `VDB(Cost, Salvage, Life, StartPeriod, EndPeriod[, Factor][, NoSwitch])` | `Disponible` |
+| [`XIRR`](./xirr/) | `XIRR(Table, Values, Dates[, Guess][, AltResult])` | `Disponible` |
+| [`XNPV`](./xnpv/) | `XNPV(Table, Values, Dates, Rate)` | `Disponible` |
+| [`YIELD`](./yield/) | `YIELD(Settlement, Maturity, Rate, Pr, Redemption, Frequency[, Basis])` | `Disponible` |
+| [`YIELDDISC`](./yielddisc/) | `YIELDDISC(Settlement, Maturity, Pr, Redemption[, Basis])` | `Disponible` |
+| [`YIELDMAT`](./yieldmat/) | `YIELDMAT(Settlement, Maturity, Issue, Rate, Pr[, Basis])` | `Disponible` |
 
 ## Hierarchies (5)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`PATH`](./path/) | `PATH(IdColumn, ParentColumn)` | `SUPPORTED_LOCAL_ONLY` |
-| [`PATHCONTAINS`](./pathcontains/) | `PATHCONTAINS(Path, Item)` | `SUPPORTED_LOCAL_ONLY` |
-| [`PATHITEM`](./pathitem/) | `PATHITEM(Path, Position[, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PATHITEMREVERSE`](./pathitemreverse/) | `PATHITEMREVERSE(Path, Position[, Type])` | `SUPPORTED_LOCAL_ONLY` |
-| [`PATHLENGTH`](./pathlength/) | `PATHLENGTH(Path)` | `SUPPORTED_LOCAL_ONLY` |
+| [`PATH`](./path/) | `PATH(IdColumn, ParentColumn)` | `Disponible` |
+| [`PATHCONTAINS`](./pathcontains/) | `PATHCONTAINS(Path, Item)` | `Disponible` |
+| [`PATHITEM`](./pathitem/) | `PATHITEM(Path, Position[, Type])` | `Disponible` |
+| [`PATHITEMREVERSE`](./pathitemreverse/) | `PATHITEMREVERSE(Path, Position[, Type])` | `Disponible` |
+| [`PATHLENGTH`](./pathlength/) | `PATHLENGTH(Path)` | `Disponible` |
 
 ## Information (12)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ISBLANK`](./isblank/) | `ISBLANK(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISBOOLEAN`](./isboolean/) | `ISBOOLEAN(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISDATETIME`](./isdatetime/) | `ISDATETIME(Value)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ISEMPTY`](./isempty/) | `ISEMPTY(Table)` | `SUPPORTED_VERIFIED` |
-| [`ISEVEN`](./iseven/) | `ISEVEN(Number)` | `SUPPORTED_VERIFIED` |
-| [`ISLOGICAL`](./islogical/) | `ISLOGICAL(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISNONTEXT`](./isnontext/) | `ISNONTEXT(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISNUMBER`](./isnumber/) | `ISNUMBER(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISNUMERIC`](./isnumeric/) | `ISNUMERIC(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISODD`](./isodd/) | `ISODD(Number)` | `SUPPORTED_VERIFIED` |
-| [`ISSTRING`](./isstring/) | `ISSTRING(Value)` | `SUPPORTED_VERIFIED` |
-| [`ISTEXT`](./istext/) | `ISTEXT(Value)` | `SUPPORTED_VERIFIED` |
+| [`ISBLANK`](./isblank/) | `ISBLANK(Value)` | `Disponible` |
+| [`ISBOOLEAN`](./isboolean/) | `ISBOOLEAN(Value)` | `Disponible` |
+| [`ISDATETIME`](./isdatetime/) | `ISDATETIME(Value)` | `Disponible` |
+| [`ISEMPTY`](./isempty/) | `ISEMPTY(Table)` | `Disponible` |
+| [`ISEVEN`](./iseven/) | `ISEVEN(Number)` | `Disponible` |
+| [`ISLOGICAL`](./islogical/) | `ISLOGICAL(Value)` | `Disponible` |
+| [`ISNONTEXT`](./isnontext/) | `ISNONTEXT(Value)` | `Disponible` |
+| [`ISNUMBER`](./isnumber/) | `ISNUMBER(Value)` | `Disponible` |
+| [`ISNUMERIC`](./isnumeric/) | `ISNUMERIC(Value)` | `Disponible` |
+| [`ISODD`](./isodd/) | `ISODD(Number)` | `Disponible` |
+| [`ISSTRING`](./isstring/) | `ISSTRING(Value)` | `Disponible` |
+| [`ISTEXT`](./istext/) | `ISTEXT(Value)` | `Disponible` |
 
 ## Logical (13)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`AND`](./and/) | `AND(Logical1, Logical2)` | `SUPPORTED_VERIFIED` |
-| [`BLANK`](./blank/) | `BLANK()` | `SUPPORTED_VERIFIED` |
-| [`COALESCE`](./coalesce/) | `COALESCE(Expr1, Expr2[, ...])` | `SUPPORTED_VERIFIED` |
-| [`ERROR`](./error/) | `ERROR(Message)` | `SUPPORTED_LOCAL_ONLY` |
-| [`FALSE`](./false/) | `FALSE()` | `SUPPORTED_VERIFIED` |
-| [`IF`](./if/) | `IF(LogicalTest, ValueIfTrue[, ValueIfFalse])` | `SUPPORTED_VERIFIED` |
-| [`IF.EAGER`](./if-eager/) | `IF.EAGER(LogicalTest, ValueIfTrue[, ValueIfFalse])` | `SUPPORTED_LOCAL_ONLY` |
-| [`IFERROR`](./iferror/) | `IFERROR(Value, ValueIfError)` | `SUPPORTED_VERIFIED` |
-| [`ISERROR`](./iserror/) | `ISERROR(Value)` | `SUPPORTED_VERIFIED` |
-| [`NOT`](./not/) | `NOT(Logical)` | `SUPPORTED_VERIFIED` |
-| [`OR`](./or/) | `OR(Logical1, Logical2)` | `SUPPORTED_VERIFIED` |
-| [`SWITCH`](./switch/) | `SWITCH(Expression, Value1, Result1[, ...][, Else])` | `SUPPORTED_VERIFIED` |
-| [`TRUE`](./true/) | `TRUE()` | `SUPPORTED_VERIFIED` |
+| [`AND`](./and/) | `AND(Logical1, Logical2)` | `Disponible` |
+| [`BLANK`](./blank/) | `BLANK()` | `Disponible` |
+| [`COALESCE`](./coalesce/) | `COALESCE(Expr1, Expr2[, ...])` | `Disponible` |
+| [`ERROR`](./error/) | `ERROR(Message)` | `Disponible` |
+| [`FALSE`](./false/) | `FALSE()` | `Disponible` |
+| [`IF`](./if/) | `IF(LogicalTest, ValueIfTrue[, ValueIfFalse])` | `Disponible` |
+| [`IF.EAGER`](./if-eager/) | `IF.EAGER(LogicalTest, ValueIfTrue[, ValueIfFalse])` | `Disponible` |
+| [`IFERROR`](./iferror/) | `IFERROR(Value, ValueIfError)` | `Disponible` |
+| [`ISERROR`](./iserror/) | `ISERROR(Value)` | `Disponible` |
+| [`NOT`](./not/) | `NOT(Logical)` | `Disponible` |
+| [`OR`](./or/) | `OR(Logical1, Logical2)` | `Disponible` |
+| [`SWITCH`](./switch/) | `SWITCH(Expression, Value1, Result1[, ...][, Else])` | `Disponible` |
+| [`TRUE`](./true/) | `TRUE()` | `Disponible` |
 
 ## Math (55)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ABS`](./abs/) | `ABS(Number)` | `SUPPORTED_VERIFIED` |
-| [`ACOS`](./acos/) | `ACOS(Number)` | `SUPPORTED_VERIFIED` |
-| [`ACOSH`](./acosh/) | `ACOSH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ACOT`](./acot/) | `ACOT(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ACOTH`](./acoth/) | `ACOTH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ASIN`](./asin/) | `ASIN(Number)` | `SUPPORTED_VERIFIED` |
-| [`ASINH`](./asinh/) | `ASINH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ATAN`](./atan/) | `ATAN(Number)` | `SUPPORTED_VERIFIED` |
-| [`ATANH`](./atanh/) | `ATANH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`BITAND`](./bitand/) | `BITAND(Number1, Number2)` | `KNOWN_DIVERGENCE` |
-| [`BITLSHIFT`](./bitlshift/) | `BITLSHIFT(Number, ShiftAmount)` | `KNOWN_DIVERGENCE` |
-| [`BITOR`](./bitor/) | `BITOR(Number1, Number2)` | `KNOWN_DIVERGENCE` |
-| [`BITRSHIFT`](./bitrshift/) | `BITRSHIFT(Number, ShiftAmount)` | `KNOWN_DIVERGENCE` |
-| [`BITXOR`](./bitxor/) | `BITXOR(Number1, Number2)` | `KNOWN_DIVERGENCE` |
-| [`CEILING`](./ceiling/) | `CEILING(Number, Significance)` | `SUPPORTED_VERIFIED` |
-| [`COMBIN`](./combin/) | `COMBIN(Number, NumberChosen)` | `SUPPORTED_VERIFIED` |
-| [`COMBINA`](./combina/) | `COMBINA(Number, NumberChosen)` | `SUPPORTED_LOCAL_ONLY` |
-| [`COS`](./cos/) | `COS(Number)` | `SUPPORTED_VERIFIED` |
-| [`COSH`](./cosh/) | `COSH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`COT`](./cot/) | `COT(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`COTH`](./coth/) | `COTH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`DEGREES`](./degrees/) | `DEGREES(Angle)` | `SUPPORTED_VERIFIED` |
-| [`DIVIDE`](./divide/) | `DIVIDE(Numerator, Denominator[, AlternateResult])` | `SUPPORTED_VERIFIED` |
-| [`EVEN`](./even/) | `EVEN(Number)` | `SUPPORTED_VERIFIED` |
-| [`EXP`](./exp/) | `EXP(Number)` | `SUPPORTED_VERIFIED` |
-| [`FACT`](./fact/) | `FACT(Number)` | `KNOWN_DIVERGENCE` |
-| [`FLOOR`](./floor/) | `FLOOR(Number, Significance)` | `SUPPORTED_VERIFIED` |
-| [`GCD`](./gcd/) | `GCD(Number1, Number2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`INT`](./int/) | `INT(Number)` | `SUPPORTED_VERIFIED` |
-| [`ISO.CEILING`](./iso-ceiling/) | `ISO.CEILING(Number[, Significance])` | `SUPPORTED_VERIFIED` |
-| [`LCM`](./lcm/) | `LCM(Number1, Number2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`LN`](./ln/) | `LN(Number)` | `SUPPORTED_VERIFIED` |
-| [`LOG`](./log/) | `LOG(Number[, Base])` | `SUPPORTED_VERIFIED` |
-| [`LOG10`](./log10/) | `LOG10(Number)` | `SUPPORTED_VERIFIED` |
-| [`MOD`](./mod/) | `MOD(Number, Divisor)` | `SUPPORTED_VERIFIED` |
-| [`MROUND`](./mround/) | `MROUND(Number, Multiple)` | `SUPPORTED_VERIFIED` |
-| [`ODD`](./odd/) | `ODD(Number)` | `SUPPORTED_VERIFIED` |
-| [`PERMUT`](./permut/) | `PERMUT(Number, NumberChosen)` | `SUPPORTED_VERIFIED` |
-| [`PI`](./pi/) | `PI()` | `SUPPORTED_VERIFIED` |
-| [`POWER`](./power/) | `POWER(Number, Power)` | `SUPPORTED_VERIFIED` |
-| [`QUOTIENT`](./quotient/) | `QUOTIENT(Numerator, Denominator)` | `SUPPORTED_VERIFIED` |
-| [`RADIANS`](./radians/) | `RADIANS(Angle)` | `SUPPORTED_VERIFIED` |
-| [`RAND`](./rand/) | `RAND()` | `SUPPORTED_LOCAL_ONLY` |
-| [`RANDBETWEEN`](./randbetween/) | `RANDBETWEEN(Bottom, Top)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ROUND`](./round/) | `ROUND(Number, NumDigits)` | `SUPPORTED_VERIFIED` |
-| [`ROUNDDOWN`](./rounddown/) | `ROUNDDOWN(Number, NumDigits)` | `SUPPORTED_VERIFIED` |
-| [`ROUNDUP`](./roundup/) | `ROUNDUP(Number[, NumDigits])` | `SUPPORTED_VERIFIED` |
-| [`SIGN`](./sign/) | `SIGN(Number)` | `SUPPORTED_VERIFIED` |
-| [`SIN`](./sin/) | `SIN(Number)` | `SUPPORTED_VERIFIED` |
-| [`SINH`](./sinh/) | `SINH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`SQRT`](./sqrt/) | `SQRT(Number)` | `SUPPORTED_VERIFIED` |
-| [`SQRTPI`](./sqrtpi/) | `SQRTPI(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`TAN`](./tan/) | `TAN(Number)` | `SUPPORTED_VERIFIED` |
-| [`TANH`](./tanh/) | `TANH(Number)` | `SUPPORTED_LOCAL_ONLY` |
-| [`TRUNC`](./trunc/) | `TRUNC(Number[, NumDigits])` | `SUPPORTED_VERIFIED` |
+| [`ABS`](./abs/) | `ABS(Number)` | `Disponible` |
+| [`ACOS`](./acos/) | `ACOS(Number)` | `Disponible` |
+| [`ACOSH`](./acosh/) | `ACOSH(Number)` | `Disponible` |
+| [`ACOT`](./acot/) | `ACOT(Number)` | `Disponible` |
+| [`ACOTH`](./acoth/) | `ACOTH(Number)` | `Disponible` |
+| [`ASIN`](./asin/) | `ASIN(Number)` | `Disponible` |
+| [`ASINH`](./asinh/) | `ASINH(Number)` | `Disponible` |
+| [`ATAN`](./atan/) | `ATAN(Number)` | `Disponible` |
+| [`ATANH`](./atanh/) | `ATANH(Number)` | `Disponible` |
+| [`BITAND`](./bitand/) | `BITAND(Number1, Number2)` | `Diferencia conocida` |
+| [`BITLSHIFT`](./bitlshift/) | `BITLSHIFT(Number, ShiftAmount)` | `Diferencia conocida` |
+| [`BITOR`](./bitor/) | `BITOR(Number1, Number2)` | `Diferencia conocida` |
+| [`BITRSHIFT`](./bitrshift/) | `BITRSHIFT(Number, ShiftAmount)` | `Diferencia conocida` |
+| [`BITXOR`](./bitxor/) | `BITXOR(Number1, Number2)` | `Diferencia conocida` |
+| [`CEILING`](./ceiling/) | `CEILING(Number, Significance)` | `Disponible` |
+| [`COMBIN`](./combin/) | `COMBIN(Number, NumberChosen)` | `Disponible` |
+| [`COMBINA`](./combina/) | `COMBINA(Number, NumberChosen)` | `Disponible` |
+| [`COS`](./cos/) | `COS(Number)` | `Disponible` |
+| [`COSH`](./cosh/) | `COSH(Number)` | `Disponible` |
+| [`COT`](./cot/) | `COT(Number)` | `Disponible` |
+| [`COTH`](./coth/) | `COTH(Number)` | `Disponible` |
+| [`DEGREES`](./degrees/) | `DEGREES(Angle)` | `Disponible` |
+| [`DIVIDE`](./divide/) | `DIVIDE(Numerator, Denominator[, AlternateResult])` | `Disponible` |
+| [`EVEN`](./even/) | `EVEN(Number)` | `Disponible` |
+| [`EXP`](./exp/) | `EXP(Number)` | `Disponible` |
+| [`FACT`](./fact/) | `FACT(Number)` | `Diferencia conocida` |
+| [`FLOOR`](./floor/) | `FLOOR(Number, Significance)` | `Disponible` |
+| [`GCD`](./gcd/) | `GCD(Number1, Number2)` | `Disponible` |
+| [`INT`](./int/) | `INT(Number)` | `Disponible` |
+| [`ISO.CEILING`](./iso-ceiling/) | `ISO.CEILING(Number[, Significance])` | `Disponible` |
+| [`LCM`](./lcm/) | `LCM(Number1, Number2)` | `Disponible` |
+| [`LN`](./ln/) | `LN(Number)` | `Disponible` |
+| [`LOG`](./log/) | `LOG(Number[, Base])` | `Disponible` |
+| [`LOG10`](./log10/) | `LOG10(Number)` | `Disponible` |
+| [`MOD`](./mod/) | `MOD(Number, Divisor)` | `Disponible` |
+| [`MROUND`](./mround/) | `MROUND(Number, Multiple)` | `Disponible` |
+| [`ODD`](./odd/) | `ODD(Number)` | `Disponible` |
+| [`PERMUT`](./permut/) | `PERMUT(Number, NumberChosen)` | `Disponible` |
+| [`PI`](./pi/) | `PI()` | `Disponible` |
+| [`POWER`](./power/) | `POWER(Number, Power)` | `Disponible` |
+| [`QUOTIENT`](./quotient/) | `QUOTIENT(Numerator, Denominator)` | `Disponible` |
+| [`RADIANS`](./radians/) | `RADIANS(Angle)` | `Disponible` |
+| [`RAND`](./rand/) | `RAND()` | `Disponible` |
+| [`RANDBETWEEN`](./randbetween/) | `RANDBETWEEN(Bottom, Top)` | `Disponible` |
+| [`ROUND`](./round/) | `ROUND(Number, NumDigits)` | `Disponible` |
+| [`ROUNDDOWN`](./rounddown/) | `ROUNDDOWN(Number, NumDigits)` | `Disponible` |
+| [`ROUNDUP`](./roundup/) | `ROUNDUP(Number[, NumDigits])` | `Disponible` |
+| [`SIGN`](./sign/) | `SIGN(Number)` | `Disponible` |
+| [`SIN`](./sin/) | `SIN(Number)` | `Disponible` |
+| [`SINH`](./sinh/) | `SINH(Number)` | `Disponible` |
+| [`SQRT`](./sqrt/) | `SQRT(Number)` | `Disponible` |
+| [`SQRTPI`](./sqrtpi/) | `SQRTPI(Number)` | `Disponible` |
+| [`TAN`](./tan/) | `TAN(Number)` | `Disponible` |
+| [`TANH`](./tanh/) | `TANH(Number)` | `Disponible` |
+| [`TRUNC`](./trunc/) | `TRUNC(Number[, NumDigits])` | `Disponible` |
 
 ## Metadata (7)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`INFO.CALCULATIONGROUPS`](./info-calculationgroups/) | `INFO.CALCULATIONGROUPS()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.CALCULATIONITEMS`](./info-calculationitems/) | `INFO.CALCULATIONITEMS()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.COLUMNS`](./info-columns/) | `INFO.COLUMNS()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.MEASURES`](./info-measures/) | `INFO.MEASURES()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.RELATIONSHIPS`](./info-relationships/) | `INFO.RELATIONSHIPS()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.ROLES`](./info-roles/) | `INFO.ROLES()` | `SUPPORTED_LOCAL_ONLY` |
-| [`INFO.TABLES`](./info-tables/) | `INFO.TABLES()` | `SUPPORTED_LOCAL_ONLY` |
+| [`INFO.CALCULATIONGROUPS`](./info-calculationgroups/) | `INFO.CALCULATIONGROUPS()` | `Disponible` |
+| [`INFO.CALCULATIONITEMS`](./info-calculationitems/) | `INFO.CALCULATIONITEMS()` | `Disponible` |
+| [`INFO.COLUMNS`](./info-columns/) | `INFO.COLUMNS()` | `Disponible` |
+| [`INFO.MEASURES`](./info-measures/) | `INFO.MEASURES()` | `Disponible` |
+| [`INFO.RELATIONSHIPS`](./info-relationships/) | `INFO.RELATIONSHIPS()` | `Disponible` |
+| [`INFO.ROLES`](./info-roles/) | `INFO.ROLES()` | `Disponible` |
+| [`INFO.TABLES`](./info-tables/) | `INFO.TABLES()` | `Disponible` |
 
 ## Ranking & Window (9)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`INDEX`](./index-fn/) | `INDEX(Position[, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `SUPPORTED_LOCAL_ONLY` |
-| [`MATCHBY`](./matchby/) | `MATCHBY(Column, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`OFFSET`](./offset/) | `OFFSET(Delta[, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `SUPPORTED_LOCAL_ONLY` |
-| [`ORDERBY`](./orderby/) | `ORDERBY(Expr[, ASC|DESC], ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`PARTITIONBY`](./partitionby/) | `PARTITIONBY(Column, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`RANK`](./rank/) | `RANK([Ties][, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `SUPPORTED_LOCAL_ONLY` |
-| [`RANKX`](./rankx/) | `RANKX(Table, Expression[, Value][, Order][, Ties])` | `SUPPORTED_VERIFIED` |
-| [`ROWNUMBER`](./rownumber/) | `ROWNUMBER([Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `SUPPORTED_LOCAL_ONLY` |
-| [`WINDOW`](./window/) | `WINDOW(From[, FromType], To[, ToType][, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `SUPPORTED_LOCAL_ONLY` |
+| [`INDEX`](./index-fn/) | `INDEX(Position[, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `Disponible` |
+| [`MATCHBY`](./matchby/) | `MATCHBY(Column, ...)` | `Disponible` |
+| [`OFFSET`](./offset/) | `OFFSET(Delta[, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `Disponible` |
+| [`ORDERBY`](./orderby/) | `ORDERBY(Expr[, ASC|DESC], ...)` | `Disponible` |
+| [`PARTITIONBY`](./partitionby/) | `PARTITIONBY(Column, ...)` | `Disponible` |
+| [`RANK`](./rank/) | `RANK([Ties][, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `Disponible` |
+| [`RANKX`](./rankx/) | `RANKX(Table, Expression[, Value][, Order][, Ties])` | `Disponible` |
+| [`ROWNUMBER`](./rownumber/) | `ROWNUMBER([Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `Disponible` |
+| [`WINDOW`](./window/) | `WINDOW(From[, FromType], To[, ToType][, Relation][, ORDERBY(...)][, Blanks][, PARTITIONBY(...)][, MATCHBY(...)])` | `Disponible` |
 
 ## Relationship (4)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`CROSSFILTER`](./crossfilter/) | `CROSSFILTER(Column1, Column2, Direction)` | `SUPPORTED_VERIFIED` |
-| [`RELATED`](./related/) | `RELATED(Table[Column])` | `SUPPORTED_VERIFIED` |
-| [`RELATEDTABLE`](./relatedtable/) | `RELATEDTABLE(Table)` | `SUPPORTED_VERIFIED` |
-| [`USERELATIONSHIP`](./userelationship/) | `USERELATIONSHIP(Column1, Column2)` | `SUPPORTED_LOCAL_ONLY` |
+| [`CROSSFILTER`](./crossfilter/) | `CROSSFILTER(Column1, Column2, Direction)` | `Disponible` |
+| [`RELATED`](./related/) | `RELATED(Table[Column])` | `Disponible` |
+| [`RELATEDTABLE`](./relatedtable/) | `RELATEDTABLE(Table)` | `Disponible` |
+| [`USERELATIONSHIP`](./userelationship/) | `USERELATIONSHIP(Column1, Column2)` | `Disponible` |
 
 ## Search & Lookup (3)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`CONTAINS`](./contains/) | `CONTAINS(Table, Column, Value, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`CONTAINSROW`](./containsrow/) | `CONTAINSROW(Table, Value, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`LOOKUPVALUE`](./lookupvalue/) | `LOOKUPVALUE(ResultCol, SearchCol, SearchVal, ...[, AltResult])` | `SUPPORTED_LOCAL_ONLY` |
+| [`CONTAINS`](./contains/) | `CONTAINS(Table, Column, Value, ...)` | `Disponible` |
+| [`CONTAINSROW`](./containsrow/) | `CONTAINSROW(Table, Value, ...)` | `Disponible` |
+| [`LOOKUPVALUE`](./lookupvalue/) | `LOOKUPVALUE(ResultCol, SearchCol, SearchVal, ...[, AltResult])` | `Disponible` |
 
 ## Security (2)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`USERNAME`](./username/) | `USERNAME()` | `SUPPORTED_LOCAL_ONLY` |
-| [`USERPRINCIPALNAME`](./userprincipalname/) | `USERPRINCIPALNAME()` | `SUPPORTED_LOCAL_ONLY` |
+| [`USERNAME`](./username/) | `USERNAME()` | `Disponible` |
+| [`USERPRINCIPALNAME`](./userprincipalname/) | `USERPRINCIPALNAME()` | `Disponible` |
 
 ## Table Manipulation (27)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`ADDCOLUMNS`](./addcolumns/) | `ADDCOLUMNS(Table, Name, Expression, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ADDMISSINGITEMS`](./addmissingitems/) | `ADDMISSINGITEMS([ShowAllCol...], SummarizeColumnsExpr, ...)` | `KNOWN_DIVERGENCE` |
-| [`CROSSJOIN`](./crossjoin/) | `CROSSJOIN(Table1, Table2, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`CURRENTGROUP`](./currentgroup/) | `CURRENTGROUP()` | `SUPPORTED_LOCAL_ONLY` |
-| [`DATATABLE`](./datatable/) | `DATATABLE(ColName, Type, ..., {rows})` | `KNOWN_DIVERGENCE` |
-| [`EXCEPT`](./except/) | `EXCEPT(Table1, Table2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`FILTER`](./filter/) | `FILTER(Table, Condition)` | `SUPPORTED_VERIFIED` |
-| [`GENERATE`](./generate/) | `GENERATE(Table1, Table2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`GENERATEALL`](./generateall/) | `GENERATEALL(Table1, Table2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`GENERATESERIES`](./generateseries/) | `GENERATESERIES(Start, End[, Increment])` | `SUPPORTED_LOCAL_ONLY` |
-| [`GROUPBY`](./groupby/) | `GROUPBY(Table[, GroupCol...][, Name, Expr(CURRENTGROUP())...])` | `SUPPORTED_LOCAL_ONLY` |
-| [`IGNORE`](./ignore/) | `IGNORE(Expression)` | `SUPPORTED_LOCAL_ONLY` |
-| [`INTERSECT`](./intersect/) | `INTERSECT(Table1, Table2)` | `SUPPORTED_LOCAL_ONLY` |
-| [`NATURALINNERJOIN`](./naturalinnerjoin/) | `NATURALINNERJOIN(Left, Right)` | `SUPPORTED_LOCAL_ONLY` |
-| [`NATURALLEFTOUTERJOIN`](./naturalleftouterjoin/) | `NATURALLEFTOUTERJOIN(Left, Right)` | `SUPPORTED_LOCAL_ONLY` |
-| [`NONVISUAL`](./nonvisual/) | `NONVISUAL(FilterTable)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ROLLUP`](./rollup/) | `ROLLUP(Column, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ROLLUPADDISSUBTOTAL`](./rollupaddissubtotal/) | `ROLLUPADDISSUBTOTAL([GrandTotalFilter,] Col, Name, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ROLLUPGROUP`](./rollupgroup/) | `ROLLUPGROUP(Column, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`ROLLUPISSUBTOTAL`](./rollupissubtotal/) | `ROLLUPISSUBTOTAL(GroupCol, IsSubtotalCol, ...)` | `KNOWN_DIVERGENCE` |
-| [`ROW`](./row/) | `ROW(Name, Expression, ...)` | `KNOWN_DIVERGENCE` |
-| [`SELECTCOLUMNS`](./selectcolumns/) | `SELECTCOLUMNS(Table, Name, Expression, ...)` | `SUPPORTED_LOCAL_ONLY` |
-| [`SUBSTITUTEWITHINDEX`](./substitutewithindex/) | `SUBSTITUTEWITHINDEX(Table, IndexColName, IndexTable[, OrderExpr, Dir...])` | `SUPPORTED_LOCAL_ONLY` |
-| [`SUMMARIZE`](./summarize/) | `SUMMARIZE(Table[, GroupCol...][, ROLLUP(...)][, Name, Expr...])` | `SUPPORTED_LOCAL_ONLY` |
-| [`SUMMARIZECOLUMNS`](./summarizecolumns/) | `SUMMARIZECOLUMNS([GroupCol...][, FilterTable...][, Name, Expr...])` | `KNOWN_DIVERGENCE` |
-| [`TOPN`](./topn/) | `TOPN(N, Table[, OrderExpr, Order...])` | `SUPPORTED_LOCAL_ONLY` |
-| [`UNION`](./union/) | `UNION(Table1, Table2, ...)` | `SUPPORTED_LOCAL_ONLY` |
+| [`ADDCOLUMNS`](./addcolumns/) | `ADDCOLUMNS(Table, Name, Expression, ...)` | `Disponible` |
+| [`ADDMISSINGITEMS`](./addmissingitems/) | `ADDMISSINGITEMS([ShowAllCol...], SummarizeColumnsExpr, ...)` | `Diferencia conocida` |
+| [`CROSSJOIN`](./crossjoin/) | `CROSSJOIN(Table1, Table2, ...)` | `Disponible` |
+| [`CURRENTGROUP`](./currentgroup/) | `CURRENTGROUP()` | `Disponible` |
+| [`DATATABLE`](./datatable/) | `DATATABLE(ColName, Type, ..., {rows})` | `Diferencia conocida` |
+| [`EXCEPT`](./except/) | `EXCEPT(Table1, Table2)` | `Disponible` |
+| [`FILTER`](./filter/) | `FILTER(Table, Condition)` | `Disponible` |
+| [`GENERATE`](./generate/) | `GENERATE(Table1, Table2)` | `Disponible` |
+| [`GENERATEALL`](./generateall/) | `GENERATEALL(Table1, Table2)` | `Disponible` |
+| [`GENERATESERIES`](./generateseries/) | `GENERATESERIES(Start, End[, Increment])` | `Disponible` |
+| [`GROUPBY`](./groupby/) | `GROUPBY(Table[, GroupCol...][, Name, Expr(CURRENTGROUP())...])` | `Disponible` |
+| [`IGNORE`](./ignore/) | `IGNORE(Expression)` | `Disponible` |
+| [`INTERSECT`](./intersect/) | `INTERSECT(Table1, Table2)` | `Disponible` |
+| [`NATURALINNERJOIN`](./naturalinnerjoin/) | `NATURALINNERJOIN(Left, Right)` | `Disponible` |
+| [`NATURALLEFTOUTERJOIN`](./naturalleftouterjoin/) | `NATURALLEFTOUTERJOIN(Left, Right)` | `Disponible` |
+| [`NONVISUAL`](./nonvisual/) | `NONVISUAL(FilterTable)` | `Disponible` |
+| [`ROLLUP`](./rollup/) | `ROLLUP(Column, ...)` | `Disponible` |
+| [`ROLLUPADDISSUBTOTAL`](./rollupaddissubtotal/) | `ROLLUPADDISSUBTOTAL([GrandTotalFilter,] Col, Name, ...)` | `Disponible` |
+| [`ROLLUPGROUP`](./rollupgroup/) | `ROLLUPGROUP(Column, ...)` | `Disponible` |
+| [`ROLLUPISSUBTOTAL`](./rollupissubtotal/) | `ROLLUPISSUBTOTAL(GroupCol, IsSubtotalCol, ...)` | `Diferencia conocida` |
+| [`ROW`](./row/) | `ROW(Name, Expression, ...)` | `Diferencia conocida` |
+| [`SELECTCOLUMNS`](./selectcolumns/) | `SELECTCOLUMNS(Table, Name, Expression, ...)` | `Disponible` |
+| [`SUBSTITUTEWITHINDEX`](./substitutewithindex/) | `SUBSTITUTEWITHINDEX(Table, IndexColName, IndexTable[, OrderExpr, Dir...])` | `Disponible` |
+| [`SUMMARIZE`](./summarize/) | `SUMMARIZE(Table[, GroupCol...][, ROLLUP(...)][, Name, Expr...])` | `Disponible` |
+| [`SUMMARIZECOLUMNS`](./summarizecolumns/) | `SUMMARIZECOLUMNS([GroupCol...][, FilterTable...][, Name, Expr...])` | `Diferencia conocida` |
+| [`TOPN`](./topn/) | `TOPN(N, Table[, OrderExpr, Order...])` | `Disponible` |
+| [`UNION`](./union/) | `UNION(Table1, Table2, ...)` | `Disponible` |
 
 ## Text (21)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`COMBINEVALUES`](./combinevalues/) | `COMBINEVALUES(Delimiter, Expr1, Expr2[, ...])` | `SUPPORTED_VERIFIED` |
-| [`CONCATENATE`](./concatenate/) | `CONCATENATE(Text1, Text2)` | `SUPPORTED_VERIFIED` |
-| [`CONTAINSSTRING`](./containsstring/) | `CONTAINSSTRING(WithinText, FindText)` | `SUPPORTED_VERIFIED` |
-| [`CONTAINSSTRINGEXACT`](./containsstringexact/) | `CONTAINSSTRINGEXACT(WithinText, FindText)` | `SUPPORTED_VERIFIED` |
-| [`EXACT`](./exact/) | `EXACT(Text1, Text2)` | `SUPPORTED_VERIFIED` |
-| [`FIND`](./find/) | `FIND(FindText, WithinText[, StartNum][, NotFoundValue])` | `SUPPORTED_VERIFIED` |
-| [`FIXED`](./fixed/) | `FIXED(Number[, Decimals][, NoCommas])` | `KNOWN_DIVERGENCE` |
-| [`FORMAT`](./format/) | `FORMAT(Value, FormatString[, LocaleName])` | `KNOWN_DIVERGENCE` |
-| [`LEFT`](./left/) | `LEFT(Text[, NumChars])` | `SUPPORTED_VERIFIED` |
-| [`LEN`](./len/) | `LEN(Text)` | `SUPPORTED_VERIFIED` |
-| [`LOWER`](./lower/) | `LOWER(Text)` | `SUPPORTED_VERIFIED` |
-| [`MID`](./mid/) | `MID(Text, StartNum, NumChars)` | `SUPPORTED_VERIFIED` |
-| [`REPLACE`](./replace/) | `REPLACE(OldText, StartNum, NumChars, NewText)` | `SUPPORTED_VERIFIED` |
-| [`REPT`](./rept/) | `REPT(Text, NumberTimes)` | `SUPPORTED_VERIFIED` |
-| [`RIGHT`](./right/) | `RIGHT(Text[, NumChars])` | `SUPPORTED_VERIFIED` |
-| [`SEARCH`](./search/) | `SEARCH(FindText, WithinText[, StartNum][, NotFoundValue])` | `SUPPORTED_VERIFIED` |
-| [`SUBSTITUTE`](./substitute/) | `SUBSTITUTE(Text, OldText, NewText[, InstanceNum])` | `SUPPORTED_VERIFIED` |
-| [`TRIM`](./trim/) | `TRIM(Text)` | `SUPPORTED_VERIFIED` |
-| [`UNICHAR`](./unichar/) | `UNICHAR(Number)` | `SUPPORTED_VERIFIED` |
-| [`UNICODE`](./unicode/) | `UNICODE(Text)` | `SUPPORTED_VERIFIED` |
-| [`UPPER`](./upper/) | `UPPER(Text)` | `SUPPORTED_VERIFIED` |
+| [`COMBINEVALUES`](./combinevalues/) | `COMBINEVALUES(Delimiter, Expr1, Expr2[, ...])` | `Disponible` |
+| [`CONCATENATE`](./concatenate/) | `CONCATENATE(Text1, Text2)` | `Disponible` |
+| [`CONTAINSSTRING`](./containsstring/) | `CONTAINSSTRING(WithinText, FindText)` | `Disponible` |
+| [`CONTAINSSTRINGEXACT`](./containsstringexact/) | `CONTAINSSTRINGEXACT(WithinText, FindText)` | `Disponible` |
+| [`EXACT`](./exact/) | `EXACT(Text1, Text2)` | `Disponible` |
+| [`FIND`](./find/) | `FIND(FindText, WithinText[, StartNum][, NotFoundValue])` | `Disponible` |
+| [`FIXED`](./fixed/) | `FIXED(Number[, Decimals][, NoCommas])` | `Diferencia conocida` |
+| [`FORMAT`](./format/) | `FORMAT(Value, FormatString[, LocaleName])` | `Diferencia conocida` |
+| [`LEFT`](./left/) | `LEFT(Text[, NumChars])` | `Disponible` |
+| [`LEN`](./len/) | `LEN(Text)` | `Disponible` |
+| [`LOWER`](./lower/) | `LOWER(Text)` | `Disponible` |
+| [`MID`](./mid/) | `MID(Text, StartNum, NumChars)` | `Disponible` |
+| [`REPLACE`](./replace/) | `REPLACE(OldText, StartNum, NumChars, NewText)` | `Disponible` |
+| [`REPT`](./rept/) | `REPT(Text, NumberTimes)` | `Disponible` |
+| [`RIGHT`](./right/) | `RIGHT(Text[, NumChars])` | `Disponible` |
+| [`SEARCH`](./search/) | `SEARCH(FindText, WithinText[, StartNum][, NotFoundValue])` | `Disponible` |
+| [`SUBSTITUTE`](./substitute/) | `SUBSTITUTE(Text, OldText, NewText[, InstanceNum])` | `Disponible` |
+| [`TRIM`](./trim/) | `TRIM(Text)` | `Disponible` |
+| [`UNICHAR`](./unichar/) | `UNICHAR(Number)` | `Disponible` |
+| [`UNICODE`](./unicode/) | `UNICODE(Text)` | `Disponible` |
+| [`UPPER`](./upper/) | `UPPER(Text)` | `Disponible` |
 
 ## Time Intelligence (43)
 
 | Funcion | Sintaxis | Compatibilidad |
 |---|---|---|
-| [`CALENDAR`](./calendar/) | `CALENDAR(StartDate, EndDate)` | `SUPPORTED_VERIFIED` |
-| [`CALENDARAUTO`](./calendarauto/) | `CALENDARAUTO([FiscalYearEndMonth])` | `SUPPORTED_VERIFIED` |
-| [`CLOSINGBALANCEMONTH`](./closingbalancemonth/) | `CLOSINGBALANCEMONTH(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`CLOSINGBALANCEQUARTER`](./closingbalancequarter/) | `CLOSINGBALANCEQUARTER(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`CLOSINGBALANCEWEEK`](./closingbalanceweek/) | `CLOSINGBALANCEWEEK(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`CLOSINGBALANCEYEAR`](./closingbalanceyear/) | `CLOSINGBALANCEYEAR(Expression, Dates[, Filter][, YearEndDate])` | `KNOWN_DIVERGENCE` |
-| [`DATEADD`](./dateadd/) | `DATEADD(Dates, NumberOfIntervals, Interval)` | `SUPPORTED_VERIFIED` |
-| [`DATESBETWEEN`](./datesbetween/) | `DATESBETWEEN(Dates, StartDate, EndDate)` | `SUPPORTED_VERIFIED` |
-| [`DATESINPERIOD`](./datesinperiod/) | `DATESINPERIOD(Dates, StartDate, NumberOfIntervals, Interval)` | `SUPPORTED_VERIFIED` |
-| [`DATESMTD`](./datesmtd/) | `DATESMTD(Dates)` | `SUPPORTED_VERIFIED` |
-| [`DATESQTD`](./datesqtd/) | `DATESQTD(Dates)` | `SUPPORTED_VERIFIED` |
-| [`DATESWTD`](./dateswtd/) | `DATESWTD(Dates)` | `KNOWN_DIVERGENCE` |
-| [`DATESYTD`](./datesytd/) | `DATESYTD(Dates[, YearEndDate])` | `SUPPORTED_VERIFIED` |
-| [`ENDOFMONTH`](./endofmonth/) | `ENDOFMONTH(Dates)` | `SUPPORTED_VERIFIED` |
-| [`ENDOFQUARTER`](./endofquarter/) | `ENDOFQUARTER(Dates)` | `SUPPORTED_VERIFIED` |
-| [`ENDOFWEEK`](./endofweek/) | `ENDOFWEEK(Dates)` | `KNOWN_DIVERGENCE` |
-| [`ENDOFYEAR`](./endofyear/) | `ENDOFYEAR(Dates[, YearEndDate])` | `SUPPORTED_VERIFIED` |
-| [`FIRSTDATE`](./firstdate/) | `FIRSTDATE(Dates)` | `SUPPORTED_VERIFIED` |
-| [`LASTDATE`](./lastdate/) | `LASTDATE(Dates)` | `SUPPORTED_VERIFIED` |
-| [`NEXTDAY`](./nextday/) | `NEXTDAY(Dates)` | `SUPPORTED_VERIFIED` |
-| [`NEXTMONTH`](./nextmonth/) | `NEXTMONTH(Dates)` | `SUPPORTED_VERIFIED` |
-| [`NEXTQUARTER`](./nextquarter/) | `NEXTQUARTER(Dates)` | `SUPPORTED_VERIFIED` |
-| [`NEXTWEEK`](./nextweek/) | `NEXTWEEK(Dates)` | `KNOWN_DIVERGENCE` |
-| [`NEXTYEAR`](./nextyear/) | `NEXTYEAR(Dates[, YearEndDate])` | `SUPPORTED_VERIFIED` |
-| [`OPENINGBALANCEMONTH`](./openingbalancemonth/) | `OPENINGBALANCEMONTH(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`OPENINGBALANCEQUARTER`](./openingbalancequarter/) | `OPENINGBALANCEQUARTER(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`OPENINGBALANCEWEEK`](./openingbalanceweek/) | `OPENINGBALANCEWEEK(Expression, Dates[, Filter])` | `KNOWN_DIVERGENCE` |
-| [`OPENINGBALANCEYEAR`](./openingbalanceyear/) | `OPENINGBALANCEYEAR(Expression, Dates[, Filter][, YearEndDate])` | `KNOWN_DIVERGENCE` |
-| [`PARALLELPERIOD`](./parallelperiod/) | `PARALLELPERIOD(Dates, NumberOfIntervals, Interval)` | `SUPPORTED_VERIFIED` |
-| [`PREVIOUSDAY`](./previousday/) | `PREVIOUSDAY(Dates)` | `SUPPORTED_VERIFIED` |
-| [`PREVIOUSMONTH`](./previousmonth/) | `PREVIOUSMONTH(Dates)` | `SUPPORTED_VERIFIED` |
-| [`PREVIOUSQUARTER`](./previousquarter/) | `PREVIOUSQUARTER(Dates)` | `SUPPORTED_VERIFIED` |
-| [`PREVIOUSWEEK`](./previousweek/) | `PREVIOUSWEEK(Dates)` | `KNOWN_DIVERGENCE` |
-| [`PREVIOUSYEAR`](./previousyear/) | `PREVIOUSYEAR(Dates[, YearEndDate])` | `SUPPORTED_VERIFIED` |
-| [`SAMEPERIODLASTYEAR`](./sameperiodlastyear/) | `SAMEPERIODLASTYEAR(Dates)` | `SUPPORTED_VERIFIED` |
-| [`STARTOFMONTH`](./startofmonth/) | `STARTOFMONTH(Dates)` | `SUPPORTED_VERIFIED` |
-| [`STARTOFQUARTER`](./startofquarter/) | `STARTOFQUARTER(Dates)` | `SUPPORTED_VERIFIED` |
-| [`STARTOFWEEK`](./startofweek/) | `STARTOFWEEK(Dates)` | `KNOWN_DIVERGENCE` |
-| [`STARTOFYEAR`](./startofyear/) | `STARTOFYEAR(Dates[, YearEndDate])` | `SUPPORTED_VERIFIED` |
-| [`TOTALMTD`](./totalmtd/) | `TOTALMTD(Expression, Dates[, Filter])` | `SUPPORTED_LOCAL_ONLY` |
-| [`TOTALQTD`](./totalqtd/) | `TOTALQTD(Expression, Dates[, Filter])` | `SUPPORTED_LOCAL_ONLY` |
-| [`TOTALWTD`](./totalwtd/) | `TOTALWTD(Expression, Dates[, Filter])` | `SUPPORTED_LOCAL_ONLY` |
-| [`TOTALYTD`](./totalytd/) | `TOTALYTD(Expression, Dates[, Filter][, YearEndDate])` | `SUPPORTED_LOCAL_ONLY` |
+| [`CALENDAR`](./calendar/) | `CALENDAR(StartDate, EndDate)` | `Disponible` |
+| [`CALENDARAUTO`](./calendarauto/) | `CALENDARAUTO([FiscalYearEndMonth])` | `Disponible` |
+| [`CLOSINGBALANCEMONTH`](./closingbalancemonth/) | `CLOSINGBALANCEMONTH(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`CLOSINGBALANCEQUARTER`](./closingbalancequarter/) | `CLOSINGBALANCEQUARTER(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`CLOSINGBALANCEWEEK`](./closingbalanceweek/) | `CLOSINGBALANCEWEEK(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`CLOSINGBALANCEYEAR`](./closingbalanceyear/) | `CLOSINGBALANCEYEAR(Expression, Dates[, Filter][, YearEndDate])` | `Diferencia conocida` |
+| [`DATEADD`](./dateadd/) | `DATEADD(Dates, NumberOfIntervals, Interval)` | `Disponible` |
+| [`DATESBETWEEN`](./datesbetween/) | `DATESBETWEEN(Dates, StartDate, EndDate)` | `Disponible` |
+| [`DATESINPERIOD`](./datesinperiod/) | `DATESINPERIOD(Dates, StartDate, NumberOfIntervals, Interval)` | `Disponible` |
+| [`DATESMTD`](./datesmtd/) | `DATESMTD(Dates)` | `Disponible` |
+| [`DATESQTD`](./datesqtd/) | `DATESQTD(Dates)` | `Disponible` |
+| [`DATESWTD`](./dateswtd/) | `DATESWTD(Dates)` | `Diferencia conocida` |
+| [`DATESYTD`](./datesytd/) | `DATESYTD(Dates[, YearEndDate])` | `Disponible` |
+| [`ENDOFMONTH`](./endofmonth/) | `ENDOFMONTH(Dates)` | `Disponible` |
+| [`ENDOFQUARTER`](./endofquarter/) | `ENDOFQUARTER(Dates)` | `Disponible` |
+| [`ENDOFWEEK`](./endofweek/) | `ENDOFWEEK(Dates)` | `Diferencia conocida` |
+| [`ENDOFYEAR`](./endofyear/) | `ENDOFYEAR(Dates[, YearEndDate])` | `Disponible` |
+| [`FIRSTDATE`](./firstdate/) | `FIRSTDATE(Dates)` | `Disponible` |
+| [`LASTDATE`](./lastdate/) | `LASTDATE(Dates)` | `Disponible` |
+| [`NEXTDAY`](./nextday/) | `NEXTDAY(Dates)` | `Disponible` |
+| [`NEXTMONTH`](./nextmonth/) | `NEXTMONTH(Dates)` | `Disponible` |
+| [`NEXTQUARTER`](./nextquarter/) | `NEXTQUARTER(Dates)` | `Disponible` |
+| [`NEXTWEEK`](./nextweek/) | `NEXTWEEK(Dates)` | `Diferencia conocida` |
+| [`NEXTYEAR`](./nextyear/) | `NEXTYEAR(Dates[, YearEndDate])` | `Disponible` |
+| [`OPENINGBALANCEMONTH`](./openingbalancemonth/) | `OPENINGBALANCEMONTH(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`OPENINGBALANCEQUARTER`](./openingbalancequarter/) | `OPENINGBALANCEQUARTER(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`OPENINGBALANCEWEEK`](./openingbalanceweek/) | `OPENINGBALANCEWEEK(Expression, Dates[, Filter])` | `Diferencia conocida` |
+| [`OPENINGBALANCEYEAR`](./openingbalanceyear/) | `OPENINGBALANCEYEAR(Expression, Dates[, Filter][, YearEndDate])` | `Diferencia conocida` |
+| [`PARALLELPERIOD`](./parallelperiod/) | `PARALLELPERIOD(Dates, NumberOfIntervals, Interval)` | `Disponible` |
+| [`PREVIOUSDAY`](./previousday/) | `PREVIOUSDAY(Dates)` | `Disponible` |
+| [`PREVIOUSMONTH`](./previousmonth/) | `PREVIOUSMONTH(Dates)` | `Disponible` |
+| [`PREVIOUSQUARTER`](./previousquarter/) | `PREVIOUSQUARTER(Dates)` | `Disponible` |
+| [`PREVIOUSWEEK`](./previousweek/) | `PREVIOUSWEEK(Dates)` | `Diferencia conocida` |
+| [`PREVIOUSYEAR`](./previousyear/) | `PREVIOUSYEAR(Dates[, YearEndDate])` | `Disponible` |
+| [`SAMEPERIODLASTYEAR`](./sameperiodlastyear/) | `SAMEPERIODLASTYEAR(Dates)` | `Disponible` |
+| [`STARTOFMONTH`](./startofmonth/) | `STARTOFMONTH(Dates)` | `Disponible` |
+| [`STARTOFQUARTER`](./startofquarter/) | `STARTOFQUARTER(Dates)` | `Disponible` |
+| [`STARTOFWEEK`](./startofweek/) | `STARTOFWEEK(Dates)` | `Diferencia conocida` |
+| [`STARTOFYEAR`](./startofyear/) | `STARTOFYEAR(Dates[, YearEndDate])` | `Disponible` |
+| [`TOTALMTD`](./totalmtd/) | `TOTALMTD(Expression, Dates[, Filter])` | `Disponible` |
+| [`TOTALQTD`](./totalqtd/) | `TOTALQTD(Expression, Dates[, Filter])` | `Disponible` |
+| [`TOTALWTD`](./totalwtd/) | `TOTALWTD(Expression, Dates[, Filter])` | `Disponible` |
+| [`TOTALYTD`](./totalytd/) | `TOTALYTD(Expression, Dates[, Filter][, YearEndDate])` | `Disponible` |

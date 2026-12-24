@@ -1,18 +1,18 @@
 ---
 title: Scatter chart
-description: Reference for the Scatter chart visual (VisualKind::Scatter) in Decode BI, covering dual-measure XY mapping, LTTB reduction, analytics overlays, and CrossHighlight.
+description: "Reference for the Scatter chart visual (tipoScatter) in Decode BI, covering dual-measure XY mapping, LTTB reduction, analytics overlays, and resaltado cruzado."
 sidebar:
   label: Scatter chart
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Scatter` |
+| `VisualKind` | `tipoScatter` |
 | Wire Name | `scatter` |
 | Category | Correlation |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Supported (`ConstantLine`, `MeasureLine`, `ErrorBars`, `Forecast`, `Anomaly`) |
 
 ## Purpose
@@ -32,7 +32,7 @@ The **Scatter chart** visual plots one point per category on a shared two-dimens
 ## Configuration and Formatting
 
 - **Axis scaling and zero lines (`shape_scatter`):** Both axes use `Scale::new(min, max, ...)` over finite `(x, y)` pairs. When `0.0` falls within the X or Y extent, a darker zero reference line (`Color::TEXT`) is drawn to highlight quadrant signs.
-- **Blank and non-finite pairs:** Any row where either X or Y is `QueryValue::Blank`, non-numeric, or non-finite is skipped so no synthetic observation is plotted.
+- **Blank and non-finite pairs:** Any row where either X or Y is `valor de consulta::Blank`, non-numeric, or non-finite is skipped so no synthetic observation is plotted.
 - **Point markers:** Plotted as `4.0 x 4.0` squares (`MARKER_SIZE`) with `10.0 x 10.0` click hit boxes (`MARKER_HIT`). Individual points are not text-labeled to avoid label collisions.
 - **Locale formatting:** Both X and Y axis ticks use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
@@ -43,11 +43,11 @@ The **Scatter chart** visual plots one point per category on a shared two-dimens
 
 ## Interactions
 
-- **Hit-testing:** Each point indexes a `10.0 x 10.0` `DatumIdentity` box carrying the category's `group_keys`.
-- **`CrossFilter` (default):** Clicking a point filters target visuals on the page by that category; the scatter chart never self-filters (`S -> S`).
-- **`CrossHighlight`:** Supported with dual-opacity rendering (`shape_dimmed_marks`): non-highlighted points dim to `0.25` opacity (`alpha = 64`), while highlighted points render at `1.0` opacity (`alpha = 255`).
+- **Hit-testing:** Each point indexes a `10.0 x 10.0` `punto de datos` box carrying the category's `group_keys`.
+- **`filtro cruzado` (default):** Clicking a point filters target visuals on the page by that category; the scatter chart never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Supported with dual-opacity rendering (`shape_dimmed_marks`): non-highlighted points dim to `0.25` opacity (`alpha = 64`), while highlighted points render at `1.0` opacity (`alpha = 255`).
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

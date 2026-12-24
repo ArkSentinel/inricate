@@ -1,19 +1,10 @@
 ---
 title: Navegador de páginas
-description: Referencia del visual de cromo estático Navegador de páginas (VisualKind::PageNavigator) en Decode BI, cubriendo cheurones de navegación, ControlSpec, ActionSpec y límites.
+description: "Referencia del visual de cromo estático Navegador de páginas (tipoPageNavigator) en Decode BI, cubriendo cheurones de navegación, ControlSpec, ActionSpec y límites."
 sidebar:
   label: Navegador de páginas
 ---
 
-| Propiedad | Valor |
-|---|---|
-| `VisualKind` | `VisualKind::PageNavigator` |
-| Nombre en formato | `page_navigator` |
-| Categoría | Cromo estático |
-| `is_categorical` | `false` |
-| `is_queryable` | `false` |
-| `is_static` | `true` |
-| Capas analíticas | No admitidas (solo `Line` y `Scatter`) |
 
 ## Propósito
 
@@ -28,16 +19,16 @@ El visual **Navegador de páginas** proporciona un control dedicado de navegaci�
 
 ## Configuración y formato
 
-- **Campos de `ControlSpec` (`bi-domain/src/chrome.rs`):**
+- **Campos de `ControlSpec` (`modelo de datos/src/chrome.rs`):**
   - `label`: etiqueta visible no vacía de hasta `MAX_CONTROL_LABEL_CHARS = 120` caracteres, sin caracteres de control.
   - `action` (`ActionSpec`): `None` (`"none"`, deshabilitada), `NavigatePage(PageId)` (`"navigate_page"`), `NavigateBookmark(String)` (`"navigate_bookmark"`), `Back` (`"back"`) o `Forward` (`"forward"`).
 - **Renderizado visual (`draw_control(..., button = false)`):** Dibuja un cuadro enmarcado con cheurones direccionales izquierdo y derecho (`draw_chevrons`), etiqueta centrada de tamaño `13.0` y texto opcional `action_diagnostic` cuando está deshabilitado.
-- **Nota sobre idioma y `Measure.format`:** `PageNavigator` es cromo estático (`is_queryable() == false`) y no realiza formateo numérico regional.
+- **Nota sobre idioma y `Measure.format`:** `PageNavigator` es cromo estático (`consulta datos() == false`) y no realiza formateo numérico regional.
 - **Capas analíticas:** No admitidas.
 
 ## Interacciones
 
-- **`CrossFilter` / `CrossHighlight` / `None`:** Los navegadores de páginas no emiten selecciones `CrossSelection` ni reciben filtros cruzados o de segmentadores.
+- **`filtro cruzado` / `resaltado cruzado` / `None`:** Los navegadores de páginas no emiten selecciones `selección` ni reciben filtros cruzados o de segmentadores.
 - **Ciclo de vida del destino:** Eliminar una `PageId` o `Bookmark` referenciada restablece automáticamente la acción del navegador a `ActionSpec::None` (`forget_action_page` / `forget_action_bookmark`) para no dejar enlaces rotos.
 - **Marcadores y visibilidad:** Puede mostrarse u ocultarse por `Bookmark` mediante `Page::hidden_visuals`.
 
@@ -70,7 +61,7 @@ El visual **Navegador de páginas** proporciona un control dedicado de navegaci�
 | Síntoma | Causa | Solución |
 |---|---|---|
 | El navegador aparece deshabilitado tras borrar una página | `forget_action_page` restableció el `PageId` eliminado a `ActionSpec::None` | Reconfigure `action` hacia una página o marcador existente |
-| `set_chrome` devuelve error de tipo incompatible | Se pasó un `ChromeSpec::Button` a un visual `PageNavigator` (o viceversa) | Pase `ChromeSpec::Navigator(ControlSpec)` para `VisualKind::PageNavigator` |
+| `set_chrome` devuelve error de tipo incompatible | Se pasó un `ChromeSpec::Button` a un visual `PageNavigator` (o viceversa) | Pase `ChromeSpec::Navigator(ControlSpec)` para `tipoPageNavigator` |
 
 ## Documentación relacionada
 

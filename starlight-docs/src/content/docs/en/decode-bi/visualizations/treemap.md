@@ -1,18 +1,18 @@
 ---
 title: Treemap
-description: Reference for the Treemap visual (VisualKind::Treemap) in Decode BI, covering squarified O(N log N) layout, non-positive exclusion notice, formatting, and limits.
+description: "Reference for the Treemap visual (tipoTreemap) in Decode BI, covering squarified O(N log N) layout, non-positive exclusion notice, formatting, and limits."
 sidebar:
   label: Treemap
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Treemap` |
+| `VisualKind` | `tipoTreemap` |
 | Wire Name | `treemap` |
 | Category | Part-to-whole |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -34,15 +34,15 @@ The **Treemap** visual represents part-to-whole proportions as nested space-fill
 - **Tile labeling:** Labels render inside tiles only when `tile.rect.width > 36.0` and `tile.rect.height > 18.0`, truncating with `"..."` when the label exceeds available tile width.
 - **Locale formatting:** Numeric category keys render via `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each tile rectangle indexes a `DatumIdentity` carrying `FilterValue::Text(tile.label)`.
-- **`CrossFilter` (default):** Clicking a tile filters target visuals on the page by that category; the treemap never self-filters (`S -> S`).
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its full treemap when acting as the selection source.
+- **Hit-testing:** Each tile rectangle indexes a `punto de datos` carrying `valor de filtro::Text(tile.label)`.
+- **`filtro cruzado` (default):** Clicking a tile filters target visuals on the page by that category; the treemap never self-filters (`S -> S`).
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its full treemap when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

@@ -35,7 +35,7 @@ Dynamic `MValue` (`Null`, `Logical`, `Int64`, `Decimal`, `Number`, `Text`, `Date
 Converts a value to exact fixed-point `Decimal` (`Decimal128` scale 4).
 
 ## 10. Behavior with BLANK / null
-Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in `m_eval.rs`.
+Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in el motor M local.
 
 ## 11. Null and Empty Value Handling
 Empty lists/tables return empty structures or `0`/`null` depending on the function.
@@ -72,22 +72,22 @@ in
 In-memory `MValue` inputs matching parameter signature.
 
 ## 19. Expected Result
-Value of type `nullable number` (verified in `m_eval.rs` unit/integration suite)
+Value of type `nullable number` 
 
 ## 20. Edge Cases
-See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and `m_and_session.rs`.
+Edge-case behavior follows the M compatibility documentation.
 
 ## 21. Known Differences vs Microsoft Power Query M
-Compatibility status: `PARTIAL`. Optional `culture` second parameter is ignored; strips leading `$` and `,` and rescales to `Decimal(38, 4)`.
+Availability: `Partial support`. Optional `culture` second parameter is ignored; strips leading `$` and `,` and rescales to `Decimal(38, 4)`.
 
 ## 22. Related Functions
 See [ETL M Function Index](../).
 
 ## 23. Support Status
-`PARTIAL` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)
+`Partial support`
 
 ## 24. Version Introduced
-`0.1.0` (`etl-transform`)
+`0.1.0` (el motor de preparación de datos)
 
 ## 25. Internal Implementation and Test References
 - Source: `Engines/ETL/crates/etl-transform/src/m_eval.rs:2369`

@@ -1,18 +1,18 @@
 ---
 title: Histogram
-description: Reference for the Histogram visual (VisualKind::Histogram) in Decode BI, covering Freedman-Diaconis and Sturges binning, 100% data computation, formatting, and limits.
+description: "Reference for the Histogram visual (tipoHistogram) in Decode BI, covering Freedman-Diaconis and Sturges binning, 100% data computation, formatting, and limits."
 sidebar:
   label: Histogram
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::Histogram` |
+| `VisualKind` | `tipoHistogram` |
 | Wire Name | `histogram` |
 | Category | Distribution |
-| `is_categorical` | `true` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `true` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -37,15 +37,15 @@ The **Histogram** visual summarizes the empirical frequency distribution of a me
 - **Value axis:** Count axis is anchored at zero (`Scale::anchored_at_zero(0.0, max_count, ...)`).
 - **Locale formatting:** Frequency ticks use `format_number(..., locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`).
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Hit-testing:** Each bin bar indexes a `DatumIdentity` whose `group_keys` contains `FilterValue::Number(bin.start)`.
-- **`CrossFilter` (default):** Receives page-level filters, slicers, and cross-filters from other visuals; clicking a bin emits a selection on `bin.start`.
-- **`CrossHighlight`:** Renders the highlighted subset when targeted, or preserves its base distribution when acting as the selection source.
+- **Hit-testing:** Each bin bar indexes a `punto de datos` whose `group_keys` contains `valor de filtro::Number(bin.start)`.
+- **`filtro cruzado` (default):** Receives page-level filters, slicers, and cross-filters from other visuals; clicking a bin emits a selection on `bin.start`.
+- **`resaltado cruzado`:** Renders the highlighted subset when targeted, or preserves its base distribution when acting as the selection source.
 - **`None`:** Ignores selections from the configured source visual.
-- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `SlicerSyncGroup` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
+- **Slicers, drill-down, and bookmarks:** Receives `Slicer` / `grupo de segmentadores sincronizados` filters, supports `DrillHierarchy` / `DrillState`, and participates in `Bookmark` snapshots.
 
 ## Filters, Restrictions, and Limits
 

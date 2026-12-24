@@ -1,18 +1,18 @@
 ---
 title: Card (KPI)
-description: Reference for the Card / KPI visual (VisualKind::KpiCard) in Decode BI, covering headline measure display, BLANK handling, locale formatting, and limits.
+description: "Reference for the Card / KPI visual (tarjeta KPI) in Decode BI, covering headline measure display, BLANK handling, locale formatting, and limits."
 sidebar:
   label: Card (KPI)
 ---
 
 | Property | Value |
 |---|---|
-| `VisualKind` | `VisualKind::KpiCard` |
+| `VisualKind` | `tarjeta KPI` |
 | Wire Name | `kpi` |
 | Category | KPI |
-| `is_categorical` | `false` |
-| `is_queryable` | `true` |
-| `is_static` | `false` |
+| `agrupación por categorías` | `false` |
+| `consulta datos` | `true` |
+| `elemento estático` | `false` |
 | Analytics Overlays | Not supported (`Line` and `Scatter` only) |
 
 ## Purpose
@@ -23,23 +23,23 @@ The **Card (KPI)** visual displays a single ungrouped headline number centered i
 
 - **Dimensions:** Must have **no** grouping dimension (`dimension == None`). Assigning any `Dimension` returns an invariant error (`"a KPI card must not group by a dimension"`).
 - **Measures:** Requires **at least 1** `MeasureRequest` (`measures().len() >= 1`). `shape_kpi` reads the first row's first measure value (`result.rows().first().and_then(|row| row.values.first())`) and displays the first measure's label at the bottom of the card.
-- **Completeness (`Visual::is_complete`):** Returns `true` when `!measures.is_empty()` (`is_categorical()` is `false`).
+- **Completeness (`Visual::is_complete`):** Returns `true` when `!measures.is_empty()` (`agrupación por categorías()` is `false`).
 - **Visual-scoped filters:** Accepts `Filter` entries with `FilterScope::Visual`.
 
 ## Configuration and Formatting
 
 - **Headline rendering (`shape_kpi`):** Draws the optional visual title at top-left, the headline value centered at `KPI_SIZE = 34.0` logical units, and the measure label centered near the bottom edge.
 - **Locale formatting:** Finite numbers are formatted with `format_number(n, locale, NumberPolicy::Axis)` (`en-US`, `en-GB`, `es-ES`). Numbers inside `1e-4..1e9` retain full un-abbreviated integral digits with regional grouping separators and up to 4 decimals (trimmed); values outside `1e-4..1e9` switch to scientific notation.
-- **BLANK and non-finite behavior:** `QueryValue::Blank`, `None` (empty result), or non-finite numbers render as an em dash (`—`), **never** `0`, distinguishing missing data from a measured zero.
-- **Text and boolean values:** `QueryValue::Text` renders verbatim; `QueryValue::Boolean` renders as `TRUE` or `FALSE`.
+- **BLANK and non-finite behavior:** `valor de consulta::Blank`, `None` (empty result), or non-finite numbers render as an em dash (`—`), **never** `0`, distinguishing missing data from a measured zero.
+- **Text and boolean values:** `valor de consulta::Text` renders verbatim; `valor de consulta::Boolean` renders as `TRUE` or `FALSE`.
 - **`Measure.format` note:** `Measure.format` is stored metadata text and is **not** parsed or applied as a currency or percentage formatter by `bi_domain::locale`.
-- **Analytics overlays:** Not supported (`AnalyticsSceneError::UnsupportedVisual`).
+- **Analytics overlays:** Not supported (`AnalyticsescenaError::UnsupportedVisual`).
 
 ## Interactions
 
-- **Emitting selections:** Because `KpiCard` is non-categorical (`is_categorical() == false`) and indexes no per-category datums in `shape_kpi`, it does not emit `CrossSelection` events.
-- **Receiving `CrossFilter` (default):** Reacts to page filters, slicers (`SlicerSyncGroup`), and cross-filters from categorical visuals on the same page.
-- **Receiving `CrossHighlight`:** Renders the filtered/highlighted scalar result when targeted by a `CrossHighlight` source.
+- **Emitting selections:** Because `KpiCard` is non-categorical (`agrupación por categorías() == false`) and indexes no per-category datums in `shape_kpi`, it does not emit `selección` events.
+- **Receiving `filtro cruzado` (default):** Reacts to page filters, slicers (`grupo de segmentadores sincronizados`), and cross-filters from categorical visuals on the same page.
+- **Receiving `resaltado cruzado`:** Renders the filtered/highlighted scalar result when targeted by a `resaltado cruzado` source.
 - **`None`:** Ignores selections from a configured source visual.
 - **Drill-down and bookmarks:** Does not support `DrillHierarchy` (no grouping dimension), but honors `Bookmark` page filters and `hidden_visuals` visibility state.
 

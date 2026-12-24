@@ -10,7 +10,7 @@ sidebar:
 <div class="fn-badges">
   <span class="fn-badge"><strong>Category:</strong> Logical</span>
   <span class="fn-badge"><strong>Returns:</strong> Any</span>
-  <span class="fn-badge fn-badge--verified">SUPPORTED_VERIFIED</span>
+  <span class="fn-badge fn-badge--verified">Available</span>
   <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
 </div>
 
@@ -25,7 +25,7 @@ IF(LogicalTest, ValueIfTrue[, ValueIfFalse])
   <tr><th>Optional</th><td>ValueIfFalse</td></tr>
   <tr><th>Input types</th><td>Any</td></tr>
   <tr><th>Return type</th><td>Any</td></tr>
-  <tr><th>Status</th><td><code>SUPPORTED_VERIFIED</code> (implemented)</td></tr>
+  <tr><th>Availability</th><td>Available</td></tr>
 </tbody></table>
 
 ## Examples
@@ -91,10 +91,3 @@ For three or more discrete branches, SWITCH(TRUE(), ...) is often easier to read
 
 [`IF.EAGER`](../if-eager/), [`SWITCH`](../switch/)
 
-<details class="fn-refs">
-<summary>Internal implementation & test references</summary>
-
-- Source: `src/runtime/mod.rs:463, src/runtime/logic.rs:79`
-- Tests: `tests/suite/dax_syntax.rs`
-
-</details>
