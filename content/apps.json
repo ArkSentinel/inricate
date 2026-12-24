@@ -41,6 +41,11 @@
           "suffix": "licensing/"
         },
         {
+          "key": "privacy",
+          "label": "Privacy",
+          "suffix": "privacy/"
+        },
+        {
           "key": "download",
           "label": "Download",
           "suffix": "download/"
@@ -71,6 +76,11 @@
           "key": "licensing",
           "label": "Licenciamiento",
           "suffix": "licensing/"
+        },
+        {
+          "key": "privacy",
+          "label": "Privacidad",
+          "suffix": "privacy/"
         },
         {
           "key": "download",

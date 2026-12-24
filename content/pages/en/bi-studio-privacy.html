@@ -1,0 +1,99 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Decode BI</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Privacy Policy</li>
+          </ol>
+        </nav>
+
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          Effective Date: December 24, 2026 &middot; Applies to <strong>Decode BI</strong> for macOS and the Inricate website.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Scope of This Policy</p>
+          <p>
+            This policy distinguishes between data handling in the <strong>Decode BI macOS application</strong> and data handling on <strong>this website</strong>.
+          </p>
+        </div>
+
+        <h2>Part 1: Decode BI (macOS Application)</h2>
+
+        <h3>1. Data Collected</h3>
+        <p>
+          <strong>None.</strong> Decode BI does not collect, transmit, sell, or share any personal data, usage data, analytics, crash logs, or device identifiers. There are no user accounts and no telemetry. Its <code>PrivacyInfo.xcprivacy</code> manifest declares <code>NSPrivacyTracking = false</code> and an empty <code>NSPrivacyCollectedDataTypes</code> list.
+        </p>
+
+        <h3>2. Local-First Processing</h3>
+        <p>
+          All data import, preparation (ETL), modeling, DAX calculations, report rendering, and exports run exclusively on your Mac. Your datasets, project files, dashboards, and exported reports stay on your device and are never uploaded to Inricate servers.
+        </p>
+
+        <h3>3. Data Source Connections</h3>
+        <p>
+          Decode BI includes a network client so you can connect to data sources that you configure yourself, such as databases (PostgreSQL, MySQL, SQL Server/ODBC), HTTP/REST/OData endpoints, or local files. Those connections are made directly between your Mac and the source you specify, only when you configure or refresh them. Inricate does not operate as an intermediary and receives none of your data or credentials.
+        </p>
+
+        <h3>4. Licenses and Purchases</h3>
+        <ul>
+          <li><strong>Mac App Store edition:</strong> Purchases and subscriptions are processed by Apple through StoreKit 2. Inricate does not receive your payment details; Apple's Privacy Policy applies to the transaction.</li>
+          <li><strong>Direct edition:</strong> License keys are verified locally with Ed25519 signatures and stored in the macOS Keychain. If you manually check for updates, the app contacts <code>updates.inricate.xyz</code> with your license key solely to verify entitlement and return version metadata. Decode BI never contacts the network automatically on launch.</li>
+        </ul>
+
+        <h3>5. File Access &amp; App Sandbox</h3>
+        <p>
+          The Mac App Store edition operates inside the macOS App Sandbox (<code>com.apple.security.app-sandbox</code>) with user-selected read/write access (<code>com.apple.security.files.user-selected.read-write</code>) and app-scoped security bookmarks (<code>com.apple.security.files.bookmarks.app-scope</code>). Decode BI only reads and writes files and folders that you explicitly choose.
+        </p>
+
+        <h3>6. Preferences &amp; Local Storage</h3>
+        <p>
+          Decode BI stores its configuration locally on your Mac inside its sandbox container, <code>NSUserDefaults</code>, the Keychain, and your chosen project locations:
+        </p>
+        <ul>
+          <li>Application preferences, window layouts, and recent project entries.</li>
+          <li>Project files, data source connection definitions, and local caches required to open and refresh your reports.</li>
+          <li>Direct-edition license keys in the macOS Keychain.</li>
+        </ul>
+        <p>
+          In <code>PrivacyInfo.xcprivacy</code>, Decode BI declares only system APIs required for local functionality: user defaults (<code>CA92.1</code>) and file timestamps (<code>C617.1</code>, <code>DDA9.1</code>).
+        </p>
+
+        <h3>7. Telemetry &amp; Third-Party Services</h3>
+        <p>
+          <strong>None.</strong> Decode BI includes no analytics, crash-reporting, or advertising SDKs. It is built on Apple system frameworks and bundled open-source components (including the ODBC driver manager) that run locally. External services you connect to as data sources are governed by their own privacy policies.
+        </p>
+
+        <h3>8. Data Retention &amp; Deletion</h3>
+        <p>
+          Because all configuration, license, and project data is stored locally on your Mac or in locations you choose, you retain full control. You can delete all stored data at any time by removing Decode BI and deleting its container or Application Support folder.
+        </p>
+
+        <h2>Part 2: Inricate Website</h2>
+        <p>
+          This website (<code>inricate.xyz</code>) is a static site made of HTML, CSS, and JavaScript, hosted on Cloudflare Pages.
+        </p>
+        <ul>
+          <li><strong>Cookies &amp; Analytics:</strong> This website sets no tracking cookies and runs no analytics, telemetry, or third-party scripts.</li>
+          <li><strong>Hosting:</strong> When you load a page, Cloudflare may process standard HTTP connection metadata (such as your IP address and browser user agent) to deliver the static files, subject to Cloudflare's Privacy Policy.</li>
+          <li><strong>Email Support:</strong> If you email <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>, your email address and message content are used solely to respond to your support request.</li>
+        </ul>
+
+        <h2>Contact &amp; Policy Updates</h2>
+        <p>
+          <strong>Developer:</strong> Inricate<br>
+          <strong>Email:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </p>
+        <p>
+          If this policy is updated in the future, the revised version and effective date will be published on this page.
+        </p>
+      </div>
+    </section>

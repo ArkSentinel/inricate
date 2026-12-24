@@ -1,0 +1,99 @@
+    <section class="hero hero--compact">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">Decode BI</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Política de privacidad</li>
+          </ol>
+        </nav>
+
+        <h1>Política de privacidad</h1>
+        <p class="hero-lead">
+          Fecha de entrada en vigor: 24 de diciembre de 2026 &middot; Aplicable a <strong>Decode BI</strong> para macOS y al sitio web de Inricate.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <div class="callout">
+          <p class="callout__title">Alcance de esta política</p>
+          <p>
+            Esta política distingue entre el tratamiento de datos en la <strong>aplicación Decode BI para macOS</strong> y el tratamiento en <strong>este sitio web</strong>.
+          </p>
+        </div>
+
+        <h2>Parte 1: Decode BI (Aplicación para macOS)</h2>
+
+        <h3>1. Datos recopilados</h3>
+        <p>
+          <strong>Ninguno.</strong> Decode BI no recopila, transmite, vende ni comparte datos personales, datos de uso, analíticas, registros de fallos ni identificadores de dispositivo. No hay cuentas de usuario ni telemetría. Su manifiesto <code>PrivacyInfo.xcprivacy</code> declara <code>NSPrivacyTracking = false</code> y una lista <code>NSPrivacyCollectedDataTypes</code> vacía.
+        </p>
+
+        <h3>2. Procesamiento local-first</h3>
+        <p>
+          Toda la importación de datos, la preparación (ETL), el modelado, los cálculos DAX, el renderizado de reportes y las exportaciones se ejecutan exclusivamente en tu Mac. Tus conjuntos de datos, archivos de proyecto, paneles y reportes exportados permanecen en tu dispositivo y nunca se suben a servidores de Inricate.
+        </p>
+
+        <h3>3. Conexiones a fuentes de datos</h3>
+        <p>
+          Decode BI incluye un cliente de red para que puedas conectarte a fuentes de datos que configures tú mismo, como bases de datos (PostgreSQL, MySQL, SQL Server/ODBC), endpoints HTTP/REST/OData o archivos locales. Esas conexiones se realizan directamente entre tu Mac y la fuente que indiques, solo cuando las configuras o actualizas. Inricate no actúa como intermediario ni recibe tus datos o credenciales.
+        </p>
+
+        <h3>4. Licencias y compras</h3>
+        <ul>
+          <li><strong>Edición Mac App Store:</strong> las compras y suscripciones las procesa Apple mediante StoreKit 2. Inricate no recibe los datos de pago; se aplica la Política de privacidad de Apple.</li>
+          <li><strong>Edición directa:</strong> las claves de licencia se verifican localmente con firmas Ed25519 y se guardan en el Llavero de macOS. Si compruebas manualmente si hay actualizaciones, la app contacta con <code>updates.inricate.xyz</code> con tu clave de licencia únicamente para verificar el derecho de uso y devolver metadatos de versión. Decode BI nunca se conecta a la red automáticamente al iniciarse.</li>
+        </ul>
+
+        <h3>5. Acceso a archivos y App Sandbox</h3>
+        <p>
+          La edición de la Mac App Store opera dentro del App Sandbox de macOS (<code>com.apple.security.app-sandbox</code>) con acceso de lectura y escritura seleccionado por el usuario (<code>com.apple.security.files.user-selected.read-write</code>) y marcadores de seguridad con ámbito de aplicación (<code>com.apple.security.files.bookmarks.app-scope</code>). Decode BI solo lee y escribe archivos y carpetas que tú eliges explícitamente.
+        </p>
+
+        <h3>6. Preferencias y almacenamiento local</h3>
+        <p>
+          Decode BI guarda su configuración localmente en tu Mac, dentro de su contenedor de sandbox, <code>NSUserDefaults</code>, el Llavero y las ubicaciones de proyecto que elijas:
+        </p>
+        <ul>
+          <li>Preferencias de la aplicación, disposición de ventanas y entradas de proyectos recientes.</li>
+          <li>Archivos de proyecto, definiciones de fuentes de datos y cachés locales necesarias para abrir y actualizar tus reportes.</li>
+          <li>Claves de licencia de la edición directa en el Llavero de macOS.</li>
+        </ul>
+        <p>
+          En <code>PrivacyInfo.xcprivacy</code>, Decode BI declara únicamente las APIs del sistema necesarias para su funcionamiento local: preferencias de usuario (<code>CA92.1</code>) y marcas de tiempo de archivos (<code>C617.1</code>, <code>DDA9.1</code>).
+        </p>
+
+        <h3>7. Telemetría y servicios de terceros</h3>
+        <p>
+          <strong>Ninguno.</strong> Decode BI no incluye SDKs de analítica, seguimiento de fallos ni publicidad. Se apoya en marcos del sistema de Apple y componentes de código abierto empaquetados (incluido el gestor de controladores ODBC) que se ejecutan localmente. Los servicios externos a los que te conectes como fuentes de datos se rigen por sus propias políticas de privacidad.
+        </p>
+
+        <h3>8. Conservación y eliminación de datos</h3>
+        <p>
+          Al almacenarse todos los datos de configuración, licencia y proyectos localmente en tu Mac o en ubicaciones que tú elijas, conservas el control total sobre ellos. Puedes eliminarlos en cualquier momento desinstalando Decode BI y borrando su contenedor o carpeta en Application Support.
+        </p>
+
+        <h2>Parte 2: Sitio web de Inricate</h2>
+        <p>
+          Este sitio web (<code>inricate.xyz</code>) es un sitio estático hecho con HTML, CSS y JavaScript, alojado en Cloudflare Pages.
+        </p>
+        <ul>
+          <li><strong>Cookies y analíticas:</strong> este sitio no establece cookies de seguimiento ni ejecuta analíticas, telemetría o scripts de terceros.</li>
+          <li><strong>Alojamiento:</strong> al cargar una página, Cloudflare puede procesar metadatos estándar de conexión HTTP (como tu dirección IP y el agente de usuario del navegador) para entregar los archivos estáticos, conforme a la Política de privacidad de Cloudflare.</li>
+          <li><strong>Soporte por correo:</strong> si escribes a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>, tu dirección de correo y el contenido del mensaje se usan únicamente para responder a tu solicitud de soporte.</li>
+        </ul>
+
+        <h2>Contacto y actualizaciones de la política</h2>
+        <p>
+          <strong>Desarrollador:</strong> Inricate<br>
+          <strong>Correo:</strong> <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </p>
+        <p>
+          Si esta política se actualiza en el futuro, la versión revisada y la fecha de entrada en vigor se publicarán en esta página.
+        </p>
+      </div>
+    </section>
