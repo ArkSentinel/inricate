@@ -32,7 +32,7 @@
 
         <h2>2. Application Privacy Posture</h2>
         <p>
-          Inricate desktop applications operate locally on macOS without user accounts, cloud telemetry, or crash-reporting SDKs. In {{BI_NAME}}, external database or HTTP credentials are stored in the macOS Keychain (<code>Security.framework</code>) via opaque references and are never embedded into project files or logs. The Mac App Store build of {{BI_NAME}} does not include ODBC drivers.
+          Inricate desktop applications operate locally without user accounts, cloud telemetry, or crash-reporting SDKs. In {{BI_NAME}}, external database or HTTP credentials are stored in the platform credential store (macOS Keychain via <code>Security.framework</code> on macOS; Windows Credential Manager on the Windows build) via opaque references and are never embedded into project files or logs. Neither the Mac App Store build nor the planned Microsoft Store build of {{BI_NAME}} includes ODBC drivers.
         </p>
         <p>
           Dedicated privacy policies for published applications are available at <a href="../archivum/privacy/">Archivum Privacy Policy</a>, <a href="../dateorigin/privacy/">DateOrigin Privacy Policy</a>, and the <a href="../products/decode-bi/privacy/">Decode BI Privacy Policy</a>.
@@ -40,7 +40,7 @@
 
         <h2>3. Proprietary Software Licensing</h2>
         <p>
-          First-party source code and compiled binaries for {{BI_NAME}} are proprietary software governed by <code>LicenseRef-Prisma-Commercial</code> and <code>LicenseRef-Inricate-Commercial</code>. Decode BI is planned as a one-time paid purchase on the Mac App Store; Apple processes the purchase and receipt. There is no subscription, no in-app purchase, no trial, and no separate license key. See the <a href="../products/decode-bi/licensing/">Licensing page</a> for details.
+          First-party source code and compiled binaries for {{BI_NAME}} are proprietary software governed by <code>LicenseRef-Prisma-Commercial</code> and <code>LicenseRef-Inricate-Commercial</code>. Decode BI is planned as a one-time paid purchase of USD 19.99 on the Mac App Store and Microsoft Store; Apple or Microsoft processes the purchase and receipt for its store. There is no subscription, no in-app purchase, no trial, and no separate license key. See the <a href="../products/decode-bi/licensing/">Licensing page</a> for details.
         </p>
 
         <h2>4. Cryptographic Signatures Disclaimer</h2>

@@ -1,12 +1,12 @@
 ---
 title: Projects and Files
-description: Create, open, save and recover Decode BI projects on macOS — autosave, recent projects, project folder contents, versions and shortcuts.
+description: Create, open, save and recover Decode BI projects on macOS and Windows — autosave, recent projects, project folder contents, versions and shortcuts.
 sidebar:
   label: Projects and Files
   order: 3
 ---
 
-A **project** in Decode BI is a folder on your Mac. It contains the report pages, the semantic model, the data preparation queries, cached table data and recovery journals. Nothing is uploaded; the project lives where you save it.
+A **project** in Decode BI is a folder on your Mac or Windows PC. It contains the report pages, the semantic model, the data preparation queries, cached table data and recovery journals. Nothing is uploaded; the project lives where you save it. Projects use the same `.prisma` format on both platforms.
 
 ## Create a project
 
@@ -32,7 +32,7 @@ You can also start from a template: choose **Data > Template Gallery…**, or pi
 
 ### Recent projects
 
-The Welcome window lists up to ten recent projects in **Recent Projects**. Use **Filter recents** to search the list, right-click a project to **Remove from Recents**, or use **Clear Missing Projects** to drop entries whose folder was moved or deleted. Recently opened projects also appear under **File > Open Recent** and can be cleared with **Clear Menu**. The recent list is stored on this Mac only and is never written into a project.
+The Welcome window lists up to ten recent projects in **Recent Projects**. Use **Filter recents** to search the list, right-click a project to **Remove from Recents**, or use **Clear Missing Projects** to drop entries whose folder was moved or deleted. Recently opened projects also appear under **File > Open Recent** and can be cleared with **Clear Menu**. The recent list is stored locally on this device only (the sandbox container on macOS; `%APPDATA%\DecodeBI` for the Windows desktop shell) and is never written into a project.
 
 ## What is inside a project folder
 
@@ -71,6 +71,8 @@ When you reopen a project, Decode BI uses the cached data inside the project fir
 
 ## Keyboard shortcuts for files
 
+The table below uses macOS shortcuts. On Windows the desktop shell uses `Ctrl` and a smaller verified set — New `Ctrl+N`, Open `Ctrl+O`, Save `Ctrl+S`, Save As `Ctrl+Shift+S`, Refresh `Ctrl+R`, Undo `Ctrl+Z`, Redo `Ctrl+Y` or `Ctrl+Shift+Z` — and some macOS-only commands such as `Cmd+W` Close are not bound in the Windows shell; use the menus or buttons there. See [Platforms and Windows Installation](../platforms/).
+
 | Command | Shortcut |
 |---|---|
 | New Project… | `Cmd+N` |
@@ -92,4 +94,5 @@ The complete list is in [Keyboard Shortcuts](../shortcuts/).
 - [Import Data and Connectors](../connectors/)
 - [Versions and History](../versioning/)
 - [Settings](../settings/)
+- [Platforms and Windows Installation](../platforms/)
 - [Troubleshooting](../troubleshooting/)

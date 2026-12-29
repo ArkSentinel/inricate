@@ -1,12 +1,12 @@
 ---
 title: Proyectos y archivos
-description: Crear, abrir, guardar y recuperar proyectos de Decode BI en macOS — guardado automático, proyectos recientes, contenido de la carpeta del proyecto, versiones y atajos.
+description: Crear, abrir, guardar y recuperar proyectos de Decode BI en macOS y Windows — guardado automático, proyectos recientes, contenido de la carpeta del proyecto, versiones y atajos.
 sidebar:
   label: Proyectos y archivos
   order: 3
 ---
 
-Un **proyecto** en Decode BI es una carpeta en tu Mac. Contiene las páginas del informe, el modelo semántico, las consultas de preparación de datos, los datos en caché de las tablas y los diarios de recuperación. Nada se sube a ningún sitio; el proyecto vive donde lo guardas.
+Un **proyecto** en Decode BI es una carpeta en tu Mac o PC Windows. Contiene las páginas del informe, el modelo semántico, las consultas de preparación de datos, los datos en caché de las tablas y los diarios de recuperación. Nada se sube a ningún sitio; el proyecto vive donde lo guardas. Los proyectos usan el mismo formato `.prisma` en ambas plataformas.
 
 ## Crear un proyecto
 
@@ -32,7 +32,7 @@ También puedes empezar desde una plantilla: elige **Datos > Galería de Plantil
 
 ### Proyectos recientes
 
-La ventana de bienvenida lista hasta diez proyectos recientes en **Proyectos recientes**. Usa **Filtrar recientes** para buscar en la lista, haz clic derecho en un proyecto para **Quitar de recientes**, o usa **Quitar proyectos no encontrados** para eliminar entradas cuya carpeta se movió o se borró. Los proyectos abiertos recientemente también aparecen en **Archivo > Abrir reciente** y se pueden limpiar con **Vaciar menú**. La lista reciente se guarda solo en este Mac y nunca se escribe dentro de un proyecto.
+La ventana de bienvenida lista hasta diez proyectos recientes en **Proyectos recientes**. Usa **Filtrar recientes** para buscar en la lista, haz clic derecho en un proyecto para **Quitar de recientes**, o usa **Quitar proyectos no encontrados** para eliminar entradas cuya carpeta se movió o se borró. Los proyectos abiertos recientemente también aparecen en **Archivo > Abrir reciente** y se pueden limpiar con **Vaciar menú**. La lista reciente se guarda solo en local en este dispositivo (contenedor sandbox en macOS; `%APPDATA%\DecodeBI` para el shell de escritorio de Windows) y nunca se escribe dentro de un proyecto.
 
 ## Qué contiene la carpeta de un proyecto
 
@@ -71,6 +71,8 @@ Al volver a abrir un proyecto, Decode BI usa primero los datos en caché del pro
 
 ## Atajos de teclado para archivos
 
+La tabla de abajo usa atajos de macOS. En Windows el shell de escritorio usa `Ctrl` y un conjunto verificado más pequeño — Nuevo `Ctrl+N`, Abrir `Ctrl+O`, Guardar `Ctrl+S`, Guardar como `Ctrl+Shift+S`, Actualizar `Ctrl+R`, Deshacer `Ctrl+Z`, Rehacer `Ctrl+Y` o `Ctrl+Shift+Z` — y algunos comandos exclusivos de macOS como `Cmd+W` Cerrar no tienen atajo en el shell de Windows; usa los menús o botones allí. Consulta [Plataformas e instalación en Windows](../platforms/).
+
 | Comando | Atajo |
 |---|---|
 | Nuevo proyecto… | `Cmd+N` |
@@ -92,4 +94,5 @@ La lista completa está en [Atajos de teclado](../shortcuts/).
 - [Importar datos y conectores](../connectors/)
 - [Versiones e historial](../versioning/)
 - [Ajustes](../settings/)
+- [Plataformas e instalación en Windows](../platforms/)
 - [Solución de problemas](../troubleshooting/)

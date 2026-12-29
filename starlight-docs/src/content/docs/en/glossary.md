@@ -12,8 +12,13 @@ Interface labels are shown as they appear in the app (English / Spanish). Functi
 | English | Español | Context |
 |---|---|---|
 | Decode BI | Decode BI | App name (always visible as Decode BI) |
-| Mac App Store | Mac App Store | Distribution channel (coming soon, USD 19.99 one-time) |
-| Project | Proyecto | A project folder on your Mac |
+| Mac App Store | Mac App Store | macOS distribution channel (coming soon, USD 19.99 one-time) |
+| Microsoft Store | Microsoft Store | Windows distribution channel (coming soon, USD 19.99 one-time) |
+| Windows desktop shell | Shell de escritorio de Windows | Cross-platform desktop shell used on Windows (Ctrl shortcuts, MSIX, Windows Credential Manager) |
+| Windows Credential Manager | Administrador de credenciales de Windows | Windows secure store for database passwords and API tokens |
+| MSIX | MSIX | Windows app package format used for the Microsoft Store build |
+| Platforms and Windows Installation | Plataformas e instalación en Windows | Manual page with platform comparison, Windows requirements, shortcuts and limitations |
+| Project | Proyecto | A project folder on your device (Mac or Windows PC) |
 | Welcome window | Ventana de bienvenida | First window: new, open, import, recent projects |
 | Recent Projects | Proyectos recientes | Local list of recent project folders |
 | Autosave | Guardado automático | Saving after the quiet period (2 s by default) |
@@ -82,13 +87,13 @@ Interface labels are shown as they appear in the app (English / Spanish). Functi
 | Audit log | Registro de auditoría | Local record of governance and export events |
 | Alert | Alerta | Threshold rule evaluated on demand |
 | Forecast (ETS) | Pronóstico (ETS) | Holt exponential smoothing forecast |
-| Keychain | Llavero | macOS secure store for passwords and API keys |
+| Keychain | Llavero | macOS secure store for passwords and API keys (Windows uses Windows Credential Manager) |
 | Encrypted container | Contenedor cifrado | Sealed, password-protected project export |
 | Snapshot | Instantánea | Named revision stored in project history |
 | Branch | Rama | Local line of snapshots for experiments |
 | Semantic diff | Diff semántico | Comparison of two revisions ignoring order |
 | Restore | Restaurar | Return to a snapshot without deleting newer ones |
-| Undo / Redo | Deshacer / Rehacer | Step history (`Cmd+Z` / `Shift+Cmd+Z`) |
+| Undo / Redo | Deshacer / Rehacer | Step history (`Cmd+Z` / `Shift+Cmd+Z` on macOS; `Ctrl+Z` / `Ctrl+Y` or `Ctrl+Shift+Z` on Windows) |
 | Support bundle | Paquete de soporte | Redacted diagnostics zip for support |
 | Command Palette | Paleta de comandos | Searchable command launcher (`Cmd+K`) |
 | Theme | Tema | Report colour preset; window chrome has its own appearance |

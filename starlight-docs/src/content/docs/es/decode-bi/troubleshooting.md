@@ -1,6 +1,6 @@
 ---
 title: Solución de problemas
-description: Soluciones a problemas frecuentes en Decode BI — instalación, apertura y guardado de proyectos, permisos, importación de datos, errores DAX, visuales, exportaciones, preguntas de IA y rendimiento.
+description: Soluciones a problemas frecuentes en Decode BI — instalación desde Mac App Store o Microsoft Store, apertura y guardado de proyectos, permisos y credenciales en macOS y Windows, importación de datos, errores DAX, visuales, exportaciones, preguntas de IA y rendimiento.
 sidebar:
   label: Solución de problemas
   order: 16
@@ -8,33 +8,37 @@ sidebar:
 
 La mayoría de los mensajes de Decode BI explican qué cambiar. Esta página reúne los problemas más frecuentes, con la causa probable y los pasos para resolverlos. Si nada de aquí ayuda, crea un **Paquete de soporte** y escribe a [inricate@gmail.com](mailto:inricate@gmail.com).
 
+Las etiquetas de menú y atajos de abajo usan macOS (`Cmd`, `Option`); en Windows el shell de escritorio usa `Ctrl` (por ejemplo `Ctrl+S`, `Ctrl+R`, `Ctrl+O`) y sus propios menús. Consulta [Plataformas e instalación en Windows](../platforms/).
+
 ## Instalación y compra
 
 | Problema | Causa probable | Solución |
 |---|---|---|
-| No encuentro Decode BI en Mac App Store | La app aún no está publicada | Decode BI está próximamente en Mac App Store a USD 19.99. No hay enlace de descarga hasta que se publique |
-| Mac App Store dice que la app no es compatible | macOS anterior a 14.0 | Actualiza el Mac a macOS 14.0 (Sonoma) o posterior |
-| Duda sobre la compra o el recibo | El cobro lo gestiona Apple | Revisa tu compra en App Store con tu cuenta de Apple; Decode BI no tiene compras integradas, suscripción ni prueba |
-| No aparecen actualizaciones | Las actualizaciones llegan por Mac App Store | Abre **App Store > Actualizaciones** o deja que App Store actualice automáticamente |
+| No encuentro Decode BI en Mac App Store | La versión de macOS aún no está publicada | Decode BI está próximamente en Mac App Store a USD 19.99. No hay enlace de descarga hasta que se publique |
+| No encuentro Decode BI en Microsoft Store | La versión de Windows aún no está publicada | Decode BI está próximamente en Microsoft Store a USD 19.99. No hay ZIP, MSIX ni enlace de descarga público hasta que se publique |
+| Mac App Store dice que la app no es compatible | macOS anterior a 14.0 o no Apple Silicon | Usa un Mac con macOS 14.0 (Sonoma) o posterior y Apple Silicon (arm64) |
+| Microsoft Store dice que la app no es compatible | Windows anterior a la compilación 19041 o no x64 | Usa Windows 10 versión 2004 (compilación 19041) o posterior, o Windows 11, en x64 |
+| Duda sobre la compra o el recibo | El cobro lo gestiona Apple o Microsoft según su tienda | Revisa tu compra en Mac App Store con tu cuenta de Apple o en el historial de Microsoft Store con tu cuenta de Microsoft; Decode BI no tiene compras integradas, suscripción ni prueba |
+| No aparecen actualizaciones | Las actualizaciones llegan por la tienda donde compraste | En macOS abre **App Store > Actualizaciones** o deja que App Store actualice automáticamente; en Windows usa las actualizaciones de aplicaciones de Microsoft Store o revisa **Biblioteca** |
 
 ## Abrir, guardar y recuperar
 
 | Problema | Causa probable | Solución |
 |---|---|---|
-| “Decode BI no puede iniciarse” o “no pudo cargar su motor” | La compilación de la app es incompatible o está dañada | Reinstala o actualiza la app desde Mac App Store. Si persiste, genera un paquete de soporte y contacta con soporte |
+| “Decode BI no puede iniciarse” o “no pudo cargar su motor” | La compilación de la app es incompatible o está dañada | Reinstala o actualiza la app desde la tienda donde la compraste (Mac App Store o Microsoft Store). Si persiste, genera un paquete de soporte cuando esté disponible y contacta con soporte |
 | “No se pudo cargar el proyecto” | La carpeta se movió, está incompleta o la escribió una versión más nueva | Abre la carpeta correcta con **Archivo > Abrir…**. Si el proyecto usa un formato más nuevo, actualiza la app antes de abrirlo. Restaura una copia si la carpeta está dañada |
 | “El proyecto cambió en disco” | Otra app o persona cambió el proyecto después de abrirlo | Elige **Recargar** para leer el estado nuevo, **Guardar una copia** para conservar tu versión, **Comparar** o **Cancelar** |
 | El proyecto parece bloqueado o no se abre | Otra ventana ya tiene el proyecto abierto | Cierra la otra ventana o pestaña y abre el proyecto de nuevo |
-| Aviso de cambios sin guardar al cerrar | El guardado automático está desactivado o el proyecto aún no tiene carpeta | Pulsa **Guardar y cerrar** (o **Guardar y cerrar (indicar ruta)**) o guarda primero con `Cmd+S` |
-| Los datos desaparecieron al reabrir | Un archivo CSV/Excel/SQLite externo se movió o cambió | Abre **Datos > Configuración de fuentes…**, revisa la **Ubicación**, restaura el archivo y elige **Archivo > Actualizar datos** (`Cmd+R`) |
+| Aviso de cambios sin guardar al cerrar | El guardado automático está desactivado o el proyecto aún no tiene carpeta | Pulsa **Guardar y cerrar** (o **Guardar y cerrar (indicar ruta)**) o guarda primero con `Cmd+S` (`Ctrl+S` en Windows) |
+| Los datos desaparecieron al reabrir | Un archivo CSV/Excel/SQLite externo se movió o cambió | Abre **Datos > Configuración de fuentes…**, revisa la **Ubicación**, restaura el archivo y elige **Archivo > Actualizar datos** (`Cmd+R` en macOS; `Ctrl+R` en Windows) |
 | “No se pudo guardar” | La carpeta de destino es de solo lectura, se eliminó o está llena | Elige otra carpeta con **Archivo > Guardar como…** o libera espacio en disco |
 
 ## Permisos y credenciales
 
 | Problema | Causa probable | Solución |
 |---|---|---|
-| No se puede leer o importar un archivo | macOS no ha concedido acceso a esa ubicación | Elige el archivo desde el panel de apertura de la app (**Elegir…**). Evita carpetas a las que la app no tenga acceso |
-| macOS pide acceso al Llavero | Está a punto de usarse una contraseña de base de datos o clave API guardada | Permite el acceso; las credenciales se guardan en el Llavero de macOS, nunca en el archivo del proyecto |
+| No se puede leer o importar un archivo | La app no tiene acceso a esa ubicación (App Sandbox de macOS o permisos de archivo de Windows) | Elige el archivo desde el panel de apertura de la app (**Elegir…**) o comprueba que tu usuario de Windows puede leer la carpeta. Evita carpetas a las que la app no tenga acceso |
+| macOS pide acceso al Llavero o Windows pide el Administrador de credenciales | Está a punto de usarse una contraseña de base de datos o clave API guardada | Permite el acceso; las credenciales se guardan en el Llavero de macOS en macOS o en el Administrador de credenciales de Windows en Windows, nunca en el archivo del proyecto |
 | “Falta la credencial” | El origen necesita una contraseña o token guardado | Abre **Datos > Configuración de fuentes…**, selecciona el origen y pulsa **Establecer o reemplazar credencial** |
 | Un origen de red no conecta | Sin red, host incorrecto, requisito TLS o configuración | Revisa la cadena de conexión (sin contraseña incrustada), el esquema, el archivo CA TLS y el acceso a la red; las bases remotas requieren TLS |
 | La base remota no se puede previsualizar en el Navegador | La vista previa no está disponible para esa base | Pulsa **Cargar** o **Transformar datos** para continuar; revisa la vista previa después de cargar |
@@ -86,7 +90,7 @@ La mayoría de los mensajes de Decode BI explican qué cambiar. Esta página re�
 | La pregunta no se entiende | El analizador local por reglas solo maneja patrones como “suma de Ventas[Importe] por Productos[Categoría]” | Reformula con nombres de tabla y columna; usa **Vista previa del plan** para revisar los campos |
 | La pregunta dice que el campo es ambiguo | Más de una columna coincide con el nombre del campo | Escribe el nombre calificado `Tabla[Columna]` |
 | Las preguntas se siguen respondiendo localmente tras activar la IA | La pregunta se entendió localmente o el endpoint está incompleto | Revisa **Endpoint** y **Modelo** en **Ajustes > Proveedor de IA**; solo se envían a tu proveedor las preguntas sin respuesta local |
-| El proveedor de IA devuelve un error | URL, modelo o clave incorrectos | Comprueba que el endpoint acepta peticiones chat-completions y que la clave es válida; la clave se guarda en el Llavero |
+| El proveedor de IA devuelve un error | URL, modelo o clave incorrectos | Comprueba que el endpoint acepta peticiones chat-completions y que la clave es válida; en macOS la clave se guarda en el Llavero (los detalles de plataforma para Windows se documentarán con la versión de Store) |
 
 ## Rendimiento
 
@@ -94,12 +98,12 @@ La mayoría de los mensajes de Decode BI explican qué cambiar. Esta página re�
 - Prefiere **Parquet** para archivos locales grandes.
 - Quita filas y columnas sin uso en [DataPrep](../etl-editor/); desmarca **Cargar al modelo** en las consultas de preparación.
 - Ejecuta **Visualización > Analizador de rendimiento** (`Option+Cmd+A`) para inspeccionar los últimos tiempos de consulta.
-- Cierra otros proyectos o páginas extra si trabajas en un Mac con memoria limitada.
+- Cierra otros proyectos o páginas extra si trabajas en un equipo con memoria limitada.
 
 ## Informar de un problema
 
 1. Abre un proyecto y elige **Ayuda > Crear paquete de soporte…**.
 2. Elige un destino para el archivo `.zip`. El paquete contiene versiones, la forma redactada del proyecto, las últimas 200 líneas de registro, un resumen y un README que explica su contenido. Nunca incluye valores de celdas, fórmulas DAX, valores de filtros, nombres reales de tablas ni rutas completas.
-3. Escribe a [inricate@gmail.com](mailto:inricate@gmail.com) con los pasos para reproducir, lo que esperabas, lo que pasó, tu versión de macOS y el paquete de soporte adjunto.
+3. Escribe a [inricate@gmail.com](mailto:inricate@gmail.com) con los pasos para reproducir, lo que esperabas, lo que pasó, tu plataforma y versión del sistema (versión de macOS y modelo de Mac, o versión/compilación de Windows en x64) y el paquete de soporte adjunto si está disponible.
 
 Consulta también [Soporte y preguntas frecuentes](../support/).

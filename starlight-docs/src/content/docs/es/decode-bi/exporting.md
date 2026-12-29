@@ -1,12 +1,14 @@
 ---
 title: Exportar e imprimir
-description: Exporta páginas y datos desde Decode BI — PNG, PDF raster y vectorial, SVG, PDF paginado, impresión, libro Excel, presentación PowerPoint y CSV, con pasos, límites y confirmación de contenido sensible.
+description: Exporta páginas y datos desde Decode BI — PNG, PDF raster y vectorial, SVG, PDF paginado, impresión, libro Excel, presentación PowerPoint y CSV, con pasos, límites, notas de plataforma y confirmación de contenido sensible.
 sidebar:
   label: Exportar e imprimir
   order: 9
 ---
 
-Las exportaciones escriben una copia de tu informe en un archivo de tu Mac. Decode BI exporta la página actual como imagen o PDF, el informe completo como libro o presentación, y la tabla actual como CSV. Una comprobación de contenido sensible pide confirmación antes de exportar datos etiquetados.
+Las exportaciones escriben una copia de tu informe en un archivo de tu dispositivo (Mac o PC Windows). Decode BI exporta la página actual como imagen o PDF, el informe completo como libro o presentación, y la tabla actual como CSV. Una comprobación de contenido sensible pide confirmación antes de exportar datos etiquetados.
+
+> **Nota de plataforma:** Las capturas y rutas de menú de esta página describen la app de macOS. Los formatos de exportación los produce el motor local compartido. En el shell de escritorio de Windows, usa los comandos de exportación del menú Archivo/backstage o la paleta de comandos, con atajos `Ctrl` cuando estén verificados (por ejemplo `Ctrl+E` para Exportar página actual). Los diálogos de impresión específicos de Windows y las diferencias restantes de menú se documentarán cuando se publique la versión de Microsoft Store. Consulta [Plataformas e instalación en Windows](../platforms/).
 
 ![Menú Archivo de Decode BI con las opciones de exportación de página, libro, presentación, CSV e impresión](/docs/bi/images/docs/export-es.webp)
 
@@ -19,7 +21,7 @@ Las exportaciones escriben una copia de tu informe en un archivo de tu Mac. Deco
 | **PDF vectorial** | **Archivo > Exportar página como PDF vectorial…** (`Option+Shift+Cmd+E`) | PDF de una página con formas vectoriales y texto seleccionable | El texto usa codificación WinAnsi con mapa Unicode; algunos glifos no latinos pueden no representarse como se espera |
 | **SVG** | **Archivo > Exportar página como SVG…** (cinta **SVG**) | La página actual como imagen vectorial escalable | Sin resolución fija; apto para flujos web e impresión |
 | **Reporte paginado (PDF)** | **Archivo > Exportar Reporte Paginado (PDF)...** | PDF de varias páginas con encabezados repetidos y pies de página | En el diálogo indica **Título:**, **Encabezados (CSV):** y **Filas por página:** (25 por defecto); pulsa **Exportar PDF** |
-| **Imprimir** | **Archivo > Imprimir página…** (`Cmd+P`) | La página enviada a una impresora de macOS o guardada como PDF desde el diálogo de impresión | Usa los ajustes de **Papel**, **Orientación**, **Margen (pt)**, **Encabezado** y **Pie de página** de la página si están definidos; horizontal por defecto |
+| **Imprimir** | **Archivo > Imprimir página…** (`Cmd+P`, macOS) | La página enviada a una impresora de macOS o guardada como PDF desde el diálogo de impresión | Usa los ajustes de **Papel**, **Orientación**, **Margen (pt)**, **Encabezado** y **Pie de página** de la página si están definidos; horizontal por defecto |
 | **Libro de Excel** | **Archivo > Exportar libro (XLSX)…** | `.xlsx` con una hoja por visual consultable y sus valores numéricos reales | Nombre de archivo predeterminado `Report.xlsx`; los visuales estáticos no se incluyen |
 | **Presentación de PowerPoint** | **Archivo > Exportar presentación (PPTX)…** | `.pptx` con una diapositiva por página del informe | Cada diapositiva es una imagen de la página, así que el texto y los gráficos no son editables en PowerPoint. Nombre predeterminado `Report.pptx` |
 | **CSV** | **Archivo > Exportar tabla completa como CSV…** (en la vista **Datos**) | La tabla actual como valores separados por comas | También disponible en un visual de matriz con **Exportar CSV...**; usa la exportación a Excel para todos los visuales a la vez |
@@ -53,7 +55,7 @@ Las exportaciones escriben una copia de tu informe en un archivo de tu Mac. Deco
 ## Imprimir una página
 
 1. Selecciona la página y elige **Archivo > Imprimir página…** (`Cmd+P`).
-2. En el diálogo de impresión de macOS, elige la impresora o **Guardar como PDF** y confirma.
+2. En macOS, en el diálogo de impresión de macOS, elige la impresora o **Guardar como PDF** y confirma. El comportamiento de impresión en Windows no se documenta hasta que se publique la versión de Microsoft Store.
 
 Los ajustes de impresión de la página están en el panel **Visualizaciones** de la derecha, en **Formato** (sin ningún visual seleccionado): **Lienzo de página**, **Papel**, **Orientación**, **Margen (pt)**, **Encabezado**, **Pie de página** (marcadores como `&Page of &Pages`) y una vista previa de **Lienzo de teléfono** para organizar un diseño móvil sin tocar el diseño de escritorio.
 
@@ -83,4 +85,5 @@ Si el proyecto tiene objetos etiquetados como **Confidencial** o superior, la ex
 - [Interoperabilidad y formatos](../interoperability/)
 - [Filtros e interacciones](../filtering-interactions/)
 - [Seguridad y privacidad](../security/)
+- [Plataformas e instalación en Windows](../platforms/)
 - [Solución de problemas](../troubleshooting/)

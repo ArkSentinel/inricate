@@ -13,9 +13,9 @@
         <p class="eyebrow">{{BI_NAME}} &middot; Notas de versión</p>
         <h1>Novedades de Decode BI</h1>
         <p class="hero-lead">
-          Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) es la primera versión de la app para Mac local-first de preparación de datos, modelado, informes interactivos y exportación.
+          Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) es la primera versión de la app de escritorio local-first para preparación de datos, modelado, informes interactivos y exportación en macOS y Windows. La versión de macOS está prevista para Mac App Store; la de Windows llegará próximamente a Microsoft Store.
         </p>
-        <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span></p>
+        <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span> <span class="badge badge--accent">{{BI_MS_STORE_LABEL}}</span></p>
       </div>
     </section>
 
@@ -28,12 +28,13 @@
         <div class="editorial-split">
           <div>
             <h2>Versión 1.0.0 (build 1)</h2>
-            <p>Esta versión se centra en un flujo de análisis completo que puedes ejecutar sin cuenta, sin servicio en la nube y sin telemetría.</p>
+            <p>Esta versión se centra en un flujo de análisis local completo que puedes ejecutar sin cuenta, servicio en la nube ni telemetría.</p>
             <ul class="check-list">
-              <li><strong>App nativa para Mac:</strong> funciona en macOS 14.0+ con Apple Silicon (arm64).</li>
-              <li><strong>Proyectos local-first:</strong> los proyectos, los datos importados y las exportaciones permanecen en tu Mac.</li>
-              <li><strong>Pago único en la Mac App Store:</strong> {{BI_PRICE}} previsto, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
-              <li><strong>Actualizaciones a través de la Mac App Store:</strong> sin actualizador propio, sin comprobador de actualizaciones y sin controladores ODBC en esta compilación.</li>
+              <li><strong>Apps de escritorio para macOS y Windows:</strong> macOS 14.0+ en Apple Silicon (arm64) mediante Mac App Store, y Windows 10 (compilación 19041) o posterior / Windows 11 x64 mediante Microsoft Store (próximamente).</li>
+              <li><strong>Proyectos local-first:</strong> los proyectos, los datos importados y las exportaciones se quedan en tu dispositivo.</li>
+              <li><strong>Pago único en tienda:</strong> {{BI_PRICE}} en Mac App Store o Microsoft Store, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
+              <li><strong>Actualizaciones mediante cada tienda:</strong> sin actualizador ni comprobador de actualizaciones propios en las compilaciones de tienda; sin controladores ODBC en ninguna de las dos.</li>
+              <li><strong>Seguridad de tienda:</strong> la compilación de Mac App Store usa App Sandbox y el Llavero de macOS; la compilación de Microsoft Store es un paquete MSIX y usa el Administrador de credenciales de Windows.</li>
             </ul>
           </div>
           <div class="spec-table-wrap">
@@ -47,12 +48,14 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Versión</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td></tr>
-                <tr><th scope="row">Estado</th><td>{{BI_STORE_STATUS_LABEL}} (pendiente de publicación en la Mac App Store)</td></tr>
-                <tr><th scope="row">Precio</th><td>{{BI_PRICE}}, pago único</td></tr>
-                <tr><th scope="row">Plataforma</th><td>{{BI_PLATFORM}} &middot; {{BI_ARCH}}</td></tr>
-                <tr><th scope="row">Distribución</th><td>{{BI_STORE_NAME}}</td></tr>
-                <tr><th scope="row">Actualizaciones</th><td>Entregadas a través de la Mac App Store</td></tr>
-                <tr><th scope="row">Manifiesto de privacidad</th><td><code>PrivacyInfo.xcprivacy</code> incluido (sin seguimiento, sin datos recopilados)</td></tr>
+                <tr><th scope="row">Estado</th><td>{{BI_STORE_STATUS_LABEL}} (pendiente de publicación en Mac App Store); {{BI_MS_STORE_STATUS_LABEL}} (pendiente de publicación en Microsoft Store)</td></tr>
+                <tr><th scope="row">Precio</th><td>{{BI_PRICE}}, pago único en cualquiera de las tiendas</td></tr>
+                <tr><th scope="row">Plataformas</th><td>macOS 14.0+ (Apple Silicon arm64); Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 (x64)</td></tr>
+                <tr><th scope="row">Distribución</th><td>Mac App Store; Microsoft Store (próximamente)</td></tr>
+                <tr><th scope="row">Actualizaciones</th><td>Entregadas a través de Mac App Store o Microsoft Store respectivamente; sin actualizador propio</td></tr>
+                <tr><th scope="row">Limitaciones de tienda</th><td>Sin controladores ODBC en ninguna de las dos compilaciones de tienda</td></tr>
+                <tr><th scope="row">Manifiesto de privacidad macOS</th><td><code>PrivacyInfo.xcprivacy</code> incluido en la compilación de Mac App Store (sin seguimiento, sin datos recopilados)</td></tr>
+                <tr><th scope="row">Paquete de Windows</th><td>Paquete MSIX (app de escritorio Win32, plena confianza) desde Microsoft Store; credenciales en el Administrador de credenciales de Windows</td></tr>
               </tbody>
             </table>
           </div>
@@ -60,24 +63,44 @@
       </div>
     </section>
 
+    <section class="section section--bordered" aria-labelledby="windows-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <p class="product-hero__kicker">Próximamente</p>
+          <h2 id="windows-heading">Windows + Microsoft Store (próximamente)</h2>
+          <p>La app de escritorio para Windows se está preparando para Microsoft Store como pago único de {{BI_PRICE}}, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</p>
+        </div>
+        <div class="notice-box">
+          <strong>Aún no publicada:</strong> Decode BI no está disponible en Microsoft Store y no hay ZIP, MSIX, instalador ni enlace de compra público para Windows. La ficha de Windows, las capturas finales y el enlace de Store aparecerán en este sitio solo después de que Microsoft apruebe la publicación. Hasta entonces, las capturas de este sitio son de macOS.
+        </div>
+        <ul class="check-list" style="margin-top:20px;">
+          <li><strong>Requisitos:</strong> Windows 10 versión 2004 (compilación 19041) o posterior, o Windows 11, en x64.</li>
+          <li><strong>Paquete:</strong> paquete de escritorio MSIX instalado y actualizado a través de Microsoft Store; la compilación de tienda no incluye actualizador propio.</li>
+          <li><strong>Credenciales y ajustes:</strong> Administrador de credenciales de Windows para credenciales de origen; configuración local en <code>%APPDATA%\DecodeBI</code>.</li>
+          <li><strong>Atajos y notas de plataforma:</strong> el shell de escritorio de Windows usa atajos con <code>Ctrl</code> y tiene su propio conjunto de atajos; consulta <a href="../../../../docs/bi/es/decode-bi/platforms/">Plataformas e instalación en Windows</a> y <a href="../../../../docs/bi/es/decode-bi/shortcuts/">Atajos de teclado</a>.</li>
+          <li><strong>Límites:</strong> sin controladores ODBC en la compilación de Store; los requisitos finales de Windows y los detalles de funciones se confirmarán con la ficha de Store.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section section--bordered" aria-labelledby="highlights-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="highlights-heading">Novedades destacadas en 1.0.0</h2>
+          <h2 id="highlights-heading">Destacados de 1.0.0</h2>
         </div>
         <div class="feature-columns">
           <div class="feature-block">
             <h3>Importar y preparar datos</h3>
             <ul>
-              <li>Importa CSV/TSV, Excel (.xlsx), Parquet, JSON/NDJSON plano, SQLite y carpetas locales; escribe tablas pequeñas con Enter Data.</li>
-              <li>Conecta en solo lectura a PostgreSQL, MySQL/MariaDB, SQL Server y endpoints HTTP, con credenciales en el Llavero de macOS.</li>
-              <li>Pasos visuales de preparación: seleccionar columnas, filtrar filas, renombrar, cambiar tipo, agrupar y agregar, y unir (incluidas uniones semi, anti y fuzzy).</li>
+              <li>Importa CSV/TSV, Excel (.xlsx), Parquet, JSON/NDJSON plano, SQLite y carpetas locales; escribe tablas pequeñas con Introducir datos.</li>
+              <li>Conecta en solo lectura a PostgreSQL, MySQL/MariaDB, SQL Server y puntos HTTP, con credenciales guardadas en el Llavero de macOS en macOS o en el Administrador de credenciales de Windows en Windows.</li>
+              <li>Pasos visuales de Preparación de datos: seleccionar columnas, filtrar filas, renombrar, cambiar tipo, agrupar y agregar, y combinar (incluidas combinaciones semi, anti y difusas).</li>
             </ul>
           </div>
           <div class="feature-block">
             <h3>Modelar y medir</h3>
             <ul>
-              <li>Relaciones varios-a-uno, tablas de fechas, parámetros what-if y jerarquías de exploración.</li>
+              <li>Relaciones varios a uno, tablas de fechas, parámetros what-if y jerarquías de exploración.</li>
               <li>Editor de medidas con validación en línea y plantillas de medida rápida.</li>
               <li>Motor DAX local con un catálogo de 352 funciones y etiquetas de disponibilidad; algunas funciones avanzadas tienen límites documentados.</li>
             </ul>
@@ -85,33 +108,33 @@
           <div class="feature-block">
             <h3>Informes y visuales</h3>
             <ul>
-              <li>27 tipos de visualización, segmentadores, filtrado cruzado, marcadores, varias páginas y temas.</li>
+              <li>27 tipos de visual, segmentadores, filtrado cruzado, marcadores, varias páginas y temas.</li>
               <li>Tarjetas KPI con metas y tendencias, tablas, matrices, cascadas, embudos, mapas y más.</li>
               <li>Ejemplos de informes operativos y financieros, incluida la demo sintética Torre de control comercial.</li>
             </ul>
           </div>
           <div class="feature-block">
-            <h3>Exportación e intercambio</h3>
+            <h3>Exportaciones e intercambio</h3>
             <ul>
               <li>Exporta páginas de informe y datos a PNG, PDF raster, PDF vectorial con texto seleccionable, XLSX, PPTX y CSV.</li>
               <li>Proyectos nativos (<code>.prisma</code>), plantillas portables (<code>.prismat</code>) e intercambio de modelos mediante TMDL, model.bim, PBIP/PBIR y .pbit con límites documentados.</li>
-              <li>La importación y exportación del borrador <code>.obid</code> está disponible como formato local en borrador.</li>
+              <li>La importación/exportación de <code>.obid</code> en borrador está disponible como formato local en borrador.</li>
             </ul>
           </div>
           <div class="feature-block">
             <h3>Privacidad y seguridad documental</h3>
             <ul>
-              <li>Contenedores <code>.prisma</code> cifrados con contraseña (AES-256-GCM y Argon2id).</li>
-              <li>Historial de versiones con instantáneas, diferencias semánticas, ramas locales y recuperación ante fallos.</li>
-              <li>Exportaciones restringidas con filtros de filas, tablas o columnas ocultas y registro de auditoría; paquetes de soporte redactados.</li>
+              <li>Contenedores <code>.prisma</code> cifrados con cifrado basado en contraseña (AES-256-GCM y Argon2id).</li>
+              <li>Historial de versiones con instantáneas, diferencias semánticas, ramas locales y recuperación tras cierre inesperado.</li>
+              <li>Exportaciones restringidas con filtros de filas, tablas/columnas ocultas y registro de auditoría; paquetes de soporte redactados.</li>
             </ul>
           </div>
           <div class="feature-block">
-            <h3>Edición Mac App Store</h3>
+            <h3>Ediciones de tienda</h3>
             <ul>
-              <li>Pago único de {{BI_PRICE}}; sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
-              <li>App Sandbox con acceso a archivos elegidos por el usuario y marcadores de seguridad con ámbito de aplicación.</li>
-              <li>Sin cuenta, sin nube, sin telemetría, sin comprobador de actualizaciones propio y sin controladores ODBC.</li>
+              <li><strong>Mac App Store:</strong> pago único de {{BI_PRICE}}; sin suscripción, sin compras dentro de la app y sin prueba gratuita; App Sandbox con acceso a archivos elegido por el usuario y marcadores de seguridad con ámbito de app; sin controladores ODBC; actualizaciones mediante Apple.</li>
+              <li><strong>Microsoft Store (próximamente):</strong> pago único de {{BI_PRICE}}; sin suscripción, sin compras dentro de la app y sin prueba gratuita; paquete de escritorio MSIX; Administrador de credenciales de Windows; sin controladores ODBC; actualizaciones mediante Microsoft Store.</li>
+              <li>Sin cuenta, sin nube, sin telemetría y sin comprobador de actualizaciones propio en ninguna de las dos compilaciones de tienda.</li>
             </ul>
           </div>
         </div>
@@ -125,13 +148,15 @@
           <p>Preferimos explicar los límites con claridad antes de que compres.</p>
         </div>
         <ul class="check-list">
-          <li>Solo macOS 14.0+ en Apple Silicon. No se ofrecen compilaciones de escritorio para Windows ni Linux.</li>
-          <li>Sin importación de <code>.pbix</code> ni traducción de scripts Power Query M.</li>
-          <li>La preparación de datos expone seis tipos de paso interactivos más extensiones de unión; el motor tiene operaciones adicionales disponibles para herramientas de desarrollo.</li>
-          <li>Las relaciones uno-a-uno y varios-a-varios, los parámetros de campo, las columnas y tablas calculadas, la creación de grupos de cálculo y la seguridad RLS/OLS interactiva en tiempo de consulta son Post-V1.</li>
-          <li>La importación PBIR convierte los visuales en un visual de tabla; la importación de <code>.pbit</code> lee solo el esquema del modelo.</li>
-          <li>El PDF vectorial usa codificación de texto WinAnsi, con limitaciones documentadas para algunos glifos no ASCII.</li>
-          <li>El canal de descarga directa está diferido; la Mac App Store es el único canal de compra previsto para 1.0.0.</li>
+          <li>macOS 14.0+ en Apple Silicon (Mac App Store) y Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 x64 (Microsoft Store, próximamente). Linux no está anunciado.</li>
+          <li>Las capturas de Windows, los detalles de la ficha y el enlace de Microsoft Store aún no están publicados; la app para Windows no se puede comprar ni descargar hasta que Microsoft la apruebe.</li>
+          <li>Ninguna de las compilaciones de tienda incluye controladores ODBC. macOS usa App Sandbox y el Llavero; el shell de Windows usa empaquetado MSIX y el Administrador de credenciales de Windows, con <code>Ctrl</code> en lugar de <code>Cmd</code> en los atajos.</li>
+          <li>Sin importación de <code>.pbix</code> ni traducción de scripts de Power Query M.</li>
+          <li>Preparación de datos expone seis tipos de paso interactivos más extensiones de combinación; el motor tiene operaciones adicionales disponibles para herramientas de desarrollo.</li>
+          <li>Relaciones uno a uno y varios a varios, parámetros de campo, columnas/tablas calculadas, autoría de grupos de cálculo y RLS/OLS interactivo en tiempo de consulta son Post-V1.</li>
+          <li>La importación PBIR asigna los visuales a una tabla; la importación de <code>.pbit</code> solo lee el esquema del modelo.</li>
+          <li>El PDF vectorial usa codificación WinAnsi, con limitaciones documentadas para algunos glifos no ASCII.</li>
+          <li>El canal de descarga directa está diferido; Mac App Store y Microsoft Store son los únicos canales públicos de compra previstos para 1.0.0.</li>
         </ul>
       </div>
     </section>
@@ -140,6 +165,7 @@
       <div class="container container--wide">
         <div class="product-hero__actions">
           {{BI_STORE_CTA}}
+          {{BI_MS_STORE_CTA}}
           <a class="btn btn--secondary" href="../">Volver a la descripción</a>
           <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/getting-started/">Guía de primeros pasos</a>
           <a class="btn btn--secondary" href="../features/">Capacidades</a>

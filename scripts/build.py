@@ -616,9 +616,29 @@ def store_state(cfg: dict) -> tuple[str, str | None]:
     return status, url
 
 
-def store_cta_html(cfg: dict, lang: str) -> str:
-    status, url = store_state(cfg)
-    store = cfg["store"]
+def microsoft_store_state(cfg: dict) -> tuple[str, str | None]:
+    """Return the normalized Microsoft Store state ('pending' | 'live') and URL."""
+    store = cfg.get("microsoft_store", {})
+    status = store.get("status", "pending")
+    url = store.get("url") or None
+    if status == "live" and not url:
+        raise ValueError(
+            "product.config.json: microsoft_store.status is 'live' but microsoft_store.url is empty"
+        )
+    if status not in ("pending", "live"):
+        raise ValueError(
+            f"product.config.json: unsupported microsoft_store.status {status!r}"
+        )
+    return status, url
+
+
+def store_cta_html(cfg: dict, lang: str, store_key: str = "store") -> str:
+    if store_key == "microsoft_store":
+        status, url = microsoft_store_state(cfg)
+        store = cfg["microsoft_store"]
+    else:
+        status, url = store_state(cfg)
+        store = cfg["store"]
     label = store["cta_label"][status][lang]
     if status == "live":
         return (
@@ -661,27 +681,45 @@ def apply_json_ld(meta: dict, cfg: dict, canonical_url: str) -> dict | None:
         if node.get("@type") == "SoftwareApplication":
             app_id = meta.get("app_id")
             if app_id and cfg.get("id") == app_id:
-                status, url = store_state(cfg)
                 node["name"] = cfg["commercial_name"][lang]
                 node["softwareVersion"] = (
                     f"{cfg['version']} (build {cfg.get('build', '1')})"
                 )
-                node["operatingSystem"] = cfg["platform"][lang]
-                node["processorRequirements"] = cfg["architecture"][lang]
+                node["operatingSystem"] = cfg.get(
+                    "platform_json_ld", cfg["platform"][lang]
+                )
+                node["processorRequirements"] = cfg.get(
+                    "architecture_json_ld", cfg["architecture"][lang]
+                )
                 node["inLanguage"] = lang
                 node["url"] = canonical_url
                 author = node.setdefault(
                     "author", {"@type": "Organization", "name": "Inricate"}
                 )
                 author["url"] = f"{BASE_URL}/"
-                if status == "live":
-                    node["offers"] = {
-                        "@type": "Offer",
-                        "price": f"{cfg['store']['price']:.2f}",
-                        "priceCurrency": cfg["store"]["currency"],
-                        "url": url,
-                        "availability": "https://schema.org/InStock",
-                    }
+                offers = []
+                channels = [("store", cfg.get("store", {}))]
+                if cfg.get("microsoft_store"):
+                    channels.append(("microsoft_store", cfg["microsoft_store"]))
+                for key, channel in channels:
+                    if key == "store":
+                        status, url = store_state(cfg)
+                    else:
+                        status, url = microsoft_store_state(cfg)
+                    if status == "live" and url:
+                        offers.append(
+                            {
+                                "@type": "Offer",
+                                "price": f"{channel['price']:.2f}",
+                                "priceCurrency": channel["currency"],
+                                "url": url,
+                                "availability": "https://schema.org/InStock",
+                            }
+                        )
+                if len(offers) == 1:
+                    node["offers"] = offers[0]
+                elif offers:
+                    node["offers"] = offers
                 else:
                     node.pop("offers", None)
             else:
@@ -697,6 +735,8 @@ def apply_json_ld(meta: dict, cfg: dict, canonical_url: str) -> dict | None:
 def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
     status, app_store_url = store_state(cfg)
     store = cfg["store"]
+    ms_status, ms_store_url = microsoft_store_state(cfg)
+    ms_store = cfg["microsoft_store"]
     direct = cfg.get("direct_channel", {})
     pricing = cfg.get("pricing", {})
     artifact = cfg.get("release_artifact", {})
@@ -705,6 +745,8 @@ def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
         dmg_mb = f"{artifact['dmg_size_bytes'] / (1024 * 1024):.1f} MB"
     store_status_label = store["status_label"][status][lang]
     store_label = f"{store_status_label} · {store['price_display']}"
+    ms_status_label = ms_store["status_label"][ms_status][lang]
+    ms_store_label = f"{ms_status_label} · {ms_store['price_display']}"
     repls = {
         "{{BI_NAME}}": html.escape(cfg["commercial_name"][lang]),
         "{{BI_SHORT_NAME}}": html.escape(cfg["short_name"]),
@@ -729,6 +771,25 @@ def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
             store.get("price_note", {}).get(lang, "")
         ),
         "{{BI_STORE_URL}}": html.escape(app_store_url or ""),
+        "{{BI_MS_STORE_NAME}}": html.escape(ms_store["name"]),
+        "{{BI_MS_STORE_STATUS}}": html.escape(ms_status),
+        "{{BI_MS_STORE_LABEL}}": html.escape(ms_store_label),
+        "{{BI_MS_STORE_STATUS_LABEL}}": html.escape(ms_status_label),
+        "{{BI_MS_STORE_CTA}}": store_cta_html(cfg, lang, "microsoft_store"),
+        "{{BI_MS_STORE_NOTE}}": html.escape(ms_store.get("note", {}).get(lang, "")),
+        "{{BI_MS_STORE_PRICE_NOTE}}": html.escape(
+            ms_store.get("price_note", {}).get(lang, "")
+        ),
+        "{{BI_MS_STORE_URL}}": html.escape(ms_store_url or ""),
+        "{{BI_MS_PLATFORM}}": html.escape(ms_store.get("platform", {}).get(lang, "")),
+        "{{BI_MS_ARCH}}": html.escape(ms_store.get("architecture", {}).get(lang, "")),
+        "{{BI_MS_PACKAGE}}": html.escape(ms_store.get("package", {}).get(lang, "")),
+        "{{BI_PLATFORM_SUMMARY}}": html.escape(
+            cfg.get("platform_summary", {}).get(lang, cfg["platform"][lang])
+        ),
+        "{{BI_ARCH_SUMMARY}}": html.escape(
+            cfg.get("architecture_summary", {}).get(lang, cfg["architecture"][lang])
+        ),
         "{{BI_DIRECT_LABEL}}": html.escape(direct.get("label", {}).get(lang, "")),
         "{{BI_DIRECT_NOTE}}": html.escape(direct.get("note", {}).get(lang, "")),
         "{{BI_DIRECT_STATUS}}": html.escape(direct.get("status", "")),

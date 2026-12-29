@@ -1,12 +1,14 @@
 ---
 title: Exporting and Printing
-description: Export pages and data from Decode BI — PNG, raster and vector PDF, SVG, paginated PDF, print, Excel workbook, PowerPoint presentation and CSV, with steps, limits and sensitive-content confirmation.
+description: Export pages and data from Decode BI — PNG, raster and vector PDF, SVG, paginated PDF, print, Excel workbook, PowerPoint presentation and CSV, with steps, limits, platform notes and sensitive-content confirmation.
 sidebar:
   label: Exporting and Printing
   order: 9
 ---
 
-Exports write a copy of your report to a file on your Mac. Decode BI exports the current page as an image or PDF, the whole report as a workbook or presentation, and the current table as CSV. A sensitive-content check asks for confirmation before exporting labelled data.
+Exports write a copy of your report to a file on your device (Mac or Windows PC). Decode BI exports the current page as an image or PDF, the whole report as a workbook or presentation, and the current table as CSV. A sensitive-content check asks for confirmation before exporting labelled data.
+
+> **Platform note:** The screenshots and menu paths on this page describe the macOS app. The export formats are produced by the shared local engine. In the Windows desktop shell, use the export commands from the File/backstage menu or the command palette, with `Ctrl` shortcuts where verified (for example `Ctrl+E` for Export current page). Windows-specific print dialogs and any remaining menu differences will be documented when the Microsoft Store release is published. See [Platforms and Windows Installation](../platforms/).
 
 ![File menu of Decode BI showing the export options for page, workbook, presentation, CSV and print](/docs/bi/images/docs/export-en.webp)
 
@@ -19,7 +21,7 @@ Exports write a copy of your report to a file on your Mac. Decode BI exports the
 | **Vector PDF** | **File > Export Page as Vector PDF…** (`Option+Shift+Cmd+E`) | One-page PDF with vector shapes and selectable text | Text uses WinAnsi encoding with a Unicode map; some non-Latin glyphs may not render as expected |
 | **SVG** | **File > Export Page as SVG…** (ribbon **SVG**) | The current page as a scalable vector image | Resolution-free; suited for web and print workflows |
 | **Paginated report (PDF)** | **File > Export Paginated Report (PDF)...** | Multi-page PDF with repeated headers and page footers | Set **Title:**, **Headers (CSV):** and **Rows per page:** (default 25) in the dialog; click **Export PDF** |
-| **Print** | **File > Print Page…** (`Cmd+P`) | The page sent to a macOS printer or saved as PDF from the print dialog | Uses the page's **Paper**, **Orientation**, **Margin (pt)**, **Header** and **Footer** settings from the Format pane when defined; landscape by default |
+| **Print** | **File > Print Page…** (`Cmd+P`, macOS) | The page sent to a macOS printer or saved as PDF from the print dialog | Uses the page's **Paper**, **Orientation**, **Margin (pt)**, **Header** and **Footer** settings from the Format pane when defined; landscape by default |
 | **Excel workbook** | **File > Export Workbook (XLSX)…** | `.xlsx` with one sheet per queryable visual and its real numeric values | Default file name `Report.xlsx`; static visuals are not included |
 | **PowerPoint presentation** | **File > Export Presentation (PPTX)…** | `.pptx` with one slide per report page | Each slide is a picture of the page, so text and charts are not editable in PowerPoint. Default file name `Report.pptx` |
 | **CSV** | **File > Export Full Table as CSV…** (in the **Data** view) | The current table as comma-separated values | Also available from a matrix visual with **Export CSV...**; use Excel export for all visuals at once |
@@ -53,7 +55,7 @@ Exports write a copy of your report to a file on your Mac. Decode BI exports the
 ## Print a page
 
 1. Select the page and choose **File > Print Page…** (`Cmd+P`).
-2. In the macOS print dialog, choose the printer or **Save as PDF** and confirm.
+2. On macOS, in the macOS print dialog, choose the printer or **Save as PDF** and confirm. Windows print behavior is not documented until the Microsoft Store release is published.
 
 Page print layout settings are in the **Visualizations** pane on the right under **Format** (with no visual selected on the canvas, the page options are shown): **Page Canvas**, **Paper**, **Orientation**, **Margin (pt)**, **Header**, **Footer** (placeholders such as `&Page of &Pages`) and a **Phone canvas** preview for arranging a mobile layout without touching the desktop layout.
 
@@ -83,4 +85,5 @@ If the project has objects labelled **Confidential** or higher, exporting asks f
 - [Interoperability and Formats](../interoperability/)
 - [Filters and Interactions](../filtering-interactions/)
 - [Security and Privacy](../security/)
+- [Platforms and Windows Installation](../platforms/)
 - [Troubleshooting](../troubleshooting/)

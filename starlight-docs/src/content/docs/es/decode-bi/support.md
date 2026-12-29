@@ -1,6 +1,6 @@
 ---
 title: Soporte y preguntas frecuentes
-description: Obtén ayuda con Decode BI — paquete de soporte, contacto, preguntas frecuentes sobre la instalación desde Mac App Store, permisos, abrir y guardar proyectos, exportaciones, privacidad y actualizaciones.
+description: Obtén ayuda con Decode BI — paquete de soporte, contacto, preguntas frecuentes sobre la instalación desde Mac App Store o Microsoft Store, credenciales por plataforma, abrir y guardar proyectos, exportaciones, privacidad y actualizaciones.
 sidebar:
   label: Soporte y preguntas frecuentes
   order: 17
@@ -12,7 +12,8 @@ sidebar:
 |---|---|
 | Soluciones paso a paso para un error | [Solución de problemas](../troubleshooting/) |
 | Primeros pasos con la app | [Primeros pasos](../getting-started/) |
-| Referencia integrada | **Ayuda > Ayuda y docs** abre el centro de ayuda local; **Ayuda > Atajos de teclado…** lista los atajos; **Visualización > Paleta de comandos…** (`Cmd+K`) encuentra cualquier comando |
+| Requisitos de plataforma, instalación en Windows y atajos | [Plataformas e instalación en Windows](../platforms/) |
+| Referencia integrada | En macOS: **Ayuda > Ayuda y docs** abre el centro de ayuda local; **Ayuda > Atajos de teclado…** lista los atajos; **Visualización > Paleta de comandos…** (`Cmd+K`) encuentra cualquier comando. En Windows usa el menú de la app o la paleta de comandos (`Ctrl+K`) |
 | Contactar con el equipo | Escribe a [inricate@gmail.com](mailto:inricate@gmail.com) |
 | Informar de un error con diagnóstico | **Ayuda > Crear paquete de soporte…** y adjunta el `.zip` a tu mensaje |
 
@@ -22,11 +23,13 @@ sidebar:
 
 Incluye:
 
-1. Tu versión de macOS y el modelo de Mac.
-2. La versión de Decode BI — consulta **Decode BI > Acerca de Decode BI**.
+1. Tu plataforma (macOS o Windows), versión del sistema y modelo del equipo (Mac Apple Silicon o PC Windows 10/11 x64).
+2. La versión de Decode BI — consulta **Decode BI > Acerca de Decode BI** en macOS, o la versión mostrada en la app/instalador de Windows.
 3. Qué estabas haciendo, qué esperabas y qué ocurrió.
 4. El mensaje exacto que aparece en pantalla, si lo hay.
-5. El zip del **Paquete de soporte**, creado desde **Ayuda > Crear paquete de soporte…** con un proyecto abierto.
+5. El zip del **Paquete de soporte**, creado desde **Ayuda > Crear paquete de soporte…** con un proyecto abierto (macOS). En Windows incluye los mismos datos y cualquier paquete de diagnóstico que ofrezca la app mientras la publicación en Microsoft Store esté pendiente.
+
+Las capturas y rutas de menú anteriores describen la app de macOS; consulta [Plataformas e instalación en Windows](../platforms/) para los detalles de Windows.
 
 ### Qué contiene el paquete de soporte
 
@@ -34,7 +37,7 @@ El paquete de soporte es un `.zip` pequeño (como máximo 1 MiB) diseñado para 
 
 | Entrada | Contenido |
 |---|---|
-| `versions.json` | Versión y compilación de la app, versión del esquema del proyecto, versión del motor, versión de macOS y arquitectura |
+| `versions.json` | Versión y compilación de la app, versión del esquema del proyecto, versión del motor, versión del sistema y arquitectura (se muestra la de la compilación de macOS) |
 | `manifest.json` | Forma estructural redactada del proyecto abierto (sin valores de datos) |
 | `log.txt` | Las 200 líneas de registro más recientes, ya redactadas |
 | `pilot.json` | Resumen local de tareas y rendimiento |
@@ -47,7 +50,7 @@ Nunca incluye valores de celdas, fórmulas DAX, valores de filtros, nombres real
 
 ### ¿Decode BI está disponible ahora?
 
-Decode BI está próximamente en Mac App Store a **USD 19.99**, pago único. No hay enlace de descarga público hasta que se publique. La app no ofrece suscripción, compras integradas, prueba ni restauración de licencia dentro de la app.
+Decode BI está próximamente en Mac App Store y Microsoft Store a **USD 19.99**, pago único en cualquiera de las dos tiendas. No hay enlace de descarga público (DMG, ZIP ni MSIX) hasta que se publique cada versión de tienda. La app no ofrece suscripción, compras integradas, prueba ni restauración de licencia dentro de la app.
 
 ### ¿Necesito una cuenta o conexión a Internet?
 
@@ -55,19 +58,23 @@ No. Decode BI no tiene cuenta, ni almacenamiento en la nube, ni telemetría. Tod
 
 ### ¿Cómo se instala cuando esté disponible?
 
-Desde Mac App Store en un Mac con macOS 14.0 o posterior. Abre App Store, busca Decode BI, cómprala a USD 19.99 y ábrela desde Aplicaciones o Launchpad. Las actualizaciones se instalan desde App Store. Consulta [Primeros pasos](../getting-started/) y [Licenciamiento](../licensing/).
+**macOS:** desde Mac App Store en un Mac con macOS 14.0 o posterior y Apple Silicon. Abre App Store, busca Decode BI, cómprala a USD 19.99 y ábrela desde Aplicaciones o Launchpad. Las actualizaciones se instalan desde App Store.
 
-### ¿Por qué macOS pide acceso a archivos o al Llavero?
+**Windows (próximamente):** desde Microsoft Store en Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 x64. Abre Microsoft Store, busca Decode BI, cómprala a USD 19.99 e instala el paquete MSIX. Las actualizaciones se instalan desde Microsoft Store.
 
-La app está aislada (sandbox). Los archivos solo se leen o escriben donde los eliges en los paneles de apertura y guardado. Las contraseñas de bases de datos y las claves API se guardan en tu Llavero de macOS; macOS puede pedir permiso para usar un elemento guardado del Llavero. Decode BI no necesita Acceso completo al disco.
+Consulta [Primeros pasos](../getting-started/), [Plataformas e instalación en Windows](../platforms/) y [Licenciamiento](../licensing/).
+
+### ¿Por qué el sistema pide acceso a archivos o credenciales?
+
+En macOS la app está aislada (sandbox): los archivos solo se leen o escriben donde los eliges en los paneles de apertura y guardado, y las contraseñas de bases de datos y claves API se guardan en tu Llavero de macOS. En Windows la compilación de Microsoft Store es un paquete de escritorio MSIX; las credenciales se guardan en el Administrador de credenciales de Windows. Decode BI no necesita Acceso completo al disco en macOS.
 
 ### ¿Dónde se guardan mis proyectos?
 
-Los proyectos son carpetas en tu Mac, en la ubicación que eliges al crearlos o guardarlos. Contienen el informe, el modelo, las consultas, los datos en caché y el historial. Respalda la carpeta para conservar una copia. Los proyectos recientes se guardan solo en este Mac.
+Los proyectos son carpetas en tu dispositivo (Mac o PC Windows), en la ubicación que eliges al crearlos o guardarlos. Contienen el informe, el modelo, las consultas, los datos en caché y el historial. Respalda la carpeta para conservar una copia. Los proyectos recientes se guardan solo en local en este dispositivo (contenedor sandbox en macOS; `%APPDATA%\DecodeBI` en Windows).
 
 ### ¿Cómo abro un proyecto guardado antes?
 
-Usa **Archivo > Abrir…** (`Cmd+O`) y elige la carpeta del proyecto, o selecciónalo en **Proyectos recientes** en la ventana de bienvenida. Si un proyecto lo creó una versión más nueva de Decode BI, actualiza la app para abrirlo. Si un archivo de origen externo se movió, el proyecto se abre igualmente con sus datos en caché; actualiza el origen más tarde desde **Datos > Configuración de fuentes…**.
+Usa **Archivo > Abrir…** (`Cmd+O` en macOS; `Ctrl+O` en el shell de Windows) y elige la carpeta del proyecto, o selecciónalo en **Proyectos recientes** en la ventana de bienvenida. Si un proyecto lo creó una versión más nueva de Decode BI, actualiza la app para abrirlo. Si un archivo de origen externo se movió, el proyecto se abre igualmente con sus datos en caché; actualiza el origen más tarde desde **Datos > Configuración de fuentes…**.
 
 ### ¿Puedo exportar a PDF, Excel o PowerPoint?
 
@@ -99,7 +106,9 @@ Sí. Consulta [Tutoriales](../../tutorials/) y la galería de plantillas (**Dato
 
 ## Limitaciones conocidas en esta versión
 
-- La compilación de Mac App Store no incluye controladores ODBC.
+- Ni la compilación de Mac App Store ni la prevista para Microsoft Store incluyen controladores ODBC.
+- Las capturas específicas de Windows y algunos detalles de la ficha de Store están pendientes de publicación en Microsoft Store; macOS usa App Sandbox y el Llavero, mientras el shell de Windows usa empaquetado MSIX, Administrador de credenciales de Windows y atajos `Ctrl`.
+- Linux no está anunciado; los canales de descarga directa están diferidos.
 - Los archivos `.pbix` y de Power Query M no se importan.
 - La cardinalidad `*:1` (varios a uno) es la única que se ofrece en esta versión; uno a uno y varios a varios no.
 - La vista de definición del modelo (TMDL) es de solo lectura.

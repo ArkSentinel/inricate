@@ -1,6 +1,6 @@
 ---
 title: Keyboard Shortcuts
-description: Verified keyboard shortcuts in Decode BI for macOS — files, views, inspector tabs, canvas, pages, visuals, navigation and help.
+description: Verified keyboard shortcuts in Decode BI for macOS and the Windows desktop shell (Microsoft Store coming soon) — files, views, panes, canvas, pages, visuals, navigation and help.
 sidebar:
   label: Keyboard Shortcuts
   order: 15
@@ -9,6 +9,42 @@ sidebar:
 Decode BI uses the standard macOS `Command` modifier (`⌘`). The full, searchable list is in **Help > Keyboard Shortcuts…** (`Shift+Cmd+?`), where you can switch between the **Native (macOS)** and **Familiar** profiles and filter by command name.
 
 In the tables below, `⌘` is Command, `⇧` is Shift, `⌥` is Option and `⌃` is Control.
+
+## Windows desktop shell (coming soon to Microsoft Store)
+
+The Windows desktop shell uses **Ctrl** instead of macOS Command and implements a smaller verified shortcut set from its built-in shortcut guide:
+
+| Action | Windows shortcut |
+|---|---|
+| New project | `Ctrl+N` |
+| Open project | `Ctrl+O` |
+| Save project | `Ctrl+S` |
+| Save project as | `Ctrl+Shift+S` |
+| Refresh data | `Ctrl+R` |
+| Undo | `Ctrl+Z` |
+| Redo | `Ctrl+Y` or `Ctrl+Shift+Z` |
+| Import source in Model | `Ctrl+I` |
+| Export current page | `Ctrl+E` |
+| Switch view (Report / Data / Model / Query / TMDL) | `Ctrl+1` to `Ctrl+5` |
+| Command palette / quick open | `Ctrl+K` / `Ctrl+Shift+O` |
+| Delete selected visual | `Delete` or `Backspace` |
+| Show shortcut guide | `?` |
+| Close active modal | `Esc` |
+
+Additional keyboard behavior implemented by the Windows shell:
+
+- `Tab` moves focus between panes.
+- `Ctrl+Page Up` / `Ctrl+Page Down` steps through report pages.
+- In the data grid, arrow keys, `Page Up`, `Page Down`, `Home` and `End` move the cursor.
+- When a text editor has focus, it keeps `Ctrl+Z` and `Ctrl+Shift+Z` for text editing.
+
+Shortcuts not listed here are not verified on Windows; use the menu bar or the command palette (`Ctrl+K`). See [Platforms and Windows Installation](../platforms/) for the Windows requirements, Windows Credential Manager and other platform differences.
+
+## macOS app
+
+Decode BI uses the standard macOS `Command` modifier (`⌘`). The full, searchable list is in **Help > Keyboard Shortcuts…** (`Shift+Cmd+?`), where you can switch between the **Native (macOS)** and **Familiar** profiles and filter by command name.
+
+In the tables below, `⌘` is Command, `⇧` is Shift, `⌥` is Option and `⌃` is Control. These macOS shortcuts do not apply to the Windows desktop shell.
 
 ## Files and app
 

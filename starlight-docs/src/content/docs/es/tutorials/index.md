@@ -1,13 +1,13 @@
 ---
 title: Tutoriales guiados
-description: Tutoriales paso a paso de Decode BI para macOS con datos de práctica, etiquetas exactas de la interfaz, capturas y resultados esperados.
+description: Tutoriales paso a paso de Decode BI con datos de práctica, etiquetas exactas de la interfaz, capturas de macOS, resultados esperados y notas de plataforma para Windows (Microsoft Store próximamente).
 sidebar:
   label: Resumen
 ---
 
-Estos tutoriales te acompañan a construir informes y modelos reales en la **app macOS de Decode BI**, sin terminal ni scripts. Cada uno indica nivel, tiempo estimado, conjunto de datos, acciones concretas en la interfaz, capturas, resultados esperados y una lista de comprobación final.
+Estos tutoriales te acompañan a construir informes y modelos reales en la **app de escritorio de Decode BI** en macOS, sin terminal ni scripts. Windows llegará próximamente a Microsoft Store; los pasos, capturas y etiquetas de estas guías son de la app de macOS, y las diferencias de atajos y plataforma de Windows se resumen en [Plataformas e instalación en Windows](../decode-bi/platforms/). Cada tutorial indica nivel, tiempo estimado, conjunto de datos, acciones concretas en la interfaz, capturas, resultados esperados y una lista de comprobación final.
 
-Decode BI es una app local-first de pago en Mac App Store (USD 19.99, pago único, sin suscripción ni compras dentro de la app). Próximamente en Mac App Store; cuando esté disponible, instálala desde la App Store y sigue estas guías en orden.
+Decode BI es una app de escritorio local-first de pago que se vende como pago único de USD 19.99 en Mac App Store y Microsoft Store (sin suscripción ni compras dentro de la app). Ambas publicaciones en tienda están próximamente; cuando estén disponibles, instálala desde tu tienda y sigue estas guías en orden.
 
 ![Espacio de trabajo de Decode BI con una página terminada](/docs/bi/images/docs/report-es.webp)
 
@@ -67,7 +67,7 @@ Los tutoriales 06–09 incluyen sus archivos de práctica directamente en la pá
 
 ## Qué necesitas
 
-- Un Mac con Decode BI instalado desde Mac App Store (próximamente; USD 19.99, pago único).
+- Un Mac con macOS 14.0+ (Apple Silicon) y Decode BI instalado desde Mac App Store (próximamente), o un PC Windows 10 (compilación 19041)+ / Windows 11 x64 con Decode BI instalado desde Microsoft Store (próximamente). Ambas tiendas: USD 19.99, pago único.
 - Los archivos del conjunto de datos del tutorial que quieras seguir.
 - No se necesita cuenta, conexión a la nube ni acceso a internet para trabajar con tus datos.
 
@@ -81,4 +81,4 @@ Los tutoriales 06–09 incluyen sus archivos de práctica directamente en la pá
 
 ## ¿Encontraste una diferencia?
 
-Si una etiqueta de botón o un resultado no coincide con tu compilación, anota la versión de Decode BI y el paso exacto. Los tutoriales se prueban contra el build candidato de Mac App Store antes de cada publicación.
+Si una etiqueta de botón o un resultado no coincide con tu compilación, anota la versión de Decode BI y el paso exacto. Los tutoriales se prueban contra el build candidato de Mac App Store antes de cada publicación; la compilación de Windows está pendiente de publicación en Microsoft Store, así que las etiquetas de menú pueden variar (consulta [Plataformas e instalación en Windows](../decode-bi/platforms/)).

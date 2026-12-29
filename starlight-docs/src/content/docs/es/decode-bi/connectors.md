@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-Usa **Obtener datos** para traer tablas de archivos locales, bases de datos locales o remotas y puntos de acceso web a tu proyecto. Las importaciones se guardan dentro del proyecto; una vez cargados, los datos están disponibles sin conexión. El acceso a la red solo ocurre cuando configuras un origen de red.
+Usa **Obtener datos** para traer tablas de archivos locales, bases de datos locales o remotas y puntos de acceso web a tu proyecto. Las importaciones se guardan dentro del proyecto; una vez cargados, los datos están disponibles sin conexión. El acceso a la red solo ocurre cuando configuras un origen de red. Las notas de atajos de esta página usan modificadores de macOS; el shell de escritorio de Windows usa `Ctrl` para sus atajos verificados (consulta [Plataformas e instalación en Windows](../platforms/)).
 
 ## Formas de importar
 
@@ -39,7 +39,7 @@ La galería **Obtener datos** ofrece 12 tipos de origen en tres grupos.
 | SQL Server | Bases de datos | Microsoft SQL Server | Solo lectura, cifrado obligatorio; la cadena de conexión no debe contener contraseña |
 | Web / API (URL) | Web y API | Puntos HTTP/HTTPS que devuelven JSON o NDJSON | También disponible en **Archivo > Importar fuente HTTP…** |
 
-> **Nota:** La compilación de Mac App Store no incluye controladores ODBC. Para bases SQLite locales también puedes consultar en vivo con **Datos > Base de datos local…** (una tabla a la vez, sentencias SELECT de solo lectura).
+> **Nota:** Ni la compilación de Mac App Store ni la prevista para Microsoft Store incluyen controladores ODBC. Para bases SQLite locales también puedes consultar en vivo con **Datos > Base de datos local…** (una tabla a la vez, sentencias SELECT de solo lectura).
 
 ## Importar un archivo paso a paso
 
@@ -68,11 +68,11 @@ Usa **Transformar datos** para abrir la consulta en Preparación de datos antes 
 1. En **Obtener datos**, elige **PostgreSQL**, **MySQL** o **SQL Server** en Bases de datos.
 2. Escribe la **Cadena de conexión** sin contraseña, por ejemplo `postgres://usuario@host:5432/base` o `Server=host;Database=db;User Id=usuario`.
 3. Escribe el **Esquema / base de datos** y, si hace falta, el **Archivo CA TLS**.
-4. Deja **Contraseña (opcional)** vacía para usar una credencial guardada, o escríbela para que se guarde en el Llavero de macOS — nunca dentro del archivo del proyecto.
+4. Deja **Contraseña (opcional)** vacía para usar una credencial guardada, o escríbela para que se guarde en el almacén de credenciales de la plataforma (Llavero de macOS en macOS; Administrador de credenciales de Windows en Windows) — nunca dentro del archivo del proyecto.
 5. Haz clic en **Examinar objetos** para listar **Tablas y vistas**, selecciona una o varias y haz clic en **Importar**.
 6. Si el Navegador no puede previsualizar una base remota, continúa con **Cargar** o **Transformar datos**.
 
-> **Credenciales:** las contraseñas y los tokens se guardan en el Llavero de macOS, no en `prisma.json`, `transforms.json` ni en los registros. Gestiónalos en **Datos > Configuración de fuentes…**.
+> **Credenciales:** las contraseñas y los tokens se guardan en el Llavero de macOS en macOS o en el Administrador de credenciales de Windows en Windows, no en `prisma.json`, `transforms.json` ni en los registros. Gestiónalos en **Datos > Configuración de fuentes…**.
 
 ## Importar desde la web
 
@@ -104,7 +104,7 @@ Elige **Datos > Base de datos local…** para consultar una tabla SQLite a la ve
 
 Abre **Datos > Configuración de fuentes…** para inspeccionar las **Fuentes de datos** del proyecto. De cada origen ves el **Tipo**, la **Ubicación**, el estado de la **Credencial** y el nivel de **Privacidad**, y puedes:
 
-- **Establecer o reemplazar credencial** o **Quitar credencial** (guardada en el Llavero).
+- **Establecer o reemplazar credencial** o **Quitar credencial** (guardada en el almacén de credenciales de la plataforma: Llavero de macOS o Administrador de credenciales de Windows).
 - Cambiar el nivel de **Privacidad** (`Ninguno`, `Público`, `Organizativo`, `Privado`).
 - **Exportar conexión…** con o sin la referencia de credencial — un archivo de conexión nunca contiene un secreto.
 - **Eliminar fuente** (quita el origen y revoca su credencial).
@@ -146,4 +146,5 @@ Para actualizar los datos, elige **Archivo > Actualizar datos** (`Cmd+R`). Cada 
 - [Preparar datos con DataPrep y DTL](../etl-editor/)
 - [Modelo semántico y medidas DAX](../semantic-modeling/)
 - [Seguridad y privacidad](../security/)
+- [Plataformas e instalación en Windows](../platforms/)
 - [Solución de problemas](../troubleshooting/)

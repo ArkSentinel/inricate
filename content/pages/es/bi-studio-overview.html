@@ -2,18 +2,19 @@
       <div class="container container--wide">
         <div class="strata-hero-stack">
           <div class="strata-hero-stack__copy">
-            <p class="product-hero__kicker">Decode BI · macOS 14.0+ · Apple Silicon</p>
-            <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span></p>
+            <p class="product-hero__kicker">Decode BI · macOS 14.0+ (Apple Silicon) · Windows 10/11 x64 (Microsoft Store, próximamente)</p>
+            <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span> <span class="badge badge--accent">{{BI_MS_STORE_LABEL}}</span></p>
             <h1 class="product-hero__title">Convierte tus datos en informes claros sin enviar archivos a la nube.</h1>
             <p class="product-hero__lead">
-              Decode BI es una app nativa para Mac pensada para analistas, equipos financieros y profesionales que necesitan importar datos, prepararlos, modelar con medidas DAX, crear informes interactivos y exportar resultados a PDF o Excel. Todo se ejecuta en local en tu Mac.
+              Decode BI es una app de escritorio local-first pensada para analistas, equipos financieros y profesionales que necesitan importar datos, prepararlos, modelar con medidas DAX, crear informes interactivos y exportar resultados a PDF o Excel. Decode BI 1.0.0 está próximamente en Mac App Store para macOS 14.0+ (Apple Silicon) y en Microsoft Store para Windows 10 (compilación 19041) o posterior / Windows 11 x64. Las capturas y el manual paso a paso de este sitio son de la app de macOS; la compilación de Windows usa el shell de escritorio multiplataforma, con el Administrador de credenciales de Windows y su propio conjunto de atajos.
             </p>
             <div class="product-hero__actions">
               {{BI_STORE_CTA}}
+              {{BI_MS_STORE_CTA}}
               <a class="btn btn--secondary" href="../../../docs/bi/es/decode-bi/getting-started/">Empezar con la guía</a>
               <a class="btn btn--secondary" href="download/">Precios y disponibilidad</a>
             </div>
-            <p class="table-note">{{BI_STORE_PRICE_NOTE}} {{BI_AVAILABILITY_NOTE}}</p>
+            <p class="table-note">{{BI_STORE_PRICE_NOTE}} {{BI_MS_STORE_PRICE_NOTE}} {{BI_AVAILABILITY_NOTE}}</p>
           </div>
 
           <figure class="screenshot-frame">
@@ -33,7 +34,7 @@
       <div class="container container--wide">
         <div class="section-header">
           <h2 id="value-heading">Qué resuelve Decode BI</h2>
-          <p>Conservas tus datos en tu Mac y aun así dispones de un flujo de análisis práctico: desde la primera importación hasta un informe listo para compartir, sin cuenta en la nube, sin suscripción y sin telemetría.</p>
+          <p>Conservas tus datos en tu Mac o PC Windows y aun así dispones de un flujo de análisis práctico: desde la primera importación hasta un informe listo para compartir, sin cuenta en la nube, sin suscripción y sin telemetría.</p>
         </div>
         <div class="feature-columns">
           <div class="feature-block">
@@ -42,7 +43,7 @@
           </div>
           <div class="feature-block">
             <h3>Local-first por diseño</h3>
-            <p>Los proyectos, los datos importados, los cálculos y las exportaciones permanecen en tu Mac. No hay cuenta que crear, ni almacenamiento en la nube, ni telemetría, ni un comprobador de actualizaciones propio en la compilación de Mac App Store.</p>
+            <p>Los proyectos, los datos importados, los cálculos y las exportaciones permanecen en tu dispositivo. No hay cuenta que crear, ni almacenamiento en la nube, ni telemetría, ni un comprobador de actualizaciones propio en las compilaciones de tienda.</p>
           </div>
         </div>
       </div>
@@ -141,7 +142,7 @@
               </tr>
               <tr>
                 <th scope="row">Proteger y gobernar</th>
-                <td>Almacenamiento local-first, App Sandbox, credenciales en Llavero, contenedores de proyecto cifrados, historial de versiones y exportaciones restringidas.</td>
+                <td>Almacenamiento local-first, almacenes de credenciales de la plataforma (Llavero de macOS; Administrador de credenciales de Windows), contenedores de proyecto cifrados, historial de versiones y exportaciones restringidas.</td>
                 <td><a href="features/#govern">Resumen de seguridad</a> &middot; <a href="privacy/">Privacidad</a></td>
               </tr>
             </tbody>
@@ -222,14 +223,15 @@
       <div class="container container--wide">
         <div class="editorial-split">
           <div>
-            <h2 id="trust-heading">Local-first y distribuida en la Mac App Store</h2>
-            <p>Decode BI está concebida como una herramienta de escritorio privada y se distribuirá en la Mac App Store como pago único.</p>
+            <h2 id="trust-heading">Local-first y distribuida en la Mac App Store y Microsoft Store</h2>
+            <p>Decode BI está concebida como una herramienta de escritorio privada y se distribuirá en la Mac App Store (macOS) y Microsoft Store (Windows) como pago único.</p>
             <ul class="check-list">
               <li><strong>Sin cuenta y sin nube:</strong> no hay nada en lo que iniciar sesión ni servidores de Inricate que almacenen tus datos.</li>
               <li><strong>Sin telemetría:</strong> la app no incluye SDK de analítica, seguimiento de fallos ni publicidad.</li>
-              <li><strong>Compra en la App Store:</strong> USD 19.99 como pago único, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
-              <li><strong>Actualizaciones mediante Apple:</strong> la compilación de Mac App Store no tiene actualizador ni comprobador de actualizaciones propios.</li>
-              <li><strong>App Sandbox y manifiesto de privacidad:</strong> acceso a archivos solo en las ubicaciones que eliges, con <code>PrivacyInfo.xcprivacy</code> incluido.</li>
+              <li><strong>Compra en tienda:</strong> USD 19.99 como pago único en Mac App Store o Microsoft Store, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
+              <li><strong>Actualizaciones mediante cada tienda:</strong> las compilaciones de Mac App Store y Microsoft Store no tienen actualizador ni comprobador de actualizaciones propios.</li>
+              <li><strong>Seguridad por plataforma:</strong> la compilación de Mac App Store usa App Sandbox, acceso a archivos elegidos por el usuario y <code>PrivacyInfo.xcprivacy</code>; la compilación de Windows para Microsoft Store es un paquete MSIX y guarda credenciales en el Administrador de credenciales de Windows.</li>
+              <li><strong>Limitaciones de tienda:</strong> ninguna de las compilaciones de tienda incluye controladores ODBC.</li>
             </ul>
             <p>Consulta los detalles en la <a href="privacy/">página de Privacidad</a> &middot; <a href="licensing/">Licenciamiento explicado</a></p>
           </div>
@@ -251,13 +253,14 @@
     <section class="section section--bordered" aria-labelledby="cta-heading">
       <div class="container container--wide" style="text-align:center; max-width:760px;">
         <h2 id="cta-heading">Empieza tu primer informe en local</h2>
-        <p style="margin:16px auto 24px; font-size:1.1rem;">Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) llegará pronto a la Mac App Store para Mac con Apple Silicon. Consulta la guía mientras se publica.</p>
+        <p style="margin:16px auto 24px; font-size:1.1rem;">Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) llegará pronto a la Mac App Store para Mac con Apple Silicon y a Microsoft Store para Windows 10/11 x64. Consulta la guía mientras se publican.</p>
         <div class="product-hero__actions" style="justify-content:center;">
           {{BI_STORE_CTA}}
+          {{BI_MS_STORE_CTA}}
           <a class="btn btn--secondary" href="../../../docs/bi/es/decode-bi/getting-started/">Leer la guía de primeros pasos</a>
           <a class="btn btn--secondary" href="download/">Precios y descarga</a>
         </div>
-        <p style="margin-top:14px;font-size:0.9rem;opacity:0.82;">Sin cuenta. Sin nube. Tus datos se quedan en tu Mac.</p>
+        <p style="margin-top:14px;font-size:0.9rem;opacity:0.82;">Sin cuenta. Sin nube. Tus datos se quedan en tu dispositivo.</p>
       </div>
     </section>
 
@@ -269,6 +272,7 @@
             <h3>Aprender y consultar</h3>
             <ul>
               <li><a href="../../../docs/bi/es/decode-bi/getting-started/">Guía de primeros pasos</a></li>
+              <li><a href="../../../docs/bi/es/decode-bi/platforms/">Guía de plataformas e instalación en Windows</a></li>
               <li><a href="../../../docs/bi/es/tutorials/">Tutoriales guiados</a></li>
               <li><a href="../../../docs/bi/es/">Portal de documentación de Decode BI</a></li>
               <li><a href="features/">Capacidades</a> &middot; <a href="reference/">Explorador interactivo de referencia</a></li>

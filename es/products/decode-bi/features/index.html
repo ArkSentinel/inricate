@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capacidades | Decode BI | Inricate</title>
-  <meta name="description" content="Lo que puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visualización, exportar a PDF/Excel y mantener los datos privados.">
+  <meta name="description" content="Qué puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visual, exportar a PDF/Excel y mantener los datos privados en macOS o Windows (Microsoft Store próximamente).">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#18202a">
   <link rel="canonical" href="https://inricate.xyz/es/products/decode-bi/features/">
@@ -14,20 +14,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inricate">
   <meta property="og:title" content="Capacidades | Decode BI | Inricate">
-  <meta property="og:description" content="Lo que puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visualización, exportar a PDF/Excel y mantener los datos privados.">
+  <meta property="og:description" content="Capacidades de Decode BI en macOS y Windows (Microsoft Store próximamente): importación, preparación, modelado DAX, informes, exportación y privacidad local-first.">
   <meta property="og:url" content="https://inricate.xyz/es/products/decode-bi/features/">
   <meta property="og:image" content="https://inricate.xyz/assets/images/bi-studio/visuals-es.webp">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Capacidades | Decode BI | Inricate">
-  <meta name="twitter:description" content="Lo que puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visualización, exportar a PDF/Excel y mantener los datos privados.">
+  <meta name="twitter:description" content="Capacidades de Decode BI en macOS y Windows (Microsoft Store próximamente): importación, preparación, modelado DAX, informes, exportación y privacidad local-first.">
   <meta name="twitter:image" content="https://inricate.xyz/assets/images/bi-studio/visuals-es.webp">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/bi-studio-mark.svg">
   <link rel="stylesheet" href="../../../../assets/css/tokens.css?v=c87787ad">
   <link rel="stylesheet" href="../../../../assets/css/base.css?v=317dc01e">
   <link rel="stylesheet" href="../../../../assets/css/components.css?v=d2bb283a">
-  <link rel="stylesheet" href="../../../../assets/css/bi-portal.css?v=daed94c1">
+  <link rel="stylesheet" href="../../../../assets/css/bi-portal.css?v=4e29a19d">
   <link rel="stylesheet" href="../../../../assets/css/strata.css?v=79951771">
 </head>
 <body class="layout-strata">
@@ -98,7 +98,7 @@
         <p class="eyebrow">Decode BI &middot; 1.0.0</p>
         <h1>Capacidades</h1>
         <p class="hero-lead">
-          Lo que puedes hacer con Decode BI, organizado como trabajas: importar tus datos, prepararlos, modelar y medir, crear informes, exportar resultados y mantenerlo todo privado en tu Mac.
+          Lo que puedes hacer con Decode BI, organizado como trabajas: importar tus datos, prepararlos, modelar y medir, crear informes, exportar resultados y mantenerlo todo privado en tu dispositivo. Las capturas de esta página son de la app de macOS; Windows llegará próximamente a Microsoft Store con sus propias notas de plataforma en la documentación.
         </p>
       </div>
     </section>
@@ -109,7 +109,7 @@
           <div>
             <h2 id="import-heading">1. Importa tus datos</h2>
             <p>Trae los archivos que ya tienes, escribe tablas pequeñas directamente o conéctate a una fuente local o remota que configures. La ingesta comprueba tipos y límites de memoria antes de cargar los datos, en lugar de descartar valores en silencio.</p>
-            <p>Los límites de importación protegen tu Mac: hasta 512 MiB y 1.000.000 de filas por tabla, 1.024 columnas y 8.000.000 de celdas por tabla, y 1 GiB por sesión.</p>
+            <p>Los límites de importación protegen tu dispositivo: hasta 512 MiB y 1.000.000 de filas por tabla, 1.024 columnas y 8.000.000 de celdas por tabla, y 1 GiB por sesión.</p>
             <p><a href="../../../../docs/bi/es/decode-bi/connectors/">Manual de conexiones &rarr;</a></p>
           </div>
           <figure class="screenshot-frame feature-figure">
@@ -169,17 +169,17 @@
               <tr>
                 <th scope="row">PostgreSQL, MySQL/MariaDB, SQL Server</th>
                 <td>Conexiones de solo lectura a bases de datos que ya utilizas.</td>
-                <td>Se exige conexión cifrada. Contraseñas y tokens se guardan en el Llavero de macOS y nunca dentro de los archivos de proyecto.</td>
+                <td>Se exige conexión cifrada. Contraseñas y tokens se guardan en el Llavero de macOS en macOS o en el Administrador de credenciales de Windows en Windows, nunca dentro de los archivos de proyecto.</td>
               </tr>
               <tr>
                 <th scope="row">HTTP (NDJSON o array JSON)</th>
                 <td>Obtener datos de un endpoint HTTP que configures.</td>
-                <td>Token bearer opcional guardado en el Llavero, límites de tamaño de respuesta y filas, y paginación mediante cabecera Link.</td>
+                <td>Token bearer opcional guardado en el almacén de credenciales de la plataforma (Llavero de macOS; Administrador de credenciales de Windows), límites de tamaño de respuesta y filas, y paginación mediante cabecera Link.</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">La compilación de Decode BI para Mac App Store no incluye controladores ODBC. ODBC queda fuera de la compilación 1.0.0 de Mac App Store.</p>
+        <p class="table-note">Las compilaciones de Decode BI para Mac App Store y para la prevista Microsoft Store no incluyen controladores ODBC. ODBC queda fuera de las compilaciones de tienda 1.0.0.</p>
       </div>
     </section>
 
@@ -364,7 +364,7 @@
           </figure>
           <div>
             <h2 id="export-heading">5. Exporta y comparte</h2>
-            <p>Exporta páginas de informe para revisión o impresión, o exporta datos tabulares para seguir analizando. Las exportaciones se ejecutan en local en tu Mac.</p>
+            <p>Exporta páginas de informe para revisión o impresión, o exporta datos tabulares para seguir analizando. Las exportaciones se ejecutan en local en tu dispositivo.</p>
             <p>Los archivos de proyecto nativos y los formatos abiertos te permiten conservar una copia o mover modelos entre herramientas, con límites claros sobre lo que se conserva en cada ida y vuelta.</p>
           </div>
         </div>
@@ -424,15 +424,15 @@
         <div class="editorial-split">
           <div>
             <h2 id="govern-heading">6. Mantén los datos privados y organizados</h2>
-            <p>La privacidad y la integridad de los documentos forman parte de la app, no son un complemento. Los proyectos viven en tu Mac, las credenciales permanecen en el Llavero de macOS y el cifrado opcional protege los archivos en reposo.</p>
+            <p>La privacidad y la integridad de los documentos forman parte de la app, no son un complemento. Los proyectos viven en tu dispositivo; las credenciales permanecen en el Llavero de macOS en macOS o en el Administrador de credenciales de Windows en Windows, y el cifrado opcional protege los archivos en reposo.</p>
             <ul class="check-list">
               <li><strong>Proyectos cifrados:</strong> sella un contenedor <code>.prisma</code> con contraseña (AES-256-GCM con derivación de clave Argon2id). Si pierdes la contraseña y no hay copia en el Llavero, el contenedor no se puede recuperar.</li>
-              <li><strong>Credenciales:</strong> las contraseñas y tokens de bases de datos se guardan en el Llavero de macOS, nunca en archivos de proyecto ni registros.</li>
+              <li><strong>Credenciales:</strong> las contraseñas y tokens de bases de datos se guardan en el almacén de credenciales de la plataforma (Llavero de macOS en macOS; Administrador de credenciales de Windows en la compilación de Windows), nunca en archivos de proyecto ni registros.</li>
               <li><strong>Historial de versiones:</strong> instantáneas de revisión, diferencias semánticas, ramas locales y recuperación ante guardados interrumpidos.</li>
               <li><strong>Exportaciones restringidas:</strong> aplica filtros de filas y oculta tablas o columnas al exportar, con un registro de auditoría de cada exportación.</li>
-              <li><strong>App Sandbox y manifiesto de privacidad:</strong> acceso solo a los archivos que elijas, con <code>PrivacyInfo.xcprivacy</code> declarando sin seguimiento y sin datos recopilados.</li>
+              <li><strong>Seguridad por plataforma:</strong> la compilación de Mac App Store usa App Sandbox con acceso solo a los archivos que elijas y <code>PrivacyInfo.xcprivacy</code> declarando sin seguimiento y sin datos recopilados; la compilación de Windows para Microsoft Store es un paquete MSIX con credenciales en el Administrador de credenciales de Windows.</li>
               <li><strong>Paquete de soporte:</strong> crea un ZIP pequeño y redactado con versiones y líneas de registro, sin valores de celdas, fórmulas, filtros ni rutas completas.</li>
-              <li><strong>Compilación de Mac App Store:</strong> sin cuenta, sin nube, sin telemetría, sin comprobador de actualizaciones propio y sin controladores ODBC.</li>
+              <li><strong>Compilaciones de tienda:</strong> sin cuenta, sin nube, sin telemetría, sin comprobador de actualizaciones propio y sin controladores ODBC; las actualizaciones se entregan a través de Mac App Store o Microsoft Store.</li>
             </ul>
             <p>Los detalles técnicos están en el <a href="../../../../docs/bi/es/decode-bi/security/">Manual de seguridad documental</a>, el <a href="../../../../docs/bi/es/decode-bi/versioning/">Manual de versionado</a> y la <a href="../privacy/">página de Privacidad</a>.</p>
           </div>
@@ -458,8 +458,8 @@
           </figure>
           <div>
             <h2 id="settings-heading">7. Hazla cómoda de usar</h2>
-            <p>Elige un tema claro, oscuro o de alto contraste, selecciona un perfil de diseño del espacio de trabajo y escoge un perfil de teclado. Las preferencias se guardan en local en el contenedor sandbox de la app.</p>
-            <p>Decode BI admite navegación por teclado de macOS, estados de foco y menús nativos. El manual de usuario documenta los atajos y cada vista en la <a href="../../../../docs/bi/es/decode-bi/">documentación de Decode BI</a>.</p>
+            <p>Elige un tema claro, oscuro o de alto contraste, selecciona un perfil de diseño del espacio de trabajo y escoge un perfil de teclado. Las preferencias se guardan en local (contenedor sandbox en macOS; <code>%APPDATA%\DecodeBI</code> para el shell de escritorio de Windows). El shell de Windows expone por ahora preferencias de tema, escala de interfaz y límite de memoria; consulta la <a href="../../../../docs/bi/es/decode-bi/platforms/">guía de plataformas</a> para las diferencias.</p>
+            <p>Decode BI admite navegación por teclado de macOS, estados de foco y menús nativos. El shell de escritorio de Windows usa atajos con <code>Ctrl</code>; el manual de usuario documenta los atajos y cada vista en la <a href="../../../../docs/bi/es/decode-bi/">documentación de Decode BI</a>.</p>
           </div>
         </div>
       </div>
@@ -473,11 +473,12 @@
         </div>
         <div class="product-hero__actions">
           <span class="btn btn--primary" aria-disabled="true">Próximamente en Mac App Store · USD 19.99</span>
+          <span class="btn btn--primary" aria-disabled="true">Próximamente en Microsoft Store · USD 19.99</span>
           <a class="btn btn--secondary" href="../reference/">Explorador interactivo de referencia</a>
           <a class="btn btn--secondary" href="../download/">Precios y descarga</a>
           <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/">Manual de usuario</a>
         </div>
-        <p class="table-note" style="margin-top:14px;">Decode BI 1.0.0 aún no está publicada en la Mac App Store. Será una app de pago único (USD 19.99), sin suscripción, sin compras dentro de la app y sin prueba gratuita. No hay enlace público de descarga ni de compra hasta que Apple apruebe la publicación.</p>
+        <p class="table-note" style="margin-top:14px;">Decode BI 1.0.0 aún no está publicada en la Mac App Store ni en Microsoft Store. Será una app de pago único (USD 19.99) en cada tienda, sin suscripción, sin compras dentro de la app y sin prueba gratuita. No hay enlace público de descarga ni de compra, ni DMG, ZIP o MSIX de descarga directa, hasta que Apple y Microsoft aprueben sus respectivas publicaciones.</p>
       </div>
     </section>
     </main>

@@ -1,12 +1,12 @@
 ---
 title: Security and Privacy
-description: How Decode BI protects your data — local-first privacy, credentials in the macOS Keychain, encrypted and signed project containers, restricted exports, audit trail and honest limits.
+description: How Decode BI protects your data — local-first privacy, credentials in the macOS Keychain or Windows Credential Manager, encrypted and signed project containers, restricted exports, audit trail and honest limits on macOS and Windows.
 sidebar:
   label: Security and Privacy
   order: 12
 ---
 
-Decode BI is designed to keep your data on your Mac. There is no account, no cloud backend, no telemetry and no tracking. This page explains what is stored where, how to protect a project with a password and a signature, and what the app does not protect against.
+Decode BI is designed to keep your data on your device (Mac or Windows PC). There is no account, no cloud backend, no telemetry and no tracking. This page explains what is stored where, how to protect a project with a password and a signature, and what the app does not protect against. Most menu labels and screenshots describe the macOS app; Windows differences are noted below and in [Platforms and Windows Installation](../platforms/).
 
 ## Privacy by design
 
@@ -14,18 +14,18 @@ Decode BI is designed to keep your data on your Mac. There is no account, no clo
 |---|---|
 | Does Decode BI collect usage data or telemetry? | No |
 | Does it require an account or sign-in? | No |
-| Does it upload my data? | No. Data leaves your Mac only if you configure a network source (HTTP/API, PostgreSQL, MySQL, SQL Server) or enable your own AI provider in **Settings > AI** |
+| Does it upload my data? | No. Data leaves your device only if you configure a network source (HTTP/API, PostgreSQL, MySQL, SQL Server) or enable your own AI provider in **Settings > AI** |
 | What does the AI provider send? | Only when enabled: the unanswered question text (without quoted literals) and schema field names, never row values |
-| Does it check for updates on its own? | The Mac App Store build has no built-in updater or update checker; updates come through the App Store |
+| Does it check for updates on its own? | The store builds have no built-in updater or update checker; updates come through the Mac App Store or Microsoft Store respectively |
 | Does it use cookies or advertising identifiers? | No |
-| Where are my projects? | In the folders you choose on your Mac |
-| Where are settings stored? | Locally on this Mac, separate from projects (`Settings…`) |
+| Where are my projects? | In the folders you choose on your device |
+| Where are settings stored? | Locally on this device, separate from projects (sandbox container and `NSUserDefaults` on macOS; `%APPDATA%\DecodeBI` on Windows) |
 
-When you use a remote database or web source, the query or request is sent to the server you configured, using the credentials you saved. That connection is between your Mac and your server.
+When you use a remote database or web source, the query or request is sent to the server you configured, using the credentials you saved. That connection is between your device and your server.
 
-## Credentials and the Keychain
+## Credentials and platform credential stores
 
-- Passwords for databases, API keys and saved container passwords are stored in the **macOS Keychain**, never in `prisma.json`, `transforms.json`, logs or exported connection files.
+- Passwords for databases, API keys and saved container passwords are stored in the platform credential store: the **macOS Keychain** on macOS and **Windows Credential Manager** on Windows (service `com.inricate.decode-bi`). They are never stored in `prisma.json`, `transforms.json`, logs or exported connection files.
 - Manage source credentials in **Data > Data Source Settings…**: **Set or Replace Credential**, **Remove Credential**. The status shows **Credential set**, **No credential** or **Credential missing**.
 - Connection strings must not contain embedded passwords; Decode BI rejects them so secrets cannot leak into project files.
 - When you export a connection file (**Export Connection…**), you choose **Export With Reference** or **Export Without Reference**; a connection file never contains the secret itself.
@@ -38,7 +38,7 @@ Choose **File > Document Security & Signatures…** to open the security window 
 ### Seal an encrypted container
 
 1. Open the project you want to protect and choose **File > Document Security & Signatures…**.
-2. On the **Encrypt & Seal** tab, type a **Password** and **Confirm Password**. Optionally tick **Save password to macOS Keychain**.
+2. On the **Encrypt & Seal** tab, type a **Password** and **Confirm Password**. Optionally tick **Save password to macOS Keychain** (macOS).
 3. Click **Seal Encrypted Project…** and choose where to save the encrypted container.
 4. To reopen it later, use **File > Open Encrypted Project…** and enter the password (or let the Keychain provide it).
 
@@ -60,7 +60,7 @@ Signatures prove that the file bytes have not changed since signing and that the
 
 ### Lost password
 
-If you forget the container password and it was not saved in your Keychain, **the encrypted container cannot be recovered**. Keep an unencrypted backup of important projects if you might forget the password.
+If you forget the container password and it was not saved in your credential store, **the encrypted container cannot be recovered**. Keep an unencrypted backup of important projects if you might forget the password. The encryption and signature format is platform-independent; the macOS dialog labels and Keychain option shown above describe the macOS app, and Windows dialog parity is pending the Microsoft Store release.
 
 ## Restricted exports and sensitivity
 
@@ -80,15 +80,15 @@ If you forget the container password and it was not saved in your Keychain, **th
 
 | Protected | Not protected |
 |---|---|
-| Offline reading or tampering with sealed project files | Malware, administrator/root access or memory inspection on an unlocked Mac |
-| Credentials leaking into project, template or export files | A compromised or unlocked macOS Keychain session |
+| Offline reading or tampering with sealed project files | Malware, administrator/root or local admin access, or memory inspection on an unlocked device |
+| Credentials leaking into project, template or export files | A compromised or unlocked platform credential store session (macOS Keychain or Windows Credential Manager) |
 | Reordered, truncated or forged encrypted chunks | Weak passwords guessed offline by an attacker |
 | Changing or tampering with a signed container | Legal non-repudiation or qualified electronic signature claims |
 | Unauthorised columns or rows in restricted exports | Query-time multi-user security inside an unsealed project (local roles are a preview) |
 
 ## Technical note (for developers)
 
-Sealed containers use chunked AES-256-GCM with canonical authenticated data binding each chunk to the document, manifest hash and index; passwords derive a key-encryption key with Argon2id (64 MiB, 3 passes, random 16-byte salt); the document key is wrapped by the password-derived key or the macOS Keychain. Manifests record SHA-256 digests and optional multi-signer Ed25519 signatures. Project archives enforce path-traversal, symlink, 8 GiB total/2 GiB entry and 100:1 compression-ratio guards. Credentials live in the Keychain via the system security framework and are never written to project files.
+Sealed containers use chunked AES-256-GCM with canonical authenticated data binding each chunk to the document, manifest hash and index; passwords derive a key-encryption key with Argon2id (64 MiB, 3 passes, random 16-byte salt); the document key is wrapped by the password-derived key or the platform credential store (macOS Keychain on macOS; Windows Credential Manager on Windows). Manifests record SHA-256 digests and optional multi-signer Ed25519 signatures. Project archives enforce path-traversal, symlink, 8 GiB total/2 GiB entry and 100:1 compression-ratio guards. Credentials live in the platform credential store and are never written to project files.
 
 ## Next steps
 
@@ -96,3 +96,4 @@ Sealed containers use chunked AES-256-GCM with canonical authenticated data bind
 - [Projects and Files](../projects/)
 - [Versions and History](../versioning/)
 - [Settings](../settings/)
+- [Platforms and Windows Installation](../platforms/)

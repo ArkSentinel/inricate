@@ -1,14 +1,14 @@
 ---
 title: Decode BI User Manual
-description: User guide for Decode BI on macOS — what the app is, who it is for, where to start, requirements, availability, and an index of common tasks.
+description: User guide for Decode BI on macOS and Windows (Microsoft Store coming soon) — what the app is, who it is for, where to start, requirements, availability, platform differences, and an index of common tasks.
 sidebar:
   label: User Manual
   order: 1
 ---
 
-**Decode BI** is Inricate's local-first business intelligence app for macOS. You import data from files or databases, clean it with DataPrep and DTL, relate tables in a semantic model, write DAX measures, build interactive pages, and export the result — all on your Mac, with no account, no cloud service and no telemetry.
+**Decode BI** is Inricate's local-first business intelligence app for macOS and Windows. You import data from files or databases, clean it with DataPrep and DTL, relate tables in a semantic model, write DAX measures, build interactive pages, and export the result — all on your device, with no account, no cloud service and no telemetry.
 
-> **Availability:** Decode BI is **coming soon to the Mac App Store at USD 19.99**, a one-time purchase with no subscription, in-app purchases or trial. Until it is published there is no download link; the installation steps in [Getting Started](getting-started/) apply as soon as it is available. See [Licensing](licensing/) for details.
+> **Availability:** Decode BI is **coming soon to the Mac App Store and Microsoft Store at USD 19.99**, a one-time purchase with no subscription, in-app purchases or trial. Until each store release is published there is no download link; the installation steps in [Getting Started](getting-started/) and [Platforms and Windows Installation](platforms/) apply as soon as each release is available. See [Licensing](licensing/) for details.
 
 ## Who is it for
 
@@ -20,18 +20,19 @@ sidebar:
 
 | Item | Detail |
 |---|---|
-| Operating system | macOS 14.0 (Sonoma) or later |
-| Mac | Any Mac that supports macOS 14.0 (Sonoma) or later |
-| Account | None required for the app; an Apple Account is only needed to buy it on the Mac App Store |
+| Operating system | macOS 14.0 (Sonoma) or later on Apple Silicon (arm64); Windows 10 version 2004 (build 19041) or later / Windows 11 x64 (Microsoft Store, coming soon) |
+| Computer | Any Mac that supports macOS 14.0 (Sonoma) or later; on Windows, an x64 PC |
+| Account | None required for the app; an Apple Account is only needed to buy it on the Mac App Store, or a Microsoft account to buy it on Microsoft Store |
 | Network | Not required. Network is used only for sources you configure (HTTP/API, PostgreSQL, MySQL, SQL Server) or if you enable your own AI provider in Settings |
 | Languages | English and Spanish interface; number and date formats for System, English (United States), English (United Kingdom) and Spanish (Spain) |
-| Storage | Projects are folders on your Mac; keep them in a location you back up |
+| Storage | Projects are folders on your device; keep them in a location you back up |
 
 ## Start here
 
 | If you want to… | Read |
 |---|---|
 | Install the app and build a first report step by step | [Getting Started](getting-started/) |
+| Compare platforms and install on Windows when available | [Platforms and Windows Installation](platforms/) |
 | Follow a longer guided exercise | [Tutorials](../tutorials/) |
 | Create, open, save and recover projects | [Projects and Files](projects/) |
 | Import CSV, Excel, Parquet, SQLite or databases | [Import Data and Connectors](connectors/) |
@@ -53,8 +54,8 @@ sidebar:
 ## How this manual is organised
 
 - Every page starts with what the feature is for and when to use it, then gives numbered steps with the exact labels you see in the app.
-- Screenshots use a synthetic sample project; your data and project names will differ.
-- The manual describes the macOS app. The app is called **Decode BI** throughout. You may see “Prisma” in the technical reference for internal engine or file-format names (for example, the `.prisma` project format), never as the app name.
+- Screenshots use a synthetic sample project from macOS; your data and project names will differ. The Windows build is coming soon to Microsoft Store; see [Platforms and Windows Installation](platforms/) for its requirements, shortcuts and platform differences.
+- Most menu paths and shortcuts in this manual describe the macOS app. On Windows the desktop shell uses `Ctrl` shortcuts, Windows Credential Manager and MSIX packaging; see [Platforms and Windows Installation](platforms/). The app is called **Decode BI** throughout. You may see “Prisma” in the technical reference for internal engine or file-format names (for example, the `.prisma` project format), never as the app name.
 - Reference material lives outside this manual: [Ravel DAX functions](../ravel/functions/), [ETL functions](../etl/functions/), [transform operations](../etl/operations/), and [developer documentation](../developers/).
 
 ## A typical workflow
