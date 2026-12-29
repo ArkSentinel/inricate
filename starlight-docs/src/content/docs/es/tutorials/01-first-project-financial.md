@@ -7,7 +7,9 @@ sidebar:
 
 | Nivel | Tiempo estimado | Requisitos | Resultado final |
 |---|---|---|---|
-| Principiante | 15 min | macOS con Decode BI instalado (disponible en Mac App Store cuando se publique) | Un proyecto guardado con una tarjeta, un gráfico de columnas y una exportación a PDF |
+| Principiante | 15 min | macOS 14+ (Mac App Store, próximamente) o Windows 10 compilación 19041+ / Windows 11 x64 (Microsoft Store, próximamente) con Decode BI instalado | Un proyecto guardado con una tarjeta, un gráfico de columnas y una exportación a PDF |
+
+**Nota de plataforma:** los pasos y capturas usan la app de macOS (incluidos atajos `Cmd` y etiquetas de menú de macOS). En Windows el shell de escritorio usa `Ctrl` y su propio conjunto de atajos; consulta [Plataformas e instalación en Windows](../../decode-bi/platforms/).
 
 **Requisitos previos:** no necesitas experiencia en BI. Descarga primero el conjunto de datos y guárdalo en una carpeta que encuentres fácilmente, por ejemplo `Documentos/Decode BI práctica/`.
 

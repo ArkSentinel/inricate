@@ -1,25 +1,30 @@
 ---
 title: Getting Started
-description: Install Decode BI from the Mac App Store when available, create a project, import a CSV, write a first measure, build a visual, save and export — step by step on macOS.
+description: Install Decode BI from the Mac App Store or Microsoft Store when available (macOS and Windows), create a project, import a CSV, write a first measure, build a visual, save and export — step by step.
 sidebar:
   label: Getting Started
   order: 2
 ---
 
-This guide takes you from first launch to an exported page in a few minutes. It uses only the macOS app; you do not need a terminal, an account or a network connection.
+This guide takes you from first launch to an exported page in a few minutes. It does not require a terminal, an account or a network connection for local work.
 
-> **Not published yet:** Decode BI is coming soon to the Mac App Store at USD 19.99 (one-time purchase). The installation steps below apply when it becomes available. There is no download link until then.
+> **Not published yet:** Decode BI is coming soon to the Mac App Store and Microsoft Store at USD 19.99 (one-time purchase). The installation steps below apply when each store release becomes available. There is no download link, DMG, ZIP or MSIX until then. Platform details are in [Platforms and Windows Installation](../platforms/).
+
+The numbered steps, menu labels and screenshots in this guide describe the macOS app. The Windows desktop shell shares the project format and core workflow but uses `Ctrl` instead of `Cmd` for its verified shortcuts (for example `Ctrl+N`, `Ctrl+O`, `Ctrl+S`, `Ctrl+1` to `Ctrl+5`) and some labels differ; see [Platforms and Windows Installation](../platforms/) for the verified Windows shortcut list and differences.
 
 ## 1. What you need
 
 | Requirement | Notes |
 |---|---|
-| Mac with macOS 14.0 (Sonoma) or later | Decode BI is a native macOS app |
-| Mac App Store | For purchase, installation and updates once published |
+| Mac with macOS 14.0 (Sonoma) or later, Apple Silicon (arm64) | Mac App Store channel; native macOS app |
+| Windows 10 version 2004 (build 19041) or later / Windows 11 x64 | Microsoft Store channel (coming soon); MSIX desktop package |
+| Mac App Store or Microsoft Store | For purchase, installation and updates once published |
 | Data to analyse | A CSV file is enough for this guide; Excel, Parquet, JSON, SQLite and databases are also supported |
 | No account | Decode BI has no sign-in, cloud storage or telemetry |
 
-## 2. Install from the Mac App Store (coming soon)
+## 2. Install from your store (coming soon)
+
+### macOS: install from the Mac App Store
 
 When Decode BI is available on the Mac App Store:
 
@@ -30,6 +35,18 @@ When Decode BI is available on the Mac App Store:
 5. Click **Open** when the installation finishes, or launch **Decode BI** from **Applications** or Launchpad later.
 
 Updates are delivered through the Mac App Store, in **App Store > Updates** or automatically depending on your App Store settings. See [Licensing](../licensing/) for purchase and receipt details.
+
+### Windows: install from Microsoft Store (coming soon)
+
+When Decode BI is available on Microsoft Store:
+
+1. On a PC with Windows 10 version 2004 (build 19041) or later, or Windows 11 x64, open **Microsoft Store**.
+2. Search for **Decode BI** and open its product page (use the official link that will appear on the website once the app is live).
+3. Check the price: **USD 19.99**, one-time purchase. There are no in-app purchases, no subscription and no trial.
+4. Confirm with your Microsoft account and click **Install** (or **Get**).
+5. Open **Decode BI** from **Start** when the installation finishes.
+
+Updates are delivered through Microsoft Store; the Store build has no separate updater and no ODBC drivers. Source credentials are stored in Windows Credential Manager, and local configuration lives under `%APPDATA%\DecodeBI`. See [Platforms and Windows Installation](../platforms/) and [Licensing](../licensing/) for details.
 
 ## 3. Create a project
 
@@ -121,6 +138,7 @@ More solutions are in [Troubleshooting](../troubleshooting/).
 
 ## Next steps
 
+- [Platforms and Windows Installation](../platforms/) — macOS and Windows requirements, installation, shortcuts and differences.
 - [Projects and Files](../projects/) — autosave, recent projects and recovery.
 - [Import Data and Connectors](../connectors/) — all source types and limits.
 - [Prepare Data with DataPrep and DTL](../etl-editor/) — clean and combine tables.

@@ -13,7 +13,7 @@
         <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
         <h1>Licenciamiento, explicado</h1>
         <p class="hero-lead">
-          Decode BI será un pago único en la Mac App Store. Sin suscripción, sin compras dentro de la app, sin prueba gratuita y sin clave de licencia independiente que gestionar.
+          Decode BI será un pago único de USD 19.99 en la Mac App Store y Microsoft Store. Sin suscripción, sin compras dentro de la app, sin prueba gratuita y sin clave de licencia independiente que gestionar.
         </p>
       </div>
     </section>
@@ -21,33 +21,35 @@
     <section class="section" aria-labelledby="glance-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong>Precio y disponibilidad:</strong> {{BI_STORE_LABEL}}. {{BI_AVAILABILITY_NOTE}}
+          <strong>Precio y disponibilidad:</strong> {{BI_STORE_LABEL}} &middot; {{BI_MS_STORE_LABEL}}. {{BI_AVAILABILITY_NOTE}}
         </div>
 
         <div class="section-header">
           <h2 id="glance-heading">En resumen</h2>
-          <p>Qué significa la compra en la práctica para la edición de Mac App Store.</p>
+          <p>Qué significa la compra en la práctica para las ediciones de Mac App Store y Microsoft Store. Ninguna de las dos publicaciones en tienda está disponible todavía.</p>
         </div>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <caption>Términos de licenciamiento de Decode BI en resumen</caption>
+            <caption>Términos de licenciamiento de Decode BI en resumen por tienda</caption>
             <thead>
               <tr>
                 <th scope="col">Tema</th>
-                <th scope="col">Qué significa para ti</th>
+                <th scope="col">Mac App Store</th>
+                <th scope="col">Microsoft Store</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Dónde se compra</th><td>En la Mac App Store. La app aún no está publicada; el enlace de compra aparecerá aquí cuando esté disponible.</td></tr>
-              <tr><th scope="row">Precio</th><td>{{BI_PRICE}} como pago único.</td></tr>
-              <tr><th scope="row">Suscripción</th><td>Ninguna. Compras la app una vez, no cada mes ni cada año.</td></tr>
-              <tr><th scope="row">Compras dentro de la app</th><td>Ninguna. Todas las funciones están incluidas en la compra; no hay complementos de pago dentro de la app.</td></tr>
-              <tr><th scope="row">Prueba gratuita</th><td>Ninguna. No hay versión de prueba en 1.0.0.</td></tr>
-              <tr><th scope="row">Clave de licencia y restauración</th><td>Sin clave de licencia independiente. La compra queda vinculada a tu Apple ID a través de la Mac App Store y puedes instalar la app en tu Mac desde tu cuenta de App Store. No interviene ninguna restauración de compras dentro de la app.</td></tr>
-              <tr><th scope="row">Recibo</th><td>Apple proporciona el recibo y el registro de compra a través de la Mac App Store.</td></tr>
-              <tr><th scope="row">Actualizaciones</th><td>Se entregan a través de la Mac App Store. La app no incluye actualizador ni comprobador de actualizaciones propios.</td></tr>
-              <tr><th scope="row">Reembolsos</th><td>Los gestiona Apple según las condiciones de la App Store y tus derechos como consumidor locales. Usa el soporte de compras de la App Store de Apple para solicitar un reembolso.</td></tr>
-              <tr><th scope="row">Otros programas de licencia</th><td>Para 1.0.0 solo está previsto el pago único en la Mac App Store. No se venden programas académicos, institucionales ni de claves offline.</td></tr>
+              <tr><th scope="row">Dónde se compra</th><td>En la Mac App Store. La app aún no está publicada; el enlace de compra aparecerá aquí cuando esté disponible.</td><td>En Microsoft Store. La app aún no está publicada; el enlace de compra aparecerá aquí cuando esté disponible.</td></tr>
+              <tr><th scope="row">Plataforma</th><td>macOS 14.0+ en Apple Silicon (arm64).</td><td>Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 x64; se instala como paquete MSIX.</td></tr>
+              <tr><th scope="row">Precio</th><td>{{BI_PRICE}} como pago único.</td><td>{{BI_PRICE}} como pago único.</td></tr>
+              <tr><th scope="row">Suscripción</th><td>Ninguna. Compras la app una vez, no cada mes ni cada año.</td><td>Ninguna. Compras la app una vez, no cada mes ni cada año.</td></tr>
+              <tr><th scope="row">Compras dentro de la app</th><td>Ninguna. Todas las funciones están incluidas en la compra; no hay complementos de pago dentro de la app.</td><td>Ninguna. Todas las funciones están incluidas en la compra; no hay complementos de pago dentro de la app.</td></tr>
+              <tr><th scope="row">Prueba gratuita</th><td>Ninguna. No hay versión de prueba en 1.0.0.</td><td>Ninguna. No hay versión de prueba en 1.0.0.</td></tr>
+              <tr><th scope="row">Clave de licencia y restauración</th><td>Sin clave de licencia independiente ni flujo de restauración dentro de la app. La compra queda vinculada a tu cuenta de Apple a través de la Mac App Store y la app se instala desde tu cuenta de App Store.</td><td>Sin clave de licencia independiente ni flujo de restauración dentro de la app. La compra queda vinculada a la cuenta de Microsoft usada en Microsoft Store y la app se instala desde tu biblioteca de Microsoft Store según los términos de Microsoft.</td></tr>
+              <tr><th scope="row">Recibo</th><td>Apple proporciona el recibo y el registro de compra a través de la Mac App Store.</td><td>Microsoft proporciona el recibo y el registro de compra a través de Microsoft Store.</td></tr>
+              <tr><th scope="row">Actualizaciones</th><td>Se entregan a través de la Mac App Store. La compilación de tienda no incluye actualizador ni comprobador de actualizaciones propios.</td><td>Se entregan a través de Microsoft Store. La compilación de tienda no incluye actualizador ni comprobador de actualizaciones propios.</td></tr>
+              <tr><th scope="row">Reembolsos</th><td>Los gestiona Apple según las condiciones de la App Store y tus derechos como consumidor locales. Usa el soporte de compras de la App Store de Apple para solicitar un reembolso.</td><td>Los gestiona Microsoft según las condiciones de Microsoft Store y tus derechos como consumidor locales. Usa el soporte de Microsoft Store para solicitar un reembolso.</td></tr>
+              <tr><th scope="row">Otros programas de licencia</th><td>No se venden programas académicos, institucionales ni de claves offline.</td><td>No se venden programas académicos, institucionales ni de claves offline.</td></tr>
             </tbody>
           </table>
         </div>
@@ -56,13 +58,17 @@
 
     <section class="section section--bordered" aria-labelledby="how-heading">
       <div class="container container--wide">
-        <div class="editorial-split">
+        <div class="section-header">
+          <h2 id="how-heading">Cómo funciona la compra</h2>
+          <p>Cada tienda gestiona su propio pago, recibo y actualizaciones. En ninguno de los dos casos necesitas una cuenta independiente de Decode BI.</p>
+        </div>
+        <div class="feature-columns">
           <div>
-            <h2 id="how-heading">Cómo funciona la compra</h2>
-            <ol class="flow-steps" style="grid-template-columns:1fr;">
+            <h3>Mac App Store</h3>
+            <ol class="flow-steps flow-steps--single">
               <li>
                 <h3>Compra en la Mac App Store</h3>
-                <p>Paga una sola vez con tu Apple ID cuando Decode BI esté disponible.</p>
+                <p>Paga una sola vez con tu cuenta de Apple cuando Decode BI esté disponible.</p>
               </li>
               <li>
                 <h3>Instálala en tu Mac</h3>
@@ -79,10 +85,43 @@
             </ol>
           </div>
           <div>
-            <h2>Actualizaciones y archivos de proyecto</h2>
-            <p>Las actualizaciones se aplican a través de la Mac App Store, de modo que macOS se encarga de la instalación y la app no ejecuta un demonio de actualización propio ni comprobaciones remotas.</p>
+            <h3>Microsoft Store</h3>
+            <ol class="flow-steps flow-steps--single">
+              <li>
+                <h3>Compra en Microsoft Store</h3>
+                <p>Paga una sola vez con tu cuenta de Microsoft cuando Decode BI esté disponible en Windows.</p>
+              </li>
+              <li>
+                <h3>Instálala en tu PC Windows</h3>
+                <p>Instala el paquete MSIX desde Microsoft Store en Windows 10 (compilación 19041) o posterior / Windows 11 x64. No hace falta ningún archivo de clave ni paso de activación.</p>
+              </li>
+              <li>
+                <h3>Úsala sin conexión</h3>
+                <p>Abre y trabaja en proyectos sin conexión a internet. No hay inicio de sesión de cuenta ni servidor de licencias de Inricate.</p>
+              </li>
+              <li>
+                <h3>Actualiza mediante Microsoft Store</h3>
+                <p>Las versiones nuevas llegan a Microsoft Store; la compilación de tienda nunca busca actualizaciones por su cuenta.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="updates-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="updates-heading">Actualizaciones y archivos de proyecto</h2>
+            <p>Las actualizaciones se aplican a través de la tienda donde compraste la app, de modo que la tienda gestiona la instalación y Decode BI no ejecuta un demonio de actualización propio ni comprobaciones remotas.</p>
             <p>Tus archivos de proyecto son independientes de cómo compraste la app. Los proyectos siguen siendo compatibles entre versiones menores; abrir un proyecto creado por una versión de formato más nueva y no soportada se rechaza en lugar de arriesgar pérdida de datos.</p>
             <p>Consulta la <a href="../privacy/">página de Privacidad</a>, <a href="../download/">Precios y descarga</a> y la <a href="../../../../docs/bi/es/decode-bi/licensing/">referencia técnica de licenciamiento</a>.</p>
+          </div>
+          <div>
+            <h2>Diferencias entre plataformas</h2>
+            <p>En macOS, la app se ejecuta en App Sandbox y guarda las credenciales de origen en el Llavero de macOS. En Windows, la compilación de Microsoft Store es un paquete MSIX y guarda las credenciales de origen en el Administrador de credenciales de Windows.</p>
+            <p>Ninguna de las compilaciones de tienda incluye controladores ODBC. Consulta la <a href="../../../../docs/bi/es/decode-bi/platforms/">guía de plataformas</a> para requisitos y atajos de Windows.</p>
           </div>
         </div>
       </div>
@@ -91,11 +130,11 @@
     <section class="section section--bordered" aria-labelledby="direct-heading">
       <div class="container container--wide">
         <div class="notice-box">
-          <strong id="direct-heading">Descarga directa (Gumroad): diferida.</strong>
+          <strong id="direct-heading">Descarga directa (Gumroad / ZIP de Windows): diferida.</strong>
           {{BI_DIRECT_NOTE}}
           Un candidato anterior de descarga directa se conserva solo como registro histórico; no está a la venta, no tiene enlace público de descarga y no requiere ninguna acción por tu parte.
         </div>
-        <p style="margin-top:16px;">Si en el futuro se ofrece un canal directo, sus condiciones se publicarán por separado. Hasta entonces, la Mac App Store es el único canal de compra previsto para Decode BI 1.0.0.</p>
+        <p style="margin-top:16px;">Si en el futuro se ofrece un canal directo, sus condiciones se publicarán por separado. Hasta entonces, la Mac App Store y Microsoft Store son los únicos canales públicos de compra previstos para Decode BI 1.0.0. Linux no está anunciado.</p>
       </div>
     </section>
 
@@ -105,11 +144,13 @@
           <summary>Nota técnica para desarrolladores</summary>
           <div class="tech-note__body">
             <p>La compilación de Mac App Store valida el derecho de uso mediante el marco StoreKit de Apple y el recibo de la App Store. La verificación offline de claves firmadas (Ed25519) no está activa en la compilación de Mac App Store y la app no realiza llamadas de red a Inricate para licenciamiento.</p>
+            <p>La compilación prevista para Microsoft Store está diseñada para desbloquearse mediante la compra en Microsoft Store y entregar actualizaciones por Microsoft Store, sin aviso de prueba, sin pantalla de licencia offline, sin flujo de compras integradas y sin actualizador propio. La validación final de Store está pendiente de aprobación de Microsoft. La verificación offline de claves firmadas queda reservada para el canal directo diferido y no forma parte de la compilación de tienda.</p>
             <p><a href="../../../../docs/bi/es/decode-bi/licensing/">Referencia técnica de licenciamiento &rarr;</a></p>
           </div>
         </details>
         <div class="product-hero__actions" style="margin-top:24px;">
           {{BI_STORE_CTA}}
+          {{BI_MS_STORE_CTA}}
           <a class="btn btn--secondary" href="../download/">Precios y descarga</a>
           <a class="btn btn--secondary" href="../privacy/">Privacidad</a>
         </div>

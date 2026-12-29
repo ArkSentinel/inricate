@@ -1,25 +1,30 @@
 ---
 title: Primeros pasos
-description: Instala Decode BI desde Mac App Store cuando esté disponible, crea un proyecto, importa un CSV, escribe tu primera medida, construye un visual, guarda y exporta — paso a paso en macOS.
+description: Instala Decode BI desde Mac App Store o Microsoft Store cuando esté disponible (macOS y Windows), crea un proyecto, importa un CSV, escribe tu primera medida, construye un visual, guarda y exporta — paso a paso.
 sidebar:
   label: Primeros pasos
   order: 2
 ---
 
-Esta guía te lleva desde el primer inicio hasta una página exportada en unos minutos. Solo usa la app de macOS; no necesitas terminal, cuenta ni conexión a Internet.
+Esta guía te lleva desde el primer inicio hasta una página exportada en unos minutos. No necesitas terminal, cuenta ni conexión a Internet para trabajar en local.
 
-> **Aún no publicada:** Decode BI está próximamente en Mac App Store a USD 19.99 (pago único). Los pasos de instalación de abajo aplican cuando esté disponible. Hasta entonces no hay enlace de descarga.
+> **Aún no publicada:** Decode BI está próximamente en Mac App Store y Microsoft Store a USD 19.99 (pago único). Los pasos de instalación de abajo aplican cuando cada publicación en tienda esté disponible. Hasta entonces no hay enlace de descarga, DMG, ZIP ni MSIX. Los detalles de plataforma están en [Plataformas e instalación en Windows](../platforms/).
+
+Los pasos numerados, las etiquetas de menú y las capturas de esta guía describen la app de macOS. El shell de escritorio de Windows comparte el formato de proyecto y el flujo principal, pero usa `Ctrl` en lugar de `Cmd` para sus atajos verificados (por ejemplo `Ctrl+N`, `Ctrl+O`, `Ctrl+S`, `Ctrl+1` a `Ctrl+5`) y algunas etiquetas cambian; consulta [Plataformas e instalación en Windows](../platforms/) para la lista verificada de atajos y diferencias de Windows.
 
 ## 1. Qué necesitas
 
 | Requisito | Notas |
 |---|---|
-| Mac con macOS 14.0 (Sonoma) o posterior | Decode BI es una app nativa de macOS |
-| Mac App Store | Para la compra, la instalación y las actualizaciones cuando esté publicada |
+| Mac con macOS 14.0 (Sonoma) o posterior, Apple Silicon (arm64) | Canal Mac App Store; app nativa de macOS |
+| Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 x64 | Canal Microsoft Store (próximamente); paquete de escritorio MSIX |
+| Mac App Store o Microsoft Store | Para la compra, la instalación y las actualizaciones cuando estén publicadas |
 | Datos para analizar | Un archivo CSV basta para esta guía; también se admiten Excel, Parquet, JSON, SQLite y bases de datos |
 | Sin cuenta | Decode BI no tiene inicio de sesión, almacenamiento en la nube ni telemetría |
 
-## 2. Instalar desde Mac App Store (próximamente)
+## 2. Instalar desde tu tienda (próximamente)
+
+### macOS: instalar desde Mac App Store
 
 Cuando Decode BI esté disponible en Mac App Store:
 
@@ -30,6 +35,18 @@ Cuando Decode BI esté disponible en Mac App Store:
 5. Haz clic en **Abrir** cuando termine la instalación, o inicia **Decode BI** más tarde desde **Aplicaciones** o Launchpad.
 
 Las actualizaciones se entregan a través de Mac App Store, en **App Store > Actualizaciones** o automáticamente según tus ajustes de App Store. Consulta [Licenciamiento](../licensing/) para la compra y el recibo.
+
+### Windows: instalar desde Microsoft Store (próximamente)
+
+Cuando Decode BI esté disponible en Microsoft Store:
+
+1. En un PC con Windows 10 versión 2004 (compilación 19041) o posterior, o Windows 11 x64, abre **Microsoft Store**.
+2. Busca **Decode BI** y abre su ficha (usa el enlace oficial que aparecerá en el sitio web cuando la app esté publicada).
+3. Comprueba el precio: **USD 19.99**, pago único. No hay compras integradas, ni suscripción, ni prueba.
+4. Confirma con tu cuenta de Microsoft y haz clic en **Instalar** (u **Obtener**).
+5. Abre **Decode BI** desde **Inicio** cuando termine la instalación.
+
+Las actualizaciones se entregan a través de Microsoft Store; la compilación de tienda no incluye actualizador propio ni controladores ODBC. Las credenciales de origen se guardan en el Administrador de credenciales de Windows y la configuración local vive en `%APPDATA%\DecodeBI`. Consulta [Plataformas e instalación en Windows](../platforms/) y [Licenciamiento](../licensing/) para más detalles.
 
 ## 3. Crear un proyecto
 
@@ -121,6 +138,7 @@ Encontrarás más soluciones en [Solución de problemas](../troubleshooting/).
 
 ## Siguientes pasos
 
+- [Plataformas e instalación en Windows](../platforms/) — requisitos, instalación, atajos y diferencias de macOS y Windows.
 - [Proyectos y archivos](../projects/) — guardado automático, proyectos recientes y recuperación.
 - [Importar datos y conectores](../connectors/) — todos los tipos de origen y límites.
 - [Preparar datos con DataPrep y DTL](../etl-editor/) — limpia y combina tablas.

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "id": "bi-studio",
   "internal_codename": "Prisma",
   "commercial_name": {
@@ -8,12 +8,12 @@
   },
   "short_name": "Decode BI",
   "tagline": {
-    "en": "Native BI for Mac. Your data stays on your Mac.",
-    "es": "BI nativo para Mac. Tus datos se quedan en tu Mac."
+    "en": "Native BI for Mac and Windows. Your data stays on your device.",
+    "es": "BI nativo para Mac y Windows. Tus datos se quedan en tu dispositivo."
   },
   "description": {
-    "en": "Import your data, prepare it, model with DAX, and build interactive reports in a native macOS app. Everything runs locally: no account, no cloud, no telemetry.",
-    "es": "Importa tus datos, prepáralos, modela con DAX y crea informes interactivos en una app nativa para macOS. Todo se ejecuta en local: sin cuenta, sin nube y sin telemetría."
+    "en": "Import your data, prepare it, model with DAX, and build interactive reports in a native local-first app. Decode BI 1.0.0 is coming soon to the Mac App Store and Microsoft Store for USD 19.99 as a one-time purchase. Everything runs locally: no account, no cloud, no telemetry.",
+    "es": "Importa tus datos, prepáralos, modela con DAX y crea informes interactivos en una app nativa local-first. Decode BI 1.0.0 está próximamente en Mac App Store y Microsoft Store por USD 19.99 como pago único. Todo se ejecuta en local: sin cuenta, sin nube y sin telemetría."
   },
   "logo": "assets/icons/bi-studio-mark.svg",
   "version": "1.0.0",
@@ -22,20 +22,34 @@
     "en": "macOS 14.0+ (Sonoma or later)",
     "es": "macOS 14.0+ (Sonoma o posterior)"
   },
+  "platform_windows": {
+    "en": "Windows 10 version 2004 (build 19041) or later / Windows 11 (x64)",
+    "es": "Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 (x64)"
+  },
+  "platform_summary": {
+    "en": "macOS 14.0+ · Windows 10/11 (Microsoft Store, coming soon)",
+    "es": "macOS 14.0+ · Windows 10/11 (Microsoft Store, próximamente)"
+  },
   "architecture": {
     "en": "Apple Silicon (arm64)",
     "es": "Apple Silicon (arm64)"
   },
+  "architecture_summary": {
+    "en": "Apple Silicon (arm64) on macOS · x64 on Windows",
+    "es": "Apple Silicon (arm64) en macOS · x64 en Windows"
+  },
+  "platform_json_ld": "macOS 14.0+, Windows 10 (build 19041)+ / Windows 11 (x64)",
+  "architecture_json_ld": "Apple Silicon (arm64); x64 (Windows)",
   "availability": {
-    "status": "pending_app_store",
+    "status": "pending_stores",
     "public_download_enabled": false,
     "label": {
-      "en": "Coming soon to the Mac App Store · USD 19.99",
-      "es": "Próximamente en Mac App Store · USD 19.99"
+      "en": "Coming soon to the Mac App Store and Microsoft Store · USD 19.99",
+      "es": "Próximamente en Mac App Store y Microsoft Store · USD 19.99"
     },
     "note": {
-      "en": "Decode BI 1.0.0 is not published on the Mac App Store yet. It will be a one-time paid app (USD 19.99), with no subscription, no in-app purchases, and no trial. There is no public download or purchase link until Apple approves the release.",
-      "es": "Decode BI 1.0.0 aún no está publicada en la Mac App Store. Será una app de pago único (USD 19.99), sin suscripción, sin compras dentro de la app y sin prueba gratuita. No hay enlace público de descarga ni de compra hasta que Apple apruebe la publicación."
+      "en": "Decode BI 1.0.0 is not published on the Mac App Store or Microsoft Store yet. It will be a one-time paid app (USD 19.99) on each store, with no subscription, no in-app purchases, and no trial. There is no public download or purchase link, and no direct DMG, ZIP, or MSIX download, until Apple and Microsoft approve their respective releases.",
+      "es": "Decode BI 1.0.0 aún no está publicada en la Mac App Store ni en Microsoft Store. Será una app de pago único (USD 19.99) en cada tienda, sin suscripción, sin compras dentro de la app y sin prueba gratuita. No hay enlace público de descarga ni de compra, ni DMG, ZIP o MSIX de descarga directa, hasta que Apple y Microsoft aprueben sus respectivas publicaciones."
     }
   },
   "store": {
@@ -76,8 +90,62 @@
       "es": "Pago único de USD 19.99 en la Mac App Store. Sin suscripción, sin compras dentro de la app, sin prueba gratuita y sin clave de licencia independiente."
     },
     "note": {
-      "en": "When Decode BI is available on the Mac App Store, Apple will process the purchase and provide the receipt. Updates are delivered through the Mac App Store; the app includes no separate updater.",
-      "es": "Cuando Decode BI esté disponible en la Mac App Store, Apple procesará la compra y emitirá el recibo. Las actualizaciones se entregan a través de la Mac App Store; la app no incluye un actualizador propio."
+      "en": "When Decode BI is available on the Mac App Store, Apple will process the purchase and provide the receipt. Updates are delivered through the Mac App Store; the store build includes no separate updater.",
+      "es": "Cuando Decode BI esté disponible en la Mac App Store, Apple procesará la compra y emitirá el recibo. Las actualizaciones se entregan a través de la Mac App Store; la compilación de tienda no incluye un actualizador propio."
+    }
+  },
+  "microsoft_store": {
+    "name": "Microsoft Store",
+    "status": "pending",
+    "price": 19.99,
+    "price_display": "USD 19.99",
+    "currency": "USD",
+    "pricing_model": "paid_upfront",
+    "one_time_purchase": true,
+    "subscription": false,
+    "iap": false,
+    "trial": false,
+    "restore_purchases": false,
+    "url": null,
+    "platform": {
+      "en": "Windows 10 version 2004 (build 19041) or later / Windows 11 (x64)",
+      "es": "Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 (x64)"
+    },
+    "architecture": {
+      "en": "x64",
+      "es": "x64"
+    },
+    "package": {
+      "en": "MSIX package (Win32 desktop app, full-trust)",
+      "es": "Paquete MSIX (app de escritorio Win32, plena confianza)"
+    },
+    "status_label": {
+      "pending": {
+        "en": "Coming soon to Microsoft Store",
+        "es": "Próximamente en Microsoft Store"
+      },
+      "live": {
+        "en": "Available on Microsoft Store",
+        "es": "Disponible en Microsoft Store"
+      }
+    },
+    "cta_label": {
+      "pending": {
+        "en": "Coming soon to Microsoft Store · USD 19.99",
+        "es": "Próximamente en Microsoft Store · USD 19.99"
+      },
+      "live": {
+        "en": "Download from Microsoft Store",
+        "es": "Descargar en Microsoft Store"
+      }
+    },
+    "price_note": {
+      "en": "One-time purchase of USD 19.99 on Microsoft Store. No subscription, no in-app purchases, no trial, and no separate license key.",
+      "es": "Pago único de USD 19.99 en Microsoft Store. Sin suscripción, sin compras dentro de la app, sin prueba gratuita y sin clave de licencia independiente."
+    },
+    "note": {
+      "en": "When Decode BI is available on Microsoft Store, Microsoft will process the purchase and provide the receipt. Updates are delivered through Microsoft Store; the store build includes no separate updater. The Microsoft Store build is distributed as an MSIX package for Windows 10 (build 19041+) and Windows 11 x64 and does not include ODBC drivers.",
+      "es": "Cuando Decode BI esté disponible en Microsoft Store, Microsoft procesará la compra y emitirá el recibo. Las actualizaciones se entregan a través de Microsoft Store; la compilación de tienda no incluye un actualizador propio. La compilación de Microsoft Store se distribuye como paquete MSIX para Windows 10 (compilación 19041 o posterior) y Windows 11 x64 y no incluye controladores ODBC."
     }
   },
   "direct_channel": {
@@ -88,8 +156,8 @@
     },
     "url": null,
     "note": {
-      "en": "A direct-download/Gumroad channel is deferred and not available now. There is no public DMG, no license key purchase, and no download link on this site.",
-      "es": "El canal de descarga directa/Gumroad está diferido y no está disponible ahora. No hay DMG público, ni compra de claves de licencia, ni enlace de descarga en este sitio."
+      "en": "A direct-download/Gumroad channel is deferred and not available now. There is no public DMG, ZIP, MSIX, license key purchase, or download link on this site.",
+      "es": "El canal de descarga directa/Gumroad está diferido y no está disponible ahora. No hay DMG, ZIP ni MSIX público, ni compra de claves de licencia, ni enlace de descarga en este sitio."
     }
   },
   "pricing": {
@@ -102,28 +170,42 @@
       "es": "Pago único"
     },
     "note": {
-      "en": "Decode BI will be sold as a one-time purchase on the Mac App Store for USD 19.99, with no subscription, no in-app purchases, and no trial. The app is not published yet.",
-      "es": "Decode BI se venderá como pago único en la Mac App Store por USD 19.99, sin suscripción, sin compras dentro de la app y sin prueba gratuita. La app aún no está publicada."
+      "en": "Decode BI will be sold as a one-time purchase on the Mac App Store and Microsoft Store for USD 19.99, with no subscription, no in-app purchases, and no trial. Neither store release is published yet.",
+      "es": "Decode BI se venderá como pago único en la Mac App Store y Microsoft Store por USD 19.99, sin suscripción, sin compras dentro de la app y sin prueba gratuita. Ninguna de las dos publicaciones en tienda está disponible todavía."
     }
   },
   "urls": {
     "app_store": null,
+    "microsoft_store": null,
     "direct": null,
     "docs_en": "../../docs/bi/en/",
     "docs_es": "../../../docs/bi/es/",
     "getting_started_en": "../../docs/bi/en/decode-bi/getting-started/",
     "getting_started_es": "../../../docs/bi/es/decode-bi/getting-started/",
+    "platforms_en": "../../docs/bi/en/decode-bi/platforms/",
+    "platforms_es": "../../../docs/bi/es/decode-bi/platforms/",
     "tutorials_en": "../../docs/bi/en/tutorials/",
     "tutorials_es": "../../../docs/bi/es/tutorials/",
     "support_en": "../../support/",
     "support_es": "../../../es/support/"
   },
   "system_requirements": {
-    "os": "macOS 14.0+",
-    "arch": "Apple Silicon (arm64)",
-    "ram_min": "8 GB (16 GB recommended for large models)",
-    "disk_min": "250 MB application + local project storage",
-    "network": "Not required for local work (100% local-first; optional for remote database/HTTP sources you configure)"
+    "macos": {
+      "os": "macOS 14.0+",
+      "arch": "Apple Silicon (arm64)",
+      "ram_min": "8 GB (16 GB recommended for large models)",
+      "disk_min": "250 MB application + local project storage",
+      "network": "Not required for local work (100% local-first; optional for remote database/HTTP sources you configure)",
+      "distribution": "Mac App Store (pending), one-time purchase USD 19.99"
+    },
+    "windows": {
+      "os": "Windows 10 version 2004 (build 19041) or later / Windows 11",
+      "arch": "x64",
+      "package": "MSIX (Win32 desktop app, full-trust capability runFullTrust)",
+      "distribution": "Microsoft Store (pending), one-time purchase USD 19.99",
+      "network": "Not required for local work after installation; Microsoft Store needs a connection to install and update",
+      "notes": "The Microsoft Store build does not include ODBC drivers and has no separate updater; updates are delivered through Microsoft Store."
+    }
   },
   "release_artifact": {
     "legacy": true,

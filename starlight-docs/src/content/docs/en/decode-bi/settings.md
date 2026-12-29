@@ -1,12 +1,14 @@
 ---
 title: Settings
-description: Configure Decode BI on macOS — General (layout, appearance, language and number formats), Data & Save (autosave, import flow, script steps), Privacy defaults and the optional AI question provider.
+description: Configure Decode BI — macOS Settings (layout, appearance, language and number formats, autosave, import flow, script steps, privacy defaults, optional AI provider) and Windows shell Preferences and storage differences.
 sidebar:
   label: Settings
   order: 11
 ---
 
-Open **Settings…** from the **Decode BI** menu (`Cmd+,`). Settings are stored on this Mac and are not part of the project. The window has four tabs: **General**, **Data & Save**, **Privacy** and **AI**. Use **Reset to Defaults** to restore every option to its initial value.
+Open **Settings…** from the **Decode BI** menu (`Cmd+,`) on macOS. Settings are stored locally on this device and are not part of the project. The macOS window has four tabs: **General**, **Data & Save**, **Privacy** and **AI**. Use **Reset to Defaults** to restore every option to its initial value.
+
+> **Windows differences:** This page and its screenshots describe the macOS app. On Windows (Microsoft Store, coming soon), the desktop shell has its own **Preferences** for theme, UI scale and RAM cap, opened from the File/backstage area or the command palette (`Ctrl+K`). Local configuration lives under `%APPDATA%\DecodeBI`, and source credentials use Windows Credential Manager instead of the macOS Keychain. The remaining macOS tabs and labels below may differ on Windows until the Store release is documented; see [Platforms and Windows Installation](../platforms/).
 
 ![Settings window of Decode BI showing the General tab with workspace layout, appearance and regional settings](/docs/bi/images/docs/settings-en.webp)
 
@@ -30,7 +32,7 @@ Open **Settings…** from the **Decode BI** menu (`Cmd+,`). Settings are stored 
 ## General
 
 - **Workspace Layout** changes how wide the sidebar and right panes are; the layout presets are also available from **View > Workspace Layout**. Choose **Compact** when working on a small display.
-- **Appearance** toggles only the window frame and controls. Report colours are controlled by the report theme in **View > Report Theme**. **View > UI Density** adjusts the spacing of the interface.
+- **Appearance** toggles only the window frame and controls. Report colours are controlled by the report theme in **View > Report Theme**. **View > UI Density** adjusts the spacing of the interface. On Windows the desktop shell inherits the system light/dark theme and accent colour by default.
 - **Language** changes how numbers and dates appear in cells and labels (grouping and decimal separators, date order). It does not change the language of menus; to see the interface in Spanish, set the app language in macOS System Settings (or use a system in Spanish).
 
 ## Data & Save
@@ -76,3 +78,4 @@ Click **Reset to Defaults** at the bottom of the Settings window to return layou
 - [Projects and Files](../projects/)
 - [Keyboard Shortcuts](../shortcuts/)
 - [Governance for Users](../governance/)
+- [Platforms and Windows Installation](../platforms/)

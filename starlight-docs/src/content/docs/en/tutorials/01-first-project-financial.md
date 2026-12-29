@@ -7,7 +7,9 @@ sidebar:
 
 | Level | Estimated time | Requirements | Final result |
 |---|---|---|---|
-| Beginner | 15 min | macOS with Decode BI installed (available on the Mac App Store when published) | A saved project with a card, a column chart, and a PDF export |
+| Beginner | 15 min | macOS 14+ (Mac App Store, coming soon) or Windows 10 build 19041+ / Windows 11 x64 (Microsoft Store, coming soon) with Decode BI installed | A saved project with a card, a column chart, and a PDF export |
+
+**Platform note:** the steps and screenshots use the macOS app (including `Cmd` shortcuts and macOS menu labels). On Windows the desktop shell uses `Ctrl` and its own shortcut set; see [Platforms and Windows Installation](../../decode-bi/platforms/).
 
 **Prerequisites:** no prior BI experience. Download the dataset first and keep it in a folder you can find, for example `Documents/Decode BI practice/`.
 

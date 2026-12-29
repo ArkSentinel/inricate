@@ -13,7 +13,7 @@
         <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}} (build {{BI_BUILD}})</p>
         <h1>Precios y descarga</h1>
         <p class="hero-lead">
-          Decode BI se venderá como pago único en la Mac App Store por USD 19.99. La app aún no está publicada; esta página explica el precio, los requisitos y cómo funcionará la instalación.
+          Decode BI se venderá como pago único por USD 19.99 en la Mac App Store y Microsoft Store. Ninguna de las dos publicaciones en tienda está disponible todavía; esta página explica el precio, los requisitos de cada plataforma y cómo funcionará la instalación en cada tienda.
         </p>
       </div>
     </section>
@@ -21,29 +21,43 @@
     <section class="section" aria-labelledby="availability-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong id="availability-heading">{{BI_STORE_LABEL}}:</strong> {{BI_AVAILABILITY_NOTE}}
+          <strong id="availability-heading">Disponibilidad:</strong> {{BI_STORE_LABEL}} &middot; {{BI_MS_STORE_LABEL}}. {{BI_AVAILABILITY_NOTE}}
         </div>
 
-        <div class="store-panel">
+        <div class="store-grid">
           <div class="store-panel__price">
             <span class="store-panel__amount">{{BI_PRICE}}</span>
-            <span class="store-panel__label">{{BI_STORE_STATUS_LABEL}} &middot; {{BI_PRICE_MODEL}}</span>
+            <span class="store-panel__label">Mac App Store &middot; {{BI_STORE_STATUS_LABEL}} &middot; {{BI_PRICE_MODEL}}</span>
             <p class="store-panel__meta">{{BI_STORE_PRICE_NOTE}}</p>
-            <div class="product-hero__actions" style="margin-top:18px;">
+            <div class="store-grid__cta">
               {{BI_STORE_CTA}}
             </div>
-          </div>
-          <div class="store-panel__price">
-            <span class="store-panel__label">Qué incluye la compra</span>
-            <ul class="check-list" style="margin-top:14px;">
-              <li>Decode BI 1.0.0 completo para macOS en Apple Silicon.</li>
+            <ul class="check-list store-grid__list">
+              <li>Decode BI 1.0.0 completo para macOS 14.0+ en Apple Silicon (arm64).</li>
               <li>Sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
               <li>Recibo y compra gestionados por Apple a través de la Mac App Store.</li>
-              <li>Actualizaciones entregadas a través de la Mac App Store.</li>
+              <li>Actualizaciones entregadas a través de la Mac App Store; sin actualizador propio.</li>
+              <li>Compilación con App Sandbox y sin controladores ODBC.</li>
+            </ul>
+          </div>
+          <div class="store-panel__price">
+            <span class="store-panel__amount">{{BI_PRICE}}</span>
+            <span class="store-panel__label">Microsoft Store &middot; {{BI_MS_STORE_STATUS_LABEL}} &middot; {{BI_PRICE_MODEL}}</span>
+            <p class="store-panel__meta">{{BI_MS_STORE_PRICE_NOTE}}</p>
+            <div class="store-grid__cta">
+              {{BI_MS_STORE_CTA}}
+            </div>
+            <ul class="check-list store-grid__list">
+              <li>Decode BI completo para Windows 10 versión 2004 (compilación 19041) o posterior y Windows 11 x64.</li>
+              <li>Sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
+              <li>Recibo y compra gestionados por Microsoft a través de Microsoft Store.</li>
+              <li>Actualizaciones entregadas a través de Microsoft Store; sin actualizador propio.</li>
+              <li>Paquete MSIX (app de escritorio Win32, plena confianza) sin controladores ODBC.</li>
             </ul>
           </div>
         </div>
         <p class="table-note">{{BI_STORE_NOTE}}</p>
+        <p class="table-note">{{BI_MS_STORE_NOTE}}</p>
       </div>
     </section>
 
@@ -52,26 +66,30 @@
         <div class="editorial-split">
           <div>
             <h2 id="requirements-heading">Requisitos del sistema</h2>
-            <p>Decode BI es una app nativa para Mac. No necesita conexión a internet, cuenta ni servicio en la nube para archivos locales.</p>
-            <p><a href="../changelog/">Novedades de 1.0.0 &rarr;</a> &middot; <a href="../.">Volver a la descripción</a></p>
+            <p>Decode BI es una app de escritorio local-first. Ninguna de las compilaciones de tienda necesita cuenta, conexión a internet ni servicio en la nube para archivos locales; la cuenta de tienda solo hace falta para comprarla en esa tienda.</p>
+            <p>La versión de Windows llegará próximamente a Microsoft Store. Los requisitos de abajo reflejan el paquete de escritorio de Windows y el candidato de macOS.</p>
+            <p><a href="../changelog/">Novedades de 1.0.0 &rarr;</a> &middot; <a href="../../../../docs/bi/es/decode-bi/platforms/">Comparativa de plataformas y guía de Windows &rarr;</a></p>
           </div>
           <div class="spec-table-wrap">
             <table class="spec-table">
-              <caption>Requisitos de Decode BI 1.0.0 para Mac</caption>
+              <caption>Requisitos de Decode BI 1.0.0 por canal de tienda</caption>
               <thead>
                 <tr>
                   <th scope="col">Requisito</th>
-                  <th scope="col">Detalles</th>
+                  <th scope="col">Mac App Store (macOS)</th>
+                  <th scope="col">Microsoft Store (Windows, próximamente)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Sistema operativo</th><td>{{BI_PLATFORM}}</td></tr>
-                <tr><th scope="row">Procesador</th><td>{{BI_ARCH}}</td></tr>
-                <tr><th scope="row">Versión</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td></tr>
-                <tr><th scope="row">Memoria</th><td>8 GB de RAM como mínimo; se recomiendan 16 GB o más para modelos grandes.</td></tr>
-                <tr><th scope="row">Espacio en disco</th><td>Unos 250 MB para la aplicación, más espacio para tus proyectos y datos locales.</td></tr>
-                <tr><th scope="row">Red y cuenta</th><td>No son necesarias para trabajar en local. Las conexiones de red opcionales solo se hacen a fuentes de datos que configures.</td></tr>
-                <tr><th scope="row">Distribución</th><td>Mac App Store (publicación pendiente), pago único de {{BI_PRICE}}.</td></tr>
+                <tr><th scope="row">Sistema operativo</th><td>{{BI_PLATFORM}}</td><td>{{BI_MS_PLATFORM}}</td></tr>
+                <tr><th scope="row">Procesador</th><td>{{BI_ARCH}}</td><td>{{BI_MS_ARCH}}</td></tr>
+                <tr><th scope="row">Paquete e instalación</th><td>App de Mac App Store; la instala y actualiza la Mac App Store.</td><td>{{BI_MS_PACKAGE}} desde Microsoft Store; lo instala y actualiza Microsoft Store.</td></tr>
+                <tr><th scope="row">Versión</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td><td>La versión y compilación se mostrarán en la ficha de Microsoft Store cuando se publique.</td></tr>
+                <tr><th scope="row">Memoria</th><td>8 GB de RAM como mínimo; se recomiendan 16 GB o más para modelos grandes.</td><td>Los modelos locales se benefician de más memoria; los requisitos finales de Windows se publicarán con la versión de Store.</td></tr>
+                <tr><th scope="row">Espacio en disco</th><td>Unos 250 MB para la aplicación, más espacio para tus proyectos y datos locales.</td><td>Espacio para proyectos y datos locales; el tamaño del paquete se indicará en Microsoft Store.</td></tr>
+                <tr><th scope="row">Red y cuenta</th><td>Red no necesaria para trabajar en local. Solo hace falta una cuenta de Apple para comprar en la Mac App Store.</td><td>Red no necesaria para trabajar en local tras instalar; Microsoft Store necesita conexión para comprar y actualizar. Solo hace falta una cuenta de Microsoft para comprar en Microsoft Store.</td></tr>
+                <tr><th scope="row">Credenciales</th><td>Las contraseñas de bases de datos y tokens usan el Llavero de macOS.</td><td>Las contraseñas de bases de datos y tokens usan el Administrador de credenciales de Windows.</td></tr>
+                <tr><th scope="row">Limitaciones de tienda</th><td>Sin controladores ODBC y sin actualizador propio.</td><td>Sin controladores ODBC y sin actualizador propio; paquete MSIX con capacidad de plena confianza.</td></tr>
               </tbody>
             </table>
           </div>
@@ -83,28 +101,54 @@
       <div class="container container--wide">
         <div class="section-header">
           <h2 id="install-heading">Cómo funcionará la instalación</h2>
-          <p>Decode BI todavía no está disponible para descargar. Cuando se publique en la Mac App Store, la instalación seguirá el flujo estándar de la Mac App Store:</p>
+          <p>Decode BI todavía no está disponible para descargar. Cuando se apruebe cada publicación, la instalación seguirá el flujo estándar de su tienda:</p>
         </div>
-        <ol class="flow-steps">
-          <li>
-            <h3>Abre la Mac App Store</h3>
-            <p>Busca Decode BI o usa el enlace oficial que aparecerá en este sitio cuando la app esté publicada.</p>
-          </li>
-          <li>
-            <h3>Compra una vez</h3>
-            <p>Compra la app por {{BI_PRICE}} con tu Apple ID. No hay suscripción ni compras dentro de la app.</p>
-          </li>
-          <li>
-            <h3>Instala y abre</h3>
-            <p>Pulsa Instalar en la Mac App Store y abre Decode BI desde Launchpad, Aplicaciones o Spotlight.</p>
-          </li>
-          <li>
-            <h3>Empieza un proyecto</h3>
-            <p>Crea un proyecto nuevo, importa un archivo o abre el proyecto de ejemplo y sigue la guía de primeros pasos.</p>
-          </li>
-        </ol>
+        <div class="feature-columns">
+          <div>
+            <h3>Mac App Store</h3>
+            <ol class="flow-steps flow-steps--single">
+              <li>
+                <h3>Abre la Mac App Store</h3>
+                <p>Busca Decode BI o usa el enlace oficial que aparecerá en este sitio cuando la app esté publicada.</p>
+              </li>
+              <li>
+                <h3>Compra una vez</h3>
+                <p>Compra la app por {{BI_PRICE}} con tu cuenta de Apple. No hay suscripción ni compras dentro de la app.</p>
+              </li>
+              <li>
+                <h3>Instala y abre</h3>
+                <p>Pulsa Instalar en la Mac App Store y abre Decode BI desde Launchpad, Aplicaciones o Spotlight.</p>
+              </li>
+              <li>
+                <h3>Empieza un proyecto</h3>
+                <p>Crea un proyecto nuevo, importa un archivo o abre el proyecto de ejemplo y sigue la guía de primeros pasos.</p>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3>Microsoft Store</h3>
+            <ol class="flow-steps flow-steps--single">
+              <li>
+                <h3>Abre Microsoft Store</h3>
+                <p>En un PC Windows compatible, busca Decode BI o usa el enlace oficial que aparecerá en este sitio cuando la app esté publicada.</p>
+              </li>
+              <li>
+                <h3>Compra una vez</h3>
+                <p>Compra la app por {{BI_PRICE}} con tu cuenta de Microsoft. No hay suscripción ni compras dentro de la app.</p>
+              </li>
+              <li>
+                <h3>Instala y abre</h3>
+                <p>Pulsa Obtener o Instalar en Microsoft Store y abre Decode BI desde Inicio. Windows instala el paquete MSIX desde Store.</p>
+              </li>
+              <li>
+                <h3>Empieza un proyecto</h3>
+                <p>Crea o abre una carpeta de proyecto local y consulta la guía de plataforma de Windows en la documentación mientras la publicación está pendiente.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
         <div class="notice-box" style="margin-top:24px;">
-          <strong>Hoy no hay descarga pública:</strong> mientras la app esté pendiente de publicación no hay imagen de disco (DMG), instalador, clave de licencia ni enlace de compra públicos. Cualquier enlace que pretenda vender Decode BI antes de su lanzamiento en la Mac App Store no procede de Inricate.
+          <strong>Hoy no hay descarga pública:</strong> mientras ambas publicaciones estén pendientes no hay imagen de disco (DMG), instalador, ZIP, MSIX, clave de licencia ni enlace de compra públicos. Cualquier sitio o enlace que pretenda vender Decode BI antes de su lanzamiento en Mac App Store o Microsoft Store no procede de Inricate.
         </div>
       </div>
     </section>
@@ -112,8 +156,8 @@
     <section class="section section--bordered" aria-labelledby="channels-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="channels-heading">Mac App Store frente a canal directo</h2>
-          <p>Decode BI está prevista primero en la Mac App Store. El canal de descarga directa está diferido y no está activo.</p>
+          <h2 id="channels-heading">Mac App Store frente a Microsoft Store y canal directo</h2>
+          <p>Decode BI 1.0.0 está prevista en Mac App Store y Microsoft Store. Los canales de descarga directa (Gumroad en macOS, ZIP o MSIX fuera de Store en Windows) están diferidos, y Linux no está anunciado.</p>
         </div>
         <div class="spec-table-wrap">
           <table class="spec-table">
@@ -121,6 +165,7 @@
             <thead>
               <tr>
                 <th scope="col">Canal</th>
+                <th scope="col">Plataforma</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Precio</th>
                 <th scope="col">Cómo se obtiene</th>
@@ -130,17 +175,35 @@
             <tbody>
               <tr>
                 <th scope="row">Mac App Store</th>
+                <td>macOS 14.0+ en Apple Silicon</td>
                 <td>Próximamente (pendiente de publicación por Apple)</td>
                 <td>{{BI_PRICE}}, pago único</td>
                 <td>Compra e instala desde la Mac App Store; recibo de Apple.</td>
                 <td>Se entregan a través de la Mac App Store; sin actualizador propio.</td>
               </tr>
               <tr>
-                <th scope="row">Descarga directa (Gumroad)</th>
+                <th scope="row">Microsoft Store</th>
+                <td>Windows 10 versión 2004 (compilación 19041) o posterior / Windows 11 x64</td>
+                <td>Próximamente (pendiente de publicación por Microsoft)</td>
+                <td>{{BI_PRICE}}, pago único</td>
+                <td>Compra e instala desde Microsoft Store; recibo de Microsoft.</td>
+                <td>Se entregan a través de Microsoft Store; sin actualizador propio.</td>
+              </tr>
+              <tr>
+                <th scope="row">Descarga directa (Gumroad / ZIP de Windows)</th>
+                <td>macOS y Windows</td>
                 <td>Diferido, no disponible ahora</td>
                 <td>No se ofrece</td>
-                <td>No se vende ni distribuye ningún DMG público ni clave de licencia en este momento.</td>
+                <td>No se vende ni distribuye ningún DMG, ZIP, MSIX ni clave de licencia público en este momento.</td>
                 <td>No aplica mientras el canal está diferido.</td>
+              </tr>
+              <tr>
+                <th scope="row">Linux</th>
+                <td>Escritorio Linux</td>
+                <td>No anunciado</td>
+                <td>No se ofrece</td>
+                <td>No hay paquete para Linux publicado ni previsto como canal público para 1.0.0.</td>
+                <td>No aplica.</td>
               </tr>
             </tbody>
           </table>
@@ -157,6 +220,7 @@
             <h3>Aprender y preparar</h3>
             <ul>
               <li><a href="../../../../docs/bi/es/decode-bi/getting-started/">Guía de primeros pasos</a></li>
+              <li><a href="../../../../docs/bi/es/decode-bi/platforms/">Guía de plataformas e instalación en Windows</a></li>
               <li><a href="../../../../docs/bi/es/tutorials/">Tutoriales guiados</a></li>
               <li><a href="../changelog/">Novedades de 1.0.0</a></li>
               <li><a href="../features/">Capacidades</a></li>

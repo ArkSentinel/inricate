@@ -1,12 +1,14 @@
 ---
 title: Ajustes
-description: Configura Decode BI en macOS — General (disposición, apariencia, idioma y formatos de número), Datos y guardado (guardado automático, flujo de importación, scripts), Privacidad y el proveedor de IA opcional.
+description: Configura Decode BI — Ajustes de macOS (disposición, apariencia, idioma y formatos, autoguardado, flujo de importación, scripts, privacidad, proveedor opcional de IA) y preferencias y almacenamiento del shell de Windows.
 sidebar:
   label: Ajustes
   order: 11
 ---
 
-Abre **Ajustes…** desde el menú **Decode BI** (`Cmd+,`). Los ajustes se guardan en este Mac y no forman parte del proyecto. La ventana tiene cuatro pestañas: **General**, **Datos y guardado**, **Privacidad** y **Proveedor de IA para preguntas (BYOK)**. Usa **Restablecer valores** para devolver todas las opciones a su valor inicial.
+Abre **Ajustes…** desde el menú **Decode BI** (`Cmd+,`) en macOS. Los ajustes se guardan en local en este dispositivo y no forman parte del proyecto. La ventana de macOS tiene cuatro pestañas: **General**, **Datos y guardado**, **Privacidad** y **Proveedor de IA para preguntas (BYOK)**. Usa **Restablecer valores** para devolver todas las opciones a su valor inicial.
+
+> **Diferencias en Windows:** Esta página y sus capturas describen la app de macOS. En Windows (Microsoft Store, próximamente), el shell de escritorio tiene sus propias **Preferencias** para tema, escala de interfaz y límite de RAM, que se abren desde el área Archivo/backstage o la paleta de comandos (`Ctrl+K`). La configuración local vive en `%APPDATA%\DecodeBI` y las credenciales de origen usan el Administrador de credenciales de Windows en lugar del Llavero de macOS. Las pestañas y etiquetas restantes de macOS pueden variar en Windows hasta que se documente la versión de Store; consulta [Plataformas e instalación en Windows](../platforms/).
 
 ![Ventana Ajustes de Decode BI con la pestaña General y la disposición del espacio de trabajo, apariencia y configuración regional](/docs/bi/images/docs/settings-es.webp)
 
@@ -30,7 +32,7 @@ Abre **Ajustes…** desde el menú **Decode BI** (`Cmd+,`). Los ajustes se guard
 ## General
 
 - **Disposición del espacio de trabajo** cambia el ancho de la barra lateral y de los paneles derechos; los preajustes también están en **Visualización > Disposición del espacio de trabajo**. Elige **Compacto** si trabajas en una pantalla pequeña.
-- **Apariencia** afecta solo al marco y los controles de la ventana. Los colores del informe se controlan con el tema del informe en **Visualización > Tema del informe**. **Visualización > Densidad de interfaz** ajusta el espaciado de la interfaz.
+- **Apariencia** afecta solo al marco y los controles de la ventana. Los colores del informe se controlan con el tema del informe en **Visualización > Tema del informe**. **Visualización > Densidad de interfaz** ajusta el espaciado de la interfaz. En Windows el shell de escritorio hereda el tema claro/oscuro y el color de acento del sistema por defecto.
 - **Idioma** cambia cómo aparecen los números y las fechas en celdas y etiquetas (separadores de miles y decimales, orden de fecha). No cambia el idioma de los menús; para ver la interfaz en español, fija el idioma de la app en Ajustes del Sistema de macOS (o usa un sistema en español).
 
 ## Datos y guardado
@@ -76,3 +78,4 @@ Haz clic en **Restablecer valores** en la parte inferior de la ventana Ajustes p
 - [Proyectos y archivos](../projects/)
 - [Atajos de teclado](../shortcuts/)
 - [Gobernanza para usuarios](../governance/)
+- [Plataformas e instalación en Windows](../platforms/)

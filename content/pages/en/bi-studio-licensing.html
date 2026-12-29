@@ -13,7 +13,7 @@
         <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
         <h1>Licensing, explained</h1>
         <p class="hero-lead">
-          Decode BI will be a one-time purchase on the Mac App Store. No subscription, no in-app purchases, no trial, and no separate license key to manage.
+          Decode BI will be a one-time purchase of USD 19.99 on the Mac App Store and Microsoft Store. No subscription, no in-app purchases, no trial, and no separate license key to manage.
         </p>
       </div>
     </section>
@@ -21,33 +21,35 @@
     <section class="section" aria-labelledby="glance-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong>Price and availability:</strong> {{BI_STORE_LABEL}}. {{BI_AVAILABILITY_NOTE}}
+          <strong>Price and availability:</strong> {{BI_STORE_LABEL}} &middot; {{BI_MS_STORE_LABEL}}. {{BI_AVAILABILITY_NOTE}}
         </div>
 
         <div class="section-header">
           <h2 id="glance-heading">At a glance</h2>
-          <p>What the purchase means in practice for the Mac App Store edition.</p>
+          <p>What the purchase means in practice for the Mac App Store and Microsoft Store editions. Neither store release is published yet.</p>
         </div>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <caption>Decode BI licensing terms at a glance</caption>
+            <caption>Decode BI licensing terms at a glance by store</caption>
             <thead>
               <tr>
                 <th scope="col">Topic</th>
-                <th scope="col">What it means for you</th>
+                <th scope="col">Mac App Store</th>
+                <th scope="col">Microsoft Store</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Where you buy</th><td>The Mac App Store. The app is not published yet; the purchase link will appear here once it is available.</td></tr>
-              <tr><th scope="row">Price</th><td>{{BI_PRICE}} as a one-time purchase.</td></tr>
-              <tr><th scope="row">Subscription</th><td>None. You buy the app once, not monthly or yearly.</td></tr>
-              <tr><th scope="row">In-app purchases</th><td>None. All features are included in the purchase; there are no paid add-ons inside the app.</td></tr>
-              <tr><th scope="row">Free trial</th><td>None. There is no trial build in 1.0.0.</td></tr>
-              <tr><th scope="row">License key and restore</th><td>No separate license key. The purchase is tied to your Apple ID through the Mac App Store, and you can install the app on your Mac through your App Store account. No in-app purchase restoration is involved.</td></tr>
-              <tr><th scope="row">Receipt</th><td>Apple provides the receipt and purchase record through the Mac App Store.</td></tr>
-              <tr><th scope="row">Updates</th><td>Delivered through the Mac App Store. The app includes no separate updater and no update checker.</td></tr>
-              <tr><th scope="row">Refunds</th><td>Handled by Apple according to the App Store terms and your local consumer rights. Use Apple’s App Store purchase support to request a refund.</td></tr>
-              <tr><th scope="row">Other license programs</th><td>Only the Mac App Store one-time purchase is planned for 1.0.0. There are no academic, institutional, or offline license-key programs on sale.</td></tr>
+              <tr><th scope="row">Where you buy</th><td>The Mac App Store. The app is not published yet; the purchase link will appear here once it is available.</td><td>Microsoft Store. The app is not published yet; the purchase link will appear here once it is available.</td></tr>
+              <tr><th scope="row">Platform</th><td>macOS 14.0+ on Apple Silicon (arm64).</td><td>Windows 10 version 2004 (build 19041) or later / Windows 11 x64; installed as an MSIX package.</td></tr>
+              <tr><th scope="row">Price</th><td>{{BI_PRICE}} as a one-time purchase.</td><td>{{BI_PRICE}} as a one-time purchase.</td></tr>
+              <tr><th scope="row">Subscription</th><td>None. You buy the app once, not monthly or yearly.</td><td>None. You buy the app once, not monthly or yearly.</td></tr>
+              <tr><th scope="row">In-app purchases</th><td>None. All features are included in the purchase; there are no paid add-ons inside the app.</td><td>None. All features are included in the purchase; there are no paid add-ons inside the app.</td></tr>
+              <tr><th scope="row">Free trial</th><td>None. There is no trial build in 1.0.0.</td><td>None. There is no trial build in 1.0.0.</td></tr>
+              <tr><th scope="row">License key and restore</th><td>No separate license key or in-app restore flow. The purchase is tied to your Apple Account through the Mac App Store, and you install the app through your App Store account.</td><td>No separate license key or in-app restore flow. The purchase is tied to the Microsoft account used in Microsoft Store, and you install the app from your Microsoft Store library according to Microsoft’s terms.</td></tr>
+              <tr><th scope="row">Receipt</th><td>Apple provides the receipt and purchase record through the Mac App Store.</td><td>Microsoft provides the receipt and purchase record through Microsoft Store.</td></tr>
+              <tr><th scope="row">Updates</th><td>Delivered through the Mac App Store. The store build includes no separate updater and no update checker.</td><td>Delivered through Microsoft Store. The store build includes no separate updater and no update checker.</td></tr>
+              <tr><th scope="row">Refunds</th><td>Handled by Apple according to the App Store terms and your local consumer rights. Use Apple’s App Store purchase support to request a refund.</td><td>Handled by Microsoft according to Microsoft Store terms and your local consumer rights. Use Microsoft Store support to request a refund.</td></tr>
+              <tr><th scope="row">Other license programs</th><td>No academic, institutional, or offline license-key programs are on sale.</td><td>No academic, institutional, or offline license-key programs are on sale.</td></tr>
             </tbody>
           </table>
         </div>
@@ -56,13 +58,17 @@
 
     <section class="section section--bordered" aria-labelledby="how-heading">
       <div class="container container--wide">
-        <div class="editorial-split">
+        <div class="section-header">
+          <h2 id="how-heading">How buying works</h2>
+          <p>Each store handles its own checkout, receipt, and updates. You do not need a separate Decode BI account in either case.</p>
+        </div>
+        <div class="feature-columns">
           <div>
-            <h2 id="how-heading">How buying works</h2>
-            <ol class="flow-steps" style="grid-template-columns:1fr;">
+            <h3>Mac App Store</h3>
+            <ol class="flow-steps flow-steps--single">
               <li>
                 <h3>Buy on the Mac App Store</h3>
-                <p>Pay once with your Apple ID when Decode BI is available.</p>
+                <p>Pay once with your Apple Account when Decode BI is available.</p>
               </li>
               <li>
                 <h3>Install on your Mac</h3>
@@ -79,10 +85,43 @@
             </ol>
           </div>
           <div>
-            <h2>Updates and project files</h2>
-            <p>Updates are applied through the Mac App Store, so macOS handles installation and the app does not run its own updater daemon or remote update checks.</p>
+            <h3>Microsoft Store</h3>
+            <ol class="flow-steps flow-steps--single">
+              <li>
+                <h3>Buy on Microsoft Store</h3>
+                <p>Pay once with your Microsoft account when Decode BI is available on Windows.</p>
+              </li>
+              <li>
+                <h3>Install on your Windows PC</h3>
+                <p>Install the MSIX package from Microsoft Store on Windows 10 (build 19041)+ or Windows 11 x64. No key file or activation step is required.</p>
+              </li>
+              <li>
+                <h3>Use it offline</h3>
+                <p>Open and work on projects without an internet connection. There is no account login and no Inricate license server.</p>
+              </li>
+              <li>
+                <h3>Update through Microsoft Store</h3>
+                <p>New versions arrive in Microsoft Store; the Store build never checks for updates on its own.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="updates-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="updates-heading">Updates and project files</h2>
+            <p>Updates are applied through the store you bought the app from, so the store handles installation and Decode BI does not run its own updater daemon or remote update checks.</p>
             <p>Your project files are independent of how you purchased the app. Projects remain compatible across minor releases; opening a project created by a newer, unsupported file format version is refused rather than risking data loss.</p>
             <p>See the <a href="../privacy/">Privacy page</a>, <a href="../download/">Pricing &amp; download</a>, and <a href="../../../docs/bi/en/decode-bi/licensing/">technical licensing reference</a>.</p>
+          </div>
+          <div>
+            <h2>Platform differences</h2>
+            <p>On macOS, the app runs in the App Sandbox and stores source credentials in the macOS Keychain. On Windows, the Microsoft Store build is an MSIX desktop package and stores source credentials in Windows Credential Manager.</p>
+            <p>Neither store build includes ODBC drivers. See the <a href="../../../docs/bi/en/decode-bi/platforms/">platform guide</a> for Windows requirements and shortcuts.</p>
           </div>
         </div>
       </div>
@@ -91,11 +130,11 @@
     <section class="section section--bordered" aria-labelledby="direct-heading">
       <div class="container container--wide">
         <div class="notice-box">
-          <strong id="direct-heading">Direct download (Gumroad): deferred.</strong>
+          <strong id="direct-heading">Direct download (Gumroad / Windows ZIP): deferred.</strong>
           {{BI_DIRECT_NOTE}}
           An earlier direct-download candidate is kept only as a legacy record; it is not on sale, has no public download link, and does not require any action from you.
         </div>
-        <p style="margin-top:16px;">If a direct channel is offered in the future, its terms will be published separately. Until then, the Mac App Store is the only planned purchase channel for Decode BI 1.0.0.</p>
+        <p style="margin-top:16px;">If a direct channel is offered in the future, its terms will be published separately. Until then, the Mac App Store and Microsoft Store are the only planned public purchase channels for Decode BI 1.0.0. Linux is not announced.</p>
       </div>
     </section>
 
@@ -105,11 +144,13 @@
           <summary>Technical note for developers</summary>
           <div class="tech-note__body">
             <p>The Mac App Store build validates entitlement through Apple’s StoreKit framework and the App Store receipt. Offline signed license-key verification (Ed25519) is not active in the Mac App Store build, and the app makes no network calls to Inricate for licensing.</p>
+            <p>The planned Microsoft Store build is designed to unlock through the Microsoft Store purchase and deliver updates through Microsoft Store, with no trial banner, no offline license-key screen, no in-app purchase flow, and no separate updater. Final Store validation is pending Microsoft’s approval. Offline signed license-key verification is reserved for the deferred direct channel and is not part of the Store build.</p>
             <p><a href="../../../docs/bi/en/decode-bi/licensing/">Technical licensing reference &rarr;</a></p>
           </div>
         </details>
         <div class="product-hero__actions" style="margin-top:24px;">
           {{BI_STORE_CTA}}
+          {{BI_MS_STORE_CTA}}
           <a class="btn btn--secondary" href="../download/">Pricing &amp; download</a>
           <a class="btn btn--secondary" href="../privacy/">Privacy</a>
         </div>

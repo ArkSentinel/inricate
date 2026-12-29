@@ -4,19 +4,19 @@
     "route_base": "products/decode-bi",
     "name": "Decode BI",
     "commercialName": "Decode BI",
-    "platform": "macOS 14.0+",
+    "platform": "macOS 14.0+ · Windows 10/11 (Microsoft Store, próximamente)",
     "arch": {
-      "en": "Apple Silicon (arm64)",
-      "es": "Apple Silicon (arm64)"
+      "en": "Apple Silicon (arm64) · x64 (Windows)",
+      "es": "Apple Silicon (arm64) · x64 (Windows)"
     },
     "icon": "assets/icons/bi-studio-mark.svg",
     "status": {
-      "en": "Coming soon to the Mac App Store · USD 19.99",
-      "es": "Próximamente en Mac App Store · USD 19.99"
+      "en": "Mac App Store & Microsoft Store (coming soon · USD 19.99)",
+      "es": "Mac App Store y Microsoft Store (próximamente · USD 19.99)"
     },
     "summary": {
-      "en": "Local-first business intelligence for Mac. Import your data, prepare it, model with DAX, build interactive reports, and export to PDF or Excel — all on your Mac, without an account or cloud.",
-      "es": "Business intelligence local-first para Mac. Importa tus datos, prepáralos, modela con DAX, crea informes interactivos y exporta a PDF o Excel, todo en tu Mac y sin cuenta ni nube."
+      "en": "Local-first business intelligence for macOS and Windows (Microsoft Store coming soon). Import your data, prepare it, model with DAX, build interactive reports, and export to PDF or Excel on your own device, without an account or cloud.",
+      "es": "Business intelligence local-first para macOS y Windows (próximamente en Microsoft Store). Importa tus datos, prepáralos, modela con DAX, crea informes interactivos y exporta a PDF o Excel en tu equipo, sin cuenta ni nube."
     },
     "subnav": {
       "en": [

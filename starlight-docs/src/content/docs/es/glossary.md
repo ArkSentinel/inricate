@@ -12,8 +12,13 @@ Las etiquetas de la interfaz se muestran como aparecen en la app (inglés / espa
 | English | Español | Contexto |
 |---|---|---|
 | Decode BI | Decode BI | Nombre de la app (siempre visible como Decode BI) |
-| Mac App Store | Mac App Store | Canal de distribución (próximamente, USD 19.99 pago único) |
-| Project | Proyecto | Carpeta de proyecto en tu Mac |
+| Mac App Store | Mac App Store | Canal de distribución para macOS (próximamente, USD 19.99 pago único) |
+| Microsoft Store | Microsoft Store | Canal de distribución para Windows (próximamente, USD 19.99 pago único) |
+| Windows desktop shell | Shell de escritorio de Windows | Shell de escritorio multiplataforma usado en Windows (atajos Ctrl, MSIX, Administrador de credenciales de Windows) |
+| Windows Credential Manager | Administrador de credenciales de Windows | Almacén seguro de Windows para contraseñas de bases de datos y tokens de API |
+| MSIX | MSIX | Formato de paquete de Windows usado para la compilación de Microsoft Store |
+| Platforms and Windows Installation | Plataformas e instalación en Windows | Página del manual con comparativa de plataformas, requisitos, atajos y limitaciones de Windows |
+| Project | Proyecto | Carpeta de proyecto en tu dispositivo (Mac o PC Windows) |
 | Welcome window | Ventana de bienvenida | Primera ventana: nuevo, abrir, importar, proyectos recientes |
 | Recent Projects | Proyectos recientes | Lista local de carpetas de proyecto recientes |
 | Autosave | Guardado automático | Guardado tras el periodo de silencio (2 s por defecto) |
@@ -82,13 +87,13 @@ Las etiquetas de la interfaz se muestran como aparecen en la app (inglés / espa
 | Audit log | Registro de auditoría | Registro local de eventos de gobernanza y exportación |
 | Alert | Alerta | Regla de umbral evaluada bajo demanda |
 | Forecast (ETS) | Pronóstico (ETS) | Pronóstico Holt de suavizado exponencial |
-| Keychain | Llavero | Almacén seguro de macOS para contraseñas y claves API |
+| Keychain | Llavero | Almacén seguro de macOS para contraseñas y claves API (Windows usa el Administrador de credenciales de Windows) |
 | Encrypted container | Contenedor cifrado | Exportación de proyecto sellada y protegida con contraseña |
 | Snapshot | Instantánea | Revisión con nombre guardada en el historial del proyecto |
 | Branch | Rama | Línea local de instantáneas para experimentos |
 | Semantic diff | Diff semántico | Comparación de dos revisiones ignorando el orden |
 | Restore | Restaurar | Volver a una instantánea sin borrar las más nuevas |
-| Undo / Redo | Deshacer / Rehacer | Historial de pasos (`Cmd+Z` / `Shift+Cmd+Z`) |
+| Undo / Redo | Deshacer / Rehacer | Historial de pasos (`Cmd+Z` / `Shift+Cmd+Z` en macOS; `Ctrl+Z` / `Ctrl+Y` o `Ctrl+Shift+Z` en Windows) |
 | Support bundle | Paquete de soporte | Zip de diagnóstico redactado para soporte |
 | Command Palette | Paleta de comandos | Lanzador de comandos con búsqueda (`Cmd+K`) |
 | Theme | Tema | Preajuste de color del informe; el entorno de ventana tiene su propia apariencia |

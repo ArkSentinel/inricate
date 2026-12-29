@@ -13,9 +13,9 @@
         <p class="eyebrow">{{BI_NAME}} &middot; Release notes</p>
         <h1>What’s new in Decode BI</h1>
         <p class="hero-lead">
-          Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) is the first release of the local-first Mac app for data preparation, modeling, interactive reporting, and export.
+          Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) is the first release of the local-first desktop app for data preparation, modeling, interactive reporting, and export on macOS and Windows. The macOS release is planned for the Mac App Store; the Windows release is coming soon to Microsoft Store.
         </p>
-        <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span></p>
+        <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span> <span class="badge badge--accent">{{BI_MS_STORE_LABEL}}</span></p>
       </div>
     </section>
 
@@ -30,10 +30,11 @@
             <h2>Version 1.0.0 (build 1)</h2>
             <p>This release focuses on a complete local analysis workflow you can run without an account, cloud service, or telemetry.</p>
             <ul class="check-list">
-              <li><strong>Native Mac app:</strong> runs on macOS 14.0+ with Apple Silicon (arm64).</li>
-              <li><strong>Local-first projects:</strong> projects, imported data, and exports stay on your Mac.</li>
-              <li><strong>One-time Mac App Store purchase:</strong> {{BI_PRICE}} planned, with no subscription, no in-app purchases, and no trial.</li>
-              <li><strong>Updates through the Mac App Store:</strong> no separate updater, no update checker, no ODBC drivers in this build.</li>
+              <li><strong>macOS and Windows desktop apps:</strong> macOS 14.0+ on Apple Silicon (arm64) through the Mac App Store, and Windows 10 (build 19041)+ / Windows 11 x64 through Microsoft Store (coming soon).</li>
+              <li><strong>Local-first projects:</strong> projects, imported data, and exports stay on your device.</li>
+              <li><strong>One-time store purchase:</strong> {{BI_PRICE}} on the Mac App Store or Microsoft Store, with no subscription, no in-app purchases, and no trial.</li>
+              <li><strong>Updates through each store:</strong> no separate updater and no update checker in the store builds; no ODBC drivers in either store build.</li>
+              <li><strong>Store security:</strong> the Mac App Store build uses App Sandbox and the macOS Keychain; the Microsoft Store build is an MSIX desktop package and uses Windows Credential Manager.</li>
             </ul>
           </div>
           <div class="spec-table-wrap">
@@ -47,16 +48,38 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Version</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td></tr>
-                <tr><th scope="row">Status</th><td>{{BI_STORE_STATUS_LABEL}} (pending Mac App Store release)</td></tr>
-                <tr><th scope="row">Price</th><td>{{BI_PRICE}}, one-time purchase</td></tr>
-                <tr><th scope="row">Platform</th><td>{{BI_PLATFORM}} &middot; {{BI_ARCH}}</td></tr>
-                <tr><th scope="row">Distribution</th><td>{{BI_STORE_NAME}}</td></tr>
-                <tr><th scope="row">Updates</th><td>Delivered through the Mac App Store</td></tr>
-                <tr><th scope="row">Privacy manifest</th><td><code>PrivacyInfo.xcprivacy</code> included (no tracking, no collected data)</td></tr>
+                <tr><th scope="row">Status</th><td>{{BI_STORE_STATUS_LABEL}} (pending Mac App Store release); {{BI_MS_STORE_STATUS_LABEL}} (pending Microsoft Store release)</td></tr>
+                <tr><th scope="row">Price</th><td>{{BI_PRICE}}, one-time purchase on either store</td></tr>
+                <tr><th scope="row">Platforms</th><td>macOS 14.0+ (Apple Silicon arm64); Windows 10 version 2004 (build 19041)+ / Windows 11 (x64)</td></tr>
+                <tr><th scope="row">Distribution</th><td>Mac App Store; Microsoft Store (coming soon)</td></tr>
+                <tr><th scope="row">Updates</th><td>Delivered through the Mac App Store or Microsoft Store respectively; no separate updater</td></tr>
+                <tr><th scope="row">Store limitations</th><td>No ODBC drivers in either store build</td></tr>
+                <tr><th scope="row">macOS privacy manifest</th><td><code>PrivacyInfo.xcprivacy</code> included in the Mac App Store build (no tracking, no collected data)</td></tr>
+                <tr><th scope="row">Windows package</th><td>MSIX package (Win32 desktop app, full-trust) from Microsoft Store; credentials in Windows Credential Manager</td></tr>
               </tbody>
             </table>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="windows-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <p class="product-hero__kicker">Coming soon</p>
+          <h2 id="windows-heading">Windows + Microsoft Store (coming soon)</h2>
+          <p>The Windows desktop app is being prepared for Microsoft Store as a one-time purchase of {{BI_PRICE}}, with no subscription, no in-app purchases, and no trial.</p>
+        </div>
+        <div class="notice-box">
+          <strong>Not published yet:</strong> Decode BI is not available on Microsoft Store, and there is no public Windows ZIP, MSIX, installer, or purchase link. The Windows listing, final screenshots, and Store link will appear on this site only after Microsoft approves the release. Until then, the screenshots on this site are from macOS.
+        </div>
+        <ul class="check-list" style="margin-top:20px;">
+          <li><strong>Requirements:</strong> Windows 10 version 2004 (build 19041) or later, or Windows 11, on x64.</li>
+          <li><strong>Package:</strong> MSIX desktop package installed and updated through Microsoft Store; the Store build includes no separate updater.</li>
+          <li><strong>Credentials and settings:</strong> Windows Credential Manager for source credentials; local configuration under <code>%APPDATA%\DecodeBI</code>.</li>
+          <li><strong>Shortcuts and platform notes:</strong> the Windows desktop shell uses <code>Ctrl</code> shortcuts and has its own shortcut set; see <a href="../../../docs/bi/en/decode-bi/platforms/">Platforms and Windows installation</a> and <a href="../../../docs/bi/en/decode-bi/shortcuts/">Keyboard Shortcuts</a>.</li>
+          <li><strong>Limits:</strong> no ODBC drivers in the Store build; final Windows requirements and feature details will be confirmed with the Store listing.</li>
+        </ul>
       </div>
     </section>
 
@@ -70,7 +93,7 @@
             <h3>Import and prepare data</h3>
             <ul>
               <li>Import CSV/TSV, Excel (.xlsx), Parquet, flat JSON/NDJSON, SQLite, and local folders; type small tables with Enter Data.</li>
-              <li>Connect read-only to PostgreSQL, MySQL/MariaDB, SQL Server, and HTTP endpoints, with credentials kept in the macOS Keychain.</li>
+              <li>Connect read-only to PostgreSQL, MySQL/MariaDB, SQL Server, and HTTP endpoints, with credentials kept in the macOS Keychain on macOS or Windows Credential Manager on Windows.</li>
               <li>Visual Data Prep steps: select columns, filter rows, rename, change type, group and aggregate, and join (including semi, anti, and fuzzy joins).</li>
             </ul>
           </div>
@@ -107,11 +130,11 @@
             </ul>
           </div>
           <div class="feature-block">
-            <h3>Mac App Store edition</h3>
+            <h3>Store editions</h3>
             <ul>
-              <li>One-time purchase of {{BI_PRICE}}; no subscription, no in-app purchases, no trial.</li>
-              <li>App Sandbox with user-selected file access and app-scoped security bookmarks.</li>
-              <li>No account, no cloud, no telemetry, no separate update checker, and no ODBC drivers.</li>
+              <li><strong>Mac App Store:</strong> one-time purchase of {{BI_PRICE}}; no subscription, no in-app purchases, no trial; App Sandbox with user-selected file access and app-scoped security bookmarks; no ODBC drivers; updates through Apple.</li>
+              <li><strong>Microsoft Store (coming soon):</strong> one-time purchase of {{BI_PRICE}}; no subscription, no in-app purchases, no trial; MSIX desktop package; Windows Credential Manager; no ODBC drivers; updates through Microsoft Store.</li>
+              <li>No account, no cloud, no telemetry, and no separate update checker in either store build.</li>
             </ul>
           </div>
         </div>
@@ -125,13 +148,15 @@
           <p>We prefer to state limits clearly before you buy.</p>
         </div>
         <ul class="check-list">
-          <li>macOS 14.0+ on Apple Silicon only. Windows and Linux desktop builds are not offered.</li>
+          <li>macOS 14.0+ on Apple Silicon (Mac App Store) and Windows 10 version 2004 (build 19041)+ / Windows 11 x64 (Microsoft Store, coming soon). Linux is not announced.</li>
+          <li>Windows screenshots, Store listing details, and the Microsoft Store link are not published yet; the Windows app cannot be bought or downloaded until Microsoft approves it.</li>
+          <li>Neither store build includes ODBC drivers. macOS uses App Sandbox and the Keychain; the Windows shell uses MSIX packaging and Windows Credential Manager, with <code>Ctrl</code> instead of <code>Cmd</code> shortcuts.</li>
           <li>No <code>.pbix</code> import and no Power Query M script translation.</li>
           <li>Data Prep exposes six interactive step types plus join extensions; the engine has additional operations available to developer tooling.</li>
           <li>One-to-one and many-to-many relationships, field parameters, calculated columns/tables, calculation groups authoring, and interactive query-time RLS/OLS are Post-V1.</li>
           <li>PBIR import maps visuals to a Table visual; <code>.pbit</code> import reads the model schema only.</li>
           <li>Vector PDF uses WinAnsi text encoding, with documented limitations for some non-ASCII glyphs.</li>
-          <li>The direct-download channel is deferred; the Mac App Store is the only planned purchase channel for 1.0.0.</li>
+          <li>The direct-download channel is deferred; the Mac App Store and Microsoft Store are the only planned public purchase channels for 1.0.0.</li>
         </ul>
       </div>
     </section>
@@ -140,6 +165,7 @@
       <div class="container container--wide">
         <div class="product-hero__actions">
           {{BI_STORE_CTA}}
+          {{BI_MS_STORE_CTA}}
           <a class="btn btn--secondary" href="../">Back to overview</a>
           <a class="btn btn--secondary" href="../../../docs/bi/en/decode-bi/getting-started/">Getting started guide</a>
           <a class="btn btn--secondary" href="../features/">Capabilities</a>

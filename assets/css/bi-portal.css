@@ -555,6 +555,39 @@ main code {
   }
 }
 
+/* Two store cards (Mac App Store + Microsoft Store) */
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.store-grid .store-panel__price {
+  display: flex;
+  flex-direction: column;
+}
+
+.store-grid__cta {
+  margin-top: 18px;
+}
+
+.store-grid__list {
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Single-column variant of the numbered flow steps */
+.flow-steps--single {
+  grid-template-columns: 1fr;
+}
+
 /* Ordered flow steps (3-step overview) */
 .flow-steps {
   list-style: none;

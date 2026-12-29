@@ -216,6 +216,46 @@ def main() -> int:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     store_status = prod_cfg.get("store", {}).get("status", "pending")
     store_url = prod_cfg.get("store", {}).get("app_store_url")
+    ms_store = prod_cfg.get("microsoft_store")
+    ms_status = ms_store.get("status", "pending") if isinstance(ms_store, dict) else None
+    ms_url = ms_store.get("url") if isinstance(ms_store, dict) else None
+
+    # --- Store configuration consistency --------------------------------
+    if not isinstance(ms_store, dict):
+        errors.append("product.config.json: missing microsoft_store block")
+    else:
+        checks += 1
+        if ms_status not in ("pending", "live"):
+            errors.append(
+                f"product.config.json: invalid microsoft_store.status {ms_status!r}"
+            )
+        if ms_status == "pending" and ms_url:
+            errors.append(
+                "product.config.json: microsoft_store.url must be null while microsoft_store.status is pending"
+            )
+        if ms_status == "live" and not ms_url:
+            errors.append(
+                "product.config.json: microsoft_store.url is required when microsoft_store.status is live"
+            )
+        if ms_store.get("price") != prod_cfg.get("store", {}).get("price"):
+            errors.append(
+                "product.config.json: microsoft_store.price must match Mac App Store price"
+            )
+        if (
+            ms_store.get("pricing_model") != "paid_upfront"
+            or not ms_store.get("one_time_purchase")
+            or ms_store.get("subscription")
+            or ms_store.get("iap")
+            or ms_store.get("trial")
+            or ms_store.get("restore_purchases")
+        ):
+            errors.append(
+                "product.config.json: microsoft_store must be a one-time paid app with no subscription, IAP, trial or restore"
+            )
+        if prod_cfg.get("pricing", {}).get("commercial_price") != 19.99:
+            errors.append(
+                "product.config.json: commercial_price must remain USD 19.99"
+            )
 
     # --- Manifest & route pair validation -------------------------------
     pairs: dict[str, dict[str, dict]] = {}
@@ -362,16 +402,27 @@ def main() -> int:
                 if node.get("@type") == "SoftwareApplication" and node.get(
                     "name"
                 ) == prod_cfg.get("commercial_name", {}).get("en"):
-                    if store_status == "pending" and "offers" in node:
-                        errors.append(
-                            f"{route}: JSON-LD offers present while store.status is pending"
-                        )
-                    if store_status == "live":
-                        offer = node.get("offers")
-                        if not offer or offer.get("url") != store_url:
+                    live_urls = []
+                    if store_status == "live" and store_url:
+                        live_urls.append(store_url)
+                    if ms_status == "live" and ms_url:
+                        live_urls.append(ms_url)
+                    offers = node.get("offers")
+                    if offers is not None:
+                        offer_list = offers if isinstance(offers, list) else [offers]
+                        if not live_urls:
                             errors.append(
-                                f"{route}: JSON-LD offers missing/invalid while store.status is live"
+                                f"{route}: JSON-LD offers present while all stores are pending"
                             )
+                        for offer in offer_list:
+                            if not isinstance(offer, dict) or offer.get("url") not in live_urls:
+                                errors.append(
+                                    f"{route}: JSON-LD offer does not match a live store URL"
+                                )
+                    elif live_urls:
+                        errors.append(
+                            f"{route}: JSON-LD offers missing while a store is live"
+                        )
 
         # Images: alt, width, height
         for img in parser.images:
@@ -457,6 +508,9 @@ def main() -> int:
                 "updates.inricate.xyz",
                 "PENDING_RC",
                 "NOTARIZED",
+                "Windows and Linux desktop builds are not offered",
+                "No se ofrecen compilaciones de escritorio para Windows ni Linux",
+                "Solo macOS",
             ):
                 if term in body_text:
                     errors.append(f"{route}: forbidden obsolete term {term!r}")
@@ -478,7 +532,8 @@ def main() -> int:
             ):
                 errors.append(f"{route}: unexpected Gumroad mention on user page")
 
-        # CTA sanity: pending store must not link to a store/checkout
+        # CTA sanity: pending stores must not link to a store/checkout or
+        # claim availability before approval.
         if route.startswith("products/decode-bi/") or route.startswith(
             "es/products/decode-bi/"
         ):
@@ -486,6 +541,30 @@ def main() -> int:
                 errors.append(
                     f"{route}: Apple App Store link present while store.status is pending"
                 )
+            if ms_status == "pending":
+                for store_host in (
+                    "apps.microsoft.com",
+                    "microsoft.com/store",
+                    "www.microsoft.com/store",
+                    "aka.ms/microsoftstore",
+                ):
+                    if store_host in body_text.lower():
+                        errors.append(
+                            f"{route}: Microsoft Store link ({store_host}) present while microsoft_store.status is pending"
+                        )
+                for claim in (
+                    "Available on Microsoft Store",
+                    "Available on the Microsoft Store",
+                    "Disponible en Microsoft Store",
+                    "Disponible en la Microsoft Store",
+                    "Download from Microsoft Store",
+                    "Download on Microsoft Store",
+                    "Descargar en Microsoft Store",
+                ):
+                    if claim in body_text:
+                        errors.append(
+                            f"{route}: Microsoft Store availability claim {claim!r} while status is pending"
+                        )
 
     # --- Sitemap check --------------------------------------------------
     sitemap_path = ROOT / "sitemap.xml"
@@ -568,8 +647,10 @@ def main() -> int:
             docs_root / "en/tutorials/06-operational-reporting-dashboard/index.html",
             docs_root / "en/tutorials/09-sales-funnel-territory/index.html",
             docs_root / "en/decode-bi/getting-started/index.html",
+            docs_root / "en/decode-bi/platforms/index.html",
             docs_root / "es/tutorials/01-first-project-financial/index.html",
             docs_root / "es/decode-bi/getting-started/index.html",
+            docs_root / "es/decode-bi/platforms/index.html",
             docs_root / "datasets/financial_sample.csv",
             docs_root / "images/docs/model-en.webp",
             docs_root / "images/docs/model-es.webp",

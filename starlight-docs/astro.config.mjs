@@ -56,6 +56,7 @@ export default defineConfig({
           items: [
             'decode-bi',
             'decode-bi/getting-started',
+            'decode-bi/platforms',
             'decode-bi/projects',
             'decode-bi/connectors',
             'decode-bi/etl-editor',

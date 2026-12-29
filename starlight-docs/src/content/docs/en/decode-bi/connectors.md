@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-Use **Get data** to bring tables from local files, local or remote databases and web endpoints into your project. Imports are stored inside the project; once loaded, the data is available offline. Network access happens only when you configure a network source.
+Use **Get data** to bring tables from local files, local or remote databases and web endpoints into your project. Imports are stored inside the project; once loaded, the data is available offline. Network access happens only when you configure a network source. Shortcut notes on this page use macOS modifiers; the Windows desktop shell uses `Ctrl` for its verified shortcuts (see [Platforms and Windows Installation](../platforms/)).
 
 ## Ways to import
 
@@ -39,7 +39,7 @@ The **Get data** gallery offers 12 source types in three groups.
 | SQL Server | Databases | Microsoft SQL Server | Read-only, encryption required; connection strings must not contain a password |
 | Web / API (URL) | Web | HTTP/HTTPS endpoints returning JSON or NDJSON | Also available from **File > Import HTTP Source…** |
 
-> **Note:** The Mac App Store build does not include ODBC drivers. For local SQLite databases, you can also query live with **Data > Local Database…** (one table at a time, read-only SELECT statements).
+> **Note:** Neither the Mac App Store build nor the planned Microsoft Store build includes ODBC drivers. For local SQLite databases, you can also query live with **Data > Local Database…** (one table at a time, read-only SELECT statements).
 
 ## Import a file step by step
 
@@ -68,11 +68,11 @@ Use **Transform Data** to open the query in Data Prep before loading it; see [Pr
 1. In **Get data**, choose **PostgreSQL**, **MySQL** or **SQL Server** under Databases.
 2. Enter the **Connection string** without a password, for example `postgres://user@host:5432/database` or `Server=host;Database=db;User Id=user`.
 3. Enter the **Schema / database** name and, if needed, the **TLS CA file**.
-4. Leave **Password (optional)** empty to use a saved credential, or type the password so it is kept in the macOS Keychain — never inside the project file.
+4. Leave **Password (optional)** empty to use a saved credential, or type the password so it is kept in the platform credential store (macOS Keychain on macOS; Windows Credential Manager on Windows) — never inside the project file.
 5. Click **Browse objects** to list **Tables and views**, select one or more, and click **Import**.
 6. If the Navigator cannot preview a remote database, continue with **Load** or **Transform Data**.
 
-> **Credentials:** passwords and tokens are stored in the macOS Keychain, not in `prisma.json`, `transforms.json` or logs. Manage them in **Data > Data Source Settings…**.
+> **Credentials:** passwords and tokens are stored in the macOS Keychain on macOS or Windows Credential Manager on Windows, not in `prisma.json`, `transforms.json` or logs. Manage them in **Data > Data Source Settings…**.
 
 ## Import from the web
 
@@ -104,7 +104,7 @@ Choose **Data > Local Database…** to query one SQLite table at a time without 
 
 Open **Data > Data Source Settings…** to inspect the project's **Data Sources**. For each source you can see **Kind**, **Location**, **Credential** status and **Privacy** level, and you can:
 
-- **Set or Replace Credential** or **Remove Credential** (stored in the Keychain).
+- **Set or Replace Credential** or **Remove Credential** (stored in the platform credential store: macOS Keychain or Windows Credential Manager).
 - Change the **Privacy** level (`None`, `Public`, `Organizational`, `Private`).
 - **Export Connection…** with or without the credential reference — a connection file never contains a secret.
 - **Delete source** (removes the source and revokes its credential).
@@ -146,4 +146,5 @@ To update the data, choose **File > Refresh Data** (`Cmd+R`). Each page can also
 - [Prepare Data with DataPrep and DTL](../etl-editor/)
 - [Semantic Model and DAX Measures](../semantic-modeling/)
 - [Security and Privacy](../security/)
+- [Platforms and Windows Installation](../platforms/)
 - [Troubleshooting](../troubleshooting/)
