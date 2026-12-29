@@ -16,13 +16,16 @@ Safety rules:
 
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import shutil
 import sys
 import tempfile
 
-INRICATE_ROOT = pathlib.Path("/Volumes/Disco 2/prototipos/inricate")
+INRICATE_ROOT = pathlib.Path(
+    os.environ.get("INRICATE_ROOT", "")
+).expanduser() if os.environ.get("INRICATE_ROOT") else pathlib.Path(__file__).resolve().parents[2]
 DOC_SRC = INRICATE_ROOT / "Documentation"
 STARLIGHT_ROOT = INRICATE_ROOT / "web/starlight-docs"
 DOCS_OUT = STARLIGHT_ROOT / "src/content/docs"
