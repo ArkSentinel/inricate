@@ -9,6 +9,7 @@ and sitemap.xml across the entire site.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -28,25 +29,32 @@ UI = {
         "menu_toggle": "Toggle navigation menu",
         "nav": [
             ("home", "Home", ""),
-            ("apps", "Apps", "#products-heading"),
+            ("apps", "Applications", "#products-heading"),
+            ("company", "Company", "company/"),
             ("docs", "Docs", "docs/"),
             ("support", "Support", "support/"),
         ],
         "lang_switch_code": "ES",
-        "lang_switch_label": "ES — Cambiar idioma a Español",
+        "lang_switch_label": "ES: Cambiar idioma a Español",
         "subnav": [
             ("overview", "Overview", ""),
             ("docs", "Docs", "docs/"),
             ("support", "Support", "support/"),
             ("privacy", "Privacy", "privacy/"),
         ],
-        "footer_studio": "Independent macOS software studio.",
+        "footer_studio": "Independent desktop software for Mac and iPad, built for privacy and everyday clarity.",
         "footer_products": "Products",
+        "footer_company": "Company",
+        "footer_about": "About Inricate",
+        "footer_legal": "Legal & Privacy",
         "footer_resources": "Resources",
         "footer_docs": "Documentation",
         "footer_support": "Support Center",
+        "footer_privacy": "Privacy",
+        "footer_back_home": "Back to Inricate",
         "footer_lang": "Español",
         "footer_note": "No tracking cookies. Static site hosted on Cloudflare Pages.",
+        "lightbox_close": "Close",
         "og_locale": "en_US",
         "og_locale_alt": "es_ES",
     },
@@ -56,27 +64,53 @@ UI = {
         "menu_toggle": "Abrir menú de navegación",
         "nav": [
             ("home", "Inicio", "es/"),
-            ("apps", "Apps", "es/#products-heading"),
+            ("apps", "Aplicaciones", "es/#products-heading"),
+            ("company", "Empresa", "es/company/"),
             ("docs", "Documentación", "es/docs/"),
             ("support", "Soporte", "es/support/"),
         ],
         "lang_switch_code": "EN",
-        "lang_switch_label": "EN — Switch language to English",
+        "lang_switch_label": "EN: Switch language to English",
         "subnav": [
             ("overview", "Descripción", ""),
             ("docs", "Documentación", "docs/"),
             ("support", "Soporte", "support/"),
             ("privacy", "Privacidad", "privacy/"),
         ],
-        "footer_studio": "Estudio independiente de software para macOS.",
+        "footer_studio": "Software independiente de escritorio para Mac e iPad, diseñado con privacidad y claridad.",
         "footer_products": "Productos",
+        "footer_company": "Empresa",
+        "footer_about": "Acerca de Inricate",
+        "footer_legal": "Avisos legales y privacidad",
         "footer_resources": "Recursos",
         "footer_docs": "Documentación",
         "footer_support": "Centro de soporte",
+        "footer_privacy": "Privacidad",
+        "footer_back_home": "Volver a Inricate",
         "footer_lang": "English (US)",
         "footer_note": "Sin cookies de seguimiento. Sitio estático alojado en Cloudflare Pages.",
+        "lightbox_close": "Cerrar",
         "og_locale": "es_ES",
         "og_locale_alt": "en_US",
+    },
+}
+
+STRATA_BLURBS = {
+    "bi-studio": {
+        "en": ("data analysis and executive reports on your Mac.", "Your spreadsheets and databases stay on your device."),
+        "es": ("análisis de datos e informes ejecutivos en tu Mac.", "Tus hojas de cálculo y bases de datos se quedan siempre en tu equipo."),
+    },
+    "cadecode": {
+        "en": ("2D technical drawings on Mac and iPad.", "Professional DXF compatibility with a one-time license target."),
+        "es": ("planos técnicos 2D en Mac e iPad.", "Compatibilidad DXF profesional sin suscripciones mensuales."),
+    },
+    "archivum": {
+        "en": ("project-focused file management for Mac.", "Tabs, split panes, and fast keyboard navigation."),
+        "es": ("gestión de archivos por proyecto para Mac.", "Pestañas, paneles divididos y navegación rápida con teclado."),
+    },
+    "dateorigin": {
+        "en": ("restore the real date of your photos and videos.", "Preview changes safely before applying them offline."),
+        "es": ("recupera la fecha real de tus fotos y vídeos.", "Revisa cada cambio antes de aplicarlo sin conexión."),
     },
 }
 
@@ -139,6 +173,14 @@ def render_subnav(app: dict, lang: str, current_route: str, active_section: str)
   </nav>"""
 
 
+def asset_v(rel_path: str) -> str:
+    """Return short content hash for cache-busting immutable /assets/* responses."""
+    p = ROOT / rel_path
+    if not p.exists():
+        return "1"
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+
+
 def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
     lang = meta["lang"]
     route = meta["route"]
@@ -181,10 +223,12 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
 
     docs_route = "docs/" if lang == "en" else "es/docs/"
     support_route = "support/" if lang == "en" else "es/support/"
+    company_route = "company/" if lang == "en" else "es/company/"
+    legal_route = "legal/" if lang == "en" else "es/legal/"
 
     extra_css = ""
     if meta.get("include_bi_portal_css"):
-        extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css">'
+        extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css?v={asset_v("assets/css/bi-portal.css")}">'
 
     extra_head = ""
     json_ld = meta.get("json_ld")
@@ -224,8 +268,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <title>{html.escape(meta['title'])}</title>
   <meta name="description" content="{html.escape(meta['description'])}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#fafbfd" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f8f5">
   <link rel="canonical" href="{canonical_url}">
   <link rel="alternate" hreflang="en" href="{en_url}">
   <link rel="alternate" hreflang="es" href="{es_url}">
@@ -243,9 +286,12 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <meta name="twitter:image" content="{og_image_url}">
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png?v=2">
-  <link rel="stylesheet" href="{prefix}assets/css/tokens.css">
-  <link rel="stylesheet" href="{prefix}assets/css/base.css">
-  <link rel="stylesheet" href="{prefix}assets/css/components.css">{extra_css}{extra_head}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v('assets/css/tokens.css')}">
+  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v('assets/css/base.css')}">
+  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v('assets/css/components.css')}">{extra_css}{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{html.escape(t['skip'])}</a>
@@ -297,6 +343,14 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         </div>
 
         <div>
+          <p class="footer-title">{html.escape(t['footer_company'])}</p>
+          <ul class="footer-links">
+            <li><a href="{rel_href(route, company_route)}">{html.escape(t['footer_about'])}</a></li>
+            <li><a href="{rel_href(route, legal_route)}">{html.escape(t['footer_legal'])}</a></li>
+          </ul>
+        </div>
+
+        <div>
           <p class="footer-title">{html.escape(t['footer_resources'])}</p>
           <ul class="footer-links">
             <li><a href="{rel_href(route, docs_route)}">{html.escape(t['footer_docs'])}</a></li>
@@ -314,6 +368,192 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   </footer>
 {extra_scripts}
   <script src="{prefix}assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
+    lang = meta["lang"]
+    route = meta["route"]
+    alt_route = meta["alt_route"]
+    t = UI[lang]
+    prefix = rel_prefix(route)
+
+    app = next(a for a in apps if a["id"] == meta["app_id"])
+    route_base = app.get("route_base", app["id"])
+    app_base = f"es/{route_base}/" if lang == "es" else f"{route_base}/"
+    active_section = meta.get("app_section", "overview")
+
+    subnav_items = app.get("subnav", {}).get(lang)
+    if subnav_items:
+        items = [(x["key"], x["label"], x["suffix"]) for x in subnav_items]
+    else:
+        items = t["subnav"]
+
+    strata_links = []
+    for key, label, suffix in items:
+        if suffix.startswith("EXT:"):
+            href = rel_href(route, suffix[4:])
+        else:
+            href = rel_href(route, app_base + suffix)
+        current_attr = ' aria-current="page"' if key == active_section else ""
+        strata_links.append(f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>')
+
+    en_url = f"{BASE_URL}/{meta['en_route']}"
+    es_url = f"{BASE_URL}/{meta['es_route']}"
+    canonical_url = f"{BASE_URL}/{route}"
+    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/01-report-light.webp"
+    og_image_url = f"{BASE_URL}/{og_image_rel}"
+
+    home_route = "" if lang == "en" else "es/"
+    home_href = rel_href(route, home_route)
+    alt_lang = "es" if lang == "en" else "en"
+    alt_href = rel_href(route, alt_route)
+    support_href = rel_href(route, "support/" if lang == "en" else "es/support/")
+    legal_href = rel_href(route, "legal/" if lang == "en" else "es/legal/")
+
+    blurb_main, blurb_sub = STRATA_BLURBS.get(app["id"], {}).get(
+        lang,
+        (app["summary"][lang], ""),
+    )
+
+    other_apps_links = "\n".join(
+        f'            <li><a href="{rel_href(route, ("" if lang == "en" else "es/") + a.get("route_base", a["id"]) + "/")}">{html.escape(a["commercialName"])}</a></li>'
+        for a in apps
+    )
+
+    extra_css = ""
+    if meta.get("include_bi_portal_css"):
+        extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css?v={asset_v("assets/css/bi-portal.css")}">'
+
+    extra_scripts = ""
+    if meta.get("include_catalog_js"):
+        extra_scripts += f'\n  <script src="{prefix}assets/js/catalog.js?v={asset_v("assets/js/catalog.js")}" defer></script>'
+    if meta.get("include_reference_browser_js"):
+        extra_scripts += f'\n  <script src="{prefix}assets/js/reference-browser.js?v={asset_v("assets/js/reference-browser.js")}" defer></script>'
+
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(meta['title'])}</title>
+  <meta name="description" content="{html.escape(meta['description'])}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#18202a">
+  <link rel="canonical" href="{canonical_url}">
+  <link rel="alternate" hreflang="en" href="{en_url}">
+  <link rel="alternate" hreflang="es" href="{es_url}">
+  <link rel="alternate" hreflang="x-default" href="{en_url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inricate">
+  <meta property="og:title" content="{html.escape(meta.get('og_title', meta['title']))}">
+  <meta property="og:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta property="og:url" content="{canonical_url}">
+  <meta property="og:image" content="{og_image_url}">
+  <meta property="og:locale" content="{t['og_locale']}">
+  <meta property="og:locale:alternate" content="{t['og_locale_alt']}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(meta.get('og_title', meta['title']))}">
+  <meta name="twitter:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta name="twitter:image" content="{og_image_url}">
+  <link rel="icon" type="image/svg+xml" href="{prefix}{app['icon']}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v('assets/css/tokens.css')}">
+  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v('assets/css/base.css')}">
+  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v('assets/css/components.css')}">{extra_css}
+  <link rel="stylesheet" href="{prefix}assets/css/strata.css?v={asset_v('assets/css/strata.css')}">
+</head>
+<body class="layout-strata">
+  <a class="skip-link" href="#main-content">{html.escape(t['skip'])}</a>
+
+  <header class="strata-sidebar" id="strata-sidebar">
+    <div class="strata-top">
+      <a class="strata-brand-back" href="{home_href}" aria-label="{html.escape(t['footer_back_home'])}">
+        <img src="{prefix}assets/icons/favicon.svg?v=2" alt="" width="20" height="20">
+        <span>Inricate</span>
+      </a>
+      <div class="strata-top-actions">
+        <a class="strata-lang-btn" href="{alt_href}" lang="{alt_lang}" hreflang="{alt_lang}" aria-label="{html.escape(t['lang_switch_label'])}">{t['lang_switch_code']}</a>
+        <button class="strata-menu-toggle" type="button" id="strata-menu-btn" aria-expanded="false" aria-controls="strata-nav-body" aria-label="{html.escape(t['menu_toggle'])}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="strata-body" id="strata-nav-body">
+      <div class="strata-sidebar__inner">
+        <img class="strata-app-icon" src="{prefix}{app['icon']}" alt="" width="56" height="56">
+        <p class="strata-title"><strong>{html.escape(app['name'])}</strong>, {html.escape(blurb_main)}</p>
+        <p class="strata-sub">{html.escape(blurb_sub)}</p>
+        <nav aria-label="{html.escape(app['name'])}">
+          <ul class="strata-nav">
+{chr(10).join(strata_links)}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="strata-sidebar__footer">
+        <div class="strata-sidebar__links">
+          <a href="{support_href}">{html.escape(t['footer_support'])}</a>
+          <a href="{legal_href}">{html.escape(t['footer_privacy'])}</a>
+          <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </div>
+        <div>&copy; 2026 Inricate</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="strata-main">
+    <main id="main-content">
+{body_html.rstrip()}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Inricate</p>
+          <p>{html.escape(t['footer_studio'])}</p>
+          <p><a href="{home_href}">{html.escape(t['footer_back_home'])}</a></p>
+        </div>
+        <div>
+          <p class="footer-title">{html.escape(t['footer_products'])}</p>
+          <ul class="footer-links">
+{other_apps_links}
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">{html.escape(t['footer_resources'])}</p>
+          <ul class="footer-links">
+            <li><a href="{support_href}">{html.escape(t['footer_support'])}</a></li>
+            <li><a href="{legal_href}">{html.escape(t['footer_legal'])}</a></li>
+            <li><a href="{alt_href}" lang="{alt_lang}">{html.escape(t['footer_lang'])}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>{html.escape(t['footer_note'])}</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="inricate-lightbox" id="inricate-lightbox">
+    <div class="inricate-lightbox__head">
+      <strong id="inricate-lightbox-title"></strong>
+      <button class="inricate-lightbox__close" type="button" id="inricate-lightbox-close">{html.escape(t['lightbox_close'])}</button>
+    </div>
+    <img id="inricate-lightbox-img" src="" alt="">
+  </dialog>
+{extra_scripts}
+  <script src="{prefix}assets/js/main.js?v={asset_v('assets/js/main.js')}" defer></script>
 </body>
 </html>
 """
@@ -377,7 +617,10 @@ def main() -> int:
     for page in manifest:
         frag_path = PAGES_DIR / page["fragment"]
         body_html = apply_product_tokens(frag_path.read_text(encoding="utf-8"), prod_cfg, page["lang"])
-        rendered = render_page(page, body_html, apps)
+        if page.get("app_id"):
+            rendered = render_strata_page(page, body_html, apps)
+        else:
+            rendered = render_page(page, body_html, apps)
 
         out_path = ROOT / page["route"] / "index.html"
         out_path.parent.mkdir(parents=True, exist_ok=True)

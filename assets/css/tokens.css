@@ -1,90 +1,69 @@
-/* Inricate Design Tokens — Light & Dark Mode (WCAG 2.2 AA) */
+/* Inricate Design Tokens — Editorial Suizo (Home/Corporate) + Strata (Products) */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-strata: "Source Sans 3", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (Light — solid opaque, no translucent glassmorphism) */
-  --bg: #fafbfd;
-  --bg-subtle: #f2f4f8;
+  /* Surfaces (Opción A: Editorial Suizo — warm alabaster + crisp white) */
+  --bg: #f8f8f5;
+  --bg-subtle: #f1f1ec;
   --bg-elevated: #ffffff;
-  --bg-nav: #fafbfd;
-  --bg-code: #eef1f6;
+  --bg-nav: #f8f8f5;
+  --bg-code: #eeefe9;
 
-  /* Text (Light) — high contrast >= 4.5:1 */
-  --text: #111318;
-  --text-secondary: #4a4f5a;
-  --text-muted: #5c6270;
+  /* Text — high contrast WCAG AA/AAA */
+  --text: #121316;
+  --text-secondary: #4b4e54;
+  --text-muted: #636770;
 
-  /* Borders & Dividers */
-  --border: #e2e6ee;
-  --border-strong: #cbd2df;
+  /* Hairlines & Dividers */
+  --border: #e0e0da;
+  --border-strong: #c8c8c0;
 
-  /* Brand Accent (Solid tint surfaces, no translucent glow) */
-  --accent: #1d53c2;
-  --accent-hover: #1643a3;
-  --accent-subtle: #edf2fc;
+  /* Brand Accent (Institutional Deep Blue) */
+  --accent: #0f4c81;
+  --accent-hover: #0b3a63;
+  --accent-subtle: #edf3f9;
   --accent-text: #ffffff;
 
-  /* Status (Solid surfaces) */
+  /* Strata Product Sidebar (Unified Corporate Slate + Institutional Blue) */
+  --strata-bg: #18202a;
+  --strata-border: rgba(255, 255, 255, 0.12);
+  --strata-ink: rgba(255, 255, 255, 0.76);
+  --strata-ink-strong: #f4f6f8;
+  --strata-accent: #0f4c81;
+  --strata-accent-hover: #0b3a63;
+  --strata-accent-on-dark: #5b9bd5;
+
+  /* Status */
   --status-success: #166534;
   --status-success-bg: #ecf7ef;
-  --status-neutral: #4a4f5a;
-  --status-neutral-bg: #eef0f4;
+  --status-neutral: #4b4e54;
+  --status-neutral-bg: #eeefe9;
 
-  /* Radii (cards capped at 14px) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 14px;
+  /* Radii (crisp architectural editorial geometry) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
 
-  /* Shadows (crisp, <= 8px blur) */
-  --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.05);
-  --shadow-md: 0 4px 8px rgba(17, 19, 24, 0.06);
-  --shadow-lg: 0 10px 24px rgba(17, 19, 24, 0.10);
+  /* Shadows (minimal, <= 8px blur) */
+  --shadow-sm: 0 1px 2px rgba(18, 19, 22, 0.05);
+  --shadow-md: 0 4px 8px rgba(18, 19, 22, 0.06);
+  --shadow-lg: 0 8px 16px rgba(18, 19, 22, 0.09);
 
   /* Layout */
-  --container-max: 1040px;
-  --prose-max: 720px;
-  --header-height: 60px;
+  --container-max: 1160px;
+  --prose-max: 740px;
+  --header-height: 68px;
 
-  /* Motion (Emil Kowalski strong curves) */
+  /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --duration-press: 120ms;
   --duration-fast: 160ms;
   --duration-base: 220ms;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0f14;
-    --bg-subtle: #14171f;
-    --bg-elevated: #191d27;
-    --bg-nav: #0d0f14;
-    --bg-code: #1f2430;
-
-    --text: #f3f5f8;
-    --text-secondary: #a6adbb;
-    --text-muted: #8b93a4;
-
-    --border: #252a36;
-    --border-strong: #384052;
-
-    --accent: #5b93ff;
-    --accent-hover: #7aa8ff;
-    --accent-subtle: #182236;
-    --accent-text: #090b10;
-
-    --status-success: #4ade80;
-    --status-success-bg: #13281b;
-    --status-neutral: #a1a1aa;
-    --status-neutral-bg: #1d212b;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.30);
-    --shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.38);
-  }
 }

@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inricate | Opción D: Estilo Apple</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg?v=2">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-light: #f5f5f7;
+      --bg-alabaster: #fbfbfd;
+      --bg-dark: #000000;
+      --bg-charcoal: #161617;
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-dark: #f5f5f7;
+      --ink-dark-secondary: #a1a1a6;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-link: #0066cc;
+      --blue-link-dark: #2997ff;
+      --rule: #d2d2d7;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-text);
+      font-size: 17px;
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* Apple-style frosted slim global nav */
+    .global-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 44px;
+      background: rgba(251, 251, 253, 0.8);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .nav-inner {
+      max-width: 1024px;
+      height: 100%;
+      margin: 0 auto;
+      padding-inline: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-brand img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(29, 29, 31, 0.82);
+      letter-spacing: -0.01em;
+      transition: color 160ms ease-out;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons (Apple pill primaries + clean chevron links) */
+    .cta-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 20px;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 10px 21px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 100ms ease-out;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-outline { border-color: var(--blue); color: var(--blue); background: transparent; }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+    .btn-outline-dark { border-color: var(--blue-link-dark); color: var(--blue-link-dark); background: transparent; }
+    .btn-outline-dark:hover { background: var(--blue-link-dark); color: #000; }
+
+    .text-link {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--blue-link);
+      letter-spacing: -0.015em;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .text-link-dark { color: var(--blue-link-dark); }
+    .text-link::after { content: " ›"; font-size: 19px; line-height: 1; }
+
+    /* Full-bleed Hero Bands */
+    .hero-band {
+      text-align: center;
+      padding: 64px 22px 0;
+      overflow: hidden;
+    }
+    .hero-band--alabaster { background: var(--bg-alabaster); }
+    .hero-band--light { background: var(--bg-light); }
+    .hero-band--dark { background: var(--bg-dark); color: var(--ink-dark); }
+    .hero-band + .hero-band { margin-top: 12px; }
+
+    .hero-content { max-width: 720px; margin: 0 auto; }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .hero-band--dark .hero-eyebrow { color: var(--ink-dark-secondary); }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.07143;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .hero-subtitle {
+      margin: 10px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+    }
+    .hero-band--dark .hero-subtitle { color: var(--ink-dark); }
+    .hero-note {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+    .hero-band--dark .hero-note { color: var(--ink-dark-secondary); }
+
+    .hero-stage {
+      max-width: 980px;
+      margin: 40px auto 0;
+      border-radius: 14px 14px 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 0;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.09);
+      background: #fff;
+    }
+    .hero-band--dark .hero-stage {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      background: #141416;
+    }
+    .hero-stage img { width: 100%; height: auto; display: block; }
+
+    /* Classic Apple 2-column promo tile grid (12px white gutters) */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+    .promo-tile {
+      text-align: center;
+      padding: 52px 28px 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 540px;
+    }
+    .promo-tile--dark { background: var(--bg-charcoal); color: var(--ink-dark); }
+    .promo-tile--light { background: var(--bg-light); color: var(--ink); }
+    .promo-tile__head { max-width: 440px; margin: 0 auto; }
+    .promo-tile__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      margin: 0 auto 14px;
+    }
+    .promo-tile h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .promo-tile__sub {
+      margin: 8px 0 0;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .promo-tile--dark .promo-tile__sub { color: var(--ink-dark); }
+    .promo-tile__meta {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .promo-tile--dark .promo-tile__meta { color: var(--ink-dark-secondary); }
+    .promo-tile__media {
+      margin: 34px auto 0;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 0;
+    }
+    .promo-tile--dark .promo-tile__media {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Calm Privacy / Commitments Band */
+    .commitments {
+      background: var(--bg-light);
+      padding: 64px 22px;
+      border-top: 1px solid #e5e5ea;
+    }
+    .commitments-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+    .commitments svg {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 12px;
+      color: var(--ink);
+    }
+    .commitments h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .commitments p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Apple-style Footnote & Compact Directory Footer */
+    .footer {
+      background: var(--bg-light);
+      color: var(--ink-secondary);
+      padding: 0 22px 92px;
+    }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+    }
+    .footer-notes {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .footer-notes p { margin: 0 0 8px; }
+    .footer-notes p:last-child { margin-bottom: 0; }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 24px 0 28px;
+    }
+    .footer-cols h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .footer-cols ul { list-style: none; margin: 0; padding: 0; }
+    .footer-cols li { margin-bottom: 8px; }
+    .footer-cols a { font-size: 12px; color: #424245; }
+    .footer-cols a:hover { text-decoration: underline; }
+    .footer-bottom {
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Preview Switcher */
+    .mockup-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(29, 29, 31, 0.88);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      border-radius: 980px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      font-size: 12px;
+    }
+    .mockup-bar a {
+      padding: 7px 12px;
+      color: #d2d2d7;
+      border-radius: 980px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 150ms ease-out, color 150ms ease-out;
+    }
+    .mockup-bar a.active {
+      background: #ffffff;
+      color: #1d1d1f;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .global-nav { background: #fbfbfd; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .mockup-bar { background: #1d1d1f; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .tile-grid { grid-template-columns: 1fr; padding: 12px 0; }
+      .promo-tile { min-height: auto; padding-inline: 20px; }
+      .commitments-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-cols { grid-template-columns: repeat(2, 1fr); }
+      .mockup-bar { width: calc(100% - 20px); overflow-x: auto; justify-content: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .footer-cols { grid-template-columns: 1fr; }
+      .hero-band { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="global-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <img src="../assets/icons/favicon.svg?v=2" alt="" width="18" height="18">
+        <span>Inricate</span>
+      </a>
+      <ul class="nav-links" aria-label="Navegación principal">
+        <li><a href="#decode-bi">Decode BI</a></li>
+        <li><a href="#cadecode">CADecode</a></li>
+        <li><a href="#utilidades">Archivum</a></li>
+        <li><a href="#utilidades">DateOrigin</a></li>
+        <li><a href="#compromisos">Empresa</a></li>
+        <li><a href="#footer">Soporte</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 1: Alabaster Flagship -->
+    <section class="hero-band hero-band--alabaster">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Inricate</p>
+        <h1 class="hero-title">Hecho para tu Mac.<br>Pensado para tu privacidad.</h1>
+        <p class="hero-subtitle">Aplicaciones rápidas, claras y sin nube obligatoria.</p>
+        <div class="cta-row">
+          <a class="btn btn-blue" href="#decode-bi">Explorar aplicaciones</a>
+          <a class="btn btn-outline" href="#compromisos">Cómo cuidamos tus datos</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <img src="../assets/images/bi-studio/01-report-light.webp" alt="Decode BI en macOS mostrando reportes e indicadores locales" width="1420" height="880" loading="eager">
+      </div>
+    </section>
+
+    <!-- Hero 2: Full-bleed Black Showcase (CADecode) -->
+    <section class="hero-band hero-band--dark" id="cadecode">
+      <div class="hero-content">
+        <h2 class="hero-title">CADecode</h2>
+        <p class="hero-subtitle">Planos 2D precisos. En Mac y iPad.</p>
+        <p class="hero-note">Compatibilidad DXF profesional y pago único sin suscripción.</p>
+        <div class="cta-row">
+          <a class="btn btn-blue" href="../es/products/cadecode/">Más información</a>
+          <a class="btn btn-outline-dark" href="../docs/cad/es/">Documentación</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <img src="../assets/images/cadecode/01-macos-workspace-dark.webp" alt="CADecode en modo oscuro mostrando espacio de trabajo 2D con capas y bloques" width="1440" height="945" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Hero 3: Soft Gray Showcase (Decode BI) -->
+    <section class="hero-band hero-band--light" id="decode-bi">
+      <div class="hero-content">
+        <h2 class="hero-title">Decode BI</h2>
+        <p class="hero-subtitle">Tus datos se quedan en tu Mac.</p>
+        <p class="hero-note">Analiza hojas de cálculo y crea informes listos para presentar, sin subir archivos.</p>
+        <div class="cta-row">
+          <a class="btn btn-blue" href="../es/products/decode-bi/">Más información</a>
+          <a class="btn btn-outline" href="../docs/bi/es/">Documentación</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <img src="../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Tablero de Decode BI con indicadores y gráficos ejecutivos" width="1420" height="880" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Classic Apple 2-Column Split Grid -->
+    <section class="tile-grid" id="utilidades" aria-label="Utilidades para macOS">
+      <article class="promo-tile promo-tile--dark">
+        <div class="promo-tile__head">
+          <img class="promo-tile__icon" src="../assets/icons/archivum-icon.webp" alt="" width="48" height="48">
+          <h3>Archivum</h3>
+          <p class="promo-tile__sub">Cada proyecto en su lugar.</p>
+          <p class="promo-tile__meta">Mac App Store · Publicación pendiente</p>
+          <div class="cta-row" style="margin-top:16px;">
+            <a class="text-link text-link-dark" href="../es/archivum/">Más información</a>
+            <a class="text-link text-link-dark" href="../es/archivum/docs/">Guía</a>
+          </div>
+        </div>
+        <div class="promo-tile__media">
+          <img src="../assets/images/archivum/04-pro-panes-dark.webp" alt="Archivum mostrando tres paneles y espacios de trabajo" width="1440" height="900" loading="lazy">
+        </div>
+      </article>
+
+      <article class="promo-tile promo-tile--light">
+        <div class="promo-tile__head">
+          <img class="promo-tile__icon" src="../assets/icons/dateorigin-icon-256.png" alt="" width="48" height="48">
+          <h3>DateOrigin</h3>
+          <p class="promo-tile__sub">La fecha real de cada recuerdo.</p>
+          <p class="promo-tile__meta">Mac App Store · Publicación pendiente</p>
+          <div class="cta-row" style="margin-top:16px;">
+            <a class="text-link" href="../es/dateorigin/">Más información</a>
+            <a class="text-link" href="../es/dateorigin/docs/">Guía</a>
+          </div>
+        </div>
+        <div class="promo-tile__media">
+          <img src="../assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin mostrando la revisión de fechas reales en fotos y vídeos" width="1440" height="900" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <!-- Quiet Commitments -->
+    <section class="commitments" id="compromisos" aria-label="Compromisos de Inricate">
+      <div class="commitments-inner">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <h3>Privacidad integrada</h3>
+          <p>Sin cuentas obligatorias, sin rastreo y sin enviar tus documentos a servidores externos.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="18" x2="12" y2="21"></line>
+          </svg>
+          <h3>Diseñado para Mac y iPad</h3>
+          <p>Velocidad inmediata, atajos claros y apariencia coherente en modo claro y oscuro.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <h3>Guías claras y trato directo</h3>
+          <p>Documentación pensada para resolver dudas rápido y soporte directo por correo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-notes">
+        <p>1. CADecode se encuentra en prelanzamiento con un precio objetivo de 29,99&nbsp;USD en modalidad de pago único sin suscripción.</p>
+        <p>2. Archivum y DateOrigin están en preparación para su publicación en la Mac App Store. Todas las aplicaciones operan localmente en tu equipo sin cookies de seguimiento ni telemetría.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Aplicaciones</h4>
+          <ul>
+            <li><a href="../es/products/decode-bi/">Decode BI</a></li>
+            <li><a href="../es/products/cadecode/">CADecode</a></li>
+            <li><a href="../es/archivum/">Archivum</a></li>
+            <li><a href="../es/dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="../es/docs/">Documentación</a></li>
+            <li><a href="../es/support/">Centro de soporte</a></li>
+            <li><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="../es/company/">Acerca de Inricate</a></li>
+            <li><a href="../es/legal/">Privacidad y avisos legales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Idioma</h4>
+          <ul>
+            <li><a href="../">English (US)</a></li>
+            <li><a href="../es/">Español</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2026 Inricate. Todos los derechos reservados.</span>
+        <span>Software independiente para Mac y iPad.</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mockup-bar" aria-label="Selector de propuestas">
+    <a href="a-editorial.html">A: Editorial</a>
+    <a href="b-estudio-oscuro.html">B: Oscuro</a>
+    <a href="c-corporativo-b2b.html">C: B2B</a>
+    <a class="active" href="d-apple.html">D: Apple</a>
+    <a href="e-metro-xperia.html">E: Metro / Xperia</a>
+  </nav>
+</body>
+</html>

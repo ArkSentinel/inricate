@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decode BI | Mockup estilo Strata</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/bi-studio-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap">
+  <style>
+    :root {
+      --sidebar-bg: #18202a;
+      --sidebar-border: rgba(255, 255, 255, 0.12);
+      --sidebar-ink: rgba(255, 255, 255, 0.76);
+      --sidebar-ink-strong: #f4f6f8;
+      --bg: #ffffff;
+      --ink: #2f3439;
+      --ink-muted: #5c626b;
+      --rule: #e4e7ec;
+      --accent: #0f4c81;
+      --accent-hover: #0b3a63;
+      --accent-on-dark: #5b9bd5;
+      --font: "Source Sans 3", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      grid-template-columns: minmax(240px, max-content) minmax(0, 1fr);
+      align-items: start;
+    }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted transparent; transition: color 160ms ease-out, border-color 160ms ease-out; }
+    a:hover { color: var(--accent-hover); border-bottom-color: currentColor; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* Strata Left Sidebar — 100% solid, zero glassmorphism, hugs content */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      max-width: 300px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-border);
+      color: var(--sidebar-ink);
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+    }
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sidebar-ink-strong);
+      border-bottom: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-back:hover { color: #ffffff; border-bottom: 0; }
+    .brand-back img { width: 20px; height: 20px; border-radius: 4px; }
+    .sidebar-top-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--sidebar-ink-strong);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 140ms ease-out, border-color 140ms ease-out, transform 100ms ease-out;
+    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.45); color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.45); }
+    .lang-btn:active { transform: scale(0.96); }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--sidebar-ink-strong);
+      cursor: pointer;
+    }
+    .sidebar-body {
+      padding-top: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar-inner { width: 100%; max-width: 244px; margin-left: auto; }
+    .sidebar-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 0 16px auto;
+      border-radius: 13px;
+    }
+    .sidebar h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--sidebar-ink);
+    }
+    .sidebar h1 strong {
+      color: var(--sidebar-ink-strong);
+      font-weight: 700;
+    }
+    .sidebar-sub {
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .sidebar-nav {
+      list-style: none;
+      margin: 28px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-nav a {
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.94rem;
+      font-weight: 400;
+      padding: 6px 10px 6px 0;
+      border-bottom: 0;
+      border-right: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 140ms ease-out, border-color 140ms ease-out;
+    }
+    .sidebar-nav a:hover { color: #f4f6f8; border-right-color: rgba(255, 255, 255, 0.35); }
+    .sidebar-nav a[aria-current="page"] {
+      color: #ffffff;
+      font-weight: 600;
+      border-right-color: var(--accent-on-dark);
+    }
+    .sidebar-footer {
+      width: 100%;
+      max-width: 244px;
+      margin-left: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--sidebar-border);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .sidebar-footer a {
+      color: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+    }
+    .sidebar-footer a:hover { color: #ffffff; border-bottom-color: #ffffff; }
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Right Main Column — fills remaining space naturally */
+    .main {
+      width: 100%;
+      max-width: 1040px;
+      padding: 56px 56px 110px;
+    }
+    .section {
+      padding-bottom: 48px;
+      margin-bottom: 48px;
+      border-bottom: 2px solid var(--rule);
+    }
+    .section:last-of-type {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+    .lead-title {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #2f3439;
+    }
+    .section-title {
+      margin: 0 0 24px;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #2f3439;
+    }
+    .section p { margin: 0 0 20px; color: var(--ink-muted); max-width: 62ch; }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* Strata Classic Outline Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 26px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 2px solid #d0d4d8;
+      background: transparent;
+      color: #3c4146;
+      cursor: pointer;
+      transition: border-color 150ms ease-out, color 150ms ease-out, background 150ms ease-out, transform 100ms ease-out;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); border-bottom-width: 2px; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #f4f6f8;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #f4f6f8;
+    }
+
+    /* Classic Strata 2-Column Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+    .work-item {
+      margin: 0;
+    }
+    .work-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f4f6f8;
+      cursor: pointer;
+      transition: border-color 160ms ease-out, transform 140ms ease-out;
+    }
+    .work-thumb:hover { border-color: var(--accent); }
+    .work-thumb:active { transform: scale(0.985); }
+    .work-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+    .work-item h3 {
+      margin: 12px 0 3px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2f3439;
+    }
+    .work-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Capabilities 2-Column List */
+    .caps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+    .cap-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #2f3439;
+    }
+    .cap-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Contact / Distribution Table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    .info-table th,
+    .info-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+    .info-table th {
+      width: 36%;
+      font-weight: 600;
+      color: #2f3439;
+      padding-right: 16px;
+    }
+    .info-table td { color: var(--ink-muted); }
+
+    /* Native Lightbox Dialog */
+    dialog.lightbox {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 16px;
+      max-width: min(1080px, 94vw);
+      background: #f9fafb;
+      color: var(--ink);
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(15, 20, 26, 0.78);
+    }
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+    .lightbox-head strong { font-size: 1rem; color: #2f3439; }
+    .lightbox-close {
+      border: 1px solid #d0d4d8;
+      background: #f9fafb;
+      color: #2f3439;
+      border-radius: 4px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+    }
+
+    /* Preview Switcher */
+    .mockup-bar {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #1f2429;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-size: 12px;
+    }
+    .mockup-bar a {
+      padding: 6px 10px;
+      color: #c5ccd4;
+      border: 0;
+      border-radius: 4px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .mockup-bar a.active {
+      background: var(--accent);
+      color: #f4f6f8;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    @media (max-width: 980px) {
+      body {
+        display: block;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        padding: 12px 20px;
+        border-right: 0;
+        border-bottom: 1px solid var(--sidebar-border);
+        text-align: left;
+      }
+      .sidebar-top {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .menu-toggle { display: inline-flex; }
+      .sidebar-body {
+        display: none;
+        padding-top: 20px;
+        margin-top: 12px;
+        border-top: 1px solid var(--sidebar-border);
+      }
+      .sidebar.is-open .sidebar-body {
+        display: block;
+      }
+      .sidebar-inner, .sidebar-footer { margin-left: 0; max-width: none; }
+      .sidebar-icon { margin: 0 0 12px 0; width: 44px; height: 44px; }
+      .sidebar-nav { margin-top: 16px; gap: 2px; }
+      .sidebar-nav a {
+        display: block;
+        border-right: 0;
+        border-left: 2px solid transparent;
+        padding: 8px 0 8px 12px;
+      }
+      .sidebar-nav a[aria-current="page"] { border-left-color: var(--accent-on-dark); }
+      .sidebar-links { flex-direction: row; align-items: center; gap: 16px; }
+      .main {
+        width: 100%;
+        padding: 32px 20px 96px;
+      }
+      .mockup-bar { right: 50%; transform: translateX(50%); width: calc(100% - 20px); overflow-x: auto; justify-content: flex-start; }
+    }
+
+    @media (max-width: 620px) {
+      .gallery-grid, .caps-grid { grid-template-columns: 1fr; }
+      .lead-title { font-size: 1.65rem; }
+      .info-table th, .info-table td { display: block; width: 100%; }
+      .info-table th { border-bottom: 0; padding-bottom: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sidebar" id="strata-sidebar">
+    <div class="sidebar-top">
+      <a class="brand-back" href="../es/" aria-label="Volver a Inricate">
+        <img src="../assets/icons/favicon.svg?v=2" alt="" width="20" height="20">
+        <span>Inricate</span>
+      </a>
+      <div class="sidebar-top-actions">
+        <a class="lang-btn" href="../products/decode-bi/" lang="en">EN</a>
+        <button class="menu-toggle" type="button" id="strata-menu-btn" aria-expanded="false" aria-controls="strata-nav-body" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-body" id="strata-nav-body">
+      <div class="sidebar-inner">
+        <img class="sidebar-icon" src="../assets/icons/bi-studio-mark.svg" alt="Icono de Decode BI" width="56" height="56">
+        <h1><strong>Decode BI</strong>, análisis de datos e informes ejecutivos en tu Mac.</h1>
+        <p class="sidebar-sub">Tus hojas de cálculo y bases de datos se quedan siempre en tu equipo.</p>
+        <ul class="sidebar-nav" role="navigation" aria-label="Secciones de Decode BI">
+          <li><a href="#resumen" aria-current="page">Resumen</a></li>
+          <li><a href="#capturas">Vistas del producto</a></li>
+          <li><a href="#capacidades">Qué puedes hacer</a></li>
+          <li><a href="#disponibilidad">Disponibilidad</a></li>
+          <li><a href="../docs/bi/es/">Documentación</a></li>
+          <li><a href="../es/products/decode-bi/download/">Descarga</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-links">
+          <a href="../es/support/">Centro de soporte</a>
+          <a href="../es/products/decode-bi/privacy/">Privacidad</a>
+          <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
+        </div>
+        <div>&copy; 2026 Inricate</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="section" id="resumen">
+      <h2 class="lead-title">Convierte tus datos en reportes claros, sin subir archivos a la nube ni pagar suscripciones por usuario.</h2>
+      <p>Decode BI está diseñado para analistas, equipos financieros y profesionales que necesitan preparar información, crear tableros interactivos y compartir resultados en PDF o Excel directamente desde su Mac, con total privacidad y respuesta inmediata.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../es/products/decode-bi/download/">Ver descarga para Mac</a>
+        <a class="btn" href="../docs/bi/es/">Leer documentación</a>
+      </div>
+    </section>
+
+    <section class="section" id="capturas">
+      <h2 class="section-title">Vistas del producto</h2>
+      <div class="gallery-grid">
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/06-operational-dashboard-dark.webp" data-title="Tablero de control operativo">
+            <img src="../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Tablero de control operativo en Decode BI" width="1420" height="880" loading="eager">
+          </button>
+          <h3>Tablero de control operativo</h3>
+          <p>Indicadores clave, cumplimiento por hora y tablas listas para reuniones.</p>
+        </figure>
+
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/01-report-light.webp" data-title="Vista de reporte en modo claro">
+            <img src="../assets/images/bi-studio/01-report-light.webp" alt="Vista de reporte en modo claro de Decode BI" width="1420" height="880" loading="eager">
+          </button>
+          <h3>Vista de reporte</h3>
+          <p>Gráficos limpios y diseño claro para presentar resultados con facilidad.</p>
+        </figure>
+
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/08-executive-finance-dark.webp" data-title="Informe financiero ejecutivo">
+            <img src="../assets/images/bi-studio/08-executive-finance-dark.webp" alt="Informe financiero ejecutivo en Decode BI" width="1420" height="880" loading="lazy">
+          </button>
+          <h3>Informe financiero</h3>
+          <p>Seguimiento de ingresos, márgenes y comparativas en una sola pantalla.</p>
+        </figure>
+
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/09-sales-funnel-dark.webp" data-title="Análisis comercial y embudo de ventas">
+            <img src="../assets/images/bi-studio/09-sales-funnel-dark.webp" alt="Embudo de ventas en Decode BI" width="1420" height="880" loading="lazy">
+          </button>
+          <h3>Seguimiento comercial</h3>
+          <p>Visualiza etapas, conversión y resultados por región o equipo.</p>
+        </figure>
+
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/03-model-light.webp" data-title="Relaciones entre tablas">
+            <img src="../assets/images/bi-studio/03-model-light.webp" alt="Vista de modelo y relaciones de tablas en Decode BI" width="1420" height="880" loading="lazy">
+          </button>
+          <h3>Relaciones entre tablas</h3>
+          <p>Conecta tus fuentes de información de forma visual e intuitiva.</p>
+        </figure>
+
+        <figure class="work-item">
+          <button class="work-thumb" type="button" data-full="../assets/images/bi-studio/05-dataprep-light.webp" data-title="Limpieza y preparación de datos">
+            <img src="../assets/images/bi-studio/05-dataprep-light.webp" alt="Preparación y limpieza de datos en Decode BI" width="1420" height="880" loading="lazy">
+          </button>
+          <h3>Preparación de datos</h3>
+          <p>Limpia, filtra y ordena tus tablas antes de construir cada informe.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="capacidades">
+      <h2 class="section-title">Qué puedes hacer con Decode BI</h2>
+      <div class="caps-grid">
+        <div class="cap-item">
+          <h3>Trabaja sin conexión</h3>
+          <p>Abre archivos locales y actualiza tus informes sin depender de servidores externos ni cuentas obligatorias.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Protege información sensible</h3>
+          <p>Tus proyectos se guardan cifrados en tu propio Mac, sin telemetría ni envíos a terceros.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Exporta listo para compartir</h3>
+          <p>Genera reportes en PDF y tablas en Excel para enviar a dirección, clientes o equipos internos.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Cálculos y filtros claros</h3>
+          <p>Combina indicadores, filtra por fecha o categoría y explora el detalle con un clic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="disponibilidad">
+      <h2 class="section-title">Disponibilidad y contacto</h2>
+      <p>Decode BI se distribuye directamente para macOS con firma Developer ID de Apple. Si necesitas información sobre licencias, compatibilidad o uso en equipos de trabajo, escríbenos directamente.</p>
+      <table class="info-table">
+        <tbody>
+          <tr>
+            <th scope="row">Sistema compatible</th>
+            <td>macOS 14.0+ (Apple Silicon)</td>
+          </tr>
+          <tr>
+            <th scope="row">Distribución</th>
+            <td>Build de Gumroad (firma Developer ID)</td>
+          </tr>
+          <tr>
+            <th scope="row">Modelo de datos</th>
+            <td>100&nbsp;% local, proyectos cifrados, cero telemetría</td>
+          </tr>
+          <tr>
+            <th scope="row">Contacto directo</th>
+            <td><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="../es/products/decode-bi/download/">Ir a descarga</a>
+        <a class="btn" href="../es/products/decode-bi/licensing/">Ver licenciamiento</a>
+        <a class="btn" href="../es/">Volver a Inricate</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <div class="lightbox-head">
+      <strong id="lightbox-title">Vista previa</strong>
+      <button class="lightbox-close" type="button" id="lightbox-close">Cerrar</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <nav class="mockup-bar" aria-label="Selector de mockups">
+    <a href="index.html">Todos</a>
+    <a href="d-apple.html">Apple</a>
+    <a href="e-metro-xperia.html">Metro / Xperia</a>
+    <a class="active" href="f-decode-bi-strata.html">Decode BI · Strata</a>
+  </nav>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      var title = document.getElementById('lightbox-title');
+      var closeBtn = document.getElementById('lightbox-close');
+      if (!dialog) return;
+
+      document.querySelectorAll('.work-thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-full');
+          var label = btn.getAttribute('data-title') || 'Vista previa';
+          img.src = src;
+          img.alt = label;
+          title.textContent = label;
+          dialog.showModal();
+        });
+      });
+      closeBtn.addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+
+      var sidebar = document.getElementById('strata-sidebar');
+      var menuBtn = document.getElementById('strata-menu-btn');
+      if (sidebar && menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          var open = sidebar.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        sidebar.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            sidebar.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

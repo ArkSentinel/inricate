@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inricate | Opción C: Corporativo B2B</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --navy: #0f1e36;
+      --navy-2: #172b4b;
+      --bg: #ffffff;
+      --bg-alt: #f3f5f9;
+      --ink: #111827;
+      --ink-2: #4b5563;
+      --ink-3: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d56c4;
+      --accent-hover: #1745a0;
+      --font: "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 28px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--navy); border-bottom: 1px solid rgba(255,255,255,0.1);
+      height: 66px; color: #fff;
+    }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .brand img { width: 24px; height: 24px; border-radius: 5px; }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 0.9rem; color: #cbd5e1; font-weight: 500; }
+    .nav a:hover { color: #fff; }
+    .nav-btn {
+      padding: 8px 16px; background: #fff; color: var(--navy); font-weight: 600;
+      border-radius: 6px; font-size: 0.85rem;
+    }
+    .nav-btn:hover { background: #e2e8f0; color: var(--navy); }
+
+    /* Full-Bleed Navy Hero + Quick Directory Card */
+    .hero {
+      background: var(--navy); color: #fff; padding: 68px 0 76px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px; align-items: center;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+      line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;
+      text-wrap: balance;
+    }
+    .hero p { margin: 20px 0 0; font-size: 1.1rem; color: #cbd5e1; max-width: 52ch; }
+    .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 22px; border-radius: 6px;
+      font-size: 0.92rem; font-weight: 600; border: 1px solid transparent; cursor: pointer;
+      transition: background 160ms ease-out, transform 120ms ease-out;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-outline-light { border-color: rgba(255,255,255,0.3); color: #fff; background: transparent; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.08); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { border-color: var(--border); color: var(--ink); background: #fff; }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .directory-card {
+      background: #fff; color: var(--ink); border-radius: 10px; overflow: hidden;
+    }
+    .directory-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      font-weight: 700; font-size: 0.9rem; background: var(--bg-alt); color: var(--navy);
+    }
+    .directory-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      transition: background 140ms ease-out;
+    }
+    .directory-item:last-child { border-bottom: 0; }
+    .directory-item:hover { background: #f8fafc; }
+    .directory-left { display: flex; align-items: center; gap: 12px; }
+    .directory-left img { width: 36px; height: 36px; border-radius: 8px; }
+    .directory-left strong { display: block; font-size: 0.95rem; }
+    .directory-left span { display: block; font-size: 0.8rem; color: var(--ink-3); }
+    .directory-tag {
+      font-size: 0.76rem; font-weight: 600; color: var(--accent); white-space: nowrap;
+    }
+
+    /* Areas Strip */
+    .areas { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 28px 0; }
+    .areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .area-item strong { display: block; font-size: 0.92rem; color: var(--navy); }
+    .area-item span { font-size: 0.84rem; color: var(--ink-2); }
+
+    /* Product Cards by Category */
+    .section { padding: 72px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 36px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--navy); letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--ink-2); font-size: 1.04rem; max-width: 60ch; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .prod-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .prod-media { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 14px; }
+    .prod-media img { border-radius: 6px; border: 1px solid var(--border); }
+    .prod-body { padding: 24px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 18px; }
+    .prod-kicker { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
+    .prod-body h3 { margin: 0 0 8px; font-size: 1.35rem; color: var(--navy); }
+    .prod-body p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+    .prod-meta { font-size: 0.82rem; color: var(--ink-3); padding-top: 12px; border-top: 1px solid var(--border); margin-top: 12px; }
+    .prod-actions { display: flex; gap: 10px; }
+    .prod-actions .btn { min-height: 38px; padding: 8px 16px; font-size: 0.86rem; }
+
+    /* Corporate Why Split */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .why-list { display: grid; gap: 20px; }
+    .why-item { padding: 20px 22px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+    .why-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
+    .why-item p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+
+    /* Footer */
+    .footer { background: var(--navy); color: #cbd5e1; padding: 52px 0 96px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+    .footer h4 { margin: 0 0 12px; font-size: 0.88rem; color: #fff; }
+    .footer p, .footer a { font-size: 0.875rem; color: #cbd5e1; }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer li { margin-bottom: 8px; }
+    .footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-bottom {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; font-size: 0.825rem; color: #94a3b8;
+    }
+
+    /* Preview Switcher */
+    .mockup-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 100; display: flex; align-items: center; gap: 4px;
+      padding: 5px; background: #0f1e36; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3); font-size: 0.8rem;
+    }
+    .mockup-bar a {
+      padding: 7px 12px; color: #cbd5e1; border-radius: 6px; font-weight: 500; white-space: nowrap;
+    }
+    .mockup-bar a.active { background: #fff; color: var(--navy); font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .cards-grid, .why-grid { grid-template-columns: 1fr; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 540px) {
+      .areas-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#soluciones">Soluciones</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#contacto">Documentación</a>
+        <a class="nav-btn" href="#contacto">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Software confiable para equipos y profesionales en Mac e iPad.</h1>
+          <p>Soluciones de análisis de negocio, dibujo técnico y organización de archivos que funcionan en tu equipo, con máxima privacidad y sin cuotas sorpresa.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#soluciones">Ver aplicaciones</a>
+            <a class="btn btn-outline-light" href="#empresa">Acerca de Inricate</a>
+          </div>
+        </div>
+
+        <aside class="directory-card" aria-label="Acceso rápido a aplicaciones">
+          <div class="directory-head">Catálogo de aplicaciones</div>
+          <a class="directory-item" href="../es/products/decode-bi/">
+            <div class="directory-left">
+              <img src="../assets/icons/bi-studio-mark.svg" alt="" width="36" height="36">
+              <div><strong>Decode BI</strong><span>Análisis de datos para Mac</span></div>
+            </div>
+            <span class="directory-tag">Disponible</span>
+          </a>
+          <a class="directory-item" href="../es/products/cadecode/">
+            <div class="directory-left">
+              <img src="../assets/icons/cadecode-icon-256.png" alt="" width="36" height="36">
+              <div><strong>CADecode</strong><span>Planos 2D para Mac e iPad</span></div>
+            </div>
+            <span class="directory-tag">Prelanzamiento</span>
+          </a>
+          <a class="directory-item" href="../es/archivum/">
+            <div class="directory-left">
+              <img src="../assets/icons/archivum-icon.webp" alt="" width="36" height="36">
+              <div><strong>Archivum</strong><span>Gestión de archivos por proyecto</span></div>
+            </div>
+            <span class="directory-tag">App Store</span>
+          </a>
+          <a class="directory-item" href="../es/dateorigin/">
+            <div class="directory-left">
+              <img src="../assets/icons/dateorigin-icon-256.png" alt="" width="36" height="36">
+              <div><strong>DateOrigin</strong><span>Recuperación de fechas en fotos</span></div>
+            </div>
+            <span class="directory-tag">App Store</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="areas" aria-label="Áreas de trabajo">
+      <div class="container areas-grid">
+        <div class="area-item"><strong>Análisis de negocio</strong><span>Tableros y reportes locales en Mac</span></div>
+        <div class="area-item"><strong>Diseño y planos 2D</strong><span>Edición y revisión de archivos DXF</span></div>
+        <div class="area-item"><strong>Gestión de proyectos</strong><span>Carpetas ordenadas y navegación ágil</span></div>
+        <div class="area-item"><strong>Archivo fotográfico</strong><span>Fechas originales intactas y seguras</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="soluciones">
+      <div class="container">
+        <div class="section-head">
+          <h2>Soluciones por área de trabajo</h2>
+          <p>Elige la herramienta adecuada para tu equipo o tu uso diario, con políticas de privacidad claras desde el primer día.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="prod-card">
+            <div class="prod-media">
+              <img src="../assets/images/bi-studio/01-report-light.webp" alt="Decode BI mostrando tableros e indicadores" width="1420" height="880" loading="lazy">
+            </div>
+            <div class="prod-body">
+              <div>
+                <p class="prod-kicker">Análisis de negocio</p>
+                <h3>Decode BI</h3>
+                <p>Importa hojas de cálculo y bases de datos, construye reportes interactivos y comparte resultados en PDF o Excel manteniendo toda tu información en el Mac.</p>
+                <p class="prod-meta">macOS · Descarga directa · Archivos cifrados</p>
+              </div>
+              <div class="prod-actions">
+                <a class="btn btn-primary" href="../es/products/decode-bi/">Conocer Decode BI</a>
+                <a class="btn btn-outline" href="../docs/bi/es/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media">
+              <img src="../assets/images/cadecode/02-macos-workspace-light.webp" alt="CADecode mostrando un plano técnico 2D" width="1440" height="945" loading="lazy">
+            </div>
+            <div class="prod-body">
+              <div>
+                <p class="prod-kicker">Diseño y planos 2D</p>
+                <h3>CADecode</h3>
+                <p>Crea, acota y revisa planos técnicos 2D en Mac e iPad con compatibilidad DXF y una licencia perpetua sin suscripciones mensuales.</p>
+                <p class="prod-meta">macOS e iPadOS · Prelanzamiento · Objetivo 29,99&nbsp;USD</p>
+              </div>
+              <div class="prod-actions">
+                <a class="btn btn-primary" href="../es/products/cadecode/">Conocer CADecode</a>
+                <a class="btn btn-outline" href="../docs/cad/es/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media">
+              <img src="../assets/images/archivum/01-explore-light.webp" alt="Archivum organizando carpetas por proyecto" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="prod-body">
+              <div>
+                <p class="prod-kicker">Gestión de proyectos</p>
+                <h3>Archivum</h3>
+                <p>Un explorador de archivos pensado para profesionales que trabajan con múltiples clientes y carpetas activas a la vez, con pestañas y paneles divididos.</p>
+                <p class="prod-meta">macOS · Mac App Store (publicación pendiente)</p>
+              </div>
+              <div class="prod-actions">
+                <a class="btn btn-primary" href="../es/archivum/">Conocer Archivum</a>
+                <a class="btn btn-outline" href="../es/archivum/docs/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media">
+              <img src="../assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin revisando fechas originales de fotos" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="prod-body">
+              <div>
+                <p class="prod-kicker">Archivo fotográfico</p>
+                <h3>DateOrigin</h3>
+                <p>Restaura las fechas reales de tus fotos y vídeos tras migrar de plataforma o descargar Google Takeout, con revisión previa y opción de copia segura.</p>
+                <p class="prod-meta">macOS · Mac App Store (publicación pendiente)</p>
+              </div>
+              <div class="prod-actions">
+                <a class="btn btn-primary" href="../es/dateorigin/">Conocer DateOrigin</a>
+                <a class="btn btn-outline" href="../es/dateorigin/docs/">Documentación</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="empresa">
+      <div class="container why-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:20px;">
+            <h2>Por qué las empresas y profesionales eligen Inricate</h2>
+            <p>Diseñamos software pensado para el largo plazo: rápido en el uso diario, respetuoso con tus datos y fácil de adoptar.</p>
+          </div>
+          <a class="btn btn-primary" href="../es/company/">Conocer la empresa</a>
+        </div>
+        <div class="why-list">
+          <div class="why-item">
+            <h3>Tus datos nunca salen de tu equipo</h3>
+            <p>Sin cuentas obligatorias, sin almacenamiento en la nube y sin rastreo de actividad. Ideal para información financiera, planos y documentos sensibles.</p>
+          </div>
+          <div class="why-item">
+            <h3>Sin dependencia ni suscripciones abusivas</h3>
+            <p>Modelos de licencia claros y predecibles para que mantengas el control sobre tus herramientas y presupuestos.</p>
+          </div>
+          <div class="why-item">
+            <h3>Atención y documentación directa</h3>
+            <p>Guías escritas en lenguaje claro y contacto directo por correo con las personas que crean y mantienen cada producto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Inricate</h4>
+          <p>Software de escritorio para Mac e iPad diseñado con foco en privacidad, claridad y fiabilidad.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Soluciones</h4>
+          <ul>
+            <li><a href="../es/products/decode-bi/">Decode BI</a></li>
+            <li><a href="../es/products/cadecode/">CADecode</a></li>
+            <li><a href="../es/archivum/">Archivum</a></li>
+            <li><a href="../es/dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="../es/company/">Acerca de Inricate</a></li>
+            <li><a href="../es/legal/">Privacidad y avisos legales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../es/docs/">Documentación</a></li>
+            <li><a href="../es/support/">Centro de soporte</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>Sin cookies de seguimiento.</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mockup-bar" aria-label="Selector de propuestas">
+    <a href="a-editorial.html">A: Editorial</a>
+    <a href="b-estudio-oscuro.html">B: Oscuro</a>
+    <a class="active" href="c-corporativo-b2b.html">C: B2B</a>
+    <a href="d-apple.html">D: Apple</a>
+    <a href="e-metro-xperia.html">E: Metro / Xperia</a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,611 @@
+/* Strata Product Portal Layout — 100% solid opaque surfaces, zero glassmorphism */
+body.layout-strata {
+  margin: 0;
+  font-family: var(--font-strata);
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2f3439;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: minmax(240px, max-content) minmax(0, 1fr);
+  align-items: start;
+}
+
+.strata-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  max-width: 300px;
+  background-color: var(--strata-bg);
+  border-right: 1px solid var(--strata-border);
+  color: var(--strata-ink);
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.strata-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--strata-border);
+}
+
+.strata-brand-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--strata-ink-strong);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.strata-brand-back:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.strata-brand-back img {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+}
+
+.strata-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strata-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--strata-ink-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-press) var(--ease-out);
+}
+
+.strata-lang-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strata-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    text-decoration: none;
+  }
+}
+
+.strata-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--strata-ink-strong);
+  cursor: pointer;
+}
+
+.strata-body {
+  padding-top: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.strata-sidebar__inner {
+  width: 100%;
+  max-width: 244px;
+  margin-left: auto;
+}
+
+.strata-app-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 0 18px auto;
+  border-radius: 18px;
+  transition: transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strata-app-icon:hover {
+    transform: scale(1.04);
+  }
+}
+
+.strata-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--strata-ink);
+}
+
+.strata-title strong {
+  color: var(--strata-ink-strong);
+  font-weight: 700;
+}
+
+.strata-sub {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.strata-nav {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.strata-nav li {
+  margin: 0;
+}
+
+.strata-nav a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.94rem;
+  font-weight: 400;
+  padding: 6px 10px 6px 0;
+  border-right: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strata-nav a:hover {
+    color: #f4f6f8;
+    border-right-color: rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+  }
+}
+
+.strata-nav a[aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+  border-right-color: var(--strata-accent-on-dark);
+}
+
+.strata-sidebar__footer {
+  width: 100%;
+  max-width: 244px;
+  margin-left: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--strata-border);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.strata-sidebar__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.strata-sidebar__footer a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+}
+
+.strata-sidebar__footer a:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  text-decoration: none;
+}
+
+/* Right Main Content Column — expands naturally across ultrawide / 5K displays */
+.strata-main {
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(36px, 5vw, 96px) 80px;
+  min-width: 0;
+}
+
+/* Center inner editorial measure comfortably inside wide screens */
+body.layout-strata .strata-main > main,
+body.layout-strata .strata-main > .site-footer {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+/* Harmonize inner product page containers inside Strata white column */
+body.layout-strata .container,
+body.layout-strata .container--wide,
+body.layout-strata .container--prose {
+  max-width: 100%;
+  padding-inline: 0;
+}
+
+/* Prominent full-width screenshots inside Strata */
+body.layout-strata .screenshot-frame {
+  width: 100%;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f4f6f8;
+  transition: transform 220ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+body.layout-strata .screenshot-frame img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.layout-strata .screenshot-frame:hover {
+    transform: translateY(-2px);
+    border-color: var(--strata-accent);
+  }
+}
+
+/* Stacked full-width Strata hero showcase */
+.strata-hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.strata-hero-stack__copy {
+  max-width: 780px;
+}
+
+/* Subtle purposeful animations */
+@keyframes inricateRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.strata-main .product-hero {
+  animation: inricateRiseIn 340ms var(--ease-out) both;
+}
+
+.strata-main .product-hero .screenshot-frame {
+  animation: inricateRiseIn 420ms var(--ease-out) 80ms both;
+}
+
+.js-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 981px) {
+  body.layout-strata .editorial-split {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 48px;
+  }
+}
+
+body.layout-strata .hero,
+body.layout-strata .hero--compact,
+body.layout-strata .product-hero {
+  padding-block: 56px 40px;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+body.layout-strata .section {
+  padding-block: 44px;
+}
+
+body.layout-strata .section--bordered {
+  border-top: 1px solid #e4e7ec;
+}
+
+body.layout-strata .btn--primary {
+  background: var(--strata-accent);
+  border-color: var(--strata-accent);
+  color: #f4f6f8;
+  border-radius: var(--radius-md);
+}
+
+body.layout-strata .btn--primary:hover {
+  background: var(--strata-accent-hover);
+  border-color: var(--strata-accent-hover);
+  color: #f4f6f8;
+}
+
+body.layout-strata .btn--secondary {
+  background: #ffffff;
+  border: 1px solid #c8cfd8;
+  color: #2f3439;
+  border-radius: var(--radius-md);
+}
+
+body.layout-strata .btn--secondary:hover {
+  border-color: var(--strata-accent);
+  color: var(--strata-accent);
+  background: #ffffff;
+}
+
+body.layout-strata .strata-main a:not(.btn) {
+  color: var(--strata-accent);
+}
+
+body.layout-strata .strata-main a:not(.btn):hover {
+  color: var(--strata-accent-hover);
+}
+
+body.layout-strata .site-footer {
+  border-top: 1px solid #e4e7ec;
+  background: #ffffff;
+  padding-block: 32px 20px;
+}
+
+@media (max-width: 980px) {
+  body.layout-strata {
+    display: block;
+  }
+  .strata-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    padding: 12px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--strata-border);
+    text-align: left;
+  }
+  .strata-top {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .strata-menu-toggle {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+  }
+  .strata-body {
+    display: none;
+    padding-top: 20px;
+    margin-top: 12px;
+    border-top: 1px solid var(--strata-border);
+  }
+  .strata-sidebar.is-open .strata-body {
+    display: block;
+    animation: inricateRiseIn 200ms var(--ease-out) both;
+  }
+  .strata-sidebar__inner,
+  .strata-sidebar__footer {
+    margin-left: 0;
+    max-width: none;
+  }
+  .strata-app-icon {
+    margin: 0 0 12px 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+  .strata-nav {
+    margin-top: 16px;
+    gap: 2px;
+  }
+  .strata-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-right: 0;
+    border-left: 2px solid transparent;
+    padding: 8px 0 8px 14px;
+    font-size: 1rem;
+  }
+  .strata-nav a[aria-current="page"] {
+    border-left-color: var(--strata-accent-on-dark);
+  }
+  .strata-sidebar__links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .strata-main {
+    width: 100%;
+    padding: 0 20px 56px;
+  }
+  body.layout-strata .editorial-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  body.layout-strata .product-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  body.layout-strata .product-hero__actions .btn,
+  body.layout-strata .hero-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    max-width: 100%;
+    justify-content: center;
+  }
+  body.layout-strata .hero,
+  body.layout-strata .hero--compact,
+  body.layout-strata .product-hero {
+    padding-block: 32px 24px;
+  }
+}
+
+/* Ultrawide / 4K / 5K balance */
+@media (min-width: 1920px) {
+  .strata-sidebar {
+    max-width: 340px;
+    padding: 32px 36px 36px;
+  }
+  .strata-sidebar__inner,
+  .strata-sidebar__footer {
+    max-width: 268px;
+  }
+  body.layout-strata .strata-main > main,
+  body.layout-strata .strata-main > .site-footer {
+    max-width: 1360px;
+  }
+}
+
+/* Foldables (unfolded square-ish screens & tablet portrait) */
+@media (min-width: 641px) and (max-width: 980px) {
+  .strata-main {
+    padding-inline: 32px;
+  }
+  body.layout-strata .editorial-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Dual-screen / hinged foldables (e.g. book-mode viewport segments) */
+@media (horizontal-viewport-segments: 2) {
+  body.layout-strata {
+    display: grid;
+    grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+  }
+  .strata-sidebar {
+    max-width: none;
+    width: 100%;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    padding: 24px 28px;
+  }
+  .strata-menu-toggle {
+    display: none;
+  }
+  .strata-body {
+    display: flex;
+  }
+  .strata-main {
+    width: 100%;
+    padding: 0 28px 64px;
+    overflow-y: auto;
+  }
+}
+
+/* Ultra-narrow foldable cover displays (280px - 360px) */
+@media (max-width: 360px) {
+  .strata-sidebar {
+    padding: 10px 14px;
+  }
+  .strata-brand-back {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .strata-lang-btn {
+    padding: 0 7px;
+    min-height: 30px;
+  }
+  .strata-menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .strata-main {
+    padding: 0 14px 44px;
+  }
+  body.layout-strata .product-hero__actions .btn,
+  body.layout-strata .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  body.layout-strata h1,
+  body.layout-strata .product-hero__title {
+    font-size: clamp(1.5rem, 7.5vw, 1.85rem);
+  }
+}
+
+/* Native Lightbox Dialog */
+dialog.inricate-lightbox {
+  border: 1px solid #d0d4d8;
+  border-radius: 6px;
+  padding: 16px;
+  max-width: min(1080px, 94vw);
+  background: #f9fafb;
+  color: #2f3439;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+dialog.inricate-lightbox[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+dialog.inricate-lightbox::backdrop {
+  background: rgba(15, 20, 26, 0.78);
+}
+
+.inricate-lightbox__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 16px;
+}
+
+.inricate-lightbox__close {
+  border: 1px solid #c8cfd8;
+  background: #ffffff;
+  color: #2f3439;
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inricate-lightbox img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid #e4e7ec;
+}

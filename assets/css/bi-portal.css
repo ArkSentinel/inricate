@@ -153,13 +153,6 @@
   opacity: 1;
 }
 
-@media (prefers-color-scheme: dark) {
-  .btn--primary .ui-icon {
-    filter: none;
-    opacity: 0.95;
-  }
-}
-
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

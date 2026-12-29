@@ -1,184 +1,144 @@
-    <section class="hero">
+    <section class="ed-hero">
       <div class="container">
-        <p class="eyebrow">Independent Software Studio</p>
-        <h1>Native tools built for quiet, focused work.</h1>
-        <p class="hero-lead">
-          Inricate develops lightweight, native macOS applications with a focus on keyboard speed, predictable behavior, and complete respect for your data. Everything runs locally on your machine.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="#products-heading">Explore Applications</a>
+        <h1>Precise tools for focused work on your Mac.</h1>
+        <p class="ed-hero__lead">Fast, private desktop applications without unnecessary subscriptions. Your documents, reports, and projects always stay under your control.</p>
+        <div class="ed-hero__actions">
+          <a class="btn btn--primary" href="#products-heading">Explore applications</a>
+          <a class="btn btn--secondary" href="company/">How we protect your data</a>
         </div>
-        <div class="hero-actions" style="margin-top:32px;">
-          <a class="btn btn--secondary" href="company/">About Inricate</a>
-          <a class="btn btn--secondary" href="legal/">Legal &amp; Privacy</a>
+
+        <div class="ed-hero__media">
+          <img src="assets/images/bi-studio/01-report-light.webp" alt="Decode BI overview showing KPI cards, performance charts, and tables" width="1420" height="880" loading="eager" fetchpriority="high">
+        </div>
+        <div class="ed-hero__caption">
+          <span>Decode BI: data analysis and executive reports directly on your Mac.</span>
+          <a href="products/decode-bi/" style="font-weight: 600;">Explore Decode BI</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="products-heading">
+    <section class="ed-promises" aria-label="Inricate guarantees">
+      <div class="container ed-promises__grid">
+        <div class="ed-promise">
+          <h2>Everything stays on your device</h2>
+          <p>Work offline without uploading confidential files to external servers. No required accounts and no usage tracking.</p>
+        </div>
+        <div class="ed-promise">
+          <h2>Built to last</h2>
+          <p>Restrained interfaces, consistent shortcuts, and instant responsiveness on Mac and iPad so you can focus without distractions.</p>
+        </div>
+        <div class="ed-promise">
+          <h2>Transparent terms</h2>
+          <p>Clear licensing via direct download or the Mac App Store, backed by plain-language guides and direct email support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-catalog" aria-labelledby="products-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="products-heading">Applications</h2>
-          <p>Software crafted directly on system frameworks, without unnecessary abstractions or background services.</p>
+          <h2 id="products-heading">Our applications</h2>
+          <p>Four focused tools designed to solve real tasks in analysis, 2D drafting, file organization, and photo archiving.</p>
         </div>
 
-        <article class="product-card">
+        <article class="ed-row" id="decode-bi">
           <div>
-            <div class="product-card__head">
-              <img class="app-icon app-icon--sm" src="assets/icons/bi-studio-mark.svg" alt="Decode BI application mark" width="64" height="64">
+            <div class="ed-row__head">
+              <img src="assets/icons/bi-studio-mark.svg" alt="" width="48" height="48">
               <div>
-                <h3 class="product-card__title">{{BI_NAME}}</h3>
-                <p class="product-card__subtitle">{{BI_PLATFORM}} &middot; {{BI_ARCH}}</p>
+                <h3>Decode BI</h3>
+                <p class="ed-row__platform">macOS · Direct download</p>
               </div>
             </div>
-            <p>
-              {{BI_DESC}}
-            </p>
-            <div class="product-meta">
-              <span class="badge badge--accent">{{BI_AVAILABILITY}}</span>
-              <span class="badge">Local-First &amp; Offline</span>
-            </div>
+            <p>Turn spreadsheets and databases into clear interactive dashboards ready to review or export to PDF and Excel without relying on cloud services.</p>
+            <ul class="ed-row__points">
+              <li>Import local data and inspect results immediately</li>
+              <li>Clean charts crafted for leadership reports</li>
+              <li>Encrypted project files that never leave your Mac</li>
+            </ul>
             <div class="product-card__links">
-              <a class="btn btn--primary" href="products/decode-bi/">Explore Decode BI</a>
-              <a class="btn btn--secondary" href="docs/bi/en/">Documentation</a>
-              <a class="btn btn--secondary" href="products/decode-bi/reference/">Reference</a>
+              <a class="btn btn--primary" href="products/decode-bi/">View Decode BI</a>
+              <a class="btn btn--secondary" href="docs/bi/en/">User guide</a>
             </div>
           </div>
-
-          <div class="product-card__media">
-            <img src="assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Decode BI Operational Control Dashboard on macOS showing KPI cards, SLA compliance chart, agent performance table, and CSAT donut chart" width="1420" height="880" loading="eager">
+          <div class="ed-row__media">
+            <img src="assets/images/bi-studio/01-report-light.webp" alt="Decode BI report view in light mode" width="1420" height="880" loading="lazy">
           </div>
         </article>
 
-        <article class="product-card">
+        <article class="ed-row ed-row--reverse" id="cadecode">
           <div>
-            <div class="product-card__head">
-              <img class="app-icon app-icon--sm" src="assets/icons/cadecode-icon-256.png" alt="CADecode application icon" width="64" height="64">
+            <div class="ed-row__head">
+              <img src="assets/icons/cadecode-icon-256.png" alt="" width="48" height="48">
               <div>
-                <h3 class="product-card__title">CADecode</h3>
-                <p class="product-card__subtitle">macOS 14.0+ &middot; iOS / iPadOS &middot; Apple Silicon (arm64)</p>
+                <h3>CADecode</h3>
+                <p class="ed-row__platform">macOS &amp; iPadOS · Pre-Release (one-time license)</p>
               </div>
             </div>
-            <p>
-              Native local-first 2D CAD for macOS and iPadOS/iOS built with SwiftUI, AppKit, and Metal over a Rust geometry and command core. Features DXF R2000/R2010/R2018 interchange, 144 registered commands, parametric constraints, and CLI/MCP parity.
-            </p>
-            <div class="product-meta">
-              <span class="badge badge--accent">Pre-Release (USD 29.99 Perpetual Target)</span>
-              <span class="badge">Local-First &amp; Offline</span>
-            </div>
+            <p>Draw, dimension, and review 2D technical plans smoothly on Mac and iPad. Open and exchange standard DXF files without monthly fees.</p>
+            <ul class="ed-row__points">
+              <li>Focused workspace with layers, blocks, and precise dimensions</li>
+              <li>Compatible with professional DXF files</li>
+              <li>Target one-time price of USD&nbsp;29.99 with no subscription</li>
+            </ul>
             <div class="product-card__links">
-              <a class="btn btn--primary" href="products/cadecode/">Explore CADecode</a>
-              <a class="btn btn--secondary" href="docs/cad/en/">Documentation</a>
-              <a class="btn btn--secondary" href="products/cadecode/reference/">Commands</a>
+              <a class="btn btn--primary" href="products/cadecode/">View CADecode</a>
+              <a class="btn btn--secondary" href="docs/cad/en/">User guide</a>
             </div>
           </div>
-
-          <div class="product-card__media">
-            <img src="assets/images/cadecode/01-macos-workspace-dark.webp" alt="CADecode on macOS in Dark mode showing the ribbon toolbar, templates, Layers and Blocks inspectors, and drafting status bar" width="1440" height="945" loading="lazy">
+          <div class="ed-row__media">
+            <img src="assets/images/cadecode/02-macos-workspace-light.webp" alt="CADecode workspace in light mode" width="1440" height="945" loading="lazy">
           </div>
         </article>
 
-        <article class="product-card">
+        <article class="ed-row" id="archivum">
           <div>
-            <div class="product-card__head">
-              <img class="app-icon app-icon--sm" src="assets/icons/archivum-icon.webp" alt="Archivum application icon" width="64" height="64">
+            <div class="ed-row__head">
+              <img src="assets/icons/archivum-icon.webp" alt="" width="48" height="48">
               <div>
-                <h3 class="product-card__title">Archivum – File Manager</h3>
-                <p class="product-card__subtitle">macOS 14.0+ &middot; Apple Silicon &amp; Intel</p>
+                <h3>Archivum</h3>
+                <p class="ed-row__platform">macOS · Mac App Store (pending release)</p>
               </div>
             </div>
-            <p>
-              A native, lightweight file manager for macOS designed around project workspaces, fast keyboard navigation, native tabs, and an optional Pro Mode with tiled panes and a command palette.
-            </p>
-            <div class="product-meta">
-              <span class="badge badge--accent">Mac App Store (Pending Release)</span>
-              <span class="badge">100% Local &amp; Offline</span>
-            </div>
+            <p>A fast file manager organized around project workspaces. Open tabs, split panes when needed, and move around without leaving your keyboard.</p>
+            <ul class="ed-row__points">
+              <li>Dedicated workspaces for every client or project</li>
+              <li>Multi-pane view to move files quickly</li>
+              <li>100&nbsp;% local with no background services</li>
+            </ul>
             <div class="product-card__links">
               <a class="btn btn--primary" href="archivum/">View Archivum</a>
-              <a class="btn btn--secondary" href="archivum/docs/">Documentation</a>
-              <a class="btn btn--secondary" href="archivum/support/">Support</a>
+              <a class="btn btn--secondary" href="archivum/docs/">User guide</a>
             </div>
           </div>
-
-          <div class="product-card__media">
-            <img src="assets/images/archivum/04-pro-panes-dark.webp" alt="Archivum Pro Mode showing three tiled panes, Workspaces sidebar, and editable path bar on macOS" width="1440" height="900" loading="lazy">
+          <div class="ed-row__media">
+            <img src="assets/images/archivum/01-explore-light.webp" alt="Archivum showing project workspaces and folders in light mode" width="1440" height="900" loading="lazy">
           </div>
         </article>
 
-        <article class="product-card">
+        <article class="ed-row ed-row--reverse" id="dateorigin">
           <div>
-            <div class="product-card__head">
-              <img class="app-icon app-icon--sm" src="assets/icons/dateorigin-icon-256.png" alt="DateOrigin application icon" width="64" height="64">
+            <div class="ed-row__head">
+              <img src="assets/icons/dateorigin-icon-256.png" alt="" width="48" height="48">
               <div>
-                <h3 class="product-card__title">DateOrigin</h3>
-                <p class="product-card__subtitle">macOS 26.0+ &middot; Apple Silicon &amp; Intel</p>
+                <h3>DateOrigin</h3>
+                <p class="ed-row__platform">macOS · Mac App Store (pending release)</p>
               </div>
             </div>
-            <p>
-              Restores the real capture creation and modification dates of your photos and videos from EXIF, XMP, video metadata, and Google Takeout JSON sidecars without altering file contents.
-            </p>
-            <div class="product-meta">
-              <span class="badge badge--accent">Mac App Store (Pending Release)</span>
-              <span class="badge">100% Local &amp; Offline</span>
-            </div>
+            <p>Restore the real capture date of your photos and videos after migrating libraries or downloading Google Takeout, without altering file quality or contents.</p>
+            <ul class="ed-row__points">
+              <li>Clear preview before applying any change</li>
+              <li>Copy-mode option for complete peace of mind</li>
+              <li>Works completely offline</li>
+            </ul>
             <div class="product-card__links">
               <a class="btn btn--primary" href="dateorigin/">View DateOrigin</a>
-              <a class="btn btn--secondary" href="dateorigin/docs/">Documentation</a>
-              <a class="btn btn--secondary" href="dateorigin/support/">Support</a>
+              <a class="btn btn--secondary" href="dateorigin/docs/">User guide</a>
             </div>
           </div>
-
-          <div class="product-card__media">
-            <img src="assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin showing detected capture dates and sources on macOS" width="1440" height="900" loading="lazy">
+          <div class="ed-row__media">
+            <img src="assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin showing detected photo dates in light mode" width="1440" height="900" loading="lazy">
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="principles-heading">
-      <div class="container">
-        <div class="principles-split">
-          <div class="section-header" style="margin-bottom:0;">
-            <h2 id="principles-heading">How we build</h2>
-            <p>Every Inricate application follows a straightforward set of engineering commitments.</p>
-          </div>
-
-          <div class="principles-list">
-            <div class="principle-row">
-              <svg class="principle-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="18" x2="12" y2="21"></line>
-              </svg>
-              <div>
-                <h3>Native by design</h3>
-                <p>Built on AppKit and native system APIs so windows, shortcuts, accessibility, and light or dark appearance behave like macOS expects.</p>
-              </div>
-            </div>
-
-            <div class="principle-row">
-              <svg class="principle-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <div>
-                <h3>Private by architecture</h3>
-                <p>No user accounts, no telemetry, and no analytics SDKs. Your files, workspaces, and preferences stay on your Mac.</p>
-              </div>
-            </div>
-
-            <div class="principle-row">
-              <svg class="principle-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="4 17 10 11 4 5"></polyline>
-                <line x1="12" y1="19" x2="20" y2="19"></line>
-              </svg>
-              <div>
-                <h3>Keyboard-first clarity</h3>
-                <p>Clean defaults for everyday use, paired with deep keyboard shortcuts and power tools when you choose to enable them.</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>

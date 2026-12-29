@@ -12,8 +12,8 @@
     "es": "BI nativo para Mac. Tus datos se quedan en tu Mac."
   },
   "description": {
-    "en": "Import data, model with DAX, and build interactive reports in a native macOS app — 100% local, no cloud account, no telemetry. Built on the Ravel clean-room DAX engine and an Arrow/DataFusion core.",
-    "es": "Importa datos, modela con DAX y crea reportes interactivos en una app nativa para macOS — 100% local, sin cuenta en la nube, sin telemetría. Construida sobre el motor DAX clean-room Ravel y un núcleo Arrow/DataFusion."
+    "en": "Import data, model with DAX, and build interactive reports in a native macOS app: 100% local, no cloud account, no telemetry. Built on the Ravel clean-room DAX engine and an Arrow/DataFusion core.",
+    "es": "Importa datos, modela con DAX y crea reportes interactivos en una app nativa para macOS: 100% local, sin cuenta en la nube y sin telemetría. Construida sobre el motor DAX clean-room Ravel y un núcleo Arrow/DataFusion."
   },
   "logo": "assets/icons/bi-studio-mark.svg",
   "version": "1.0.0",
@@ -30,7 +30,7 @@
     "public_download_enabled": true,
     "label": {
       "en": "Gumroad build (Developer ID signed)",
-      "es": "build de Gumroad (firma Developer ID)"
+      "es": "Build de Gumroad (firma Developer ID)"
     },
     "note": {
       "en": "Decode BI 1.0.0 is signed with Developer ID and Apple-notarized (Decode BI.dmg) for Apple Silicon Macs, available directly on Gumroad.",

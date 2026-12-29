@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inricate | Opción B: Estudio Técnico Oscuro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12161f;
+      --surface-2: #181d28;
+      --ink: #f3f5f9;
+      --ink-2: #a5aec0;
+      --ink-3: #7f889a;
+      --border: #232a38;
+      --border-hi: #343f54;
+      --accent: #5b93ff;
+      --accent-hover: #7aa8ff;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 28px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 13, 18, 0.94);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .header-inner {
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 0.9rem; color: var(--ink-2); font-weight: 500; }
+    .nav a:hover { color: var(--ink); }
+    .lang {
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 0.78rem; color: var(--ink-2);
+    }
+
+    /* Asymmetric Hero with Interactive Showcase */
+    .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--border); }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 48px; align-items: center;
+    }
+    .hero h1 {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      line-height: 1.06; letter-spacing: -0.03em; font-weight: 600;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin: 20px 0 0; font-size: 1.08rem; color: var(--ink-2); max-width: 48ch;
+    }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 10px 20px; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600; border: 1px solid transparent; cursor: pointer;
+      transition: background 160ms ease-out, border-color 160ms ease-out, transform 120ms ease-out;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #080a0f; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); border-color: var(--border-hi); color: var(--ink); }
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    .switcher-frame {
+      background: var(--surface); border: 1px solid var(--border-hi); border-radius: 12px; overflow: hidden;
+    }
+    .switcher-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border); background: #0e1118;
+    }
+    .switcher-tab {
+      appearance: none; background: transparent; border: 0; border-right: 1px solid var(--border);
+      padding: 12px 10px; color: var(--ink-3); font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: color 150ms ease-out, background 150ms ease-out;
+    }
+    .switcher-tab:last-child { border-right: 0; }
+    .switcher-tab:hover { color: var(--ink); }
+    .switcher-tab[aria-selected="true"] {
+      color: var(--ink); background: var(--surface);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .switcher-stage { padding: 14px; background: var(--surface); }
+    .switcher-stage img { border-radius: 8px; width: 100%; border: 1px solid var(--border); }
+    .switcher-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--ink-2);
+    }
+    .switcher-caption a { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+    /* Bento 2x2 Applications */
+    .section { padding: 76px 0; }
+    .section-head { margin-bottom: 36px; max-width: 60ch; }
+    .section-head h2 {
+      margin: 0 0 10px; font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -0.025em;
+    }
+    .section-head p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+    }
+    .bento-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      transition: border-color 180ms ease-out;
+    }
+    .bento-card:hover { border-color: var(--border-hi); }
+    .bento-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .bento-brand { display: flex; align-items: center; gap: 14px; }
+    .bento-brand img { width: 46px; height: 46px; border-radius: 10px; }
+    .bento-brand h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; }
+    .bento-brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--ink-3); }
+    .status-tag {
+      font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2); white-space: nowrap;
+    }
+    .bento-desc { margin: 14px 0 0; color: var(--ink-2); font-size: 0.96rem; }
+    .bento-media {
+      border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #0d1016;
+    }
+    .bento-links { display: flex; gap: 10px; margin-top: 16px; }
+    .bento-links .btn { min-height: 36px; padding: 7px 14px; font-size: 0.85rem; }
+
+    /* Trust Strip */
+    .trust {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 56px 0;
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .trust h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.12rem; }
+    .trust p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+
+    /* Footer */
+    .footer { padding: 52px 0 96px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+    .footer h4 { margin: 0 0 12px; font-family: var(--font-display); font-size: 0.88rem; }
+    .footer p, .footer a { font-size: 0.875rem; color: var(--ink-2); }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer li { margin-bottom: 8px; }
+    .footer a:hover { color: var(--accent); }
+    .footer-bottom {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; font-size: 0.825rem; color: var(--ink-3);
+    }
+
+    /* Preview Switcher */
+    .mockup-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 100; display: flex; align-items: center; gap: 4px;
+      padding: 5px; background: #f3f5f9; border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); font-size: 0.8rem;
+    }
+    .mockup-bar a {
+      padding: 7px 12px; color: #3a4150; border-radius: 6px; font-weight: 500; white-space: nowrap;
+    }
+    .mockup-bar a.active { background: #0b0d12; color: #fff; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .bento-grid, .trust-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .switcher-tabs { grid-template-columns: repeat(2, 1fr); }
+      .switcher-tab { border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
+        <span>Inricate</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#principios">Por qué Inricate</a>
+        <a href="#contacto">Empresa</a>
+        <a href="#contacto">Soporte</a>
+        <a class="lang" href="#">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Software profesional para Mac e iPad, sin ruido ni nube obligatoria.</h1>
+          <p class="hero-lead">Cuatro herramientas de escritorio diseñadas para trabajar más rápido, con privacidad real y archivos que se quedan siempre en tu equipo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#aplicaciones">Explorar catálogo</a>
+            <a class="btn btn-secondary" href="#principios">Por qué Inricate</a>
+          </div>
+        </div>
+
+        <div class="switcher-frame">
+          <div class="switcher-tabs" role="tablist" aria-label="Vista previa de aplicaciones">
+            <button class="switcher-tab" role="tab" aria-selected="true" data-app="bi">Decode BI</button>
+            <button class="switcher-tab" role="tab" aria-selected="false" data-app="cad">CADecode</button>
+            <button class="switcher-tab" role="tab" aria-selected="false" data-app="arch">Archivum</button>
+            <button class="switcher-tab" role="tab" aria-selected="false" data-app="date">DateOrigin</button>
+          </div>
+          <div class="switcher-stage">
+            <img id="stage-img" src="../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Vista previa de Decode BI en macOS" width="1420" height="880">
+          </div>
+          <div class="switcher-caption">
+            <span id="stage-text">Decode BI: informes ejecutivos y tableros interactivos en tu Mac.</span>
+            <a id="stage-link" href="../es/products/decode-bi/">Ver producto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aplicaciones">
+      <div class="container">
+        <div class="section-head">
+          <h2>Un catálogo claro para trabajo real</h2>
+          <p>Cada aplicación resuelve un problema específico con rapidez, limpieza visual y respeto absoluto por tus archivos.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <div class="bento-brand">
+                  <img src="../assets/icons/bi-studio-mark.svg" alt="" width="46" height="46">
+                  <div>
+                    <h3>Decode BI</h3>
+                    <p>macOS · Análisis de datos</p>
+                  </div>
+                </div>
+                <span class="status-tag">Disponible</span>
+              </div>
+              <p class="bento-desc">Analiza hojas de cálculo y bases de datos localmente, crea tableros listos para presentar y protege tus proyectos con cifrado.</p>
+            </div>
+            <div>
+              <div class="bento-media">
+                <img src="../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Decode BI en modo oscuro" width="1420" height="880" loading="lazy">
+              </div>
+              <div class="bento-links">
+                <a class="btn btn-primary" href="../es/products/decode-bi/">Explorar</a>
+                <a class="btn btn-secondary" href="../docs/bi/es/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <div class="bento-brand">
+                  <img src="../assets/icons/cadecode-icon-256.png" alt="" width="46" height="46">
+                  <div>
+                    <h3>CADecode</h3>
+                    <p>macOS e iPadOS · Planos 2D</p>
+                  </div>
+                </div>
+                <span class="status-tag">Prelanzamiento</span>
+              </div>
+              <p class="bento-desc">Dibuja y edita planos técnicos 2D con compatibilidad DXF en Mac y iPad, con licencia perpetua objetivo de 29,99&nbsp;USD.</p>
+            </div>
+            <div>
+              <div class="bento-media">
+                <img src="../assets/images/cadecode/01-macos-workspace-dark.webp" alt="CADecode en modo oscuro" width="1440" height="945" loading="lazy">
+              </div>
+              <div class="bento-links">
+                <a class="btn btn-primary" href="../es/products/cadecode/">Explorar</a>
+                <a class="btn btn-secondary" href="../docs/cad/es/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <div class="bento-brand">
+                  <img src="../assets/icons/archivum-icon.webp" alt="" width="46" height="46">
+                  <div>
+                    <h3>Archivum</h3>
+                    <p>macOS · Gestión de archivos</p>
+                  </div>
+                </div>
+                <span class="status-tag">Mac App Store</span>
+              </div>
+              <p class="bento-desc">Organiza carpetas por proyecto, abre pestañas y trabaja con varios paneles en pantalla sin perder velocidad con el teclado.</p>
+            </div>
+            <div>
+              <div class="bento-media">
+                <img src="../assets/images/archivum/04-pro-panes-dark.webp" alt="Archivum con paneles múltiples en modo oscuro" width="1440" height="900" loading="lazy">
+              </div>
+              <div class="bento-links">
+                <a class="btn btn-primary" href="../es/archivum/">Explorar</a>
+                <a class="btn btn-secondary" href="../es/archivum/docs/">Documentación</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-top">
+                <div class="bento-brand">
+                  <img src="../assets/icons/dateorigin-icon-256.png" alt="" width="46" height="46">
+                  <div>
+                    <h3>DateOrigin</h3>
+                    <p>macOS · Fotos y vídeos</p>
+                  </div>
+                </div>
+                <span class="status-tag">Mac App Store</span>
+              </div>
+              <p class="bento-desc">Restaura la fecha real de tus fotos y vídeos tras migraciones o exportaciones de Google Takeout sin tocar el archivo original.</p>
+            </div>
+            <div>
+              <div class="bento-media">
+                <img src="../assets/images/dateorigin/04-modo-copia-oscuro.png" alt="DateOrigin en modo oscuro" width="1440" height="900" loading="lazy">
+              </div>
+              <div class="bento-links">
+                <a class="btn btn-primary" href="../es/dateorigin/">Explorar</a>
+                <a class="btn btn-secondary" href="../es/dateorigin/docs/">Documentación</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="principios">
+      <div class="container trust-grid">
+        <div>
+          <h3>Privacidad por defecto</h3>
+          <p>No creamos cuentas obligatorias, no recopilamos telemetría y no subimos tus documentos a la nube.</p>
+        </div>
+        <div>
+          <h3>Hecho para Mac e iPad</h3>
+          <p>Cada pantalla sigue las convenciones del sistema para que sientas que la aplicación siempre estuvo ahí.</p>
+        </div>
+        <div>
+          <h3>Soporte directo</h3>
+          <p>Documentación clara, guías paso a paso y correo directo con el equipo responsable del producto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Inricate</h4>
+          <p>Aplicaciones de escritorio rápidas, privadas y predecibles para Mac e iPad.</p>
+          <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Aplicaciones</h4>
+          <ul>
+            <li><a href="../es/products/decode-bi/">Decode BI</a></li>
+            <li><a href="../es/products/cadecode/">CADecode</a></li>
+            <li><a href="../es/archivum/">Archivum</a></li>
+            <li><a href="../es/dateorigin/">DateOrigin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="../es/company/">Acerca de Inricate</a></li>
+            <li><a href="../es/legal/">Privacidad y avisos legales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="../es/docs/">Documentación</a></li>
+            <li><a href="../es/support/">Soporte</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inricate.</span>
+        <span>Sin cookies de seguimiento.</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mockup-bar" aria-label="Selector de propuestas">
+    <a href="a-editorial.html">A: Editorial</a>
+    <a class="active" href="b-estudio-oscuro.html">B: Oscuro</a>
+    <a href="c-corporativo-b2b.html">C: B2B</a>
+    <a href="d-apple.html">D: Apple</a>
+    <a href="e-metro-xperia.html">E: Metro / Xperia</a>
+  </nav>
+
+  <script>
+    (function () {
+      var data = {
+        bi: {
+          src: '../assets/images/bi-studio/06-operational-dashboard-dark.webp',
+          alt: 'Vista previa de Decode BI en macOS',
+          text: 'Decode BI: informes ejecutivos y tableros interactivos en tu Mac.',
+          href: '../es/products/decode-bi/'
+        },
+        cad: {
+          src: '../assets/images/cadecode/01-macos-workspace-dark.webp',
+          alt: 'Vista previa de CADecode en macOS',
+          text: 'CADecode: planos técnicos 2D con compatibilidad DXF en Mac y iPad.',
+          href: '../es/products/cadecode/'
+        },
+        arch: {
+          src: '../assets/images/archivum/04-pro-panes-dark.webp',
+          alt: 'Vista previa de Archivum en macOS',
+          text: 'Archivum: gestión de archivos por proyecto con paneles múltiples.',
+          href: '../es/archivum/'
+        },
+        date: {
+          src: '../assets/images/dateorigin/04-modo-copia-oscuro.png',
+          alt: 'Vista previa de DateOrigin en macOS',
+          text: 'DateOrigin: recupera la fecha real de tus fotos y vídeos sin alterarlos.',
+          href: '../es/dateorigin/'
+        }
+      };
+      var tabs = document.querySelectorAll('.switcher-tab');
+      var img = document.getElementById('stage-img');
+      var txt = document.getElementById('stage-text');
+      var lnk = document.getElementById('stage-link');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = data[btn.getAttribute('data-app')];
+          if (!item) return;
+          img.src = item.src;
+          img.alt = item.alt;
+          txt.textContent = item.text;
+          lnk.href = item.href;
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
