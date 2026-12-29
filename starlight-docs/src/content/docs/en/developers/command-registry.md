@@ -5,7 +5,7 @@ sidebar:
   label: Command Registry
 ---
 
-Decode BI separates **command catalog validation** (shared by CLI, MCP, and automation surfaces) from **document mutation and undo/redo history** inside `bi-application`.
+Prisma separates **command catalog validation** (shared by CLI, MCP, and automation surfaces) from **document mutation and undo/redo history** inside `bi-application`.
 
 ## `CommandRegistry<S>` (`Libraries/Agent/crates/command-registry`)
 

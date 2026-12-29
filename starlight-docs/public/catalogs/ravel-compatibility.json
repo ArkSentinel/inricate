@@ -1,0 +1,689 @@
+{
+  "schema_version": "1.0.0",
+  "engine": "Ravel",
+  "source_repository": "Engines/Ravel",
+  "source_branch": "feat/query-hardening",
+  "source_commit": "09597e6a1aa573042e70e66495e453dafc67cd11",
+  "target_language": "DAX (Power BI / Analysis Services Tabular)",
+  "implementation_model": "Clean-room Rust implementation using Apache Arrow 59 and Apache DataFusion 55",
+  "certified_tier": "OPEN",
+  "live_engine_differential_verified": false,
+  "certification_disclaimer": "Ravel has zero live Power BI Desktop or SQL Server Analysis Services (SSAS) Tabular differential certification. External XMLA differential testing (C-TST-02) is BLOCKED_EXTERNAL on macOS. Statuses marked SUPPORTED_VERIFIED indicate documented-tier verification against published Microsoft Learn / DAX Guide page-backed expectations and local regression suites, NOT live Microsoft engine certification.",
+  "status_definitions": {
+    "SUPPORTED_VERIFIED": "Implemented and verified locally at the documented tier against published reference-page expectations (page-backed fixtures or differential TSV rows) plus local regression tests. Still lacks live Microsoft Power BI / SSAS differential certification.",
+    "SUPPORTED_LOCAL_ONLY": "Implemented and verified with Ravel-authored unit, integration, or property tests only; no reproducible page-backed outcome or live differential fixture exists.",
+    "PARTIAL": "Implemented for a bounded or documented subset of DAX semantics; named gaps or deferred behaviors remain.",
+    "KNOWN_DIVERGENCE": "Intentionally or explicitly diverges from published Microsoft DAX / Excel behavior under an accepted ADR or documented Ravel profile constraint.",
+    "UNSUPPORTED": "Not implemented or explicitly excluded from Ravel V1.0 scope.",
+    "RAVEL_EXTENSION": "Ravel-specific capability or function that does not exist in Microsoft Power BI DAX (carries no DAX compatibility claim)."
+  },
+  "threshold_set_summary": {
+    "name": "Prisma V1.0 17-Area Threshold Set",
+    "areas_total": 17,
+    "areas_complete_at_documented_tier": 17,
+    "areas_partial_in_threshold_set": 0,
+    "certified_tier_status": "OPEN",
+    "closed_on": "2026-11-24"
+  },
+  "areas": [
+    {
+      "id": "object-references",
+      "name": "Object references",
+      "threshold_set": "T1",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (12 cases: 4 page-backed, 8 test-only)",
+      "adrs": ["ADR 0015", "ADR 0022"],
+      "summary": "Table[Column], 'Quoted table'[Column], [Measure], and Table[Measure] parse and resolve using non-cultural Unicode lowercase name folding (accent-sensitive, no normalization). Doubled delimiters ('' and ]]) escape literal characters. Dotted names such as Sales.Amount are rejected as invalid object references.",
+      "limits": [
+        "Measures have no home table; Table[Measure] resolves the measure if no physical column of that name exists on Table.",
+        "Object name matching uses ADR 0015's non-cultural key rather than model collation (ADR 0022 governs data values)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/object_references.rs"]
+    },
+    {
+      "id": "values-and-coercion",
+      "name": "Values and coercion",
+      "threshold_set": "T2",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (7 cases)",
+      "adrs": ["ADR 0011", "ADR 0021", "ADR 0024", "ADR 0026"],
+      "summary": "Supports Number (finite IEEE-754 f64), String (UTF-8), Boolean, DateTime (DAX serial 1900-03-01..9999-12-31, millisecond precision), Decimal (i64 scale 4), and BLANK. Cross-type ordered comparison ranks Boolean > Text > (Number/Date/Decimal) without implicit text-to-number conversion. Columns hold a single inferred DataType (no Variant column type).",
+      "limits": [
+        "Variant is an expression-level concept only, never a column DataType or CONVERT target.",
+        "Division by zero and division by BLANK raise explicit errors (ADR 0005)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/coercion_semantics.rs"]
+    },
+    {
+      "id": "literals-and-operators",
+      "name": "Literals and operators",
+      "threshold_set": "T3",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (14 cases: page-backed BLANK/comparison/IN rows + local tests)",
+      "adrs": ["ADR 0005", "ADR 0011", "ADR 0015", "ADR 0022", "ADR 0024"],
+      "summary": "Supports numeric/scientific literals, UTF-8 strings, TRUE/FALSE/BLANK, dt\"YYYY-MM-DD[Thh:mm:ss]\" date literals, arithmetic (+, -, *, /, ^), unary + (identity across all types) and - (numeric negation), concatenation (&), comparisons (=, ==, <>, <, <=, >, >=), logical (&&, ||, NOT, AND, OR), scalar/tuple/table IN, and table constructors ({...}, ROW, DATATABLE).",
+      "limits": [
+        "Grammar is strictly locale-invariant: '.' decimal separator and ',' argument separator; ';' is a lexical error.",
+        "DATATABLE DATETIME columns are recognized and refused as unsupported.",
+        "Division by zero raises DivisionByZero / NonFinite instead of returning Infinity or NaN (ADR 0005)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/fixtures/dax_differential.tsv"]
+    },
+    {
+      "id": "variables-and-evaluation-scope",
+      "name": "Variables and evaluation scope",
+      "threshold_set": "T4",
+      "status": "SUPPORTED_LOCAL_ONLY",
+      "documented_tier": "Complete (documented subset)",
+      "adrs": ["ADR 0029"],
+      "summary": "Scalar VAR ... RETURN and local table variables bind immutably in definition context. Table variables preserve exposed column names and physical lineage across supported table consumers. Bracketed [Name] never resolves to a VAR binding.",
+      "limits": [
+        "Table variable name colliding with a model table is refused as InvalidName; scalar VAR reusing a model table name shadows scalar resolution.",
+        "General schema alignment across all DAX contexts lacks live-engine verification."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/measure_context.rs"]
+    },
+    {
+      "id": "date-values",
+      "name": "Date values",
+      "threshold_set": "T5",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (7 cases)",
+      "adrs": ["ADR 0011", "ADR 0024"],
+      "summary": "Native Value::DateTime (DAX serial since 1899-12-30, canonicalized to whole milliseconds, bounded to 1900-03-01..9999-12-31) and DataType::Date column type. = and ordered operators coerce valid ISO date text and compare dates with numeric serials; ==, IN, VALUES, and relationship keys remain type-strict.",
+      "limits": [
+        "Locale-dependent date parsing, time zones, and dates prior to 1900-03-01 are excluded by ADR 0011."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/date_functions_native.rs"]
+    },
+    {
+      "id": "relationships",
+      "name": "Relationships",
+      "threshold_set": "T6",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (page-backed M:M junction + Ravel-authored 1:1 / *:* fixtures)",
+      "adrs": ["ADR 0013", "ADR 0020", "ADR 0022", "ADR 0023"],
+      "summary": "Supports ManyToOne (Single and Both cross-filter directions), direct ManyToMany (limited inner-join propagation, no unknown blank row or RELATED), and OneToOne (always Both, full-outer expansion with blank virtual rows on either side). Multi-path ambiguity resolves by Power BI's 6 priority tiers and path weight (USERELATIONSHIP raises weight); ties raise RelationshipAmbiguity.",
+      "limits": [
+        "Text relationship keys use the model collation (default en-US CI/AS).",
+        "SUMMARIZECOLUMNS with a 1:1 pair plus an unrelated table or ROLLUP is refused by name."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/one_to_one.rs", "Engines/Ravel/tests/suite/many_to_many.rs"]
+    },
+    {
+      "id": "measures-and-context",
+      "name": "Measures and row/filter context",
+      "threshold_set": "T7",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (17 cases: page-backed RANKX fixtures + context transition rules)",
+      "adrs": ["ADR 0022", "ADR 0027"],
+      "summary": "Supports measures, nested measure calls under caller filter context, automatic context transition in row context (overwriting incoming filters on transitioned columns), X iterators, and RANKX (SKIP/DENSE, ASC/DESC, single comparable domain, empty-comma omissions).",
+      "limits": [
+        "RANKX refuses mixed non-BLANK types across ranked values and target."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/rankx.rs", "Engines/Ravel/tests/suite/measure_context.rs"]
+    },
+    {
+      "id": "calculate-and-filters",
+      "name": "CALCULATE and filters",
+      "threshold_set": "T8",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (12 cases: page-backed rules + ADR 0027 3-level shadow stack)",
+      "adrs": ["ADR 0025", "ADR 0027"],
+      "summary": "CALCULATE and CALCULATETABLE accept single-table Boolean predicates (including multi-column &&/||/NOT row-set filters and same-table column comparisons), FILTER(...), VALUES/DISTINCT single-column filters, TREATAS, IN table filters, INDEX/OFFSET/WINDOW table filters, KEEPFILTERS, REMOVEFILTERS, ALL, ALLNOBLANKROW, ALLEXCEPT, ALLCROSSFILTERED, ALLSELECTED (3-level shadow stack L1/L2/L3), CROSSFILTER, and USERELATIONSHIP.",
+      "limits": [
+        "Boolean filter arguments referencing multiple tables are refused per the CALCULATE single-table rule; use FILTER(base_table, ... RELATED(...)) instead.",
+        "ADR 0027 M15 conflict between an iterator row and an explicit filter on the same column keeps the explicit filter."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/allselected.rs"]
+    },
+    {
+      "id": "table-expressions",
+      "name": "Table expressions",
+      "threshold_set": "T9",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (14 cases: page-backed NATURAL*JOIN + derived table tests)",
+      "adrs": ["ADR 0028", "ADR 0029"],
+      "summary": "Supports FILTER, VALUES, DISTINCT, ALL, ALLNOBLANKROW, ALLSELECTED, SELECTCOLUMNS, ADDCOLUMNS, UNION, INTERSECT, EXCEPT, NATURALINNERJOIN, NATURALLEFTOUTERJOIN, GENERATE, GENERATEALL, CALCULATETABLE, RELATEDTABLE, SUMMARIZE, ROLLUP, ROLLUPGROUP, ISSUBTOTAL, ROLLUPADDISSUBTOTAL, ROLLUPISSUBTOTAL, ADDMISSINGITEMS, SUBSTITUTEWITHINDEX, GROUPBY/CURRENTGROUP, FILTERS, ROW, and DATATABLE.",
+      "limits": [
+        "Output row order is not guaranteed unless ORDER BY is used in a query.",
+        "ADDMISSINGITEMS leaves non-additive extensions BLANK on restored rows and enforces the 1,000,000-row table expression ceiling before materialization."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/natural_join.rs", "Engines/Ravel/tests/suite/missing_items.rs"]
+    },
+    {
+      "id": "standard-function-library",
+      "name": "Standard function library",
+      "threshold_set": "T10",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (page-backed differential rows + local suite)",
+      "adrs": ["ADR 0015", "ADR 0022", "ADR 0024"],
+      "summary": "Includes aggregates (SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, COUNTBLANK, COUNTROWS, DISTINCTCOUNT, DISTINCTCOUNTNOBLANK), X iterators, logical/conditional (IF, IF.EAGER, SWITCH, COALESCE, AND, OR, NOT, ISBLANK, ISERROR, IFERROR, ERROR), strict type predicates (ISNUMBER/ISNUMERIC, ISTEXT/ISSTRING, ISLOGICAL/ISBOOLEAN, ISNONTEXT, ISDATETIME), context inspection (ISFILTERED, ISCROSSFILTERED, HASONEVALUE, HASONEFILTER, SELECTEDVALUE, ISINSCOPE, FIRSTNONBLANK, LASTNONBLANK, FIRSTNONBLANKVALUE, LASTNONBLANKVALUE, LOOKUPVALUE, CONTAINS, CONTAINSROW), text (UTF-16 CodeUnits LEN/LEFT/RIGHT/MID/FIND/SEARCH, EXACT, REPLACE, SUBSTITUTE, REPT, TRIM, LOWER, UPPER, CONCATENATE, CONCATENATEX, COMBINEVALUES, UNICODE, UNICHAR, FIXED), and math/trig.",
+      "limits": [
+        "REPLACE indexes Unicode scalar values while LEN/LEFT/RIGHT/MID/FIND/SEARCH index UTF-16 code units.",
+        "UPPER/LOWER are locale-independent.",
+        "LOOKUPVALUE supports result columns on the many/fact table with search columns on the same table or directly related active lookup tables."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/standard_library_closure.rs"]
+    },
+    {
+      "id": "divide",
+      "name": "DIVIDE",
+      "threshold_set": "T11",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (8 cases: 2 page-backed differential rows + Learn-derived + tests)",
+      "adrs": ["ADR 0005"],
+      "summary": "DIVIDE(numerator, denominator[, alternateResult]) returns BLANK first when numerator is BLANK, treats zero or BLANK denominator as zero (returning BLANK or alternateResult), and coerces Booleans.",
+      "limits": [
+        "alternateResult must be a literal scalar, BLANK(), or signed numeric literal; dynamic alternate expressions are rejected."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/divide.rs"]
+    },
+    {
+      "id": "median-aggregates",
+      "name": "Median aggregates",
+      "threshold_set": "T12",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (6 cases: page-backed fixture + DataFusion parity)",
+      "adrs": ["ADR 0021"],
+      "summary": "MEDIAN(Table[Column]) ignores BLANK; MEDIANX(table, expression) counts BLANK as zero and ignores text/logical values. Both return BLANK when no median values remain.",
+      "limits": [],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/median.rs"]
+    },
+    {
+      "id": "variance-aggregates",
+      "name": "Variance aggregates",
+      "threshold_set": "T13",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (8 cases: page-backed fixture + Welford accumulation)",
+      "adrs": [],
+      "summary": "VAR.P, VAR.S, STDEV.P, STDEV.S and their X iterators (VARX.P, VARX.S, STDEVX.P, STDEVX.S) use Welford accumulation, ignore BLANK, and error when fewer than two non-BLANK numeric values remain.",
+      "limits": [
+        "Column forms require numeric columns."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/variance.rs"]
+    },
+    {
+      "id": "percentile-inc",
+      "name": "Percentile (inclusive)",
+      "threshold_set": "T14",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (8 cases: page-backed fixture)",
+      "adrs": ["ADR 0012"],
+      "summary": "PERCENTILE.INC(Table[Column], k) validates k in [0, 1], ignores BLANK, and interpolates linearly using h = k * (n - 1).",
+      "limits": [
+        "QUARTILE.INC is Excel-only and excluded (ADR 0012)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/percentile_inc.rs"]
+    },
+    {
+      "id": "percentile-exc",
+      "name": "Percentile (exclusive)",
+      "threshold_set": "T15",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (8 cases: page-backed fixture)",
+      "adrs": ["ADR 0012"],
+      "summary": "PERCENTILE.EXC(Table[Column], k) validates k strictly in (0, 1), ignores BLANK, and interpolates using h = k * (n + 1), erroring if rank falls below 1 or above n.",
+      "limits": [
+        "QUARTILE.EXC is Excel-only and excluded (ADR 0012)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/percentile_exc.rs"]
+    },
+    {
+      "id": "time-intelligence-locale",
+      "name": "Time intelligence / locale",
+      "threshold_set": "T16",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (23 cases: 12+ page-backed fixtures + fiscal/week tests)",
+      "adrs": ["ADR 0004", "ADR 0011", "ADR 0014", "ADR 0015", "ADR 0018"],
+      "summary": "Supports CALENDAR, CALENDARAUTO, single marked date table (Model::mark_date_table) with optional declared week start and fiscal year end month (Model::set_date_table_calendar), DATESMTD/QTD/YTD/WTD, TOTALMTD/QTD/YTD/WTD, STARTOF*/ENDOF*, SAMEPERIODLASTYEAR (with month-end extension), FIRSTDATE/LASTDATE, DATESBETWEEN, DATESINPERIOD, DATEADD (including WEEK when calendar declared), PARALLELPERIOD, PREVIOUS*/NEXT*, and CLOSINGBALANCE*/OPENINGBALANCE*.",
+      "limits": [
+        "Only one marked date table and one declared calendar per model; multiple calendars, calendar category columns, and 4-4-5 / non-Gregorian schemes are excluded.",
+        "DATEADD Extension/Truncation and DATESINPERIOD EndBehavior parameters are unsupported.",
+        "DATESWTD/STARTOFWEEK/ENDOFWEEK/NEXTWEEK/PREVIOUSWEEK use the marked date column and declared week start (default ISO Monday) instead of a calendar object.",
+        "CLOSINGBALANCE*/OPENINGBALANCE* search for the last non-BLANK date in the period."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/time_intelligence.rs", "Engines/Ravel/tests/suite/calendar_year.rs"]
+    },
+    {
+      "id": "format",
+      "name": "FORMAT",
+      "threshold_set": "T17",
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete (16 cases: 35 page-backed rows + custom numeric/date tests)",
+      "adrs": ["ADR 0011", "ADR 0021"],
+      "summary": "Supports predefined numeric and date/time names, custom date/time specifiers, custom numeric patterns (up to 3 ';' sections, 0/#, scaling commas, %, E+/E-, exact Decimal digits), and optional 'en-US' locale.",
+      "limits": [
+        "Fixed en-US formatting profile; any locale argument other than 'en-US' is refused by name.",
+        "Color/conditional sections ([Red]) are refused by name; text inputs return unchanged; fractional-second specifiers (f/ff/fff) are treated as literals."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/format.rs"]
+    },
+    {
+      "id": "date-construction-and-calendar-helpers",
+      "name": "Date construction, clock, and workday functions",
+      "threshold_set": null,
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete outside threshold set",
+      "adrs": ["ADR 0011", "ADR 0014"],
+      "summary": "DATE, DATEVALUE, TIME, TIMEVALUE, EOMONTH, EDATE, YEAR, MONTH, DAY, QUARTER, HOUR, MINUTE, SECOND, WEEKDAY, WEEKNUM, DATEDIFF, NETWORKDAYS, NETWORKDAYS.INTL, WORKDAY, WORKDAY.INTL, YEARFRAC, and deterministic host-supplied clock functions (NOW, TODAY, UTCNOW, UTCTODAY via Model::set_evaluation_timestamp).",
+      "limits": [
+        "Only ISO date/datetime text and native DateTime values are parsed; locale date strings and time zones are rejected.",
+        "Clock functions fail with an explicit error unless Model::set_evaluation_timestamp has been configured by the host.",
+        "NETWORKDAYS.INTL / WORKDAY.INTL accept numeric weekend codes 1..7 and 11..17; string mask codes such as \"0000011\" are rejected."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/date_catalogue_rest.rs"]
+    },
+    {
+      "id": "convert-and-value",
+      "name": "CONVERT and VALUE",
+      "threshold_set": null,
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete outside threshold set",
+      "adrs": ["ADR 0011", "ADR 0021", "ADR 0026"],
+      "summary": "CONVERT supports BOOLEAN/LOGICAL, DOUBLE, INTEGER/INT64, STRING/TEXT, CURRENCY/DECIMAL (scale 4), and DATETIME. VALUE parses trimmed locale-invariant f64 text.",
+      "limits": [
+        "VARIANT is rejected as a CONVERT target.",
+        "Locale-specific numeric formatting (decimal commas, currency symbols, percentages) is rejected."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/convert.rs", "Engines/Ravel/tests/suite/convert_matrix.rs"]
+    },
+    {
+      "id": "math-combinatorics-bitwise-and-random",
+      "name": "Extended math, combinatorics, bitwise, and random functions",
+      "threshold_set": null,
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete outside threshold set",
+      "adrs": ["ADR 0005"],
+      "summary": "Includes CEILING, FLOOR, ISO.CEILING, MROUND, ODD, EVEN, ISODD, ISEVEN, SQRTPI, SINH/COSH/TANH/ASINH/ACOSH/ATANH, COT/ACOT/COTH/ACOTH, GCD, LCM, FACT, COMBIN, COMBINA, PERMUT, BITAND/BITOR/BITXOR/BITLSHIFT/BITRSHIFT, RAND, and RANDBETWEEN.",
+      "limits": [
+        "Bitwise functions bound inputs/results to exact f64 integers +/-(2^53 - 1) and shift magnitudes <= 62.",
+        "FACT rejects fractional arguments; COMBIN/COMBINA/PERMUT cap factor loops at 10,000 steps and error if output exceeds exact f64 integer range.",
+        "RAND/RANDBETWEEN use a process-local non-cryptographic xorshift64* PRNG."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/bitwise.rs", "Engines/Ravel/tests/suite/bitshift.rs"]
+    },
+    {
+      "id": "specialized-aggregates-and-iterators",
+      "name": "PRODUCT, AVERAGEA, MINA/MAXA, GEOMEAN, HARMEAN",
+      "threshold_set": null,
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Complete outside threshold set",
+      "adrs": ["ADR 0005"],
+      "summary": "Supports PRODUCT/PRODUCTX, AVERAGEA, MINA/MAXA, GEOMEAN/GEOMEANX, and HARMEAN/HARMEANX with documented BLANK and non-finite error semantics.",
+      "limits": [
+        "GEOMEAN/HARMEAN reject values <= 0 and have no dedicated DataFusion single-value column route."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/geomean_harmean.rs"]
+    },
+    {
+      "id": "financial-functions",
+      "name": "DAX financial functions",
+      "threshold_set": null,
+      "status": "SUPPORTED_VERIFIED",
+      "documented_tier": "Local regression against published Microsoft Learn examples",
+      "adrs": ["ADR 0005", "ADR 0021"],
+      "summary": "Implements PMT, PV, FV, RATE, NPER, RRI, EFFECT, NOMINAL, PDURATION, SLN, SYD, DDB, DB, VDB, IPMT, PPMT, ISPMT, CUMIPMT, CUMPRINC, ACCRINT, ACCRINTM, AMORLINC, AMORDEGRC, DOLLARDE, DOLLARFR, TBILLPRICE, TBILLYIELD, TBILLEQ, INTRATE, RECEIVED, DISC, PRICEDISC, YIELDDISC, PRICEMAT, YIELDMAT, COUPDAYBS, COUPDAYS, COUPDAYSNC, COUPNCD, COUPNUM, COUPPCD, DURATION, MDURATION, PRICE, YIELD, ODDFPRICE, ODDFYIELD, ODDLPRICE, ODDLYIELD, XNPV, and XIRR.",
+      "limits": [
+        "RATE, YIELD, and XIRR use Ravel-defined deterministic iterative/bisection bounds and tolerances.",
+        "XNPV/XIRR cash-flow collection requires Number or BLANK flows (Decimal is not implicitly coerced by the shared iterator helper)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/docs/RAVEL_SPEC.md", "Engines/Ravel/tests/suite/financial.rs"]
+    },
+    {
+      "id": "parent-child-path-functions",
+      "name": "Parent-child hierarchy functions (PATH*)",
+      "threshold_set": null,
+      "status": "SUPPORTED_LOCAL_ONLY",
+      "documented_tier": "Local conformance and property tests",
+      "adrs": [],
+      "summary": "Implements PATH, PATHITEM, PATHITEMREVERSE, PATHLENGTH, and PATHCONTAINS with cycle detection and structured errors.",
+      "limits": [
+        "IDs and parent columns must belong to the same model table and have matching text or integral numeric types; IDs cannot contain '|'."
+      ],
+      "references": ["Engines/Ravel/docs/RAVEL_SPEC.md", "Engines/Ravel/tests/suite/path_functions.rs"]
+    },
+    {
+      "id": "calculated-columns-and-earlier",
+      "name": "Calculated columns, EARLIER, and EARLIEST",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Partial (materialized at declaration; batch dependency ordering)",
+      "adrs": ["ADR 0026"],
+      "summary": "EARLIER(column[, level]) and EARLIEST(column) read physical/related columns from outer row contexts. Model::add_calculated_column and add_calculated_columns evaluate expressions per row and materialize values as ordinary column data, with dependency sorting and cycle detection (MeasureCycle).",
+      "limits": [
+        "Calculated column formulas are not persisted in .rvpm; materialized values are stored as regular column data.",
+        "A column reaching itself through a measure is refused as MeasureCycle rather than evaluated in a second pass.",
+        "Batch size is capped at 1,024 columns."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/earlier.rs", "Engines/Ravel/tests/suite/calculated_column.rs"]
+    },
+    {
+      "id": "summarizecolumns",
+      "name": "SUMMARIZECOLUMNS",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Partial (SelfValue, multi-table chains, shared fact, 1:1, unrelated pairs, NONVISUAL, ROLLUP*)",
+      "adrs": ["ADR 0023", "ADR 0027", "ADR 0028", "ADR 0030"],
+      "summary": "Supports grouping over one table, lookup chains, shared-fact lookups, 1:1 pairs, unrelated table pairs (and N-table Cartesian extensions), ValueFilterBehavior (Automatic/Coalesced/Independent), SelfValue domain filtering, NONVISUAL, IGNORE, ROLLUP/ROLLUPGROUP, ROLLUPADDISSUBTOTAL (including level filters), and calculation group virtual columns.",
+      "limits": [
+        "Full-outer 1:1 pairs, chains deeper than one lookup, and 1:1 pairs grouped with another table cannot be combined with ROLLUP/ROLLUPADDISSUBTOTAL.",
+        "Filter-table expressions outside supported base/VALUES/DISTINCT/FILTER/TREATAS/KEEPFILTERS/NONVISUAL shapes remain rejected."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/summarizecolumns_selfvalue.rs", "Engines/Ravel/tests/suite/summarizecolumns_filter.rs"]
+    },
+    {
+      "id": "window-functions",
+      "name": "Window functions (ROWNUMBER, RANK, INDEX, OFFSET, WINDOW)",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Partial (relation inference, ORDERBY, PARTITIONBY, MATCHBY, CALCULATE table filters)",
+      "adrs": [],
+      "summary": "Implements ROWNUMBER, RANK, INDEX, OFFSET, and WINDOW over explicit model tables, materialized table expressions, or inferred single-table relations, with ORDERBY, PARTITIONBY (including RELATED on INDEX/OFFSET/WINDOW), and MATCHBY.",
+      "limits": [
+        "Inferred relation materializes under incoming filter context rather than ALLSELECTED().",
+        "OFFSET and relative/partitioned WINDOW require an active row context to identify the current row rather than a filter-context selection.",
+        "Visual calculation axes (ROWS/COLUMNS) and Reset are out of engine scope (host visual responsibility)."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/window_functions.rs", "Engines/Ravel/tests/suite/window_bounds.rs"]
+    },
+    {
+      "id": "dax-query-language",
+      "name": "DAX Query Language (DEFINE / EVALUATE / ORDER BY / START AT)",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Local conformance tests and canonical query fixtures (readonly_query_v1)",
+      "adrs": ["ADR 0029", "ADR 0031", "ADR 0032", "ADR 0033"],
+      "summary": "Model::execute_query, execute_query_job, and execute_query_pages execute read-only queries with DEFINE (MEASURE, VAR, TABLE, COLUMN, FUNCTION), multiple EVALUATE statements, ORDER BY (ASC/DESC), START AT (constants), QueryOutput/QueryTable, cell format metadata, Arrow RecordBatch conversion, and bounded paging.",
+      "limits": [
+        "XMLA @parameter syntax in queries and START AT is unsupported.",
+        "START AT accepts constants (numbers, signed numbers, strings, Booleans, BLANK/BLANK(), dt\"...\" literals) only."
+      ],
+      "references": ["Engines/Ravel/docs/adr/0029-dax-query-language-and-completeness.md", "Engines/Ravel/tests/suite/query_conformance.rs", "Engines/Ravel/tests/suite/query_pages.rs"]
+    },
+    {
+      "id": "define-function-udfs",
+      "name": "Query-scoped DEFINE FUNCTION (DAX UDFs)",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Local conformance tests",
+      "adrs": ["ADR 0029"],
+      "summary": "Supports query-local DEFINE FUNCTION with positional parameters, optional default values, omitted slots, forward calls, and cycle rejection. Supports untyped/AnyVal VAL, Variant/SCALAR Variant VAL, Int64, Double, Boolean, String, DateTime, Decimal/Currency, Numeric, Table, AnyRef, and EXPR parameter modes.",
+      "limits": [
+        "Recursive UDF call graphs are rejected as MeasureCycle.",
+        "UDF bodies use definition-scope DEFINE VAR/TABLE bindings and cannot read caller local VAR bindings.",
+        "Coercion details for typed scalar parameters reflect Ravel's documented rules pending live differential verification."
+      ],
+      "references": ["Engines/Ravel/src/query.rs", "Engines/Ravel/src/model/call_dispatch.rs", "Engines/Ravel/tests/suite/query_conformance.rs", "Engines/Ravel/tests/suite/query_udf_arguments.rs"]
+    },
+    {
+      "id": "define-column-virtual",
+      "name": "Query-scoped DEFINE COLUMN",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Local conformance tests (ADR 0032)",
+      "adrs": ["ADR 0032"],
+      "summary": "Read-only query-scoped virtual column overlay on physical model tables with dependency ordering, cycle detection, caching guarded by job memory budgets, RELATED/VAR/MEASURE support, and exposure in EVALUATE, TOPN, FILTER, SELECTCOLUMNS, ADDCOLUMNS, SUM, and DISTINCT.",
+      "limits": [
+        "Cannot collide case-insensitively with an existing physical column on the target table.",
+        "Virtual columns targeting query-defined DEFINE TABLE tables and use as relationship keys remain unsupported."
+      ],
+      "references": ["Engines/Ravel/docs/adr/0032-query-scoped-columns.md", "Engines/Ravel/tests/suite/query_virtual_column.rs", "Engines/Ravel/tests/suite/query_conformance.rs"]
+    },
+    {
+      "id": "calculation-groups",
+      "name": "Calculation groups and dynamic format strings",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Local conformance and property tests (ADR 0030, ADR 0031)",
+      "adrs": ["ADR 0030", "ADR 0031"],
+      "summary": "Supports Model::add_calculation_group, precedence ordering, item ordinals, SelectionExpressionBehavior (Automatic/Nonvisual/Visual), noSelectionExpression, multipleOrEmptySelectionExpression, SELECTEDMEASURE, SELECTEDMEASURENAME, ISSELECTEDMEASURE, SELECTEDMEASUREFORMATSTRING, and per-measure / per-item dynamic format expressions (.rvpm v15/v16/v19/v20/v21).",
+      "limits": [
+        "Calculation group precedence values must be unique within a model (ties are rejected).",
+        "SUMMARIZECOLUMNS supports trailing or virtual-first calculation-group columns in bounded shapes; filter tables attached directly to virtual group rollup levels remain unsupported.",
+        "Ravel emits format string metadata and does not implement a visual value formatter."
+      ],
+      "references": ["Engines/Ravel/docs/adr/0030-calculation-groups.md", "Engines/Ravel/docs/adr/0031-dynamic-format-strings.md", "Engines/Ravel/tests/suite/calculation_groups.rs", "Engines/Ravel/tests/suite/dynamic_format_strings.rs"]
+    },
+    {
+      "id": "row-level-security",
+      "name": "Row-level security (RLS)",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Local conformance and mutation-tested facade (ADR 0034)",
+      "adrs": ["ADR 0034"],
+      "summary": "Supports Model::add_security_role, set_relationship_security_both_directions, Model::secure(SecurityContext), additive role masks, independent security propagation graph, USERNAME(), USERPRINCIPALNAME(), and SecuredModel facade for scalar, grouped, table, query, paged, and job evaluations, immune to CALCULATE/ALL/REMOVEFILTERS (.rvpm v17).",
+      "limits": [
+        "Models with configured roles reject legacy unsecured evaluation entry points with SecurityContextRequired.",
+        "Object-level security (OLS hidden tables/columns) is not implemented in Ravel."
+      ],
+      "references": ["Engines/Ravel/docs/adr/0034-row-level-security.md", "Engines/Ravel/tests/suite/rls.rs"]
+    },
+    {
+      "id": "info-dmv-views",
+      "name": "INFO.* metadata views",
+      "threshold_set": null,
+      "status": "SUPPORTED_LOCAL_ONLY",
+      "documented_tier": "Local conformance tests",
+      "adrs": ["ADR 0030", "ADR 0034"],
+      "summary": "Supports INFO.TABLES, INFO.COLUMNS, INFO.MEASURES, INFO.RELATIONSHIPS, INFO.CALCULATIONGROUPS, INFO.CALCULATIONITEMS, and INFO.ROLES table functions.",
+      "limits": [
+        "Other INFO.* DMV functions outside the listed seven are unimplemented."
+      ],
+      "references": ["Engines/Ravel/src/model/table_rows/info.rs", "Engines/Ravel/tests/suite/info_metadata.rs"]
+    },
+    {
+      "id": "arrow-datafusion-backend",
+      "name": "Arrow / DataFusion physical backend",
+      "threshold_set": null,
+      "status": "PARTIAL",
+      "documented_tier": "Parity-tested against Ravel row reference oracle",
+      "adrs": ["ADR 0001", "ADR 0002", "ADR 0003", "ADR 0006", "ADR 0016"],
+      "summary": "Arrow 59 RecordBatch caching derived from row storage and DataFusion 55 physical execution for single-value *_datafusion aggregates and evaluate_grouped_datafusion(_job) across supported direct aggregates over one fact table and one-hop lookups.",
+      "limits": [
+        "Row storage remains canonical (ADR 0016 rejected Arrow as canonical storage for V1.0).",
+        "1:1 relationships, non-default collations on text grouping keys, unknown-member fact groupings, and complex measure formulas fall back deterministically to the row evaluator."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/tests/suite/datafusion_parity.rs", "Engines/Ravel/tests/suite/datafusion_grouped_routes.rs"]
+    },
+    {
+      "id": "detailrows-and-sample",
+      "name": "DETAILROWS and SAMPLE",
+      "threshold_set": null,
+      "status": "UNSUPPORTED",
+      "documented_tier": "Unimplemented",
+      "adrs": [],
+      "summary": "DETAILROWS is reserved in BUILTIN_FUNCTION_NAMES (preventing UDF shadowing) and SAMPLE is listed in helper dispatch tables, but neither function has evaluation or validation support.",
+      "limits": [
+        "Calling DETAILROWS(...) or SAMPLE(...) fails validation/evaluation."
+      ],
+      "references": ["Engines/Ravel/src/query.rs", "Engines/Ravel/src/model/eval_scoped.rs"]
+    },
+    {
+      "id": "correl-npv-irr-extensions",
+      "name": "CORREL, NPV, and IRR",
+      "threshold_set": null,
+      "status": "RAVEL_EXTENSION",
+      "documented_tier": "Ravel-specific functions (not Microsoft DAX functions)",
+      "adrs": ["ADR 0012"],
+      "summary": "Formula-visible statistical/financial functions derived from Excel definitions: CORREL(Table[X], Table[Y]) (Pearson correlation with overflow-safe scaling and exact scale-4 Decimal differencing), NPV(table, values, rate), and IRR(table, values[, guess]).",
+      "limits": [
+        "Not part of Microsoft Power BI DAX (DAX provides XNPV/XIRR, not periodic NPV/IRR or CORREL).",
+        "Carries zero DAX compatibility claim."
+      ],
+      "references": ["Engines/Ravel/docs/DAX_COMPATIBILITY.md", "Engines/Ravel/docs/RAVEL_SPEC.md", "Engines/Ravel/docs/adr/0012-statistics-scope.md"]
+    },
+    {
+      "id": "ravel-ai-extensions",
+      "name": "Ravel AI extensions (host-only)",
+      "threshold_set": null,
+      "status": "RAVEL_EXTENSION",
+      "documented_tier": "Host-only API (zero DAX formula surface)",
+      "adrs": ["ADR 0009"],
+      "summary": "Host-invoked scalar extensions via Extensions::resolve / resolve_job with mandatory ADR 0008 Job, explicit per-call Consent for remote egress, deterministic .rvxr recording replay, and .rvpm v8 reference storage.",
+      "limits": [
+        "No formula-visible AI(...) function exists in DAX grammar or validation."
+      ],
+      "references": ["Engines/Ravel/docs/adr/0009-ai-extension-contracts.md", "Engines/Ravel/docs/DAX_COMPATIBILITY.md"]
+    }
+  ],
+  "divergences": [
+    {
+      "id": "DIV-001",
+      "area": "Literals and operators",
+      "expression_or_feature": "1 / 0, -1 / 0, 0 / 0, 4 / BLANK(), BLANK() / BLANK()",
+      "microsoft_dax_behavior": "Returns +Infinity, -Infinity, NaN, +Infinity, and BLANK respectively.",
+      "ravel_behavior": "Raises EvalErrorKind::DivisionByZero / ModelErrorKind::DivisionByZero or NonFinite.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0005",
+      "remediation": "Use guarded DIVIDE(numerator, denominator[, alternateResult])."
+    },
+    {
+      "id": "DIV-002",
+      "area": "Time intelligence / locale",
+      "expression_or_feature": "DATESWTD, TOTALWTD, STARTOFWEEK, ENDOFWEEK, NEXTWEEK, PREVIOUSWEEK",
+      "microsoft_dax_behavior": "Week time-intelligence functions accept a named Calendar object that tags the Week category.",
+      "ravel_behavior": "Accepts the marked date table's date column and uses the declared week start (default ISO-8601 Monday; diverges on Weekly 445 fixture dateswtd-2008-08-14).",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0004, ADR 0014, ADR 0018",
+      "remediation": "Configure Model::set_date_table_calendar(week_start, fiscal_month) for custom week starts."
+    },
+    {
+      "id": "DIV-003",
+      "area": "Time intelligence / locale",
+      "expression_or_feature": "CLOSINGBALANCEWEEK/MONTH/QUARTER/YEAR and OPENINGBALANCEWEEK/MONTH/QUARTER/YEAR",
+      "microsoft_dax_behavior": "Evaluates at the last calendar date of the period (or previous period).",
+      "ravel_behavior": "Searches backward within the period for the last date present in the marked date column where the expression evaluates to non-BLANK.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0004",
+      "remediation": "Recorded in DAX_COMPATIBILITY.md Time intelligence row."
+    },
+    {
+      "id": "DIV-004",
+      "area": "Values and coercion",
+      "expression_or_feature": "DECIMAL precision and range",
+      "microsoft_dax_behavior": "CURRENCY has fixed 4-decimal scale; DECIMAL has wider floating/variable decimal precision.",
+      "ravel_behavior": "Both CURRENCY and DECIMAL map to Value::Decimal(i64) at fixed scale 4 (range -922337203685477.5808 to +922337203685477.5807); values beyond 4 decimals round half away from zero.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0021",
+      "remediation": "Use Number (f64) when scale > 4 or magnitudes outside i64 scale-4 are required."
+    },
+    {
+      "id": "DIV-005",
+      "area": "FORMAT",
+      "expression_or_feature": "FORMAT locale, text pass-through, and fractional seconds",
+      "microsoft_dax_behavior": "Uses model culture or arbitrary Windows LCID locale strings; supports regional formatting.",
+      "ravel_behavior": "Fixed to en-US formatting profile; rejects any optional locale argument other than 'en-US'; returns text inputs unchanged; treats unlisted runs like 'fff' as literals.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0011",
+      "remediation": "Handle host-specific localization at presentation layer."
+    },
+    {
+      "id": "DIV-006",
+      "area": "CALCULATE and filters",
+      "expression_or_feature": "ALLSELECTED conflict M15 (explicit filter vs iterator row on same column)",
+      "microsoft_dax_behavior": "In SQLBI M15 audit case, inner iterator row yields 40 under certain explicit filter interactions.",
+      "ravel_behavior": "Keeps the explicit filter over the iterator's row (yields 60 in M15 test).",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": false,
+      "adr": "ADR 0027",
+      "remediation": "Documented as an open named limit in ADR 0027 and DAX_COMPATIBILITY.md."
+    },
+    {
+      "id": "DIV-007",
+      "area": "Window functions",
+      "expression_or_feature": "Inferred relation context and OFFSET/WINDOW current-row source",
+      "microsoft_dax_behavior": "Omitted relation defaults to ALLSELECTED() of referenced columns; OFFSET/WINDOW can identify current row from filter context.",
+      "ravel_behavior": "Inferred relation materializes under incoming filter context; OFFSET and relative/partitioned WINDOW require an active row context.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": false,
+      "adr": null,
+      "remediation": "Provide explicit relation (e.g. ALLSELECTED(...)) and invoke OFFSET/WINDOW inside an iterator row context."
+    },
+    {
+      "id": "DIV-008",
+      "area": "Math and bitwise functions",
+      "expression_or_feature": "FACT(non-integer) and BIT* 64-bit overflow",
+      "microsoft_dax_behavior": "FACT page mentions both truncation and error; BITLSHIFT/BITRSHIFT document 64-bit wrap/overflow without error.",
+      "ravel_behavior": "FACT rejects fractional inputs with Domain error; bitwise functions restrict inputs/outputs to +/-(2^53 - 1) and shift magnitudes <= 62.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": null,
+      "remediation": "Pass explicit TRUNC/INT values to FACT and keep bitwise operands within exact f64 integer bounds."
+    },
+    {
+      "id": "DIV-009",
+      "area": "Table expressions",
+      "expression_or_feature": "ADDMISSINGITEMS extension evaluation on restored rows",
+      "microsoft_dax_behavior": "Re-evaluates measure extensions on restored rows (so non-additive measures like COUNTROWS could return non-BLANK or 0).",
+      "ravel_behavior": "Leaves every non-grouping column (including measures) BLANK on restored rows.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": null,
+      "remediation": "Documented named limit in DAX_COMPATIBILITY.md Table expressions row."
+    },
+    {
+      "id": "DIV-010",
+      "area": "Calculated columns and variables",
+      "expression_or_feature": "Two-pass calculated-column cycles and scalar VAR shadowing model table",
+      "microsoft_dax_behavior": "Two context-transition calculated columns referencing the same measure can trigger circular dependency detection; VAR names cannot reuse existing table names.",
+      "ravel_behavior": "Model::add_calculated_columns materializes data sequentially without retaining formula graphs, so a second calculated column referencing the same measure is accepted while self-referential cycles through measures fail immediately as MeasureCycle. Scalar VAR reusing a model table name is allowed for scalar shadowing while table VAR reusing a table name is rejected.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": null,
+      "remediation": "Documented named limits in DAX_COMPATIBILITY.md EARLIER and Measures rows."
+    },
+    {
+      "id": "DIV-011",
+      "area": "Calculation groups",
+      "expression_or_feature": "Duplicate calculation group precedence",
+      "microsoft_dax_behavior": "Precedence tie-breaking is implementation-defined / undocumented.",
+      "ravel_behavior": "Requires unique precedence values per model and rejects ties deterministically.",
+      "status": "KNOWN_DIVERGENCE",
+      "intentional": true,
+      "adr": "ADR 0030",
+      "remediation": "Assign distinct integer precedence values to each calculation group."
+    }
+  ],
+  "adrs": [
+    { "id": "ADR-0001", "title": "Boundary between Ravel and the query engine", "status": "Accepted" },
+    { "id": "ADR-0002", "title": "Local columnar execution spike", "status": "Experimental" },
+    { "id": "ADR-0003", "title": "Arrow and DataFusion physical execution spike", "status": "Accepted (integration step)" },
+    { "id": "ADR-0004", "title": "Date-table marking and the time-intelligence contract", "status": "Accepted" },
+    { "id": "ADR-0005", "title": "Non-finite values in arithmetic", "status": "Accepted (Option B: explicit error)" },
+    { "id": "ADR-0006", "title": "Hybrid execution and storage for Ravel 1.0", "status": "Accepted" },
+    { "id": "ADR-0007", "title": "SQLite as a data source, excluded for 1.0", "status": "Accepted" },
+    { "id": "ADR-0008", "title": "Job cancellation, budgets and traceability", "status": "Accepted" },
+    { "id": "ADR-0009", "title": "AI extension contracts", "status": "Accepted" },
+    { "id": "ADR-0010", "title": "Project format versioning and migration policy", "status": "Accepted" },
+    { "id": "ADR-0011", "title": "Date representation for Ravel 1.0", "status": "Accepted (Option B: native DateTime, ISO-only)" },
+    { "id": "ADR-0012", "title": "Classical statistics: DAX functions or a Ravel extension", "status": "Accepted (Option B: bounded by reference)" },
+    { "id": "ADR-0013", "title": "Relationship cross-filter direction, ambiguity, and many-to-many", "status": "Accepted (partially superseded by ADR 0020)" },
+    { "id": "ADR-0014", "title": "A declared calendar on the marked date table", "status": "Accepted" },
+    { "id": "ADR-0015", "title": "Text folding and separators for 1.0", "status": "Accepted (folding superseded in part by ADR 0022)" },
+    { "id": "ADR-0016", "title": "Arrow canonical storage evaluation", "status": "Accepted (rejected for V1.0)" },
+    { "id": "ADR-0017", "title": "Project publication and multi-instance concurrency", "status": "Accepted" },
+    { "id": "ADR-0018", "title": "Week-year numbering, fiscal same-period shift, and calendar exclusions", "status": "Accepted" },
+    { "id": "ADR-0019", "title": "Licensing and distribution", "status": "Accepted" },
+    { "id": "ADR-0020", "title": "Direct many-to-many cardinality and reference path resolution", "status": "Accepted" },
+    { "id": "ADR-0021", "title": "Native fixed-point decimals for CURRENCY and DECIMAL", "status": "Accepted" },
+    { "id": "ADR-0022", "title": "Culture-aware text collation configured on the model", "status": "Accepted" },
+    { "id": "ADR-0023", "title": "One-to-one cardinality, full-outer propagation and one-way activation", "status": "Accepted" },
+    { "id": "ADR-0024", "title": "Cross-type comparison and logical coercion", "status": "Accepted" },
+    { "id": "ADR-0025", "title": "The shadow filter context, ALLSELECTED and row-by-row Boolean filters", "status": "Accepted (Decisions 1-2 superseded by ADR 0027)" },
+    { "id": "ADR-0026", "title": "A column holds one type; no variant column", "status": "Accepted" },
+    { "id": "ADR-0027", "title": "A stack of shadow contexts, one frame per iterator", "status": "Accepted" },
+    { "id": "ADR-0028", "title": "Contextual SUMMARIZECOLUMNS — SelfValue governs the group-by domain", "status": "Accepted" },
+    { "id": "ADR-0029", "title": "DAX Query Language, readonly_query_v1, and Formal Completeness", "status": "Accepted" },
+    { "id": "ADR-0030", "title": "Calculation groups, selection, and precedence", "status": "Accepted" },
+    { "id": "ADR-0031", "title": "Dynamic format strings for measures and calculation items", "status": "Accepted" },
+    { "id": "ADR-0032", "title": "Query-scoped virtual columns", "status": "Accepted" },
+    { "id": "ADR-0033", "title": "Query result pages and execution budgets", "status": "Accepted" },
+    { "id": "ADR-0034", "title": "Call-scoped row-level security", "status": "Accepted" }
+  ]
+}

@@ -5,57 +5,84 @@ sidebar:
   label: FIRSTNONBLANKVALUE
 ---
 
-<p class="fn-lead">Evaluates Expression for sorted values of Column and returns the first non-BLANK result.</p>
+## 1. Name
+`FIRSTNONBLANKVALUE`
 
-<div class="fn-badges">
-  <span class="fn-badge"><strong>Category:</strong> Aggregation &amp; Statistical</span>
-  <span class="fn-badge"><strong>Returns:</strong> Scalar</span>
-  <span class="fn-badge fn-badge--local">Available</span>
-  <span class="fn-badge"><strong>Since:</strong> 0.4.0-alpha.1</span>
-</div>
+## 2. Category
+Aggregation & Statistical
 
-## Syntax
+## 3. Description
+Evaluates Expression for sorted values of Column and returns the first non-BLANK result.
 
+## 4. Exact Syntax
 ```dax
 FIRSTNONBLANKVALUE(Column, Expression)
 ```
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>Parameters</th><td>Column, Expression</td></tr>
-  <tr><th>Optional</th><td>None</td></tr>
-  <tr><th>Input types</th><td>Column + Expr</td></tr>
-  <tr><th>Return type</th><td>Scalar</td></tr>
-  <tr><th>Availability</th><td>Available</td></tr>
-</tbody></table>
+## 5. Parameters
+Column, Expression
 
-## Examples
+## 6. Optional Parameters
+None
 
-### Basic example
+## 7. Supported Types
+Column + Expr
 
+## 8. Return Type
+Scalar
+
+## 9. Evaluation Semantics
+Evaluates Expression for sorted values of Column and returns the first non-BLANK result.
+
+## 10. Behavior with BLANK
+Skips BLANK.
+
+## 11. Null and Empty Value Handling
+Ravel represents missing/null values as BLANK; empty strings ("") are distinct from BLANK.
+
+## 12. Type Conversions
+Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.
+
+## 13. Error Behavior
+Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.
+
+## 14. Evaluation Context Interaction
+Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.
+
+## 15. Restrictions
+Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).
+
+## 16. Basic Example
 ```dax
 FIRSTNONBLANKVALUE(Sales[OrderDate], [Total Revenue])
 ```
 
-<div class="fn-io-grid">
-  <div class="fn-io-box"><span class="fn-io-label">Input</span><code>Sales</code></div>
-  <div class="fn-io-box"><span class="fn-io-label">Expected result</span><code>Scalar value</code></div>
-</div>
-
-### Practical example
-
+## 17. Practical Example
 ```dax
 FIRSTNONBLANKVALUE(Products[Category], [Total Revenue])
 ```
 
-## Behavior & semantics
+## 18. Input Data
+`Sales`
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>BLANK handling</th><td>Skips BLANK.</td></tr>
-  <tr><th>Null & empty</th><td>Ravel represents missing/null values as BLANK; empty strings (&quot;&quot;) are distinct from BLANK.</td></tr>
-  <tr><th>Type coercion</th><td>Numeric arguments coerce BLANK to 0 and Boolean TRUE/FALSE to 1/0 where numeric coercion applies; scalar numeric functions reject non-numeric text.</td></tr>
-  <tr><th>Errors</th><td>Raises EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) or ModelError on invalid inputs.</td></tr>
-  <tr><th>Filter / row context</th><td>Scalar functions evaluate in the active row/filter context; model functions interact with filter propagation and context transition as specified.</td></tr>
-  <tr><th>Engine limits</th><td>Subject to Ravel engine type profile (Number f64, Decimal scale 4, Date 1900-03-01..9999-12-31, Text UTF-8).</td></tr>
-  <tr><th>DAX compatibility</th><td>No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.</td></tr>
-</tbody></table>
+## 19. Expected Result
+`Scalar value`
 
+## 20. Edge Cases
+See Ravel unit and integration tests for boundary behavior.
+
+## 21. Known Differences vs Microsoft DAX
+No live Power BI/SSAS certification; behavior verified against Ravel tests and documented DAX specifications.
+
+## 22. Related Functions
+None
+
+## 23. Support Status
+`SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`)
+
+## 24. Version Introduced
+`0.4.0-alpha.1`
+
+## 25. Internal Implementation and Test References
+- Source: `src/model/eval_scoped.rs:637`
+- Tests: `tests/suite/dax_scenarios.rs`

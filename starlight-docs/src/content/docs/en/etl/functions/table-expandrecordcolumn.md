@@ -37,7 +37,7 @@ Dynamic `MValue` (`Null`, `Logical`, `Int64`, `Decimal`, `Number`, `Text`, `Date
 Expands a record column into flat columns at the original column position.
 
 ## 10. Behavior with BLANK / null
-Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in el motor M local.
+Propagates `null` on nullable scalar functions or skips `null` in list aggregations as implemented in `m_eval.rs`.
 
 ## 11. Null and Empty Value Handling
 Empty lists/tables return empty structures or `0`/`null` depending on the function.
@@ -74,22 +74,22 @@ in
 In-memory `MValue` inputs matching parameter signature.
 
 ## 19. Expected Result
-Value of type `table` 
+Value of type `table` (verified in `m_eval.rs` unit/integration suite)
 
 ## 20. Edge Cases
-Edge-case behavior follows the M compatibility documentation.
+See `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` and `m_and_session.rs`.
 
 ## 21. Known Differences vs Microsoft Power Query M
-Availability: `Available`. Non-record or null cells expand to `null` for every requested field.
+Compatibility status: `SUPPORTED_LOCAL_ONLY`. Non-record or null cells expand to `null` for every requested field.
 
 ## 22. Related Functions
 See [ETL M Function Index](../).
 
 ## 23. Support Status
-`Available`
+`SUPPORTED_LOCAL_ONLY` (Implementation status: `implemented`, Validation: `DECLARED_IMPLEMENTED`)
 
 ## 24. Version Introduced
-`0.1.0` (el motor de preparación de datos)
+`0.1.0` (`etl-transform`)
 
 ## 25. Internal Implementation and Test References
 - Source: `Engines/ETL/crates/etl-transform/src/m_eval.rs:2092`

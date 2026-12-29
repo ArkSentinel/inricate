@@ -2,185 +2,260 @@
       <div class="container container--wide">
         <div class="strata-hero-stack">
           <div class="strata-hero-stack__copy">
-            <p class="product-hero__kicker">macOS 14.0+ · Apple Silicon</p>
-            <h1 class="product-hero__title">Turn your data into clear reports without uploading files to the cloud.</h1>
+            <p class="product-hero__kicker">Decode BI · macOS 14.0+ · Apple Silicon</p>
+            <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span></p>
+            <h1 class="product-hero__title">Turn your data into clear reports without sending files to the cloud.</h1>
             <p class="product-hero__lead">
-              Decode BI is built for analysts, finance teams, and professionals who need to prepare information, build interactive dashboards, and export results to PDF or Excel directly on their Mac with full privacy and immediate speed.
+              Decode BI is a native Mac app for analysts, finance teams, and professionals who need to import data, prepare it, model with DAX measures, build interactive reports, and export results to PDF or Excel. Everything runs locally on your Mac.
             </p>
             <div class="product-hero__actions">
-              <a class="btn btn--primary" href="download/">View Mac download</a>
-              <a class="btn btn--secondary" href="../../docs/bi/en/">Read documentation</a>
+              {{BI_STORE_CTA}}
+              <a class="btn btn--secondary" href="../../docs/bi/en/decode-bi/getting-started/">Start with the guide</a>
+              <a class="btn btn--secondary" href="download/">Pricing &amp; availability</a>
             </div>
+            <p class="table-note">{{BI_STORE_PRICE_NOTE}} {{BI_AVAILABILITY_NOTE}}</p>
           </div>
 
           <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/09-sales-funnel-dark.webp" alt="Decode BI Sales Pipeline and Territory dashboard showing active pipeline KPIs, conversion funnel, product line treemap, and territory column chart" width="1280" height="900" loading="eager">
+            <picture>
+              <source srcset="../../assets/images/bi-studio/hero-report-en-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+              <img src="../../assets/images/bi-studio/hero-report-en-light.webp" alt="Decode BI report page in light mode with KPI cards, a monthly trend chart, and a category breakdown" width="1504" height="940" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
             <figcaption class="screenshot-caption">
-              Sales Pipeline &amp; Territory report built in Decode BI: click any screenshot to zoom in.
+              A Decode BI report on Mac: click any screenshot to enlarge it.
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="value-heading">
       <div class="container container--wide">
-                <!-- Demo Tienda Retail -->
-          <div id="demo-retail" role="region" aria-labelledby="demo-retail-heading">
-            <div class="container container--wide">
-              <div class="section-header">
-                <p class="product-hero__kicker">REPRODUCIBLE DEMO · SYNTHETIC DATA</p>
-                <h2 id="demo-retail-heading">Commercial control tower: every KPI proves the result</h2>
-                <p>A technology store with 5,000 synthetic sales, a snowflake model, and one operational page built and available in the Decode BI 1.0.0 desktop app. The left rail sits on a white, AA-audited background and filters year, category, and segment, and shows or hides the monthly target and prior-year series. Every KPI card shows the actual, target, prior year, a 0–120% compliance bar with a 100% marker, and a 12-point monthly sparkline; the bottom panels add compliance by KPI and an executive readout.</p>
-              </div>
-
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;">
-                <figure class="screenshot-frame">
-                  <a href="/assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" aria-label="Enlarge the real Decode BI app capture">
-                    <img src="/assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" width="1600" height="813" loading="lazy" decoding="async" alt="Real Decode BI 1.0.0 window showing the Commercial Control Tower and its high-contrast light rail: left parameter rail with Year, Category, Segment, Show target, and Prior year; four KPI cards with Net revenue of $1,332,775, Average ticket of $737, Units sold of 5,460, and Active customers of 493, each with target, variance, and sparkline; monthly chart with actual, target, and prior year; bars by category, region, and leading brands.">
-                  </a>
-                  <figcaption class="screenshot-caption"><strong>The real app, not a mock-up.</strong> Capture of the Decode BI 1.0.0 window with the project open and all four KPIs, all four sparklines, and the monthly chart drawn.</figcaption>
-                </figure>
-
-                <figure class="screenshot-frame">
-                  <a href="/assets/images/bi-studio/decode-bi-torre-control-2026.webp" aria-label="Enlarge the Commercial Control Tower page export">
-                    <img src="/assets/images/bi-studio/decode-bi-torre-control-2026.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Commercial Control Tower page export rendered by Decode BI: Net revenue $1,332,775 against a $1.4M target and -4.8% variance; Average ticket $737 against a $720 target and +2.4%; Units sold 5,460 against 5,300 and +3.0%; Active customers 493 against 475 and +3.8%.">
-                  </a>
-                  <figcaption class="screenshot-caption"><strong>1600 × 1000 page view.</strong> The same page exported by the Decode BI engine: dominant headline figure, target, variance, and trend on every card.</figcaption>
-                </figure>
-              </div>
-
-              <ul style="line-height:1.75;margin-top:24px;">
-                <li><strong>2026 net revenue:</strong> $1,332,775 against a $1.4M target (−4.8%): 95.2% compliance, $67,225 short. Prior year: $1.16M.</li>
-                <li><strong>Average ticket:</strong> $737 against $720 (+2.4%, 102.4% compliance); <strong>Units:</strong> 5,460 against 5,300 (+3.0%, 103.0%); <strong>Active customers:</strong> 493 against 475 (+3.8%, 103.8%). Revenue is the only KPI below target.</li>
-                <li><strong>Filters verified in the app:</strong> selecting the Audio category drops revenue to $167,261 and ticket to $442; selecting the Household segment gives $827,992 and $733; revenue compliance drops to 59.1% versus 11.9% for Audio. Hiding the target or prior-year series removes those lines from the monthly chart while all four sparklines keep drawing.</li>
-                <li><strong>Left-rail controls:</strong> Year (2024–2026, multi-select), Category, Segment, Show target, and Prior year. Option+click replaces the selection; the slicer context menu offers “Clear selection”. The state is saved and restored on reopen.</li>
-              </ul>
-
-              <p style="margin-top:20px;"><strong>Model:</strong> 9 data tables + 3 control tables · 8 relationships · 35 DAX measures · 1 page · 43 visuals. Synthetic USD data, with no personal or real customer information. The app capture and page export were produced with Decode BI 1.0.0.</p>
-            </div>
-          </div>
-
-<div class="feature-columns">
-          <div class="feature-block">
-            <h3>Tutorial 1: First Project &amp; Core Concepts</h3>
-            <p>Project creation, tabular data import, initial DAX measures, and exporting your first report.</p>
-            <p><a href="../../docs/bi/en/tutorials/01-first-project-financial/">Open Tutorial 01 &rarr;</a></p>
-          </div>
-          <div class="feature-block">
-            <h3>Tutorial 2: Sales Star Schema (Multi-Table)</h3>
-            <p><code>*:1</code> fact-to-dimension relationships, filter context propagation, and slicing by category, customer, and store.</p>
-            <p><a href="../../docs/bi/en/tutorials/02-sales-star-schema/">Open Tutorial 02 &rarr;</a></p>
-          </div>
-          <div class="feature-block">
-            <h3>Tutorial 3: ETL Data Preparation</h3>
-            <p>Data cleaning, aggregations, multi-table joins, column profiling, and reproducible DataFusion pipelines.</p>
-            <p><a href="../../docs/bi/en/tutorials/03-etl-data-preparation/">Open Tutorial 03 &rarr;</a></p>
-          </div>
-          <div class="feature-block">
-            <h3>Tutorials 4 &amp; 5: Advanced Analytics &amp; Time Series</h3>
-            <p>Security roles, hierarchies, DAX time intelligence, and tabular queries in the Ravel console.</p>
-            <p><a href="../../docs/bi/en/tutorials/04-inventory-and-hr-analytics/">Tutorial 04</a> &middot; <a href="../../docs/bi/en/tutorials/05-time-series-and-dax-queries/">Tutorial 05 &rarr;</a></p>
-          </div>
+        <div class="section-header">
+          <h2 id="value-heading">What Decode BI solves</h2>
+          <p>You keep your data on your Mac and still get a practical analysis workflow: from the first import to a report ready to share, without a cloud account, a subscription, or telemetry.</p>
         </div>
-
-        <div class="editorial-split editorial-split--reverse" style="margin-top:36px;">
-          <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Operational Reporting Dashboard example in Decode BI showing operational KPI cards, hourly SLA compliance bar chart, agent performance table, and CSAT donut chart" width="1280" height="900" loading="lazy">
-            <figcaption class="screenshot-caption">
-              Live <strong>Operational Reporting Dashboard</strong> example (Call Center &amp; SLA Control) built in Decode BI over 3 tables (<code>FactCalls</code>, <code>DimAgent</code>, <code>DimQueue</code>).
-            </figcaption>
-          </figure>
-
-          <div>
-            <h3>Featured Example: Operational Reporting Dashboard</h3>
-            <p>
-              An operational control dashboard monitors daily service-desk or contact-center execution: answered volume, handling and wait times, hourly SLA compliance, abandon rate, agent performance, and CSAT distribution.
-            </p>
-            <ol style="line-height:1.7;">
-              <li><strong>3-Table Star Schema:</strong> Import <code>FactCalls.csv</code>, <code>DimAgent.csv</code>, and <code>DimQueue.csv</code>, then drag <code>AgentID</code> and <code>QueueID</code> in Model view to create <code>*:1</code> relationships.</li>
-              <li><strong>Operational DAX Measures:</strong> Author <code>Answered Calls</code>, <code>Avg Handling (sec)</code>, <code>Avg Wait (sec)</code>, <code>Abandon Rate %</code>, and <code>SLA Compliance %</code>.</li>
-              <li><strong>Layout &amp; Live Monitoring:</strong> Combine 4 KPI cards, hourly SLA column chart, agent performance table, and CSAT donut with centered Total; enable <em>Auto Refresh</em> and inspect timings in <em>Performance Analyzer</em>.</li>
-            </ol>
-            <p style="margin-top:12px;"><a class="btn btn--primary" href="../../docs/bi/en/tutorials/06-operational-reporting-dashboard/">Follow Step-by-Step Guide (Tutorial 06) &rarr;</a></p>
-          </div>
-        </div>
-
-        <div class="section-header" style="margin-top:48px;">
-          <h3>Enterprise Reporting Use Cases in Decode BI</h3>
-          <p>From paginated tabular financial statements to executive Waterfall P&amp;L bridges and multi-table commercial sales funnels.</p>
-        </div>
-
-        <div class="feature-columns" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div class="feature-columns">
           <div class="feature-block">
-            <figure class="screenshot-frame" style="margin-bottom:14px;">
-              <img src="../../assets/images/bi-studio/07-tabular-report-dark.webp" alt="Tabular financial statement and matrix report in Decode BI" width="1280" height="900" loading="lazy">
-            </figure>
-            <h4>07. Tabular &amp; Matrix Reporting</h4>
-            <p>Cost-center matrix, detailed general-ledger schedule, Actual vs Budget variance, and A4/Letter paginated export to vector PDF and Excel.</p>
-            <p><a href="../../docs/bi/en/tutorials/07-tabular-reporting/">Step-by-step guide (Tutorial 07) &rarr;</a></p>
+            <h3>From raw files to a report you can trust</h3>
+            <p>Import files and local or remote tables, clean and combine them with visual preparation steps, define relationships and DAX measures, and assemble pages with interactive charts and tables.</p>
           </div>
           <div class="feature-block">
-            <figure class="screenshot-frame" style="margin-bottom:14px;">
-              <img src="../../assets/images/bi-studio/08-executive-finance-dark.webp" alt="Executive finance BI dashboard with Waterfall bridge in Decode BI" width="1280" height="900" loading="lazy">
-            </figure>
-            <h4>08. Executive Finance &amp; Variance BI</h4>
-            <p>KPI cards with budget target delta (<code>↑ +6.4%</code>), clustered department comparison, monthly trend, and P&amp;L margin Waterfall bridge.</p>
-            <p><a href="../../docs/bi/en/tutorials/08-executive-finance-bi/">Step-by-step guide (Tutorial 08) &rarr;</a></p>
-          </div>
-          <div class="feature-block">
-            <figure class="screenshot-frame" style="margin-bottom:14px;">
-              <img src="../../assets/images/bi-studio/09-sales-funnel-dark.webp" alt="Sales conversion funnel and treemap dashboard in Decode BI" width="1280" height="900" loading="lazy">
-            </figure>
-            <h4>09. Sales Pipeline, Funnel &amp; Territory</h4>
-            <p>4-table Star Schema featuring stage-by-stage conversion Funnel, product-line Treemap, and regional pipeline breakdown.</p>
-            <p><a href="../../docs/bi/en/tutorials/09-sales-funnel-territory/">Step-by-step guide (Tutorial 09) &rarr;</a></p>
-          </div>
-          <div class="feature-block">
-            <figure class="screenshot-frame" style="margin-bottom:14px;">
-              <img src="../../assets/images/bi-studio/10-launcher-dark.webp" alt="Decode BI native macOS Launcher with searchable Recent Projects, Open Project, New Project, and direct Import Data actions" width="1280" height="863" loading="lazy">
-            </figure>
-            <h4>10. Local-First Workspace &amp; Instant Launch</h4>
-            <p>Native macOS launcher with searchable recent projects, keyboard navigation, direct CSV/JSON/SQLite import, encrypted <code>.prisma</code> containers, and 1-click export to PDF, SVG, Excel, and HTML.</p>
-            <p><a href="features/">Explore all capabilities &rarr;</a></p>
+            <h3>Local-first by design</h3>
+            <p>Projects, imported data, calculations, and exports stay on your Mac. There is no account to create, no cloud storage, no telemetry, and no separate update checker in the Mac App Store build.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" id="matrix-visual" aria-labelledby="matrix-heading">
+    <section class="section section--bordered" aria-labelledby="audience-heading">
       <div class="container container--wide">
         <div class="editorial-split">
           <div>
-            <h2 id="matrix-heading">Operational Pivot Matrix &amp; Conditional Formatting</h2>
-            <p>
-              Build dense multi-dimensional matrices with row and column hierarchies, automatic subtotals and grand totals, inline data bars, and conditional heatmap cell shading — paired with date range slicers and instant cross-filtering.
-            </p>
-            <ul style="line-height:1.7;">
-              <li><strong>Row &amp; Column Hierarchies:</strong> Group operational hubs, regions, or cost centers against daily, weekly, or categorical columns with automatic totals.</li>
-              <li><strong>Heatmap &amp; Data Bars:</strong> Highlight bottlenecks and high-volume cells with conditional color scales and proportional inline bars (<code>show_data_bars</code>).</li>
-              <li><strong>Interactive Slicers &amp; Export:</strong> Filter by date range or dimension and export paginated matrices cleanly to vector PDF, Excel, or interactive HTML.</li>
+            <h2 id="audience-heading">Who it is for</h2>
+            <p>Decode BI is designed for people who work with spreadsheets, exports, and databases and want a desktop BI workflow that respects their privacy.</p>
+            <ul class="check-list">
+              <li><strong>Analysts</strong> who explore CSV, Excel, Parquet, or database data and share recurring reports.</li>
+              <li><strong>Finance and operations teams</strong> who need KPIs, targets, variances, and paginated tables.</li>
+              <li><strong>Consultants and small teams</strong> who prefer a one-time purchase and files kept on their own computers.</li>
+              <li><strong>Privacy-conscious professionals</strong> who cannot upload confidential data to a cloud service.</li>
             </ul>
           </div>
-
-          <figure class="screenshot-frame">
-            <img src="../../assets/images/bi-studio/07-tabular-report-dark.webp" alt="Decode BI dense operational pivot matrix and tabular financial report with subtotals and conditional formatting" width="1280" height="900" loading="lazy">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../assets/images/bi-studio/launcher-en.webp" alt="Decode BI launcher on macOS with recent projects and actions to open or create a project or import data" width="1400" height="943" loading="lazy" decoding="async">
             <figcaption class="screenshot-caption">
-              Dense matrix &amp; tabular reporting in Decode BI: multi-level grouping, variance columns, subtotals, and paginated export.
+              The Launcher: open a recent project, create a new one, or import data directly on your Mac.
             </figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="flow-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="flow-heading">A complete workflow in three steps</h2>
+          <p>Each step is available in the app, and the guides walk you through them with your own data.</p>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <h3>Import and prepare</h3>
+            <p>Bring in CSV, Excel, Parquet, JSON, SQLite, local folders, or hand-entered data. Filter rows, select or rename columns, change types, group, and join tables.</p>
+            <p><a href="../../docs/bi/en/decode-bi/getting-started/">Getting started &rarr;</a> &middot; <a href="features/#import">Capabilities</a></p>
+          </li>
+          <li>
+            <h3>Model and measure</h3>
+            <p>Create table relationships, mark a date table, and write DAX measures with validation and Quick Measure templates.</p>
+            <p><a href="../../docs/bi/en/decode-bi/semantic-modeling/">Modeling &amp; DAX &rarr;</a> &middot; <a href="reference/">Function reference</a></p>
+          </li>
+          <li>
+            <h3>Visualize and share</h3>
+            <p>Build report pages with KPI cards, charts, tables, matrices, and slicers; export to PDF, Excel, PNG, or PPTX.</p>
+            <p><a href="../../docs/bi/en/tutorials/">Guided tutorials &rarr;</a> &middot; <a href="features/#export">Export options</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="capabilities-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="capabilities-heading">Capabilities at a glance</h2>
+          <p>A quick summary of what you can do in Decode BI 1.0.0. See <a href="features/">Capabilities</a> for the detailed tables.</p>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Summary of Decode BI capabilities and where to learn more</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you want to do</th>
+                <th scope="col">What the app gives you</th>
+                <th scope="col">Where to go</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Import data</th>
+                <td>CSV/TSV, Excel (.xlsx), Parquet, flat JSON/NDJSON, SQLite, local folders, typed Enter Data, and read-only PostgreSQL, MySQL/MariaDB, SQL Server, and HTTP sources.</td>
+                <td><a href="features/#import">Import capabilities</a> &middot; <a href="../../docs/bi/en/decode-bi/connectors/">Connections manual</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Prepare data</th>
+                <td>Visual Data Prep steps: select columns, filter rows, rename, change type, group and aggregate, and join (including semi, anti, and fuzzy joins).</td>
+                <td><a href="features/#prepare">Prepare capabilities</a> &middot; <a href="../../docs/bi/en/decode-bi/etl-editor/">Data preparation manual</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Model and measure</th>
+                <td>Many-to-one relationships, date tables, what-if parameters, hierarchies, Quick Measures, and a DAX editor with inline validation.</td>
+                <td><a href="features/#model">Modeling capabilities</a> &middot; <a href="reference/">DAX reference</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Visualize and interact</th>
+                <td>27 visual types, slicers, cross-filtering, bookmarks, multiple pages, and themes.</td>
+                <td><a href="features/#visualize">Visual catalog</a> &middot; <a href="../../docs/bi/en/decode-bi/visualizations/">Visualizations manual</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Export and share</th>
+                <td>PNG, raster PDF, selectable-text vector PDF, XLSX, PPTX, and CSV; plus native projects, templates, TMDL, and PBIP interchange.</td>
+                <td><a href="features/#export">Export and formats</a> &middot; <a href="../../docs/bi/en/decode-bi/interoperability/">Interoperability manual</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Protect and govern</th>
+                <td>Local-first storage, App Sandbox, Keychain credentials, encrypted project containers, version history, and restricted exports.</td>
+                <td><a href="features/#govern">Security overview</a> &middot; <a href="privacy/">Privacy</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="demo-retail-heading">
+      <div class="container container--wide">
+        <div id="demo-retail" role="region" aria-labelledby="demo-retail-heading">
+          <div class="section-header">
+            <p class="product-hero__kicker">Reproducible demo · Synthetic data</p>
+            <h2 id="demo-retail-heading">Commercial control tower: every KPI proves the result</h2>
+            <p>A technology store with 5,000 synthetic sales, a snowflake model, and one operational page built in the Decode BI 1.0.0 desktop app. The left rail sits on a white, AA-audited background and filters year, category, and segment, and shows or hides the monthly target and prior-year series. Every KPI card shows the actual, target, prior year, a 0–120% compliance bar with a 100% marker, and a 12-point monthly sparkline; the bottom panels add compliance by KPI and an executive readout.</p>
+          </div>
+
+          <div class="figure-grid figure-grid--two">
+            <figure class="screenshot-frame">
+              <a href="../../assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" aria-label="Enlarge the real Decode BI app capture">
+                <img src="../../assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" width="1600" height="813" loading="lazy" decoding="async" alt="Real Decode BI 1.0.0 window showing the Commercial Control Tower and its high-contrast light rail: left parameter rail with Year, Category, Segment, Show target, and Prior year; four KPI cards with Net revenue of $1,332,775, Average ticket of $737, Units sold of 5,460, and Active customers of 493, each with target, variance, and sparkline; monthly chart with actual, target, and prior year; bars by category, region, and leading brands.">
+              </a>
+              <figcaption class="screenshot-caption"><strong>The real app, not a mock-up.</strong> Capture of the Decode BI 1.0.0 window with the project open and all four KPIs, all four sparklines, and the monthly chart drawn.</figcaption>
+            </figure>
+
+            <figure class="screenshot-frame">
+              <a href="../../assets/images/bi-studio/decode-bi-torre-control-2026.webp" aria-label="Enlarge the Commercial Control Tower page export">
+                <img src="../../assets/images/bi-studio/decode-bi-torre-control-2026.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Commercial Control Tower page export rendered by Decode BI: Net revenue $1,332,775 against a $1.4M target and -4.8% variance; Average ticket $737 against a $720 target and +2.4%; Units sold 5,460 against 5,300 and +3.0%; Active customers 493 against 475 and +3.8%.">
+              </a>
+              <figcaption class="screenshot-caption"><strong>1600 × 1000 page view.</strong> The same page exported by the Decode BI engine: dominant headline figure, target, variance, and trend on every card.</figcaption>
+            </figure>
+          </div>
+
+          <ul style="line-height:1.75;margin-top:24px;">
+            <li><strong>2026 net revenue:</strong> $1,332,775 against a $1.4M target (−4.8%): 95.2% compliance, $67,225 short. Prior year: $1.16M.</li>
+            <li><strong>Average ticket:</strong> $737 against $720 (+2.4%, 102.4% compliance); <strong>Units:</strong> 5,460 against 5,300 (+3.0%, 103.0%); <strong>Active customers:</strong> 493 against 475 (+3.8%, 103.8%). Revenue is the only KPI below target.</li>
+            <li><strong>Filters verified in the app:</strong> selecting the Audio category drops revenue to $167,261 and ticket to $442; selecting the Household segment gives $827,992 and $733; revenue compliance drops to 59.1% versus 11.9% for Audio. Hiding the target or prior-year series removes those lines from the monthly chart while all four sparklines keep drawing.</li>
+            <li><strong>Left-rail controls:</strong> Year (2024–2026, multi-select), Category, Segment, Show target, and Prior year. Option+click replaces the selection; the slicer context menu offers “Clear selection”. The state is saved and restored on reopen.</li>
+          </ul>
+
+          <p style="margin-top:20px;"><strong>Model:</strong> 9 data tables + 3 control tables · 8 relationships · 35 DAX measures · 1 page · 43 visuals. Synthetic USD data, with no personal or real customer information. The app capture and page export were produced with Decode BI 1.0.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="learn-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="learn-heading">Learn by doing</h2>
+          <p>Start with the getting-started guide, then follow the app tutorials built around realistic reports.</p>
+        </div>
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h3>Getting started</h3>
+            <p>Create a project, import a file, add your first measure, and build and export a report.</p>
+            <p><a href="../../docs/bi/en/decode-bi/getting-started/">Open the getting-started guide &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Guided tutorials</h3>
+            <p>Step-by-step tutorials for data preparation, modeling, dashboards, and exports with synthetic datasets.</p>
+            <p><a href="../../docs/bi/en/tutorials/">Browse the tutorial catalog &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Operational reporting dashboard</h3>
+            <p>Call center and SLA control dashboard over three tables: KPI cards, hourly SLA chart, agent table, and CSAT donut.</p>
+            <p><a href="../../docs/bi/en/tutorials/06-operational-reporting-dashboard/">Tutorial 06 &rarr;</a></p>
+          </div>
+          <div class="feature-block">
+            <h3>Finance and sales reports</h3>
+            <p>Paginated matrix reports, executive P&amp;L waterfall, and a sales pipeline funnel and territory dashboard.</p>
+            <p><a href="../../docs/bi/en/tutorials/07-tabular-reporting/">Tutorial 07</a> &middot; <a href="../../docs/bi/en/tutorials/08-executive-finance-bi/">Tutorial 08</a> &middot; <a href="../../docs/bi/en/tutorials/09-sales-funnel-territory/">Tutorial 09 &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="trust-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="trust-heading">Local-first, sold through the Mac App Store</h2>
+            <p>Decode BI is built as a private desktop tool and will be distributed through the Mac App Store as a one-time purchase.</p>
+            <ul class="check-list">
+              <li><strong>No account and no cloud:</strong> there is nothing to sign in to and no Inricate server storing your data.</li>
+              <li><strong>No telemetry:</strong> the app does not include analytics, crash-reporting, or advertising SDKs.</li>
+              <li><strong>App Store purchase:</strong> USD 19.99 one-time, no subscription, no in-app purchases, and no trial.</li>
+              <li><strong>Updates through Apple:</strong> the Mac App Store build has no separate updater and no update checker.</li>
+              <li><strong>App Sandbox and privacy manifest:</strong> file access only for locations you choose, with <code>PrivacyInfo.xcprivacy</code> included.</li>
+            </ul>
+            <p>Read the <a href="privacy/">Privacy page</a> for details &middot; <a href="licensing/">Licensing explained</a></p>
+          </div>
+          <div>
+            <figure class="screenshot-frame feature-figure">
+              <img src="../../assets/images/bi-studio/settings-en.webp" alt="Decode BI Settings window showing appearance and application options" width="1504" height="940" loading="lazy" decoding="async">
+              <figcaption class="screenshot-caption">
+                Settings stay local on your Mac, including appearance and workspace preferences.
+              </figcaption>
+            </figure>
+            <div class="notice-box">
+              <strong>Availability:</strong> {{BI_AVAILABILITY_NOTE}}
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section section--bordered" aria-labelledby="cta-heading">
       <div class="container container--wide" style="text-align:center; max-width:760px;">
-        <h2 id="cta-heading">Build your first report locally</h2>
-        <p style="margin:16px auto 24px; font-size:1.1rem;">Decode BI {{BI_VERSION}} is available now for Apple Silicon Macs on Gumroad. Review the build details and SHA-256 before installing.</p>
+        <h2 id="cta-heading">Start your first report locally</h2>
+        <p style="margin:16px auto 24px; font-size:1.1rem;">Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) is coming soon to the Mac App Store for Apple Silicon Macs. Read the guide while the release is pending.</p>
         <div class="product-hero__actions" style="justify-content:center;">
-          <a class="btn btn--primary btn--with-icon" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener"><img class="ui-icon" src="../../assets/icons/ui/download.svg" alt="" width="16" height="16">Buy Decode BI 1.0 on Gumroad</a>
-          <a class="btn btn--secondary btn--with-icon" href="download/"><img class="ui-icon" src="../../assets/icons/ui/shield-check.svg" alt="" width="16" height="16">Build &amp; SHA-256</a>
-          <a class="btn btn--secondary btn--with-icon" href="../../docs/bi/en/"><img class="ui-icon" src="../../assets/icons/ui/book-open.svg" alt="" width="16" height="16">Read the docs</a>
+          {{BI_STORE_CTA}}
+          <a class="btn btn--secondary" href="../../docs/bi/en/decode-bi/getting-started/">Read the getting-started guide</a>
+          <a class="btn btn--secondary" href="download/">Pricing &amp; download</a>
         </div>
         <p style="margin-top:14px;font-size:0.9rem;opacity:0.82;">No account. No cloud. Your data stays on your Mac.</p>
       </div>
@@ -188,24 +263,25 @@
 
     <section class="section section--bordered" aria-labelledby="resources-heading">
       <div class="container container--wide">
-        <h2 id="resources-heading" style="margin-bottom:16px;">Documentation, Support &amp; Governance</h2>
+        <h2 id="resources-heading" style="margin-bottom:16px;">Documentation, support, and product details</h2>
         <div class="feature-columns">
           <div class="feature-block">
-            <h3>Technical Documentation</h3>
+            <h3>Learn and reference</h3>
             <ul>
-              <li><a href="../../docs/bi/en/">Decode BI &amp; Ravel Documentation Portal</a></li>
-              <li><a href="features/">Detailed Technical Capabilities</a></li>
-              <li><a href="reference/">Interactive Reference Browser (DAX, M, ETL, Visuals, CLI, MCP, Errors, Formats)</a></li>
-              <li><a href="download/">Release Artifact Checksums &amp; Installation Guide</a></li>
+              <li><a href="../../docs/bi/en/decode-bi/getting-started/">Getting started guide</a></li>
+              <li><a href="../../docs/bi/en/tutorials/">Guided tutorials</a></li>
+              <li><a href="../../docs/bi/en/">Decode BI documentation portal</a></li>
+              <li><a href="features/">Capabilities</a> &middot; <a href="reference/">Interactive reference browser</a></li>
+              <li><a href="changelog/">What’s new in 1.0.0</a></li>
             </ul>
           </div>
           <div class="feature-block">
-            <h3>Support &amp; Studio Policies</h3>
+            <h3>Support and policies</h3>
             <ul>
-              <li><a href="../../docs/bi/en/decode-bi/support/">Decode BI Support &amp; Troubleshooting</a></li>
+              <li><a href="../../docs/bi/en/decode-bi/support/">Support and troubleshooting</a></li>
               <li><a href="../../support/">Inricate Support Center</a> &middot; <a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
-              <li><a href="licensing/">Licensing Programs &amp; ReadAndExportOnly Policy</a></li>
-              <li><a href="../../company/">About Inricate</a> &middot; <a href="../../legal/">Legal &amp; Privacy Notices</a></li>
+              <li><a href="licensing/">Licensing</a> &middot; <a href="privacy/">Privacy</a> &middot; <a href="download/">Pricing &amp; download</a></li>
+              <li><a href="../../company/">About Inricate</a> &middot; <a href="../../legal/">Legal &amp; privacy notices</a></li>
             </ul>
           </div>
         </div>

@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "sources": {
+    "ravel_eval_error": "Engines/Ravel/src/runtime/mod.rs",
+    "ravel_model_error": "Engines/Ravel/src/model.rs",
+    "ravel_extension_failure": "Engines/Ravel/src/model/extension/mod.rs",
+    "prisma_cli": "Applications/Prisma/apps/cli/src/main.rs",
+    "prisma_mcp": "Applications/Prisma/apps/mcp/src/main.rs",
+    "obid_validator": "Libraries/obid/crates/obid-validator/src/lib.rs"
+  },
+  "ravel_eval_error_kind": {
+    "source_enum": "ravel::EvalErrorKind",
+    "non_exhaustive": true,
+    "variants": [
+      {
+        "variant": "Arity",
+        "fields": [],
+        "description": "A function call's argument count or argument shape does not match the function."
+      },
+      {
+        "variant": "TypeMismatch",
+        "fields": [],
+        "description": "A value cannot be coerced to the type the operation requires."
+      },
+      {
+        "variant": "Domain",
+        "fields": [],
+        "description": "A well-typed value lies outside the operation's supported domain."
+      },
+      {
+        "variant": "NonFinite",
+        "fields": [],
+        "description": "A numeric input or computed result is not finite (NaN or Infinity)."
+      },
+      {
+        "variant": "DivisionByZero",
+        "fields": [],
+        "description": "A divisor evaluated to zero (or BLANK treated as zero in the `/` operator). Guarded division uses DIVIDE."
+      },
+      {
+        "variant": "UserRaised",
+        "fields": [],
+        "description": "The formula raised an explicit error via ERROR(...)."
+      },
+      {
+        "variant": "UnknownFunction",
+        "fields": ["name: String"],
+        "description": "The called function does not exist in Ravel's scalar runtime."
+      },
+      {
+        "variant": "UnknownName",
+        "fields": ["name: String"],
+        "description": "An identifier resolves to no variable in scope during scalar evaluation."
+      },
+      {
+        "variant": "Context",
+        "fields": [],
+        "description": "The expression requires a model or row context that standalone scalar evaluation does not provide."
+      },
+      {
+        "variant": "ResourceLimit",
+        "fields": ["limit: &'static str"],
+        "description": "An evaluation ceiling was exceeded (for example, `expression nesting` at 128 levels)."
+      },
+      {
+        "variant": "Unsupported",
+        "fields": [],
+        "description": "Ravel does not implement the requested scalar feature or datatype."
+      },
+      {
+        "variant": "Internal",
+        "fields": [],
+        "description": "An engine-internal invariant failed that the input cannot cause or fix."
+      }
+    ]
+  },
+  "ravel_model_error_kind": {
+    "source_enum": "ravel::ModelErrorKind",
+    "non_exhaustive": true,
+    "variants": [
+      {
+        "variant": "Syntax",
+        "fields": [],
+        "description": "A DAX formula or query failed to parse; message carries the parser diagnostic and offset."
+      },
+      {
+        "variant": "UnknownTable",
+        "fields": ["name: String"],
+        "description": "A referenced table does not exist in the model."
+      },
+      {
+        "variant": "UnknownColumn",
+        "fields": ["table: String", "column: String"],
+        "description": "A referenced column does not exist on the specified table."
+      },
+      {
+        "variant": "UnknownMeasure",
+        "fields": ["name: String"],
+        "description": "A referenced measure is not defined in the model or query scope."
+      },
+      {
+        "variant": "UnknownName",
+        "fields": ["name: String"],
+        "description": "An unqualified name resolves to no measure, variable, or exposed column."
+      },
+      {
+        "variant": "DuplicateTable",
+        "fields": ["name: String"],
+        "description": "Model::add_table encountered an existing table with the same case-insensitive name."
+      },
+      {
+        "variant": "DuplicateColumn",
+        "fields": ["table: String"],
+        "description": "A table declares two columns with the same case-insensitive name."
+      },
+      {
+        "variant": "DuplicateOutputName",
+        "fields": ["name: String"],
+        "description": "Two output columns of a table expression share a name (SUMMARIZE, SELECTCOLUMNS, ADDCOLUMNS, CROSSJOIN, SUMMARIZECOLUMNS, GENERATE)."
+      },
+      {
+        "variant": "InvalidMeasure",
+        "fields": ["name: String"],
+        "description": "A measure name is invalid or already defined."
+      },
+      {
+        "variant": "MeasureCycle",
+        "fields": ["name: String"],
+        "description": "A measure, calculated-column batch, query virtual column, or DEFINE FUNCTION call graph references itself cyclically."
+      },
+      {
+        "variant": "InvalidCall",
+        "fields": ["name: String"],
+        "description": "The call is not a known function, or its arguments do not match the known arity or shape at validation."
+      },
+      {
+        "variant": "Arity",
+        "fields": [],
+        "description": "A supported call received the wrong argument count or argument shape."
+      },
+      {
+        "variant": "TypeMismatch",
+        "fields": [],
+        "description": "A value, expression, or column does not have the type required by the operation."
+      },
+      {
+        "variant": "Domain",
+        "fields": [],
+        "description": "A well-typed value lies outside the operation's supported domain."
+      },
+      {
+        "variant": "NonFinite",
+        "fields": [],
+        "description": "A numeric input or computed result is not finite (NaN or Infinity)."
+      },
+      {
+        "variant": "DateTable",
+        "fields": [],
+        "description": "The model date table is missing or invalid, or a time-intelligence function's date argument is not the marked date column."
+      },
+      {
+        "variant": "RelationshipUniqueness",
+        "fields": ["table: String"],
+        "description": "The one-side key column of a ManyToOne or OneToOne relationship contains duplicate non-BLANK values."
+      },
+      {
+        "variant": "RelationshipTypeMismatch",
+        "fields": [],
+        "description": "The two key columns of a relationship have incompatible data types."
+      },
+      {
+        "variant": "RelationshipCycle",
+        "fields": [],
+        "description": "Adding or activating the relationship would close a filter-propagation cycle."
+      },
+      {
+        "variant": "RelationshipSelfReference",
+        "fields": [],
+        "description": "A relationship attempts to join a table with itself."
+      },
+      {
+        "variant": "DuplicateRelationship",
+        "fields": [],
+        "description": "The exact same column pair is already related."
+      },
+      {
+        "variant": "MultipleActiveRelationships",
+        "fields": [],
+        "description": "A project restore declared more than one active relationship between the same pair of tables."
+      },
+      {
+        "variant": "RelationshipAmbiguity",
+        "fields": ["first: String", "second: String"],
+        "description": "Two active filter paths reach the same table with equal priority and path weight; first and second name the diverging relationships."
+      },
+      {
+        "variant": "RowContext",
+        "fields": [],
+        "description": "A construct (such as RELATED, EARLIER, or a column reference) requires a row context not present in the current evaluation."
+      },
+      {
+        "variant": "SecurityContextRequired",
+        "fields": [],
+        "description": "An identity-dependent function (USERNAME/USERPRINCIPALNAME) or a role-secured model was invoked without an active SecurityContext."
+      },
+      {
+        "variant": "InvalidTableData",
+        "fields": [],
+        "description": "Table data violates schema invariants: ragged row width, mixed non-BLANK types in one column, or non-finite numbers."
+      },
+      {
+        "variant": "InvalidName",
+        "fields": [],
+        "description": "A table, column, variable, or virtual definition name is empty, contains control characters, or violates naming rules."
+      },
+      {
+        "variant": "InvalidFormat",
+        "fields": [],
+        "description": "A .rvds dataset, .rvpm project, CSV, or Parquet artifact violates its expected format or version rules."
+      },
+      {
+        "variant": "FileIo",
+        "fields": ["path: String"],
+        "description": "Reading or writing a file failed (or destination already exists under atomic publish-without-overwrite)."
+      },
+      {
+        "variant": "ResourceLimit",
+        "fields": ["limit: &'static str"],
+        "description": "An engine or job ceiling was exceeded (e.g., `job row budget`, `job time budget`, `job memory budget`, `query result rows`, `table expression rows`, `model expression nesting`, `calculated column batch`, `CSV size`, `dataset cells`)."
+      },
+      {
+        "variant": "Cancelled",
+        "fields": ["job: String", "stage: &'static str"],
+        "description": "A job was cancelled cooperatively before completion (job entry points return this as JobOutcome::Cancelled rather than Err)."
+      },
+      {
+        "variant": "Unsupported",
+        "fields": [],
+        "description": "Ravel does not implement the requested feature, datatype, or execution path."
+      },
+      {
+        "variant": "ExtensionFailed",
+        "fields": ["id: String", "cause: ExtensionFailure"],
+        "description": "A host-called AI extension failed with cause: Unavailable, NoRecordedResult, ConsentRequired, ProviderUnavailable, ProviderRefused, or InvalidResponse."
+      },
+      {
+        "variant": "Internal",
+        "fields": [],
+        "description": "An engine-internal invariant failed or the Arrow/DataFusion backend raised an internal error."
+      },
+      {
+        "variant": "Eval",
+        "fields": ["EvalErrorKind"],
+        "description": "Wraps a scalar EvalErrorKind raised during model evaluation."
+      }
+    ]
+  },
+  "prisma_cli_exit_codes": [
+    {
+      "code": 0,
+      "symbol": "ExitCode::SUCCESS",
+      "meaning": "Command succeeded cleanly."
+    },
+    {
+      "code": 2,
+      "symbol": "DomainError::Input | DomainError::Semantic",
+      "meaning": "User-fixable input, validation, syntax, or semantic error (e.g., invalid flags, missing file, invalid DAX/M formula, office export destination already exists without --overwrite)."
+    },
+    {
+      "code": 3,
+      "symbol": "DomainError::Execution | DomainError::Internal | DomainError::Invariant",
+      "meaning": "Runtime execution failure, internal error, or invariant violation."
+    }
+  ],
+  "prisma_mcp_json_rpc_errors": [
+    {
+      "code": -32001,
+      "symbol": "ERR_POLICY_DENIED",
+      "meaning": "Permission policy violation: tool call denied under read-only mode, missing permission, or unconfirmed destructive action (ReadOnlyDenied, PermissionDenied, ConfirmationRequired)."
+    },
+    {
+      "code": -32602,
+      "symbol": "ERR_INVALID_PARAMS",
+      "meaning": "Invalid JSON-RPC method parameters, unknown tool name, unknown parameter key, or command execution error."
+    },
+    {
+      "code": -32700,
+      "symbol": "ERR_PARSE",
+      "meaning": "Malformed JSON request, non-UTF-8 input, or request line exceeding MAX_STDIN_LINE_BYTES (4 MiB)."
+    }
+  ],
+  "obid_validator_codes": {
+    "status": "draft",
+    "local_only": true,
+    "notice": "OBID (0.1.0-draft) is a local-only draft specification. Codes reflect Libraries/obid/crates/obid-validator/src/lib.rs.",
+    "codes": [
+      { "code": "OBID-STR-001", "layer": "Structure", "profile": "core", "path": "manifest.json", "condition": "doc.check_version() fails (major version is not \"0\")." },
+      { "code": "OBID-STR-002", "layer": "Structure", "profile": "core", "path": "manifest.json", "condition": "manifest.document_id.trim().is_empty()." },
+      { "code": "OBID-STR-003", "layer": "Structure", "profile": "core", "path": "manifest.json", "condition": "manifest.profiles is empty." },
+      { "code": "OBID-STR-004", "layer": "Structure", "profile": "core", "path": "manifest.json", "condition": "manifest.profiles does not contain ObidProfile::Core." },
+      { "code": "OBID-STR-005", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "Duplicate part.id across manifest.parts." },
+      { "code": "OBID-STR-006", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "Duplicate part.path across manifest.parts." },
+      { "code": "OBID-STR-007", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "validate_relative_path(&part.path) fails (empty, '/', '\\', '..', '.')." },
+      { "code": "OBID-STR-008", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "Declared part.path is missing from doc.parts." },
+      { "code": "OBID-STR-009", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "Actual byte length bytes.len() as u64 != part.size_bytes." },
+      { "code": "OBID-STR-010", "layer": "Structure", "profile": "core", "path": "part.path", "condition": "Actual sha256_hex(bytes) != part.sha256." },
+      { "code": "OBID-DAT-001", "layer": "Semantics", "profile": "data", "path": "data/datasets.json", "condition": "data/datasets.json part is missing." },
+      { "code": "OBID-DAT-002", "layer": "Semantics", "profile": "data", "path": "data/datasets.json", "condition": "data/datasets.json fails ObidDataCatalog JSON deserialization." },
+      { "code": "OBID-DAT-003", "layer": "Semantics", "profile": "data", "path": "data/datasets.json", "condition": "Duplicate dataset.name within catalog.datasets." },
+      { "code": "OBID-DAT-004", "layer": "Semantics", "profile": "data", "path": "data/datasets.json", "condition": "Duplicate column.name within a dataset's columns." },
+      { "code": "OBID-SEM-001", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "semantic/model.json part is missing." },
+      { "code": "OBID-SEM-002", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "semantic/model.json fails ObidSemanticModel JSON deserialization." },
+      { "code": "OBID-SEM-003", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "Duplicate table.name within model.tables." },
+      { "code": "OBID-SEM-004", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "Duplicate column.name within a semantic table." },
+      { "code": "OBID-SEM-005", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "Duplicate measure.name within model.measures." },
+      { "code": "OBID-SEM-006", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "measure.table does not exist in model.tables." },
+      { "code": "OBID-SEM-007", "layer": "Semantics", "profile": "semantic", "path": "semantic/model.json", "condition": "Relationship endpoint (from_table.from_column or to_table.to_column) references a missing table or column." },
+      { "code": "OBID-REP-001", "layer": "Semantics", "profile": "report", "path": "reports/report.json", "condition": "reports/report.json part is missing." },
+      { "code": "OBID-REP-002", "layer": "Semantics", "profile": "report", "path": "reports/report.json", "condition": "reports/report.json fails ObidReport JSON deserialization." },
+      { "code": "OBID-REP-003", "layer": "Semantics", "profile": "report", "path": "reports/report.json", "condition": "Duplicate page.id across report.pages." },
+      { "code": "OBID-REP-004", "layer": "Semantics", "profile": "report", "path": "reports/report.json", "condition": "Duplicate visual.id within a page's visuals." },
+      { "code": "OBID-REP-005", "layer": "Semantics", "profile": "report", "path": "reports/report.json", "condition": "Visual interaction target_visual_id references an unknown visual on the same page." },
+      { "code": "OBID-SEC-001", "layer": "Semantics", "profile": "security", "path": "security/policy.json", "condition": "security/policy.json part is missing." },
+      { "code": "OBID-SEC-002", "layer": "Semantics", "profile": "security", "path": "security/policy.json", "condition": "security/policy.json fails ObidSecurityPolicy JSON deserialization." },
+      { "code": "OBID-SEC-003", "layer": "Semantics", "profile": "security", "path": "security/policy.json", "condition": "Duplicate role.name across policy.roles." },
+      { "code": "OBID-SEC-004", "layer": "Semantics", "profile": "security", "path": "security/policy.json", "condition": "When semantic profile is valid and loaded, role.table_filters[].table references an unknown table in semantic/model.json." },
+      { "code": "OBID-VER-001", "layer": "Semantics", "profile": "versioning", "path": "history/revisions.json", "condition": "history/revisions.json part is missing." },
+      { "code": "OBID-VER-002", "layer": "Semantics", "profile": "versioning", "path": "history/revisions.json", "condition": "history/revisions.json fails ObidRevisionHistory JSON deserialization." },
+      { "code": "OBID-VER-003", "layer": "Semantics", "profile": "versioning", "path": "history/revisions.json", "condition": "history.head does not match any revision_id in history.revisions." },
+      { "code": "OBID-VER-004", "layer": "Semantics", "profile": "versioning", "path": "history/revisions.json", "condition": "A revision lists itself (p == rev.revision_id) or an unknown revision_id in parent_ids." }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Decode BI es local-first</title>
+  <desc id="desc">Tus datos se quedan en tu Mac: sin cuenta, sin nube, sin telemetría. Mac App Store, pago único.</desc>
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2px; fill: #1d53c2; }
+      .headline { font-size: 38px; font-weight: 700; fill: #141416; }
+      .lead { font-size: 15px; fill: #52525b; }
+      .item { font-size: 15px; font-weight: 500; fill: #141416; }
+      .badge { font-size: 14px; font-weight: 600; fill: #ffffff; }
+      .caption { font-size: 13px; fill: #52525b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#ffffff"/>
+
+  <!-- Left column -->
+  <text class="sans eyebrow" x="56" y="64">DECODE BI</text>
+  <text class="sans headline" x="56" y="126">Tus datos se quedan</text>
+  <text class="sans headline" x="56" y="170">en tu Mac</text>
+  <text class="sans lead" x="56" y="208">Inteligencia de negocio local-first: tu proyecto,</text>
+  <text class="sans lead" x="56" y="229">tus datos y tus cálculos viven en tu equipo.</text>
+
+  <g>
+    <circle cx="67" cy="277" r="11" fill="#eef3fd"/>
+    <path d="M62 277 l4 4 l7 -8" fill="none" stroke="#1d53c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans item" x="92" y="282">Sin cuenta ni inicio de sesión</text>
+  </g>
+  <g>
+    <circle cx="67" cy="317" r="11" fill="#eef3fd"/>
+    <path d="M62 317 l4 4 l7 -8" fill="none" stroke="#1d53c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans item" x="92" y="322">Sin nube ni servidores externos</text>
+  </g>
+  <g>
+    <circle cx="67" cy="357" r="11" fill="#eef3fd"/>
+    <path d="M62 357 l4 4 l7 -8" fill="none" stroke="#1d53c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans item" x="92" y="362">Sin telemetría ni rastreo</text>
+  </g>
+  <g>
+    <circle cx="67" cy="397" r="11" fill="#eef3fd"/>
+    <path d="M62 397 l4 4 l7 -8" fill="none" stroke="#1d53c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans item" x="92" y="402">Exporta a PDF, Excel, PNG y más</text>
+  </g>
+
+  <!-- Right: device panel -->
+  <rect x="700" y="56" width="444" height="388" rx="20" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+
+  <!-- Laptop illustration -->
+  <rect x="782" y="110" width="280" height="184" rx="14" fill="#141416"/>
+  <rect x="792" y="120" width="260" height="162" rx="7" fill="#ffffff"/>
+  <rect x="792" y="120" width="260" height="20" rx="7" fill="#f1f5f9"/>
+  <circle cx="804" cy="130" r="2.6" fill="#d4d4d8"/>
+  <circle cx="813" cy="130" r="2.6" fill="#d4d4d8"/>
+  <circle cx="822" cy="130" r="2.6" fill="#d4d4d8"/>
+  <rect x="880" y="126" width="64" height="8" rx="4" fill="#e4e4e7"/>
+
+  <!-- mini KPI cards -->
+  <rect x="804" y="152" width="74" height="42" rx="6" fill="#eef3fd"/>
+  <rect x="812" y="160" width="34" height="6" rx="3" fill="#9db8ea"/>
+  <rect x="812" y="172" width="46" height="10" rx="3" fill="#1d53c2"/>
+  <rect x="886" y="152" width="74" height="42" rx="6" fill="#eef7f4"/>
+  <rect x="894" y="160" width="34" height="6" rx="3" fill="#8fcfc1"/>
+  <rect x="894" y="172" width="46" height="10" rx="3" fill="#0f8f7a"/>
+  <rect x="968" y="152" width="72" height="42" rx="6" fill="#f4f4f5"/>
+  <rect x="976" y="160" width="34" height="6" rx="3" fill="#c4c4c8"/>
+  <rect x="976" y="172" width="40" height="10" rx="3" fill="#52525b"/>
+
+  <!-- mini line chart -->
+  <rect x="804" y="204" width="154" height="66" rx="6" fill="#fafafa" stroke="#e4e4e7"/>
+  <line x1="816" y1="256" x2="946" y2="256" stroke="#e4e4e7"/>
+  <line x1="816" y1="240" x2="946" y2="240" stroke="#f1f1f3"/>
+  <line x1="816" y1="224" x2="946" y2="224" stroke="#f1f1f3"/>
+  <polyline points="816,250 836,242 856,246 876,230 896,236 916,224 946,214" fill="none" stroke="#1d53c2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="946" cy="214" r="3" fill="#1d53c2"/>
+
+  <!-- mini bars -->
+  <rect x="968" y="204" width="72" height="66" rx="6" fill="#fafafa" stroke="#e4e4e7"/>
+  <rect x="978" y="240" width="12" height="22" rx="2" fill="#1d53c2"/>
+  <rect x="996" y="226" width="12" height="36" rx="2" fill="#0f8f7a"/>
+  <rect x="1014" y="232" width="12" height="30" rx="2" fill="#1d53c2" opacity="0.55"/>
+
+  <!-- base -->
+  <rect x="762" y="296" width="320" height="12" rx="6" fill="#d4d4d8"/>
+  <rect x="878" y="296" width="88" height="5" rx="2.5" fill="#a1a1aa"/>
+
+  <!-- App Store badge -->
+  <rect x="758" y="342" width="328" height="44" rx="22" fill="#1d53c2"/>
+  <text class="sans badge" x="922" y="369" text-anchor="middle">Mac App Store · pago único</text>
+
+  <text class="sans caption" x="922" y="412" text-anchor="middle">Tus archivos se guardan en tu disco</text>
+</svg>

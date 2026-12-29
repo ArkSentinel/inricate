@@ -1,223 +1,195 @@
 ---
-title: "04. Inventory and HR Analytics"
-description: Intermediate/advanced tutorial analyzing warehouse reorder alerts (IF, COUNTROWS, FILTER) and HR headcount, salary, and tenure (CALCULATE, AVERAGEX, DATEDIFF).
+title: "04. Inventory and HR with Matrices and YTD"
+description: Import inventory.csv and hr_employees.csv, build a matrix with totals and subtotals, add conditional and HR DAX measures, and explore role-based security.
 sidebar:
-  label: "04. Inventory & HR Analytics"
+  label: "04. Inventory & HR (30 min)"
 ---
 
-## Objective
+| Level | Estimated time | Requirements | Final result |
+|---|---|---|---|
+| Intermediate | 30 min | Decode BI open; both CSV files downloaded | An inventory matrix with totals and subtotals, HR headcount and YTD hire measures, and a preview of role-based filtering |
 
-Apply DAX conditional logic, iterator aggregations, `CALCULATE` filter predicates, and date difference calculations across two operational domains inside a single Decode BI project:
+**Prerequisites:** you can import CSVs and create measures (see [01. Your First Report in 15 Minutes](../01-first-project-financial/)).
 
-1. **Warehouse Inventory**: calculate stock valuation, count SKUs below reorder threshold, handle `BLANK` counts cleanly, and generate reorder alert statuses using `IF`, `SUMX`, `COUNTROWS`, and `FILTER`.
-2. **Human Resources**: compute active headcount, average active salary, and employee tenure in years and days using `CALCULATE`, `AVERAGE`, `AVERAGEX`, `DATEDIFF`, and `DATE`.
+**What you will build:** a project with two independent operational tables. You will use a **Matrix** to see warehouse/SKU stock and its value with subtotals, measure employees and payroll by department, count hires year-to-date, and optionally create a security role to restrict HR rows.
 
-## Prerequisites
+## Dataset
 
-- Completed [03. ETL Data Preparation](../03-etl-data-preparation/).
-- Built `prisma-cli` binary at `./Applications/Prisma/target/debug/prisma-cli`.
-- Scratch directory such as `/tmp/tutorial-04`.
+Download both files (synthetic data):
 
-## Data Used
+- [`inventory.csv`](/docs/bi/datasets/inventory.csv) (8 rows)
+- [`hr_employees.csv`](/docs/bi/datasets/hr_employees.csv) (8 rows)
 
-This tutorial imports two datasets from `datasets/README/` into one Decode BI project:
+| Table | Column | Type | Example |
+|---|---|---|---|
+| `Inventory` | `Warehouse` | Text | `North` |
+| `Inventory` | `SKU` | Text | `SKU-100` |
+| `Inventory` | `OnHand` | Number | `45` |
+| `Inventory` | `ReorderPoint` | Number | `20` |
+| `Inventory` | `UnitCost` | Number | `12.50` |
+| `Employees` | `EmpID` | Text | `E01` |
+| `Employees` | `Department` | Text | `Engineering` |
+| `Employees` | `HireDate` | Date | `2021-03-15` |
+| `Employees` | `Salary` | Number | `95000` |
+| `Employees` | `Active` | Boolean | `true` |
 
-1. `datasets/inventory.csv` (8 rows): `Warehouse`, `SKU`, `OnHand`, `ReorderPoint`, `UnitCost`.
-2. `datasets/hr_employees.csv` (8 rows): `EmpID`, `Department`, `HireDate`, `Salary`, `Active`.
+## Steps
 
-## Step-by-Step Instructions
+1. [Create the project and import both tables](#step-1)
+2. [Create inventory measures](#step-2)
+3. [Build the inventory matrix with subtotals](#step-3)
+4. [Create HR measures and mark the date table](#step-4)
+5. [Build the HR matrix and a YTD card](#step-5)
+6. [Optional: restrict HR rows with a security role](#step-6)
 
-### Step 1: Initialize the Project and Import Both Datasets
+<a id="step-1"></a>
+### Step 1: Create the project and import both tables
 
-```sh
-rm -rf /tmp/tutorial-04 && mkdir -p /tmp/tutorial-04
-./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-04/ops_proj --name "Operations and HR"
-./Applications/Prisma/target/debug/prisma-cli import /tmp/tutorial-04/ops_proj csv Documentation/datasets/inventory.csv --table Inventory
-./Applications/Prisma/target/debug/prisma-cli import /tmp/tutorial-04/ops_proj csv Documentation/datasets/hr_employees.csv --table Employees
-```
+**Goal:** load inventory and HR data into one project.
 
-### Step 2: Create Inventory Reorder Measures
+1. Choose **File > New Project…** (`⌘N`), name it `Inventory and HR`, and click **Create**.
+2. Use **Home > Get data > CSV** to import `inventory.csv` as table `Inventory`.
+3. Repeat to import `hr_employees.csv` as table `Employees`.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "SUM(Inventory[OnHand])" \
-  --measure "Total Units On Hand" \
-  --json
+![Model view with the Inventory and Employees tables](/docs/bi/images/docs/model-en.webp)
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "SUMX(Inventory, Inventory[OnHand] * Inventory[UnitCost])" \
-  --measure "Inventory Value" \
-  --json
+*Figure 1. Both tables are independent; no relationship is needed for this tutorial.*
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "COUNTROWS(FILTER(Inventory, Inventory[OnHand] < Inventory[ReorderPoint]))" \
-  --measure "SKUs Below Reorder" \
-  --json
+**Expected result:** `Inventory` (8 rows) and `Employees` (8 rows) appear in **Model**.
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula 'IF([SKUs Below Reorder] > 0, "REORDER REQUIRED", "OK")' \
-  --measure "Reorder Status" \
-  --json
+**Common error / undo:** if `Active` is imported as text, open the table in **Data** to inspect values; import the CSV again from the original file if a column is misread. Keep the table names exact (`Inventory`, `Employees`).
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "SUMX(FILTER(Inventory, Inventory[OnHand] < Inventory[ReorderPoint]), (Inventory[ReorderPoint] - Inventory[OnHand]) * Inventory[UnitCost])" \
-  --measure "Reorder Replenishment Cost" \
-  --json
-```
+<a id="step-2"></a>
+### Step 2: Create inventory measures
 
-Slice the inventory alerts by `Inventory[Warehouse]`:
+**Goal:** measure stock, value, and reorder risk.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "SKUs Below Reorder" \
-  --dimension "Inventory[Warehouse]" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "Reorder Status" \
-  --dimension "Inventory[Warehouse]" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "Reorder Replenishment Cost" \
-  --dimension "Inventory[Warehouse]" \
-  --json
-```
-
-### Step 3: Create HR Headcount, Salary, and Tenure Measures
-
-Evaluate active employee metrics as of `2025-12-31`:
-
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "CALCULATE(COUNTROWS(Employees), Employees[Active] = TRUE())" \
-  --measure "Active Headcount" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "CALCULATE(AVERAGE(Employees[Salary]), Employees[Active] = TRUE())" \
-  --measure "Avg Active Salary" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "AVERAGEX(FILTER(Employees, Employees[Active] = TRUE()), DATEDIFF(Employees[HireDate], DATE(2025, 12, 31), YEAR))" \
-  --measure "Avg Tenure Years" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --formula "AVERAGEX(FILTER(Employees, Employees[Active] = TRUE()), DATEDIFF(Employees[HireDate], DATE(2025, 12, 31), DAY))" \
-  --measure "Avg Tenure Days" \
-  --json
-```
-
-Slice the HR metrics by `Employees[Department]`:
-
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "Active Headcount" \
-  --dimension "Employees[Department]" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "Avg Active Salary" \
-  --dimension "Employees[Department]" \
-  --json
-
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-04/ops_proj \
-  --measure "Avg Tenure Years" \
-  --dimension "Employees[Department]" \
-  --json
-```
-
-## DAX Expressions
+In **Model**, create these measures with **New measure**:
 
 ```dax
-// Inventory measures
-Total Units On Hand = SUM(Inventory[OnHand])
-
-Inventory Value = SUMX(Inventory, Inventory[OnHand] * Inventory[UnitCost])
-
-SKUs Below Reorder =
-COUNTROWS(FILTER(Inventory, Inventory[OnHand] < Inventory[ReorderPoint]))
-
-Reorder Status = IF([SKUs Below Reorder] > 0, "REORDER REQUIRED", "OK")
-
-Reorder Replenishment Cost =
-SUMX(
-    FILTER(Inventory, Inventory[OnHand] < Inventory[ReorderPoint]),
-    (Inventory[ReorderPoint] - Inventory[OnHand]) * Inventory[UnitCost]
-)
-
-// HR measures
-Active Headcount = CALCULATE(COUNTROWS(Employees), Employees[Active] = TRUE())
-
-Avg Active Salary = CALCULATE(AVERAGE(Employees[Salary]), Employees[Active] = TRUE())
-
-Avg Tenure Years =
-AVERAGEX(
-    FILTER(Employees, Employees[Active] = TRUE()),
-    DATEDIFF(Employees[HireDate], DATE(2025, 12, 31), YEAR)
-)
-
-Avg Tenure Days =
-AVERAGEX(
-    FILTER(Employees, Employees[Active] = TRUE()),
-    DATEDIFF(Employees[HireDate], DATE(2025, 12, 31), DAY)
-)
+Total On Hand = SUM('Inventory'[OnHand])
 ```
 
-## Expected Results
+```dax
+Inventory Value = SUMX('Inventory', 'Inventory'[OnHand] * 'Inventory'[UnitCost])
+```
 
-### Inventory Overall & By `Inventory[Warehouse]`
+```dax
+Reorder Lines = SUMX('Inventory', IF('Inventory'[OnHand] < 'Inventory'[ReorderPoint], 1, 0))
+```
 
-Overall totals:
-- `Total Units On Hand`: `195`
-- `Inventory Value`: `4467.5`
-- `SKUs Below Reorder`: `3`
-- `Reorder Status`: `"REORDER REQUIRED"`
-- `Reorder Replenishment Cost`: `1130`
+Use format `#,##0` for `Total On Hand` and `Reorder Lines`, and `#,##0.00` for `Inventory Value`.
 
-By warehouse:
+![Measure editor showing the Inventory Value formula](/docs/bi/images/docs/measure-en.webp)
 
-| Warehouse | `SKUs Below Reorder` | `Reorder Status` | `Reorder Replenishment Cost` |
-|---|---:|---|---:|
-| `North` | `2` | `REORDER REQUIRED` | `970` |
-| `South` | `BLANK` | `OK` | `BLANK` |
-| `West` | `1` | `REORDER REQUIRED` | `160` |
+*Figure 2. `SUMX` evaluates each row before adding the results.*
 
-### HR Overall & By `Employees[Department]`
+**Expected result:** evaluated over all rows: `Total On Hand` = 195, `Inventory Value` = 4,467.50, and `Reorder Lines` = 3 (North SKU-200, North SKU-300, West SKU-400).
 
-Overall active totals (7 of 8 employees; `E04` in `Sales` has `Active = false`):
-- `Active Headcount`: `7`
-- `Avg Active Salary`: `81142.85714285714`
-- `Avg Tenure Years`: `3.2857142857142856`
-- `Avg Tenure Days`: `1415.2857142857142`
+**Common error / undo:** `SUMX` needs the table name followed by the row expression; do not wrap the row reference in `SUM`. Edit the measure from the right-click menu if a validation error appears.
 
-By department:
+<a id="step-3"></a>
+### Step 3: Build the inventory matrix with subtotals
 
-| Department | `Active Headcount` | `Avg Active Salary` | `Avg Tenure Years` | `Avg Tenure Days` |
-|---|---:|---:|---:|---:|
-| `Engineering` | `3` | `91333.33333333333` | `2.3333333333333335` | `1129.3333333333333` |
-| `Finance` | `2` | `79000` | `3.5` | `1544.5` |
-| `Operations` | `1` | `64000` | `4` | `1553` |
-| `Sales` | `1` | `72000` | `5` | `1877` |
+**Goal:** display stock by warehouse and SKU with totals.
 
-## Explanation of Results
+1. Switch to **Report** and make sure the page has a clear layout. Rename the page to `Inventory` (right-click the page tab and choose **Rename Page…**).
+2. Add a **Matrix** visual.
+3. In the matrix setup, add `Inventory[Warehouse]` and `Inventory[SKU]` to **Rows** and add the measures `Total On Hand`, `Inventory Value`, and `Reorder Lines` to **Values**.
+4. Click **Place visual**.
+5. Add a **Card** for `Reorder Lines` next to the matrix.
 
-- **Why `South` returns `BLANK` instead of `0` in `SKUs Below Reorder`**: All three SKUs in `South` (`SKU-100`: `30 >= 20`, `SKU-200`: `25 >= 15`, `SKU-400`: `60 >= 25`) are healthy, so `FILTER(...)` returns an empty table. In DAX, `COUNTROWS` over an empty table returns `BLANK`. Inside `IF([SKUs Below Reorder] > 0, ...)`, `BLANK > 0` evaluates to `FALSE`, so `Reorder Status` returns `"OK"`. If you want `0` instead of `BLANK`, add `+ 0` (`COUNTROWS(...) + 0`).
-- **Replenishment cost breakdown**: `North` needs `(15 - 12) * 40 = 120` for `SKU-200` plus `(10 - 0) * 85 = 850` for `SKU-300` (`970` total). `West` needs `(25 - 5) * 8 = 160` for `SKU-400`.
-- **Year boundary semantics of `DATEDIFF(..., YEAR)`**: `DATEDIFF(start, end, YEAR)` counts calendar year boundaries crossed rather than fractional 365-day years. For example, `E08` hired on `2025-01-08` has `DATEDIFF(2025-01-08, 2025-12-31, YEAR) = 0`, whereas `DATEDIFF(..., DAY) = 357`. That is why `Engineering` averages `(4 + 3 + 0) / 3 = 2.333...` calendar years (`1129.33` days).
+![Report page with an inventory matrix and subtotal rows](/docs/bi/images/docs/visuals-en.webp)
 
-## Common Errors
+*Figure 3. The matrix shows one row per SKU, subtotals per warehouse, and a grand total.*
 
-1. **Passing a string literal `"DAY"` or `"YEAR"` to `DATEDIFF`**: In DAX, the third argument of `DATEDIFF` is an unquoted interval keyword (`DAY`, `MONTH`, `QUARTER`, `YEAR`), not a string. Passing `"YEAR"` fails with `DATEDIFF interval must be the literal DAY, MONTH, QUARTER, or YEAR`.
-2. **Expecting `COUNTROWS(FILTER(...))` to return `0` on empty matches**: As observed for `South`, `COUNTROWS` on an empty filtered table yields `BLANK`. Append `+ 0` when a numeric zero is required for display or downstream arithmetic.
-3. **Forgetting `TRUE()` for boolean predicates**: `Employees[Active]` is imported as a boolean column (`true`/`false`), so compare against `TRUE()` rather than `"true"`.
+**Expected result:** the matrix totals at the bottom read 195 units, 4,467.50 value, and 3 reorder lines. Each warehouse group shows its own subtotal.
 
-## Additional Exercises
+**Common error / undo:** if the matrix shows only one row per warehouse, check that both `Warehouse` and `SKU` were added as row keys in order. Use Undo (`⌘Z`) to remove a misconfigured matrix and place it again.
 
-1. Add `+ 0` to `SKUs Below Reorder` (`COUNTROWS(FILTER(Inventory, Inventory[OnHand] < Inventory[ReorderPoint])) + 0`) and confirm `South` returns `"0"`.
-2. Compute `Total Active Payroll = CALCULATE(SUM(Employees[Salary]), Employees[Active] = TRUE())` and verify the overall total is `568000`.
-3. Compute `Inactive Headcount = CALCULATE(COUNTROWS(Employees), Employees[Active] = FALSE())` and verify it returns `1` (`Sales`).
+<a id="step-4"></a>
+### Step 4: Create HR measures and mark the date table
 
-Next tutorial: [05. Time Series and DAX Queries](../05-time-series-and-dax-queries/).
+**Goal:** measure headcount, active employees, payroll, and year-to-date hires.
+
+1. In **Model**, right-click `Employees[HireDate]` and choose **Mark as Date Table**.
+2. Create these measures:
+
+```dax
+Headcount = COUNTROWS('Employees')
+```
+
+```dax
+Active Employees = CALCULATE(COUNTROWS('Employees'), 'Employees'[Active] = TRUE())
+```
+
+```dax
+Payroll = SUM('Employees'[Salary])
+```
+
+```dax
+Average Salary = AVERAGE('Employees'[Salary])
+```
+
+```dax
+Hires YTD = TOTALYTD(COUNTROWS('Employees'), 'Employees'[HireDate])
+```
+
+Use `#,##0` for `Headcount` and `Active Employees`, and `#,##0.00` for `Payroll` and `Average Salary`.
+
+**Expected result:** over all employees: `Headcount` = 8, `Active Employees` = 7, `Payroll` = 636,000, `Average Salary` = 79,500. `Hires YTD` = 1 (only E08 was hired in 2025, the latest year in the data).
+
+**Common error / undo:** if `TOTALYTD` reports that it needs a date table, return to the first instruction and mark `Employees[HireDate]` as a date table. `CALCULATE` with `TRUE()` requires `Active` to be a boolean column.
+
+<a id="step-5"></a>
+### Step 5: Build the HR matrix and a YTD card
+
+**Goal:** compare departments side by side.
+
+1. Add a new report page with **New page** and rename it `People`.
+2. Add a **Matrix** with `Employees[Department]` in **Rows** and `Headcount`, `Active Employees`, `Payroll`, and `Average Salary` in **Values**.
+3. Add a **Card** with `Hires YTD`.
+4. Click a department row in the matrix to verify that the card and the matrix totals recompute for that department.
+
+![HR matrix with department totals and a YTD hires card](/docs/bi/images/docs/report-en.webp)
+
+*Figure 4. Engineering has 3 employees; Sales and Finance have 2 each; Operations has 1.*
+
+**Expected result:** the department rows show Engineering 3, Sales 2, Finance 2, Operations 1; the payroll total is 636,000.
+
+**Common error / undo:** if `Active Employees` equals total headcount, check that the `Active` column has boolean values (`true`/`false`) and that the DAX literal is `TRUE()`.
+
+<a id="step-6"></a>
+### Step 6: Optional — restrict HR rows with a security role
+
+**Goal:** preview row-level security for the HR table.
+
+1. In **Model** view, click **Modeling...** to open the **Semantic Modeling** sheet.
+2. Open the **Security Roles** tab. Enter **Role name** `SalesOnly`, choose `Employees` as the **RLS table**, and enter the **RLS filter expr** `[Department] = "Sales"`.
+3. Click **Save Security Role**, then choose the role in **View as role** to preview it.
+4. Open **Report** and check the `People` matrix: only Sales rows should remain.
+
+![Semantic modeling sheet with a security role configured](/docs/bi/images/docs/governance-en.webp)
+
+*Figure 5. Security roles filter rows for a preview; the definition stays inside the local project.*
+
+**Expected result:** with the `SalesOnly` role active, `Headcount` shows 2 and the matrix only lists Sales.
+
+**Common error / undo:** if the **Security Roles** tab is not available in your build, skip this step—the matrix and DAX work independently. To clear the preview, choose the unrestricted option in **View as role** or remove the role.
+
+## Checklist: you made it
+
+- [ ] `Inventory` and `Employees` are imported with 8 rows each.
+- [ ] Inventory measures return 195 / 4,467.50 / 3.
+- [ ] The inventory matrix shows SKU rows, warehouse subtotals, and a grand total.
+- [ ] HR measures return 8 / 7 / 636,000 / 79,500 and `Hires YTD` = 1.
+- [ ] The `People` page shows a department matrix and a YTD card.
+- [ ] Optional security role preview works or is documented as unavailable in your build.
+
+## Optional challenge
+
+Add conditional formatting to the `Inventory Value` in the matrix: in the right pane, open the **Format** tab, find **Conditional formatting**, choose the target measure and a color-scale rule, and click **Add rule**. Then filter to rows below reorder point by sorting on `Reorder Lines` descending.
+
+## Next tutorial
+
+[05. Time Intelligence with DAX](../05-time-series-and-dax-queries/) — mark a date table, use `TOTALYTD` and `SAMEPERIODLASTYEAR`, and run DAX queries in the Query view.

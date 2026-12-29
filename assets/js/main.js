@@ -1,7 +1,7 @@
 /**
  * Inricate Site Interactions
  * Progressive enhancement for mobile navigation (Editorial & Strata),
- * screenshot galleries, automatic click-to-zoom lightbox, and scroll reveals.
+ * and automatic click-to-zoom lightbox.
  */
 (function () {
   'use strict';
@@ -120,35 +120,10 @@
     });
   }
 
-  function initScrollReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var targets = document.querySelectorAll('.strata-main .section, .ed-row, .ed-promise');
-    if (!targets.length) return;
-
-    targets.forEach(function (el) {
-      el.classList.add('js-reveal');
-    });
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-    targets.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
     initMobileNav();
     initGallery();
     initLightbox();
-    initScrollReveal();
   });
 })();

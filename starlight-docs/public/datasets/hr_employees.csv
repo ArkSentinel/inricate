@@ -1,0 +1,9 @@
+EmpID,Department,HireDate,Salary,Active
+E01,Engineering,2021-03-15,95000,true
+E02,Engineering,2022-07-01,88000,true
+E03,Sales,2020-11-10,72000,true
+E04,Sales,2023-01-20,68000,false
+E05,Finance,2019-06-05,82000,true
+E06,Finance,2024-02-12,76000,true
+E07,Operations,2021-09-30,64000,true
+E08,Engineering,2025-01-08,91000,true

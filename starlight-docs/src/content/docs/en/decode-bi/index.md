@@ -1,68 +1,67 @@
 ---
 title: Decode BI User Manual
-description: "What Decode BI is, what you can do with your data, and how to get started on macOS and iPad."
+description: User guide for Decode BI on macOS — what the app is, who it is for, where to start, requirements, availability, and an index of common tasks.
 sidebar:
-  label: Introduction
+  label: User Manual
+  order: 1
 ---
 
-**Decode BI** is a **local-first** business intelligence app: import your data, prepare it, build a model and DAX measures, design interactive reports, and export them — all on your device, with no cloud account and no telemetry.
+**Decode BI** is Inricate's local-first business intelligence app for macOS. You import data from files or databases, clean it with DataPrep and DTL, relate tables in a semantic model, write DAX measures, build interactive pages, and export the result — all on your Mac, with no account, no cloud service and no telemetry.
 
-It is available for **macOS 14 or later** (Apple Silicon) and **iPadOS 18 or later**. You can start with the included demo or import your own files.
+> **Availability:** Decode BI is **coming soon to the Mac App Store at USD 19.99**, a one-time purchase with no subscription, in-app purchases or trial. Until it is published there is no download link; the installation steps in [Getting Started](getting-started/) apply as soon as it is available. See [Licensing](licensing/) for details.
 
-![Decode BI Commercial Control Tower](/assets/images/bi-studio/decode-bi-torre-control-2026.webp)
+## Who is it for
 
-## What you can do
+- Analysts, controllers and consultants who want Power BI-style desktop reporting without sending data to a cloud account.
+- Small teams that work with CSV, Excel, Parquet, SQLite or local SQL databases and need a repeatable path from raw table to report.
+- Anyone who needs a report they can print, share as PDF or PNG, or hand off as Excel, PowerPoint or TMDL/PBIP files.
 
-- **Import data:** CSV, Excel, Parquet, JSON, SQLite, local folders, and hand-entered data.
-- **Prepare tables:** filter rows, select or rename columns, change types, group, and join tables with the visual steps editor.
-- **Model:** create table relationships, mark a date table, write DAX measures, and add what-if parameters.
-- **Build reports:** KPI cards, line, bar, column, area, pie, donut, funnel, map, table, matrix, slicers, and more.
-- **Interact:** filter with slicers, click to cross-filter other visuals, use bookmarks, and move between pages.
-- **Export:** PNG, PDF, vector PDF, SVG, Excel, and CSV; desktop also exports PDF and PPTX.
-- **Work offline:** projects, data, and history stay on your device.
+## Requirements at a glance
 
-## Getting started
-
-1. **Install the app** for macOS or iPad from the store.
-2. **Open a sample project** or create a new one.
-3. Follow [Getting started](./getting-started/) to import data, create your first measure, and build a report.
-
-The **Commercial Control Tower** shown above is a demo page with synthetic data: four KPI cards with target and trend, filters for year, category, and segment, plus compliance and executive readout panels.
-
-## Interface at a glance
-
-| Area | What it is for |
+| Item | Detail |
 |---|---|
-| **Left sidebar** | Switch between **Report**, **Data**, **Model**, **DAX Query**, and **Model Definition** views. |
-| **Toolbar** | Create projects, import data, add visuals, create measures, undo/redo, and export. |
-| **Workspace** | Shows the report, data grid, or model diagram for the active view. |
-| **Right panel** | Configures visuals (fields and formatting), filters, and interactions. |
-| **Page panel (bottom)** | Switch pages, add pages, or duplicate the current page. |
+| Operating system | macOS 14.0 (Sonoma) or later |
+| Mac | Any Mac that supports macOS 14.0 (Sonoma) or later |
+| Account | None required for the app; an Apple Account is only needed to buy it on the Mac App Store |
+| Network | Not required. Network is used only for sources you configure (HTTP/API, PostgreSQL, MySQL, SQL Server) or if you enable your own AI provider in Settings |
+| Languages | English and Spanish interface; number and date formats for System, English (United States), English (United Kingdom) and Spanish (Spain) |
+| Storage | Projects are folders on your Mac; keep them in a location you back up |
 
-In **Report** view, select any card or chart to change its formatting; the **slicers** in the left rail filter the page and all visuals update automatically.
+## Start here
 
-## Interface highlights
+| If you want to… | Read |
+|---|---|
+| Install the app and build a first report step by step | [Getting Started](getting-started/) |
+| Follow a longer guided exercise | [Tutorials](../tutorials/) |
+| Create, open, save and recover projects | [Projects and Files](projects/) |
+| Import CSV, Excel, Parquet, SQLite or databases | [Import Data and Connectors](connectors/) |
+| Clean, filter, join and reshape tables | [Prepare Data with DataPrep and DTL](etl-editor/) |
+| Relate tables and write DAX measures | [Semantic Model and DAX Measures](semantic-modeling/) |
+| Pick and format the right visual | [Visualizations](visualizations/) |
+| Filter, slice and cross-highlight | [Filters and Interactions](filtering-interactions/) |
+| Export or print a page | [Exporting and Printing](exporting/) |
+| Exchange TMDL, PBIP, OBID, Excel or CSV files | [Interoperability and Formats](interoperability/) |
+| Change theme, language, autosave or the AI provider | [Settings](settings/) |
+| Protect data, credentials and exports | [Security and Privacy](security/) |
+| Manage roles, RLS, DLP, alerts, forecast or audit | [Governance for Users](governance/) |
+| Undo, restore a snapshot or create a branch | [Versions and History](versioning/) |
+| Learn the keyboard shortcuts | [Keyboard Shortcuts](shortcuts/) |
+| Fix an error message | [Troubleshooting](troubleshooting/) |
+| Contact support or read the FAQ | [Support](support/) |
+| Understand purchase, updates and licensing | [Licensing](licensing/) |
 
-- **Clear KPIs:** cards show the main value, target, and variance; green when the value meets its target and red when it does not.
-- **Touch and keyboard filters:** on iPad tap a value to select it; on macOS click. With a keyboard, Cmd/Ctrl+click adds or removes values for multi-select.
-- **Themes:** choose a light, dark, or high-contrast theme in report settings.
+## How this manual is organised
 
-## Requirements
+- Every page starts with what the feature is for and when to use it, then gives numbered steps with the exact labels you see in the app.
+- Screenshots use a synthetic sample project; your data and project names will differ.
+- The manual describes the macOS app. The app is called **Decode BI** throughout. You may see “Prisma” in the technical reference for internal engine or file-format names (for example, the `.prisma` project format), never as the app name.
+- Reference material lives outside this manual: [Ravel DAX functions](../ravel/functions/), [ETL functions](../etl/functions/), [transform operations](../etl/operations/), and [developer documentation](../developers/).
 
-| | macOS | iPad |
-|---|---|---|
-| OS | macOS 14 (Sonoma) or later | iPadOS 18 or later |
-| Processor | Apple Silicon | iPad compatible with iPadOS 18 |
-| Connection | Not required to work | Not required to work |
-| Account | Not required | Not required |
+## A typical workflow
 
-## More help
-
-- [Getting started](./getting-started/)
-- [Visualizations](./visualizations/)
-- [Connectors and data sources](./connectors/)
-- [Modeling and DAX measures](./semantic-modeling/)
-- [Data preparation (ETL)](./etl-editor/)
-- [Support and troubleshooting](./support/)
-- [DAX compatibility](/docs/bi/en/ravel/compatibility/)
-- [DAX function reference](/docs/bi/en/ravel/functions/)
+1. **Create a project** — [Projects and Files](projects/).
+2. **Import data** — [Import Data and Connectors](connectors/).
+3. **Prepare it** — [Prepare Data with DataPrep and DTL](etl-editor/) if the raw tables need cleaning or combining.
+4. **Model it** — add relationships, a date table and measures in [Semantic Model and DAX Measures](semantic-modeling/).
+5. **Build pages** — visuals in [Visualizations](visualizations/), filters and interactions in [Filters and Interactions](filtering-interactions/).
+6. **Share it** — [Exporting and Printing](exporting/) or [Interoperability and Formats](interoperability/).

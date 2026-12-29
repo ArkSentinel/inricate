@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Data flow in Decode BI</title>
+  <desc id="desc">Local data path: local source, DataPrep/ETL, model, DAX measures, report and export.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d53c2"/>
+    </marker>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h1 { font-size: 27px; font-weight: 700; fill: #141416; }
+      .sub { font-size: 15px; fill: #52525b; }
+      .step-title { font-size: 15px; font-weight: 700; fill: #141416; }
+      .step-desc { font-size: 12px; fill: #52525b; }
+      .num { font-size: 12px; font-weight: 700; fill: #1d53c2; }
+      .foot { font-size: 15px; font-weight: 600; fill: #1d53c2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#ffffff"/>
+
+  <text class="sans h1" x="48" y="58">Data flow in Decode BI</text>
+  <text class="sans sub" x="48" y="86">From your local source to a share-ready export, without leaving your Mac.</text>
+
+  <!-- 1 Local source -->
+  <g>
+    <rect x="48" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="64" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="78" y="173" text-anchor="middle">1</text>
+    <text class="sans step-title" x="64" y="212">Local source</text>
+    <text class="sans step-desc" x="64" y="238">CSV, Excel, Parquet,</text>
+    <text class="sans step-desc" x="64" y="256">databases and folders</text>
+  </g>
+  <line x1="214" y1="237" x2="232" y2="237" stroke="#1d53c2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 DataPrep / ETL -->
+  <g>
+    <rect x="236.4" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="252.4" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="266.4" y="173" text-anchor="middle">2</text>
+    <text class="sans step-title" x="252.4" y="212">DataPrep / ETL</text>
+    <text class="sans step-desc" x="252.4" y="238">Clean, combine and</text>
+    <text class="sans step-desc" x="252.4" y="256">apply steps</text>
+  </g>
+  <line x1="402.4" y1="237" x2="420.4" y2="237" stroke="#1d53c2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 Model -->
+  <g>
+    <rect x="424.8" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="440.8" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="454.8" y="173" text-anchor="middle">3</text>
+    <text class="sans step-title" x="440.8" y="212">Model</text>
+    <text class="sans step-desc" x="440.8" y="238">Tables, relationships</text>
+    <text class="sans step-desc" x="440.8" y="256">and hierarchies</text>
+  </g>
+  <line x1="590.8" y1="237" x2="608.8" y2="237" stroke="#1d53c2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 DAX measures -->
+  <g>
+    <rect x="613.2" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="629.2" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="643.2" y="173" text-anchor="middle">4</text>
+    <text class="sans step-title" x="629.2" y="212">DAX measures</text>
+    <text class="sans step-desc" x="629.2" y="238">Calculations with</text>
+    <text class="sans step-desc" x="629.2" y="256">CALCULATE, DIVIDE</text>
+    <text class="sans step-desc" x="629.2" y="274">and TOTALYTD</text>
+  </g>
+  <line x1="779.2" y1="237" x2="797.2" y2="237" stroke="#1d53c2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5 Report -->
+  <g>
+    <rect x="801.6" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="817.6" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="831.6" y="173" text-anchor="middle">5</text>
+    <text class="sans step-title" x="817.6" y="212">Report</text>
+    <text class="sans step-desc" x="817.6" y="238">Visuals, filters</text>
+    <text class="sans step-desc" x="817.6" y="256">and slicers</text>
+  </g>
+  <line x1="967.6" y1="237" x2="985.6" y2="237" stroke="#1d53c2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6 Export -->
+  <g>
+    <rect x="990" y="142" width="162" height="190" rx="14" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.5"/>
+    <rect x="1006" y="158" width="28" height="22" rx="6" fill="#eef3fd"/>
+    <text class="sans num" x="1020" y="173" text-anchor="middle">6</text>
+    <text class="sans step-title" x="1006" y="212">Export</text>
+    <text class="sans step-desc" x="1006" y="238">PDF, Excel, PNG,</text>
+    <text class="sans step-desc" x="1006" y="256">SVG and PPTX</text>
+  </g>
+
+  <!-- Footer local-first -->
+  <rect x="48" y="382" width="1104" height="58" rx="12" fill="#f4f7fd" stroke="#dbe5f7" stroke-width="1.5"/>
+  <g transform="translate(72 399)">
+    <rect x="0" y="4" width="18" height="14" rx="3" fill="none" stroke="#1d53c2" stroke-width="2"/>
+    <path d="M4 4 V1 a5 5 0 0 1 10 0 V4" fill="none" stroke="#1d53c2" stroke-width="2"/>
+    <circle cx="9" cy="11" r="2" fill="#1d53c2"/>
+  </g>
+  <text class="sans foot" x="100" y="417">Everything runs on your Mac: no account, no cloud, no telemetry.</text>
+</svg>

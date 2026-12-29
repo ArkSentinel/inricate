@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "domain_spec": "Applications/Prisma/crates/bi-domain/src/visual.rs",
+    "shaper_crate": "Applications/Prisma/crates/bi-visuals/src/lib.rs",
+    "scene_engine": "Engines/Graphics/crates/graphics-scene/src/shape.rs",
+    "prisma_commit": "6cd68d9f71d1088fdf8051f39677cee3503b263b"
+  },
+  "page_geometry": {
+    "page_width": 1280.0,
+    "page_height": 800.0,
+    "min_visual_size": 40.0,
+    "snap_distance": 6.0,
+    "grid_step": 8.0,
+    "unit": "logical_units"
+  },
+  "locales": {
+    "supported": ["en-US", "en-GB", "es-ES"],
+    "default_fallback": "en-US",
+    "policies": {
+      "Axis": "Up to 4 decimals with trailing zeros trimmed; scientific notation outside 1e-4..1e9; non-finite values render as '—'.",
+      "Grid": "Exact unrounded representation with regional grouping/decimal separators; no invented decimals."
+    },
+    "measure_format_note": "Measure.format is stored metadata text and is not parsed or applied as a currency or percent formatter by bi_domain::locale."
+  },
+  "visualizations": [
+    {
+      "id": 1,
+      "slug": "table",
+      "rust_variant": "Table",
+      "wire_name": "table",
+      "category": "tabular",
+      "display_name": { "en": "Table", "es": "Tabla" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "grand_total_query_in_plan",
+        "right_aligned_numbers",
+        "left_aligned_text",
+        "row_band_hit_test"
+      ],
+      "limits": {
+        "visible_rows": "clipped_to_rect_height_by_row_height_22"
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/table.md",
+        "es": "es/prisma/visualizations/table.md"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "kpi",
+      "rust_variant": "KpiCard",
+      "wire_name": "kpi",
+      "category": "kpi",
+      "display_name": { "en": "Card", "es": "Tarjeta" },
+      "is_categorical": false,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "blank_renders_em_dash_not_zero",
+        "no_abbreviation_hiding_magnitude",
+        "single_headline_value"
+      ],
+      "limits": {
+        "kpi_font_size": 34.0
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/kpi.md",
+        "es": "es/prisma/visualizations/kpi.md"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "bar",
+      "rust_variant": "Bar",
+      "wire_name": "bar",
+      "category": "comparison",
+      "display_name": { "en": "Bar chart", "es": "Gráfico de barras" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 2 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "dual_opacity_0.25_1.0_single_key",
+      "special_features": [
+        "zero_anchored_value_axis",
+        "negative_bars_below_baseline",
+        "blank_values_skipped",
+        "optional_second_key_legend_series",
+        "accessibility_nodes_in_highlighted_mode"
+      ],
+      "limits": {
+        "legend_width": 96.0,
+        "overflow_legend_indicator": "+N more"
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/bar.md",
+        "es": "es/prisma/visualizations/bar.md"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "line",
+      "rust_variant": "Line",
+      "wire_name": "line",
+      "category": "trend",
+      "display_name": { "en": "Line chart", "es": "Gráfico de líneas" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": true,
+      "analytics_features": [
+        "ConstantLine",
+        "MeasureLine",
+        "ErrorBars",
+        "Forecast",
+        "Anomaly"
+      ],
+      "cross_highlight_mode": "dual_opacity_0.25_1.0",
+      "special_features": [
+        "non_zero_anchored_value_axis",
+        "blank_preserves_line_gaps",
+        "m4_visual_reduction_above_10000_points"
+      ],
+      "limits": {
+        "reduction_threshold": 10000,
+        "reduction_algorithm": "M4",
+        "max_forecast_horizon": 12,
+        "min_forecast_points": 3,
+        "min_anomaly_points": 5
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/line.md",
+        "es": "es/prisma/visualizations/line.md"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "area",
+      "rust_variant": "Area",
+      "wire_name": "area",
+      "category": "trend",
+      "display_name": { "en": "Area chart", "es": "Gráfico de área" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "zero_anchored_value_axis",
+        "blank_breaks_line_and_fill",
+        "vertical_one_unit_fill_strips"
+      ],
+      "limits": {
+        "max_strip_steps_per_segment": 1024
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/area.md",
+        "es": "es/prisma/visualizations/area.md"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "matrix",
+      "rust_variant": "Matrix",
+      "wire_name": "matrix",
+      "category": "tabular",
+      "display_name": { "en": "Matrix", "es": "Matriz" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 2 },
+      "measures": { "min": 1, "max": null, "two_key_max_measures": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "two_key_pivots_second_column_to_headers",
+        "single_key_shows_measures_as_columns",
+        "authoritative_ravel_grand_total_row",
+        "overflow_column_count_header"
+      ],
+      "limits": {
+        "min_matrix_column_width": 56.0,
+        "row_label_share": 0.35
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/matrix.md",
+        "es": "es/prisma/visualizations/matrix.md"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "scatter",
+      "rust_variant": "Scatter",
+      "wire_name": "scatter",
+      "category": "correlation",
+      "display_name": { "en": "Scatter chart", "es": "Gráfico de dispersión" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 2, "max": 2 },
+      "analytics_supported": true,
+      "analytics_features": [
+        "ConstantLine",
+        "MeasureLine",
+        "ErrorBars",
+        "Forecast",
+        "Anomaly"
+      ],
+      "cross_highlight_mode": "dual_opacity_0.25_1.0",
+      "special_features": [
+        "measure_1_x_axis_measure_2_y_axis",
+        "zero_axis_reference_lines_when_crossing_zero",
+        "lttb_visual_reduction_above_10000_points"
+      ],
+      "limits": {
+        "reduction_threshold": 10000,
+        "reduction_algorithm": "LTTB",
+        "max_forecast_horizon": 12,
+        "min_forecast_points": 3,
+        "min_anomaly_points": 5
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/scatter.md",
+        "es": "es/prisma/visualizations/scatter.md"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "slicer",
+      "rust_variant": "Slicer",
+      "wire_name": "slicer",
+      "category": "filter_control",
+      "display_name": { "en": "Slicer", "es": "Segmentador" },
+      "is_categorical": true,
+      "is_queryable": false,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none_drives_page_filter",
+      "presentations": ["tile", "list", "dropdown", "range", "relative_date"],
+      "special_features": [
+        "reads_distinct_values_from_loaded_rows",
+        "auto_recommends_dropdown_above_20_values",
+        "cross_page_slicer_sync_group",
+        "explicit_none_vs_empty_values_selection"
+      ],
+      "limits": {
+        "dropdown_threshold": 20,
+        "max_relative_count": 1200
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/slicer.md",
+        "es": "es/prisma/visualizations/slicer.md"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "histogram",
+      "rust_variant": "Histogram",
+      "wire_name": "histogram",
+      "category": "distribution",
+      "display_name": { "en": "Histogram", "es": "Histograma" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "freedman_diaconis_bin_width",
+        "sturges_fallback_when_iqr_zero",
+        "100_percent_data_without_sampling"
+      ],
+      "limits": {
+        "max_bins": 64
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/histogram.md",
+        "es": "es/prisma/visualizations/histogram.md"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "boxplot",
+      "rust_variant": "Boxplot",
+      "wire_name": "boxplot",
+      "category": "distribution",
+      "display_name": { "en": "Boxplot", "es": "Diagrama de caja" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "exact_r7_quantiles",
+        "1.5_iqr_whisker_fences_clamped_to_observed",
+        "outlier_markers",
+        "100_percent_data_without_sampling"
+      ],
+      "limits": {
+        "box_width_range": [8.0, 48.0]
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/boxplot.md",
+        "es": "es/prisma/visualizations/boxplot.md"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "waterfall",
+      "rust_variant": "Waterfall",
+      "wire_name": "waterfall",
+      "category": "comparison",
+      "display_name": { "en": "Waterfall chart", "es": "Gráfico de cascada" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "sequential_cumulative_deltas",
+        "final_total_bar_anchored_at_zero",
+        "connector_lines_between_bars"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/waterfall.md",
+        "es": "es/prisma/visualizations/waterfall.md"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "treemap",
+      "rust_variant": "Treemap",
+      "wire_name": "treemap",
+      "category": "part_to_whole",
+      "display_name": { "en": "Treemap", "es": "Mapa de árbol" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 2 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "squarified_layout_o_n_log_n",
+        "excludes_non_positive_and_non_finite_with_notice"
+      ],
+      "limits": {
+        "min_label_box": { "width": 36.0, "height": 18.0 }
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/treemap.md",
+        "es": "es/prisma/visualizations/treemap.md"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "stacked-bar",
+      "rust_variant": "StackedBar",
+      "wire_name": "stacked_bar",
+      "category": "comparison",
+      "display_name": { "en": "Stacked bar chart", "es": "Gráfico de barras apiladas" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 2 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "horizontal_orientation",
+        "separate_positive_negative_stack_accumulation",
+        "second_column_legend_series"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/stacked-bar.md",
+        "es": "es/prisma/visualizations/stacked-bar.md"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "stacked-column",
+      "rust_variant": "StackedColumn",
+      "wire_name": "stacked_column",
+      "category": "comparison",
+      "display_name": { "en": "Stacked column chart", "es": "Gráfico de columnas apiladas" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 2 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "vertical_orientation",
+        "separate_positive_negative_stack_accumulation",
+        "second_column_legend_series"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/stacked-column.md",
+        "es": "es/prisma/visualizations/stacked-column.md"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "combo-dual-axis",
+      "rust_variant": "ComboDualAxis",
+      "wire_name": "combo_dual_axis",
+      "category": "comparison",
+      "display_name": { "en": "Combo (dual axis)", "es": "Combinado (doble eje)" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "recommended": 2 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "primary_measure_bars_left_y_axis",
+        "secondary_measure_line_right_y_axis",
+        "independent_dual_linear_scales"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/combo-dual-axis.md",
+        "es": "es/prisma/visualizations/combo-dual-axis.md"
+      }
+    },
+    {
+      "id": 16,
+      "slug": "pie",
+      "rust_variant": "Pie",
+      "wire_name": "pie",
+      "category": "part_to_whole",
+      "display_name": { "en": "Pie chart", "es": "Gráfico circular" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "polar_sector_layout",
+        "rejects_negative_values_explicitly",
+        "zero_values_omitted"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/pie.md",
+        "es": "es/prisma/visualizations/pie.md"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "donut",
+      "rust_variant": "Donut",
+      "wire_name": "donut",
+      "category": "part_to_whole",
+      "display_name": { "en": "Donut chart", "es": "Gráfico de dona" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "polar_ring_layout_inner_radius_0.52_outer",
+        "rejects_negative_values_explicitly",
+        "zero_values_omitted"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/donut.md",
+        "es": "es/prisma/visualizations/donut.md"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "gauge",
+      "rust_variant": "Gauge",
+      "wire_name": "gauge",
+      "category": "kpi",
+      "display_name": { "en": "Gauge", "es": "Indicador" },
+      "is_categorical": false,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 1, "max": null, "used_count": 2 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "bounded_progress_meter_against_target",
+        "optional_second_measure_target",
+        "fallback_target_max_abs_val_or_100"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/gauge.md",
+        "es": "es/prisma/visualizations/gauge.md"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "funnel",
+      "rust_variant": "Funnel",
+      "wire_name": "funnel",
+      "category": "part_to_whole",
+      "display_name": { "en": "Funnel chart", "es": "Gráfico de embudo" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": null, "used_count": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "centered_proportional_stage_bars",
+        "skips_negative_and_non_finite_values"
+      ],
+      "limits": {},
+      "doc_paths": {
+        "en": "en/prisma/visualizations/funnel.md",
+        "es": "es/prisma/visualizations/funnel.md"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "sparkline",
+      "rust_variant": "Sparkline",
+      "wire_name": "sparkline",
+      "category": "trend",
+      "display_name": { "en": "Sparkline", "es": "Minigráfico" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 2, "max": 2 },
+      "measures": { "min": 1, "max": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "single_query_partitioned_by_panel_and_point",
+        "shared_or_per_panel_scale",
+        "ascending_or_descending_panel_order_blanks_last",
+        "cooperative_cancellation"
+      ],
+      "limits": {
+        "max_columns": 12,
+        "max_panels": 24,
+        "max_marks": 2000
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/sparkline.md",
+        "es": "es/prisma/visualizations/sparkline.md"
+      }
+    },
+    {
+      "id": 21,
+      "slug": "small-multiples",
+      "rust_variant": "SmallMultiples",
+      "wire_name": "small_multiples",
+      "category": "trend",
+      "display_name": { "en": "Small multiples", "es": "Múltiplos pequeños" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 2, "max": 2 },
+      "measures": { "min": 1, "max": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "special_features": [
+        "single_query_grid_of_panels",
+        "shared_or_per_panel_scale",
+        "ascending_or_descending_panel_order_blanks_last",
+        "cooperative_cancellation"
+      ],
+      "limits": {
+        "max_columns": 12,
+        "max_panels": 24,
+        "max_marks": 2000
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/small-multiples.md",
+        "es": "es/prisma/visualizations/small-multiples.md"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "map",
+      "rust_variant": "Map",
+      "wire_name": "map",
+      "category": "geospatial",
+      "display_name": { "en": "Map", "es": "Mapa" },
+      "is_categorical": true,
+      "is_queryable": true,
+      "is_static": false,
+      "dimension_columns": { "min": 1, "max": 1 },
+      "measures": { "min": 1, "max": 1 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "subset_filter",
+      "modes": ["choropleth", "outline"],
+      "special_features": [
+        "offline_wgs84_epsg_4326_geojson",
+        "web_mercator_projection",
+        "unicode_nfc_exact_join_diagnostics",
+        "polygon_and_multipolygon_only"
+      ],
+      "limits": {
+        "max_map_asset_bytes": 8388608,
+        "max_map_assets_per_project": 8,
+        "max_map_features": 10000,
+        "max_map_marks": 40000
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/map.md",
+        "es": "es/prisma/visualizations/map.md"
+      }
+    },
+    {
+      "id": 23,
+      "slug": "text",
+      "rust_variant": "Text",
+      "wire_name": "text",
+      "category": "static_chrome",
+      "display_name": { "en": "Text", "es": "Texto" },
+      "is_categorical": false,
+      "is_queryable": false,
+      "is_static": true,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none",
+      "special_features": [
+        "verbatim_plain_text_never_parsed_as_markup_or_formula",
+        "configurable_font_size_alignment_and_hex_color"
+      ],
+      "limits": {
+        "max_chrome_text_chars": 10000,
+        "min_font_size": 8.0,
+        "max_font_size": 96.0
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/text.md",
+        "es": "es/prisma/visualizations/text.md"
+      }
+    },
+    {
+      "id": 24,
+      "slug": "shape",
+      "rust_variant": "Shape",
+      "wire_name": "shape",
+      "category": "static_chrome",
+      "display_name": { "en": "Shape", "es": "Forma" },
+      "is_categorical": false,
+      "is_queryable": false,
+      "is_static": true,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none",
+      "shape_kinds": ["rectangle", "ellipse", "line"],
+      "special_features": [
+        "fill_and_or_stroke_on_rectangle_and_ellipse",
+        "stroke_only_on_line"
+      ],
+      "limits": {
+        "max_stroke_width": 24.0
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/shape.md",
+        "es": "es/prisma/visualizations/shape.md"
+      }
+    },
+    {
+      "id": 25,
+      "slug": "image",
+      "rust_variant": "Image",
+      "wire_name": "image",
+      "category": "static_chrome",
+      "display_name": { "en": "Image", "es": "Imagen" },
+      "is_categorical": false,
+      "is_queryable": false,
+      "is_static": true,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none",
+      "supported_formats": ["PNG", "JPEG"],
+      "special_features": [
+        "local_asset_copied_into_project_assets_dir",
+        "no_remote_urls",
+        "accessible_alt_text_and_missing_placeholder"
+      ],
+      "limits": {
+        "max_image_bytes": 8388608,
+        "max_image_dimension": 8192,
+        "max_image_pixels": 33554432,
+        "max_alt_chars": 120
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/image.md",
+        "es": "es/prisma/visualizations/image.md"
+      }
+    },
+    {
+      "id": 26,
+      "slug": "button",
+      "rust_variant": "Button",
+      "wire_name": "button",
+      "category": "static_chrome",
+      "display_name": { "en": "Button", "es": "Botón" },
+      "is_categorical": false,
+      "is_queryable": false,
+      "is_static": true,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none",
+      "actions": ["none", "navigate_page", "navigate_bookmark", "back", "forward"],
+      "special_features": [
+        "typed_action_spec_no_arbitrary_scripts_or_urls",
+        "auto_disabled_when_target_deleted"
+      ],
+      "limits": {
+        "max_control_label_chars": 120
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/button.md",
+        "es": "es/prisma/visualizations/button.md"
+      }
+    },
+    {
+      "id": 27,
+      "slug": "page-navigator",
+      "rust_variant": "PageNavigator",
+      "wire_name": "page_navigator",
+      "category": "static_chrome",
+      "display_name": { "en": "Page navigator", "es": "Navegador de páginas" },
+      "is_categorical": false,
+      "is_queryable": false,
+      "is_static": true,
+      "dimension_columns": { "min": 0, "max": 0 },
+      "measures": { "min": 0, "max": 0 },
+      "analytics_supported": false,
+      "cross_highlight_mode": "none",
+      "actions": ["none", "navigate_page", "navigate_bookmark", "back", "forward"],
+      "special_features": [
+        "typed_navigation_control",
+        "auto_disabled_when_target_deleted"
+      ],
+      "limits": {
+        "max_control_label_chars": 120
+      },
+      "doc_paths": {
+        "en": "en/prisma/visualizations/page-navigator.md",
+        "es": "es/prisma/visualizations/page-navigator.md"
+      }
+    }
+  ]
+}

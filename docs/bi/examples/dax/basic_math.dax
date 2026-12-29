@@ -1,0 +1,9 @@
+-- Scalar DAX expression runnable directly with:
+--   ravel < Documentation/examples/dax/basic_math.dax
+--
+-- Computes the gross profit margin percentage for financial_sample.csv:
+--   Total GrossSales = 45000.00
+--   Total Profit     = 13600.00
+-- Expected output: 30.22
+
+ROUND(DIVIDE(13600, 45000) * 100, 2)

@@ -20,31 +20,32 @@
       <div class="container prose">
         <h2>1. Privacidad del sitio web</h2>
         <p>
-          Este portal (<code>inricate.pages.dev/</code>) es un sitio web estático compuesto exclusivamente por HTML, CSS y JavaScript en cliente para el filtrado local de catálogos técnicos.
+          Este sitio (<code>inricate.xyz</code>) es un sitio web estático compuesto por HTML, CSS y JavaScript en cliente para el filtrado local de catálogos técnicos.
         </p>
         <ul>
           <li><strong>Cero cookies de seguimiento:</strong> El sitio no establece cookies publicitarias, de perfilado ni de seguimiento.</li>
           <li><strong>Cero analítica:</strong> No se incorporan scripts de analítica de terceros, telemetría ni rastreo de comportamiento.</li>
-          <li><strong>Alojamiento estático:</strong> Los archivos estáticos se sirven a través de GitHub Pages; los metadatos estándar de conexión HTTP (dirección IP y agente de usuario) se procesan en el borde de red conforme a las políticas de privacidad de GitHub.</li>
+          <li><strong>Alojamiento estático:</strong> Los archivos estáticos se sirven a través de Cloudflare Pages; los metadatos estándar de conexión HTTP (dirección IP y agente de usuario) se procesan en el borde de red conforme a las políticas de privacidad de Cloudflare.</li>
+          <li><strong>Recursos propios:</strong> La tipografía usa fuentes del sistema y todo el CSS, JavaScript e imágenes se sirven desde este sitio; las páginas no hacen peticiones a servicios externos de fuentes, scripts ni analítica.</li>
           <li><strong>Correo de soporte:</strong> Los mensajes enviados a <a href="mailto:inricate@gmail.com">inricate@gmail.com</a> se utilizan exclusivamente para atender consultas técnicas o de licenciamiento.</li>
         </ul>
 
         <h2>2. Privacidad de las aplicaciones</h2>
         <p>
-          Las aplicaciones de escritorio de Inricate operan de forma local en macOS sin cuentas de usuario, telemetría en la nube ni SDKs de reporte de fallos. En {{BI_NAME}}, las credenciales externas de bases de datos o HTTP se guardan en el Llavero de macOS (<code>Security.framework</code>) mediante referencias opacas <code>credential_ref</code> y nunca se incrustan en los archivos del proyecto ni en registros.
+          Las aplicaciones de escritorio de Inricate operan de forma local en macOS sin cuentas de usuario, telemetría en la nube ni SDK de reporte de fallos. En {{BI_NAME}}, las credenciales externas de bases de datos o HTTP se guardan en el Llavero de macOS (<code>Security.framework</code>) mediante referencias opacas y nunca se incrustan en los archivos del proyecto ni en registros. La compilación de {{BI_NAME}} para Mac App Store no incluye controladores ODBC.
         </p>
         <p>
-          Las políticas específicas de privacidad para utilidades publicadas pueden consultarse en <a href="../archivum/privacy/">Política de privacidad de Archivum</a> y <a href="../dateorigin/privacy/">Política de privacidad de DateOrigin</a>.
+          Las políticas específicas de privacidad pueden consultarse en <a href="../archivum/privacy/">Política de privacidad de Archivum</a>, <a href="../dateorigin/privacy/">Política de privacidad de DateOrigin</a> y la <a href="../products/decode-bi/privacy/">Política de privacidad de Decode BI</a>.
         </p>
 
         <h2>3. Licenciamiento de software propietario</h2>
         <p>
-          El código fuente de primera parte y los binarios compilados de {{BI_NAME}} constituyen software propietario sujeto a <code>LicenseRef-Prisma-Commercial</code> y <code>LicenseRef-Inricate-Commercial</code>. Los artefactos de licencia sin conexión vinculan únicamente resúmenes SHA-256 de cliente y elegibilidad (sin datos personales de identidad en texto plano) y garantizan el modo <code>ReadAndExportOnly</code> tras el vencimiento temporal. Más detalles en <a href="../products/decode-bi/licensing/">Modelo de licenciamiento y distribución</a>.
+          El código fuente de primera parte y los binarios compilados de {{BI_NAME}} constituyen software propietario sujeto a <code>LicenseRef-Prisma-Commercial</code> y <code>LicenseRef-Inricate-Commercial</code>. Decode BI está prevista como compra única de pago en la Mac App Store; Apple procesa la compra y el recibo. No hay suscripción, ni compra dentro de la app, ni prueba gratuita, ni clave de licencia independiente. Más detalles en la <a href="../products/decode-bi/licensing/">página de Licenciamiento</a>.
         </p>
 
         <h2>4. Descargo sobre firmas criptográficas</h2>
         <p>
-          Las firmas Ed25519 sobre contenedores y revisiones generadas por <code>inricate-security</code> llevan la clasificación explícita <code>SignatureLegalStatus::CryptographicOnlyNotLegallyQualified</code>. Estas firmas verifican únicamente la integridad técnica de los bytes y la posesión de la clave de firma; no constituyen firmas electrónicas cualificadas con validez legal (como eIDAS QES) ni cuentan con certificación de prestadores cualificados de servicios de confianza. Véase <a href="../../docs/bi/es/decode-bi/security/">Seguridad documental</a>.
+          Las firmas Ed25519 sobre contenedores y revisiones generadas por el componente de seguridad documental llevan la clasificación explícita <code>SignatureLegalStatus::CryptographicOnlyNotLegallyQualified</code>. Estas firmas verifican únicamente la integridad técnica de los bytes y la posesión de la clave de firma; no guardan relación con el licenciamiento de compra y no constituyen firmas electrónicas cualificadas con validez legal (como eIDAS QES) ni cuentan con certificación de prestadores cualificados de servicios de confianza. Véase <a href="../../docs/bi/es/decode-bi/security/">Seguridad documental</a>.
         </p>
 
         <h2>5. Avisos de código abierto de terceros</h2>

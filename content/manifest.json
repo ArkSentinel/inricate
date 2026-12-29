@@ -11,8 +11,9 @@
     "description": "Inricate builds focused, native macOS software designed for speed, privacy, and everyday clarity. Explore Decode BI, CADecode, Archivum, and DateOrigin.",
     "og_title": "Inricate | Independent Software Engineering Studio",
     "og_description": "Focused, native macOS software built for speed, privacy, and everyday clarity.",
-    "og_image": "assets/images/archivum/01-explore-light.webp",
-    "include_catalog_js": true
+    "og_image": "assets/images/bi-studio/hero-report-en-light.webp",
+    "include_catalog_js": true,
+    "include_bi_portal_css": true
   },
   {
     "lang": "es",
@@ -26,8 +27,9 @@
     "description": "Inricate desarrolla software nativo y ligero para macOS e iPadOS, enfocado en la velocidad, la privacidad y la claridad diaria. Conoce Decode BI, CADecode, Archivum y DateOrigin.",
     "og_title": "Inricate | Estudio independiente de ingeniería de software",
     "og_description": "Software nativo y ligero para macOS, diseñado para la velocidad, la privacidad y el trabajo diario.",
-    "og_image": "assets/images/archivum/01-explore-light.webp",
-    "include_catalog_js": true
+    "og_image": "assets/images/bi-studio/hero-report-es-light.webp",
+    "include_catalog_js": true,
+    "include_bi_portal_css": true
   },
   {
     "lang": "en",
@@ -38,7 +40,7 @@
     "nav_active": "docs",
     "fragment": "en/docs-hub.html",
     "title": "Documentation | Inricate",
-    "description": "User manuals, keyboard shortcuts, and technical references for Decode BI, Archivum, and DateOrigin on macOS."
+    "description": "Start here with getting-started guides and tutorials for Inricate applications. Decode BI user manual, tutorials, and technical reference."
   },
   {
     "lang": "es",
@@ -49,7 +51,7 @@
     "nav_active": "docs",
     "fragment": "es/docs-hub.html",
     "title": "Documentación | Inricate",
-    "description": "Manuales de usuario, atajos de teclado y referencias técnicas para Decode BI, Archivum y DateOrigin en macOS."
+    "description": "Empieza aquí con guías de primeros pasos y tutoriales de las aplicaciones de Inricate. Manual de usuario, tutoriales y referencia técnica de Decode BI."
   },
   {
     "lang": "en",
@@ -60,7 +62,7 @@
     "nav_active": "support",
     "fragment": "en/support-hub.html",
     "title": "Support Center | Inricate",
-    "description": "Official support center for Inricate macOS applications: troubleshooting, App Sandbox permissions, and direct developer contact."
+    "description": "Official support center for Inricate macOS applications: installation from the Mac App Store, troubleshooting, App Sandbox permissions, and direct developer contact."
   },
   {
     "lang": "es",
@@ -71,7 +73,7 @@
     "nav_active": "support",
     "fragment": "es/support-hub.html",
     "title": "Centro de soporte | Inricate",
-    "description": "Centro oficial de soporte para las aplicaciones macOS de Inricate: solución de problemas, permisos de App Sandbox y contacto directo."
+    "description": "Centro oficial de soporte para las aplicaciones macOS de Inricate: instalación desde la Mac App Store, solución de problemas, permisos de App Sandbox y contacto directo."
   },
   {
     "lang": "en",
@@ -84,10 +86,10 @@
     "app_section": "overview",
     "fragment": "en/bi-studio-overview.html",
     "title": "Decode BI | Local-first Business Intelligence for Mac | Inricate",
-    "description": "Native macOS BI app to import data, model with DAX, and build interactive reports. 100% local, no cloud, no telemetry. Built on the Ravel DAX engine.",
+    "description": "Native macOS app to import data, prepare it, model with DAX, and build interactive reports. Local-first, no account, no cloud, no telemetry. Coming soon to the Mac App Store.",
     "og_title": "Decode BI for Mac | Local-first Business Intelligence",
-    "og_description": "Import data, model with DAX, and build interactive reports on your Mac. No cloud account. No telemetry. Your data stays local.",
-    "og_image": "assets/images/bi-studio/06-operational-dashboard-dark.webp",
+    "og_description": "Import data, prepare it, model with DAX, and build interactive reports on your Mac. No cloud account. No telemetry. Your data stays local.",
+    "og_image": "assets/images/bi-studio/hero-report-en-light.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",
@@ -95,15 +97,15 @@
       "name": "Decode BI",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "macOS 14.0+",
-      "softwareVersion": "1.0.0-rc (0.1.0 build)",
+      "softwareVersion": "1.0.0 (build 1)",
       "processorRequirements": "Apple Silicon (arm64)",
       "inLanguage": "en",
-      "url": "https://inricate.pages.dev/products/decode-bi/",
+      "url": "https://inricate.xyz/products/decode-bi/",
       "author": {
         "@type": "Organization",
         "name": "Inricate",
         "email": "inricate@gmail.com",
-        "url": "https://inricate.pages.dev/"
+        "url": "https://inricate.xyz/"
       }
     }
   },
@@ -118,10 +120,10 @@
     "app_section": "overview",
     "fragment": "es/bi-studio-overview.html",
     "title": "Decode BI | Business Intelligence local-first para Mac | Inricate",
-    "description": "App nativa de BI para macOS para importar datos, modelar con DAX y crear reportes interactivos. 100% local, sin nube, sin telemetría. Con el motor DAX Ravel.",
+    "description": "App nativa para macOS para importar datos, prepararlos, modelar con DAX y crear informes interactivos. Local-first, sin cuenta, sin nube y sin telemetría. Próximamente en Mac App Store.",
     "og_title": "Decode BI para Mac | Business Intelligence local-first",
-    "og_description": "Importa datos, modela con DAX y crea reportes interactivos en tu Mac. Sin cuenta en la nube. Sin telemetría. Tus datos se quedan en local.",
-    "og_image": "assets/images/bi-studio/06-operational-dashboard-dark.webp",
+    "og_description": "Importa datos, prepáralos, modela con DAX y crea informes interactivos en tu Mac. Sin cuenta en la nube. Sin telemetría. Tus datos se quedan en local.",
+    "og_image": "assets/images/bi-studio/hero-report-es-light.webp",
     "include_bi_portal_css": true,
     "json_ld": {
       "@context": "https://schema.org",
@@ -129,15 +131,15 @@
       "name": "Decode BI",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "macOS 14.0+",
-      "softwareVersion": "1.0.0-rc (0.1.0 build)",
+      "softwareVersion": "1.0.0 (build 1)",
       "processorRequirements": "Apple Silicon (arm64)",
       "inLanguage": "es",
-      "url": "https://inricate.pages.dev/es/products/decode-bi/",
+      "url": "https://inricate.xyz/es/products/decode-bi/",
       "author": {
         "@type": "Organization",
         "name": "Inricate",
         "email": "inricate@gmail.com",
-        "url": "https://inricate.pages.dev/"
+        "url": "https://inricate.xyz/"
       }
     }
   },
@@ -151,9 +153,12 @@
     "app_id": "bi-studio",
     "app_section": "features",
     "fragment": "en/bi-studio-features.html",
-    "title": "Technical Capabilities | Decode BI | Inricate",
-    "description": "Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.",
-    "include_bi_portal_css": true
+    "title": "Capabilities | Decode BI | Inricate",
+    "description": "What you can do with Decode BI: import data, prepare tables, model with DAX, build reports with 27 visual types, export to PDF/Excel, and keep data private.",
+    "include_bi_portal_css": true,
+    "og_title": "Capabilities | Decode BI | Inricate",
+    "og_description": "What you can do with Decode BI: import data, prepare tables, model with DAX, build reports with 27 visual types, export to PDF/Excel, and keep data private.",
+    "og_image": "assets/images/bi-studio/visuals-en.webp"
   },
   {
     "lang": "es",
@@ -165,9 +170,12 @@
     "app_id": "bi-studio",
     "app_section": "features",
     "fragment": "es/bi-studio-features.html",
-    "title": "Capacidades técnicas | Decode BI | Inricate",
-    "description": "Desglose verificado de 13 conectores ETL, DirectQuery, 37 TransformOps, 93 funciones M, 352 funciones DAX de Ravel, 27 VisualKinds, cifrado AES-256-GCM y formatos.",
-    "include_bi_portal_css": true
+    "title": "Capacidades | Decode BI | Inricate",
+    "description": "Lo que puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visualización, exportar a PDF/Excel y mantener los datos privados.",
+    "include_bi_portal_css": true,
+    "og_title": "Capacidades | Decode BI | Inricate",
+    "og_description": "Lo que puedes hacer con Decode BI: importar datos, preparar tablas, modelar con DAX, crear informes con 27 tipos de visualización, exportar a PDF/Excel y mantener los datos privados.",
+    "og_image": "assets/images/bi-studio/visuals-es.webp"
   },
   {
     "lang": "en",
@@ -209,9 +217,12 @@
     "app_id": "bi-studio",
     "app_section": "licensing",
     "fragment": "en/bi-studio-licensing.html",
-    "title": "Licensing & Distribution | Decode BI | Inricate",
-    "description": "Commercial Perpetual, Academic Individual, Institutional, and Mac App Store StoreKit 2 licensing with offline Ed25519 verification and ReadAndExportOnly post-expiry mode.",
-    "include_bi_portal_css": true
+    "title": "Licensing | Decode BI | Inricate",
+    "description": "How Decode BI licensing works: one-time USD 19.99 purchase on the Mac App Store, no subscription, no in-app purchases, no trial, and updates through Apple.",
+    "include_bi_portal_css": true,
+    "og_title": "Licensing | Decode BI | Inricate",
+    "og_description": "How Decode BI licensing works: one-time USD 19.99 purchase on the Mac App Store, no subscription, no in-app purchases, no trial, and updates through Apple.",
+    "og_image": "assets/images/bi-studio/settings-en.webp"
   },
   {
     "lang": "es",
@@ -223,9 +234,12 @@
     "app_id": "bi-studio",
     "app_section": "licensing",
     "fragment": "es/bi-studio-licensing.html",
-    "title": "Licenciamiento y distribución | Decode BI | Inricate",
-    "description": "Programas Comercial Perpetua, Académica Individual, Institucional y Mac App Store StoreKit 2 con verificación Ed25519 sin conexión y modo ReadAndExportOnly.",
-    "include_bi_portal_css": true
+    "title": "Licenciamiento | Decode BI | Inricate",
+    "description": "Cómo funciona el licenciamiento de Decode BI: pago único de USD 19.99 en la Mac App Store, sin suscripción, sin compras dentro de la app, sin prueba gratuita y actualizaciones mediante Apple.",
+    "include_bi_portal_css": true,
+    "og_title": "Licenciamiento | Decode BI | Inricate",
+    "og_description": "Cómo funciona el licenciamiento de Decode BI: pago único de USD 19.99 en la Mac App Store, sin suscripción, sin compras dentro de la app, sin prueba gratuita y actualizaciones mediante Apple.",
+    "og_image": "assets/images/bi-studio/settings-es.webp"
   },
   {
     "lang": "en",
@@ -237,9 +251,12 @@
     "app_id": "bi-studio",
     "app_section": "download",
     "fragment": "en/bi-studio-download.html",
-    "title": "Download & Artifact Verification | Decode BI | Inricate",
-    "description": "macOS 14.0+ Apple Silicon release artifact details, SHA-256 digest, code signing status, and installation verification instructions.",
-    "include_bi_portal_css": true
+    "title": "Pricing & Download | Decode BI | Inricate",
+    "description": "Decode BI will be a one-time purchase of USD 19.99 on the Mac App Store. System requirements, installation steps, and Mac App Store vs. deferred direct channel.",
+    "include_bi_portal_css": true,
+    "og_title": "Pricing & Download | Decode BI | Inricate",
+    "og_description": "Decode BI will be a one-time purchase of USD 19.99 on the Mac App Store. System requirements, installation steps, and Mac App Store vs. deferred direct channel.",
+    "og_image": "assets/images/bi-studio/launcher-en.webp"
   },
   {
     "lang": "es",
@@ -251,9 +268,12 @@
     "app_id": "bi-studio",
     "app_section": "download",
     "fragment": "es/bi-studio-download.html",
-    "title": "Descarga y verificación de artefacto | Decode BI | Inricate",
-    "description": "Metadatos del paquete para macOS 14.0+ Apple Silicon, resumen SHA-256, estado de firma de código e instrucciones de verificación.",
-    "include_bi_portal_css": true
+    "title": "Precios y descarga | Decode BI | Inricate",
+    "description": "Decode BI será un pago único de USD 19.99 en la Mac App Store. Requisitos del sistema, pasos de instalación y comparación entre Mac App Store y el canal directo diferido.",
+    "include_bi_portal_css": true,
+    "og_title": "Precios y descarga | Decode BI | Inricate",
+    "og_description": "Decode BI será un pago único de USD 19.99 en la Mac App Store. Requisitos del sistema, pasos de instalación y comparación entre Mac App Store y el canal directo diferido.",
+    "og_image": "assets/images/bi-studio/launcher-es.webp"
   },
   {
     "lang": "en",
@@ -266,8 +286,11 @@
     "app_section": "privacy",
     "fragment": "en/bi-studio-privacy.html",
     "title": "Privacy Policy | Decode BI | Inricate",
-    "description": "Privacy Policy for Decode BI for macOS and the Inricate website. No data collection, no telemetry, local-first processing, and App Sandbox.",
-    "include_bi_portal_css": true
+    "description": "Privacy Policy for Decode BI for macOS and the Inricate website. No account, no telemetry, local-first processing, App Sandbox, and PrivacyInfo.xcprivacy.",
+    "include_bi_portal_css": true,
+    "og_title": "Privacy Policy | Decode BI | Inricate",
+    "og_description": "Privacy Policy for Decode BI for macOS and the Inricate website. No account, no telemetry, local-first processing, App Sandbox, and PrivacyInfo.xcprivacy.",
+    "og_image": "assets/images/bi-studio/governance-en.webp"
   },
   {
     "lang": "es",
@@ -280,7 +303,44 @@
     "app_section": "privacy",
     "fragment": "es/bi-studio-privacy.html",
     "title": "Política de privacidad | Decode BI | Inricate",
-    "description": "Política de privacidad de Decode BI para macOS y del sitio web de Inricate. Sin recopilación de datos, sin telemetría, procesamiento local y App Sandbox.",
+    "description": "Política de privacidad de Decode BI para macOS y del sitio web de Inricate. Sin cuenta, sin telemetría, procesamiento local, App Sandbox y PrivacyInfo.xcprivacy.",
+    "include_bi_portal_css": true,
+    "og_title": "Política de privacidad | Decode BI | Inricate",
+    "og_description": "Política de privacidad de Decode BI para macOS y del sitio web de Inricate. Sin cuenta, sin telemetría, procesamiento local, App Sandbox y PrivacyInfo.xcprivacy.",
+    "og_image": "assets/images/bi-studio/governance-es.webp"
+  },
+  {
+    "lang": "en",
+    "route": "products/decode-bi/changelog/",
+    "en_route": "products/decode-bi/changelog/",
+    "es_route": "es/products/decode-bi/changelog/",
+    "alt_route": "es/products/decode-bi/changelog/",
+    "nav_active": "apps",
+    "app_id": "bi-studio",
+    "app_section": "changelog",
+    "fragment": "en/bi-studio-changelog.html",
+    "title": "What's New in Decode BI 1.0.0 | Inricate",
+    "description": "Decode BI 1.0.0 (build 1) release notes: local-first data import and preparation, DAX modeling, 27 visual types, exports, privacy, and Mac App Store pricing and limits.",
+    "og_title": "What's New in Decode BI 1.0.0 | Inricate",
+    "og_description": "Decode BI 1.0.0 (build 1) release notes: local-first data import and preparation, DAX modeling, 27 visual types, exports, privacy, and Mac App Store pricing and limits.",
+    "og_image": "assets/images/bi-studio/hero-report-en-light.webp",
+    "include_bi_portal_css": true
+  },
+  {
+    "lang": "es",
+    "route": "es/products/decode-bi/changelog/",
+    "en_route": "products/decode-bi/changelog/",
+    "es_route": "es/products/decode-bi/changelog/",
+    "alt_route": "products/decode-bi/changelog/",
+    "nav_active": "apps",
+    "app_id": "bi-studio",
+    "app_section": "changelog",
+    "fragment": "es/bi-studio-changelog.html",
+    "title": "Novedades de Decode BI 1.0.0 | Inricate",
+    "description": "Notas de la versión 1.0.0 (build 1) de Decode BI: importación y preparación local, modelado DAX, 27 tipos de visualización, exportación, privacidad, precio en Mac App Store y límites.",
+    "og_title": "Novedades de Decode BI 1.0.0 | Inricate",
+    "og_description": "Notas de la versión 1.0.0 (build 1) de Decode BI: importación y preparación local, modelado DAX, 27 tipos de visualización, exportación, privacidad, precio en Mac App Store y límites.",
+    "og_image": "assets/images/bi-studio/hero-report-es-light.webp",
     "include_bi_portal_css": true
   },
   {

@@ -2,7 +2,7 @@
       <div class="container container--wide">
         <nav aria-label="Ruta de navegación">
           <ol class="breadcrumb">
-            <li><a href="../../../">Inricate</a></li>
+            <li><a href="../../../../">Inricate</a></li>
             <li aria-hidden="true">/</li>
             <li><a href="../">{{BI_SHORT_NAME}}</a></li>
             <li aria-hidden="true">/</li>
@@ -11,213 +11,387 @@
         </nav>
 
         <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
-        <h1>Capacidades técnicas</h1>
+        <h1>Capacidades</h1>
         <p class="hero-lead">
-          Todo lo que puedes hacer con Decode BI: conectores de datos, preparación ETL, modelado y medidas DAX, visualizaciones, seguridad, versionado y formatos de exportación.
+          Lo que puedes hacer con Decode BI, organizado como trabajas: importar tus datos, prepararlos, modelar y medir, crear informes, exportar resultados y mantenerlo todo privado en tu Mac.
         </p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="connectors-heading">
-      <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="connectors-heading">1. Ingesta de datos: 13 conectores, DirectQuery y Enter Data</h2>
-          <p>
-            La ingesta se ejecuta de forma independiente al motor semántico, transmitiendo los datos en bloques Arrow <code>RecordBatch</code> de 65 536 filas dentro de los límites explícitos de <code>MemoryBudget</code> (512 MiB por tabla, 1 GiB por sesión, 1 000 000 filas, 1024 columnas, 8 000 000 celdas).
-          </p>
-        </div>
-
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th scope="col">Superficie</th>
-                <th scope="col">Mecanismos compatibles</th>
-                <th scope="col">Restricciones y controles de seguridad</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><code>etl-connectors</code> (13 integrados)</th>
-                <td><code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code> (NDJSON), <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code>, <code>sqlserver</code></td>
-                <td>Las columnas con tipos mixtos se rechazan en lugar de convertirse silenciosamente. Los conectores remotos exigen referencias opacas <code>credential_ref</code> resueltas desde el Llavero del sistema y TLS obligatorio (<code>rustls</code> / <code>SslMode::Require</code> / <code>EncryptionLevel::Required</code>).</td>
-              </tr>
-              <tr>
-                <th scope="row">DirectQuery local en SQLite</th>
-                <td>Consultas <code>SELECT</code> analizadas por AST en modo solo lectura sobre una única tabla SQLite local (<code>Datos &gt; DirectQuery...</code>)</td>
-                <td>Impone <code>mode=ro</code> y <code>PRAGMA query_only</code>, parámetros vinculados <code>?</code>/<code>?N</code>, 65 536 filas/ventana, 8 MiB/ventana, 1 000 000 filas totales y tiempo límite de 30 segundos. Rechaza uniones, CTE, subconsultas y DDL/DML.</td>
-              </tr>
-              <tr>
-                <th scope="row">Enter Data en línea</th>
-                <td>Editor tabular tipado para <code>text</code>, <code>number</code>, <code>integer</code>, <code>date</code> y <code>boolean</code> (<code>Archivo &gt; Introducir datos...</code>)</td>
-                <td>Limitado a 10 000 filas, 256 columnas, 64 KiB/celda y 8 MiB de TSV total. Las fórmulas que comienzan con <code>=</code> o <code>@</code> nunca se evalúan.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="etl-heading">
+    <section class="section" id="import" aria-labelledby="import-heading">
       <div class="container container--wide">
         <div class="editorial-split">
           <div>
-            <h2 id="etl-heading">2. Tubería de transformación ETL (37 operaciones IR frente a 6 en UI macOS)</h2>
-            <p>
-              <code>etl-transform</code> y <code>bi-transform</code> compilan grafos tipados de transformación (<code>transforms.json</code>) hacia planes físicos de Apache DataFusion con validación de esquema, perfilado de columnas, seguimiento de linaje y delegación de predicados y proyecciones.
-            </p>
-            <p>
-              Aunque las <code>37</code> variantes de <code>TransformOp</code> se ejecutan en <code>bi-transform</code> y pueden enviarse mediante <code>prisma-cli transform</code>, la hoja de Preparación de Datos de macOS (<code>DataPrepSheet.swift</code>) expone de forma intencionada <code>6</code> tipos de paso interactivos junto con extensiones de unión Semi/Anti/Fuzzy.
-            </p>
+            <h2 id="import-heading">1. Importa tus datos</h2>
+            <p>Trae los archivos que ya tienes, escribe tablas pequeñas directamente o conéctate a una fuente local o remota que configures. La ingesta comprueba tipos y límites de memoria antes de cargar los datos, en lugar de descartar valores en silencio.</p>
+            <p>Los límites de importación protegen tu Mac: hasta 512 MiB y 1.000.000 de filas por tabla, 1.024 columnas y 8.000.000 de celdas por tabla, y 1 GiB por sesión.</p>
+            <p><a href="../../../../docs/bi/es/decode-bi/connectors/">Manual de conexiones &rarr;</a></p>
           </div>
-
-          <div class="spec-table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th scope="col">Capa</th>
-                  <th scope="col">Cobertura expuesta</th>
-                  <th scope="col">Alcance</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">IR de <code>etl-transform</code> / <code>bi-transform</code></th>
-                  <td>37 variantes <code>TransformOp</code></td>
-                  <td>Proyección, conversión cultural de tipos, columnas de texto/derivadas, filtrado y ordenación, limpieza de nulos, operaciones temporales, agregación, anulación/dinamización de pivote, expansión de listas/registros y uniones.</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>DataPrepSheet</code> en macOS</th>
-                  <td>6 tipos de paso</td>
-                  <td><code>selectColumns</code>, <code>filterRows</code>, <code>renameColumn</code>, <code>castColumn</code>, <code>groupAggregate</code> y <code>join</code> (incluidos modos Semi/Anti/Fuzzy).</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>etl-cli</code> independiente</th>
-                  <td>3 indicadores de tubería</td>
-                  <td><code>--filter</code>, <code>--project</code> y <code>--group-by</code> / <code>--agg</code> con presupuesto de 128 MiB y volcado de 32 MiB.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="m-heading">
-      <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="m-heading">3. Evaluador independiente de Power Query M (93 funciones declaradas)</h2>
-          <p>
-            <code>etl-transform</code> incluye un analizador y evaluador independiente para un subconjunto de M (<code>m_lang.rs</code>, <code>m_eval.rs</code>). La traducción de scripts M hacia <code>TransformGraph</code> en el límite de proyecto de Decode BI (<code>REQ-INT-05</code>) no está implementada en V1.0.
-          </p>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/import-data-es.webp" alt="Ventana de importación de Decode BI con vista previa de archivo, tipos de columna inferidos y nombre de tabla" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Previsualiza el esquema inferido y las primeras filas antes de importar un archivo.
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spec-table-wrap">
           <table class="spec-table">
+            <caption>Formatos y fuentes de datos que puedes importar o conectar</caption>
             <thead>
               <tr>
-                <th scope="col">Familia</th>
-                <th scope="col">Declaradas</th>
-                <th scope="col">Implementadas / Parciales</th>
-                <th scope="col">Stubs</th>
-                <th scope="col">Divergencias conocidas</th>
+                <th scope="col">Fuente o formato</th>
+                <th scope="col">Para qué sirve</th>
+                <th scope="col">Conviene saber</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>Table</code></th><td>38</td><td>30</td><td>8</td><td>3 (<code>Table.FromRows</code>, <code>Table.Join</code>, <code>Table.NestedJoin</code>)</td></tr>
-              <tr><th scope="row"><code>List</code></th><td>13</td><td>13</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Text</code></th><td>14</td><td>14</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Number/Decimal/Int64</code></th><td>8</td><td>8</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Date/DateTime</code></th><td>9</td><td>9</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Record</code></th><td>6</td><td>6</td><td>0</td><td>1 (<code>Record.Field</code>)</td></tr>
-              <tr><th scope="row"><code>Splitter/Combiner/Replacer/Error</code></th><td>5</td><td>3</td><td>2</td><td>0</td></tr>
-              <tr><th scope="row">Total</th><td>93</td><td>83 (81 implementadas, 2 parciales)</td><td>10</td><td>4</td></tr>
+              <tr>
+                <th scope="row">CSV y TSV</th>
+                <td>Exportaciones de hojas de cálculo, ERP/CRM y otras herramientas.</td>
+                <td>Texto delimitado (TSV configurable). Una columna con números y texto mezclados se rechaza en lugar de convertirse en silencio.</td>
+              </tr>
+              <tr>
+                <th scope="row">Excel (.xlsx)</th>
+                <td>Libros en los que quieres elegir una hoja concreta.</td>
+                <td>Importa valores en caché de fórmulas; las fórmulas sin resultado en caché entran vacías. Límite de 64 hojas y 1 GiB descomprimido.</td>
+              </tr>
+              <tr>
+                <th scope="row">Apache Parquet</th>
+                <td>Conjuntos de datos columnarios grandes y tuberías locales repetibles.</td>
+                <td>Compatible con compresión snappy, gzip, brotli, lz4 y zstd. Los tipos anidados no soportados por el modelo se rechazan.</td>
+              </tr>
+              <tr>
+                <th scope="row">JSON / NDJSON</th>
+                <td>Exportaciones planas de API y scripts.</td>
+                <td>Solo registros planos; las estructuras anidadas se rechazan en lugar de aplanarse en silencio.</td>
+              </tr>
+              <tr>
+                <th scope="row">SQLite</th>
+                <td>Importar una tabla o vista, o consultar una tabla SQLite local en modo DirectQuery de solo lectura.</td>
+                <td>Solo lectura. DirectQuery acepta un SELECT sobre una única tabla (sin uniones, CTE, subconsultas ni cambios), hasta 1.000.000 de filas y 30 segundos de límite.</td>
+              </tr>
+              <tr>
+                <th scope="row">Carpeta local</th>
+                <td>Combinar archivos CSV o Parquet que coincidan en una carpeta.</td>
+                <td>Escaneo determinista y añade una columna con el nombre del archivo de origen. Los enlaces simbólicos que salen de la carpeta se rechazan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Enter Data</th>
+                <td>Tablas pequeñas de referencia, metas o ajustes escritas o pegadas directamente.</td>
+                <td>Cuadrícula con tipos (texto, número, entero, fecha, booleano), hasta 10.000 filas y 256 columnas. Las fórmulas que empiezan por <code>=</code> o <code>@</code> nunca se evalúan.</td>
+              </tr>
+              <tr>
+                <th scope="row">PostgreSQL, MySQL/MariaDB, SQL Server</th>
+                <td>Conexiones de solo lectura a bases de datos que ya utilizas.</td>
+                <td>Se exige conexión cifrada. Contraseñas y tokens se guardan en el Llavero de macOS y nunca dentro de los archivos de proyecto.</td>
+              </tr>
+              <tr>
+                <th scope="row">HTTP (NDJSON o array JSON)</th>
+                <td>Obtener datos de un endpoint HTTP que configures.</td>
+                <td>Token bearer opcional guardado en el Llavero, límites de tamaño de respuesta y filas, y paginación mediante cabecera Link.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">La compilación de Decode BI para Mac App Store no incluye controladores ODBC. ODBC queda fuera de la compilación 1.0.0 de Mac App Store.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="prepare" aria-labelledby="prepare-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/dataprep-es.webp" alt="Ventana de preparación de datos de Decode BI con pasos de consulta, filas de vista previa y perfil de columnas" width="1400" height="880" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Preparación de datos: crea pasos repetibles, previsualiza el resultado y aplícalo al modelo.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="prepare-heading">2. Prepara y combina datos</h2>
+            <p>La preparación de datos es un constructor visual de pasos respaldado por una tubería de transformación reproducible. Añade pasos, previsualiza el resultado en cualquier punto, revisa estadísticas de columnas y aplica la consulta al modelo en una sola transacción.</p>
+            <p>Las operaciones de transformación avanzadas están disponibles para automatización y flujos de desarrollo; la app expone de forma interactiva los seis pasos básicos siguientes más extensiones de unión. Consulta el <a href="../../../../docs/bi/es/decode-bi/etl-editor/">manual de preparación de datos</a> y la <a href="../reference/">referencia técnica</a> para más detalles.</p>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Pasos de preparación de datos disponibles en la app</caption>
+            <thead>
+              <tr>
+                <th scope="col">Paso</th>
+                <th scope="col">Qué hace</th>
+                <th scope="col">Uso típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seleccionar columnas</th><td>Conserva solo las columnas necesarias, en el orden que elijas.</td><td>Eliminar columnas sin uso al principio para reducir el tamaño de la tabla.</td></tr>
+              <tr><th scope="row">Filtrar filas</th><td>Conserva las filas que cumplen una condición.</td><td>Quitar transacciones de prueba, pedidos cancelados o filas fuera de periodo.</td></tr>
+              <tr><th scope="row">Renombrar columna</th><td>Da a una columna un nombre más claro o coherente.</td><td>Unificar nombres entre archivos importados antes de unirlos.</td></tr>
+              <tr><th scope="row">Cambiar tipo de columna</th><td>Convierte una columna al tipo de dato adecuado.</td><td>Convertir fechas o códigos numéricos en texto a tipos utilizables.</td></tr>
+              <tr><th scope="row">Agrupar y agregar</th><td>Agrupa filas y calcula sumas, cuentas, medias u otros agregados.</td><td>Resumir transacciones diarias por mes y categoría.</td></tr>
+              <tr><th scope="row">Unir tablas</th><td>Combina dos tablas por una clave común, incluidos los modos semi, anti y fuzzy.</td><td>Buscar categorías de producto o conservar solo los clientes que coinciden.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="ravel-heading">
+    <section class="section section--bordered" id="model" aria-labelledby="model-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="ravel-heading"><img src="../../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Motor DAX motor DAX local (352 funciones)</h2>
-          <p>
-            Ravel evalúa medidas DAX, transiciones de contexto de fila y filtro, relaciones varios-a-uno / varios-a-varios / uno-a-uno, inteligencia de tiempo, grupos de cálculo y consultas <code>DEFINE</code> / <code>EVALUATE</code>.
-          </p>
+          <h2 id="model-heading">3. Modela, mide y analiza</h2>
+          <p>Define las relaciones entre tablas y escribe medidas DAX que respondan a los filtros de cada página de informe.</p>
+        </div>
+        <div class="figure-grid figure-grid--two">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/model-es.webp" alt="Vista de modelo de Decode BI con tablas y relaciones entre una tabla de hechos y tablas de dimensiones" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Vista de modelo: añade relaciones varios-a-uno entre tablas de hechos y de búsqueda.
+            </figcaption>
+          </figure>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/measure-es.webp" alt="Editor de medidas de Decode BI con una fórmula DAX y el resultado de la validación" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Editor de medidas: escribe DAX y valídalo antes de guardar.
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="notice-box" style="margin-bottom:24px;">
-          <strong>Compatibilidad práctica:</strong> las 352 funciones cubren las operaciones habituales de agregación, lógica, texto, fechas, estadística, finanzas y contexto de filtro. Algunas funciones avanzadas tienen soporte parcial o diferencias documentadas; consulta la etiqueta de disponibilidad y los ejemplos en la <a href="../reference/">referencia interactiva</a> o en la <a href="../../../../docs/bi/es/ravel/functions/">referencia DAX</a>.
-        </div>
-
-        <p>
-          Cada firma, familia, tipo de retorno y nota de compatibilidad puede consultarse en el <a href="../reference/">Explorador interactivo de referencia</a> o en la <a href="../../../../docs/bi/es/ravel/">Referencia DAX de Ravel</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="visuals-security-heading">
-      <div class="container container--wide">
         <div class="feature-columns">
           <div class="feature-block">
-            <h2 id="visuals-security-heading" style="margin-bottom:12px;">5. 27 tipos VisualKind y renderizado</h2>
-            <p>
-              Las 27 variantes de <code>VisualKind</code> preparan datos mediante <code>bi-visuals</code> hacia una lista de visualización determinista <code>graphics-scene</code> renderizada de forma idéntica en pantalla y en exportaciones estáticas:
-            </p>
+            <h3>Modelar y medir</h3>
             <ul>
-              <li><strong>Gráficos y distribuciones:</strong> <code>bar</code>, <code>stacked_bar</code>, <code>stacked_column</code>, <code>line</code>, <code>area</code>, <code>combo_dual_axis</code>, <code>scatter</code>, <code>pie</code>, <code>donut</code>, <code>gauge</code>, <code>funnel</code>, <code>waterfall</code>, <code>treemap</code>, <code>histogram</code>, <code>boxplot</code>, <code>sparkline</code>, <code>small_multiples</code>, <code>map</code>.</li>
-              <li><strong>Tablas, KPI y controles:</strong> <code>table</code>, <code>matrix</code>, <code>kpi</code>, <code>slicer</code>, <code>text</code>, <code>shape</code>, <code>image</code>, <code>button</code>, <code>page_navigator</code>.</li>
-              <li><strong>Motores de exportación:</strong> PNG (<code>tiny-skia</code>, límite de 64 millones de píxeles), PDF rasterizado, PDF vectorial con texto seleccionable (WinAnsi + mapa <code>/ToUnicode</code>), SVG (biblioteca <code>bi-render</code>), XLSX, PPTX y CSV.</li>
+              <li><strong>Relaciones:</strong> crea enlaces varios-a-uno entre una tabla de hechos y tablas de búsqueda; como máximo una relación activa por par de tablas y se rechazan los ciclos.</li>
+              <li><strong>Tablas de fechas y jerarquías:</strong> marca una tabla de fechas para inteligencia de tiempo y organiza campos en jerarquías de exploración.</li>
+              <li><strong>Parámetros what-if:</strong> añade parámetros ajustables para escenarios.</li>
+              <li><strong>Medidas:</strong> escribe DAX en el editor de medidas con <strong>Validar</strong>, o parte de plantillas de medida rápida (suma, media, recuento de filas, recuento distinto, ratio con <code>DIVIDE</code>, año hasta la fecha y diferencia con el año anterior).</li>
+              <li><strong>Catálogo DAX:</strong> 352 funciones DAX y de extensión con etiqueta de disponibilidad en el <a href="../reference/">explorador de referencia</a>; algunas funciones avanzadas tienen soporte parcial o diferencias documentadas. El motor es una implementación local clean-room, no un runtime de Power BI.</li>
             </ul>
           </div>
-
           <div class="feature-block">
-            <h2 style="margin-bottom:12px;">6. Criptografía, endurecimiento y CAS</h2>
-            <p>
-              Garantías de seguridad y versionado implementadas en <code>inricate-security</code> y <code>bi-project</code>:
-            </p>
+            <h3>Límites actuales en 1.0.0</h3>
             <ul>
-              <li><strong>AES-256-GCM y Argon2id:</strong> Flujos AEAD por bloques de 64 KiB con vinculación canónica AAD y envoltura de clave Argon2id (64 MiB, 3 pasadas, 1 hilo).</li>
-              <li><strong>Llavero del sistema y Ed25519:</strong> Los secretos de origen y envoltorios DEK opcionales permanecen en el Llavero de macOS; las firmas multifirmante Ed25519 (<code>CryptographicOnlyNotLegallyQualified</code>) verifican la integridad de bytes.</li>
-              <li><strong>Protección contra archivos hostiles:</strong> La inspección previa de archivos ZIP rechaza recorridos de ruta, enlaces simbólicos, entradas superiores a 2 GiB, archivos mayores de 8 GiB y tasas de compresión superiores a 100.0.</li>
-              <li><strong>CAS e historial:</strong> Almacén deduplicado por SHA-256, diferencias semánticas, ramas locales, <code>PersistedHistoryV1</code> de 64 pasos y recuperación atómica ante fallos.</li>
+              <li>Las relaciones uno-a-uno (1:1) y varios-a-varios (N:N) aún no están disponibles.</li>
+              <li>Los parámetros de campo y la creación de columnas calculadas, tablas calculadas y grupos de cálculo son Post-V1.</li>
+              <li>La seguridad interactiva de filas y objetos (RLS/OLS) en tiempo de consulta es Post-V1; las exportaciones restringidas se admiten mediante políticas de exportación.</li>
+              <li>Los scripts Power Query M no se pueden importar ni traducir en 1.0.0.</li>
             </ul>
+            <p><a href="../../../../docs/bi/es/decode-bi/semantic-modeling/">Manual de modelado y DAX &rarr;</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="formats-heading">
+    <section class="section section--bordered" id="visualize" aria-labelledby="visualize-heading">
       <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="formats-heading">7. Formatos de interoperabilidad</h2>
-          <p>
-            Resumen de los formatos de contenedor, metadatos semánticos, datos tabulares y exportación compatibles en la versión V1.0.
-          </p>
+        <div class="editorial-split">
+          <div>
+            <h2 id="visualize-heading">4. Visualiza e interactúa</h2>
+            <p>Crea páginas de informe con 27 tipos de visualización, asigna dimensiones y medidas y formatéalos para la pregunta que necesitas responder. Los segmentadores filtran la página, al hacer clic en un visual se filtran o resaltan los relacionados, y los marcadores y varias páginas ayudan a presentar una historia.</p>
+            <p>El formato y las opciones de cada visual se explican en el <a href="../../../../docs/bi/es/decode-bi/visualizations/">Manual de visualizaciones</a> y en la página de documentación de cada visual.</p>
+          </div>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/visuals-es.webp" alt="Página de informe de Decode BI con tarjetas KPI, gráficos, una tabla y segmentadores" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Combina KPI, gráficos, tablas y segmentadores en la misma página.
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spec-table-wrap">
           <table class="spec-table">
+            <caption>Catálogo de visuales según la pregunta que quieres responder (27 tipos)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pregunta que quieres responder</th>
+                <th scope="col">Visuales que puedes usar</th>
+                <th scope="col">Notas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">¿Cómo se comparan los valores?</th>
+                <td>Gráfico de barras, Gráfico de barras apiladas, Gráfico de columnas apiladas, Combinado (doble eje), Gráfico de cascada</td>
+                <td>Las variantes apiladas comparan partes dentro de una categoría; la cascada muestra aportaciones positivas y negativas.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cómo cambia un valor en el tiempo?</th>
+                <td>Gráfico de líneas, Gráfico de área, Minigráfico, Múltiplos pequeños</td>
+                <td>Los minigráficos y múltiplos pequeños concentran varias tendencias en poco espacio.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cuáles son las partes de un todo?</th>
+                <td>Gráfico circular, Gráfico de dona, Gráfico de embudo, Mapa de árbol</td>
+                <td>El embudo sirve para conversión por etapas; el mapa de árbol compara muchas categorías por área.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cómo se distribuyen o relacionan los datos?</th>
+                <td>Histograma, Diagrama de caja, Gráfico de dispersión</td>
+                <td>La dispersión usa dos medidas para mostrar correlación entre dimensiones.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cuáles son las filas y totales exactos?</th>
+                <td>Tabla, Matriz</td>
+                <td>Las matrices admiten jerarquías en filas y columnas y subtotales; las tablas muestran filas detalladas.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cómo vamos frente a una meta?</th>
+                <td>Tarjeta, Indicador</td>
+                <td>Las tarjetas destacan una o más medidas; el indicador compara un valor con un rango objetivo.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Dónde ocurre?</th>
+                <td>Mapa</td>
+                <td>Representa una medida sobre una única dimensión geográfica.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cómo filtrará o navegará el lector?</th>
+                <td>Segmentador, Navegador de páginas</td>
+                <td>Los segmentadores filtran la página; el navegador de páginas permite moverse entre páginas.</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Cómo compongo la página?</th>
+                <td>Texto, Forma, Imagen, Botón</td>
+                <td>Elementos estáticos para títulos, anotaciones, logotipos e interacción.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="screenshot-frame feature-figure" style="margin-top:24px;">
+          <img src="../../../../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Operational Reporting Dashboard en Decode BI con tarjetas KPI operativas, gráfico de cumplimiento SLA por hora, tabla de rendimiento por agente y gráfico de dona CSAT" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption class="screenshot-caption">
+            Ejemplo: Operational Reporting Dashboard construido en Decode BI sobre tres tablas.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="export" aria-labelledby="export-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/export-es.webp" alt="Opciones de exportación de Decode BI para una página de informe y una tabla" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Exporta una página de informe, un visual o una tabla en el formato adecuado para su destino.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="export-heading">5. Exporta y comparte</h2>
+            <p>Exporta páginas de informe para revisión o impresión, o exporta datos tabulares para seguir analizando. Las exportaciones se ejecutan en local en tu Mac.</p>
+            <p>Los archivos de proyecto nativos y los formatos abiertos te permiten conservar una copia o mover modelos entre herramientas, con límites claros sobre lo que se conserva en cada ida y vuelta.</p>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Formatos de exportación para informes y datos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Formato</th>
+                <th scope="col">Qué puedes exportar</th>
+                <th scope="col">Notas y límites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">PNG</th><td>Instantánea de página de informe o de un visual.</td><td>Raster de alta resolución, con límite de 64.000.000 de píxeles de salida.</td></tr>
+              <tr><th scope="row">PDF (raster)</th><td>Página de informe.</td><td>Una página por exportación.</td></tr>
+              <tr><th scope="row">PDF vectorial</th><td>Página de informe con texto seleccionable y trazos vectoriales.</td><td>El texto usa codificación WinAnsi; algunos glifos fuera de WinAnsi tienen limitaciones documentadas.</td></tr>
+              <tr><th scope="row">XLSX</th><td>Datos tabulares de una tabla, un visual o una página de informe.</td><td>Exporta valores; no recrea fórmulas ni gráficos.</td></tr>
+              <tr><th scope="row">PPTX</th><td>Página de informe como diapositiva de presentación.</td><td>Solo exportación; no se puede volver a importar en Decode BI.</td></tr>
+              <tr><th scope="row">CSV</th><td>Resultados de una tabla o consulta de visual.</td><td>Valores tabulares en texto delimitado.</td></tr>
+              <tr><th scope="row">SVG</th><td>Render vectorial determinista de una escena.</td><td>Disponible a través de la biblioteca de renderizado; no expuesto por el exportador de línea de comandos en 1.0.0.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:32px;">Archivos de proyecto e intercambio de modelos</h3>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Formatos de proyecto, plantilla y modelo semántico</caption>
             <thead>
               <tr>
                 <th scope="col">Formato</th>
                 <th scope="col">Importación</th>
                 <th scope="col">Exportación</th>
-                <th scope="col">Ida y vuelta y observaciones</th>
+                <th scope="col">Qué esperar</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>.prisma</code></th><td>Sí</td><td>Sí</td><td>Directorio nativo sin pérdida o contenedor ZIP (<code>prisma.json</code> v4 + Parquet).</td></tr>
-              <tr><th scope="row"><code>.prismat</code></th><td>Sí</td><td>Sí</td><td>Esquema, medidas, relaciones, diseño y grafo de transformación sin pérdida ni filas de datos.</td></tr>
-              <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Sí</td><td>Sí</td><td>Sin pérdida para tablas básicas, tipos gruesos, medidas y relaciones M:1 (solo pruebas internas).</td></tr>
-              <tr><th scope="row">PBIP / PBIR</th><td>Parcial</td><td>Sí</td><td>Exportación PBIP/TMDL determinista para Git; los visuales PBIR importados pasan a <code>VisualKind::Table</code>.</td></tr>
-              <tr><th scope="row"><code>.pbit</code></th><td>Parcial</td><td>Sí</td><td>Importa únicamente <code>DataModelSchema</code> BIM; se omiten <code>Report/Layout</code> y <code>DataMashup</code>.</td></tr>
-              <tr><th scope="row">CSV / XLSX / Parquet</th><td>Sí</td><td>Sí</td><td>Valores tabulares exactos dentro de <code>MemoryBudget</code>; XLSX importa solo valores en caché de fórmulas.</td></tr>
-              <tr><th scope="row">PPTX / PNG / PDF / SVG</th><td>No</td><td>Sí</td><td>Salidas de página de informe e instantáneas visuales.</td></tr>
-              <tr><th scope="row"><code>.pbix</code> / Traducción M</th><td>No</td><td>No</td><td>No implementado en V1.0 (<code>REQ-INT-04</code>, <code>REQ-INT-05</code>).</td></tr>
+              <tr><th scope="row"><code>.prisma</code></th><td>Sí</td><td>Sí</td><td>Directorio de proyecto nativo o contenedor ZIP. Se puede sellar con cifrado.</td></tr>
+              <tr><th scope="row"><code>.prismat</code></th><td>Sí</td><td>Sí</td><td>Plantilla portable con esquema, medidas, relaciones, diseño y transformaciones, sin filas de datos.</td></tr>
+              <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Sí</td><td>Sí</td><td>Tablas básicas, tipos de columna gruesos, medidas y relaciones varios-a-uno; solo pruebas internas, sin certificación externa.</td></tr>
+              <tr><th scope="row">PBIP / PBIR</th><td>Parcial</td><td>Sí</td><td>Exportación determinista y apta para Git. Los visuales PBIR importados pasan a un visual de tabla.</td></tr>
+              <tr><th scope="row"><code>.pbit</code></th><td>Parcial</td><td>Sí</td><td>Importa solo el esquema del modelo de datos; se ignoran el diseño del informe y el mashup.</td></tr>
+              <tr><th scope="row"><code>.obid</code> (borrador)</th><td>Sí</td><td>Sí</td><td>Especificación local en borrador (0.1.0-draft), no un estándar ratificado externamente.</td></tr>
+              <tr><th scope="row"><code>.pbix</code></th><td>No</td><td>No</td><td>No implementado en 1.0.0. Exporta primero a PBIP/TMDL, model.bim o CSV/Parquet desde la herramienta de origen.</td></tr>
+              <tr><th scope="row">Scripts Power Query M</th><td>No</td><td>No</td><td>La traducción de M a tubería no está implementada en 1.0.0; las tuberías se guardan como grafos de transformación tipados.</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="table-note">No se declara compatibilidad externa con Power BI Desktop, SSAS u otros runtimes de fabricante cuando no se ha probado.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="govern" aria-labelledby="govern-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="govern-heading">6. Mantén los datos privados y organizados</h2>
+            <p>La privacidad y la integridad de los documentos forman parte de la app, no son un complemento. Los proyectos viven en tu Mac, las credenciales permanecen en el Llavero de macOS y el cifrado opcional protege los archivos en reposo.</p>
+            <ul class="check-list">
+              <li><strong>Proyectos cifrados:</strong> sella un contenedor <code>.prisma</code> con contraseña (AES-256-GCM con derivación de clave Argon2id). Si pierdes la contraseña y no hay copia en el Llavero, el contenedor no se puede recuperar.</li>
+              <li><strong>Credenciales:</strong> las contraseñas y tokens de bases de datos se guardan en el Llavero de macOS, nunca en archivos de proyecto ni registros.</li>
+              <li><strong>Historial de versiones:</strong> instantáneas de revisión, diferencias semánticas, ramas locales y recuperación ante guardados interrumpidos.</li>
+              <li><strong>Exportaciones restringidas:</strong> aplica filtros de filas y oculta tablas o columnas al exportar, con un registro de auditoría de cada exportación.</li>
+              <li><strong>App Sandbox y manifiesto de privacidad:</strong> acceso solo a los archivos que elijas, con <code>PrivacyInfo.xcprivacy</code> declarando sin seguimiento y sin datos recopilados.</li>
+              <li><strong>Paquete de soporte:</strong> crea un ZIP pequeño y redactado con versiones y líneas de registro, sin valores de celdas, fórmulas, filtros ni rutas completas.</li>
+              <li><strong>Compilación de Mac App Store:</strong> sin cuenta, sin nube, sin telemetría, sin comprobador de actualizaciones propio y sin controladores ODBC.</li>
+            </ul>
+            <p>Los detalles técnicos están en el <a href="../../../../docs/bi/es/decode-bi/security/">Manual de seguridad documental</a>, el <a href="../../../../docs/bi/es/decode-bi/versioning/">Manual de versionado</a> y la <a href="../privacy/">página de Privacidad</a>.</p>
+          </div>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/governance-es.webp" alt="Controles de seguridad y gobernanza de Decode BI para protección de documentos y acceso" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Los controles de protección documental y gobernanza permanecen en local en la app.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="table-note">Las firmas criptográficas de Decode BI verifican solo la integridad técnica de los bytes; no son firmas electrónicas legalmente cualificadas.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="settings" aria-labelledby="settings-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../../assets/images/bi-studio/settings-es.webp" alt="Ventana de ajustes de Decode BI con preferencias de apariencia y espacio de trabajo" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              La apariencia, el diseño del espacio de trabajo y las preferencias de teclado se guardan en local.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="settings-heading">7. Hazla cómoda de usar</h2>
+            <p>Elige un tema claro, oscuro o de alto contraste, selecciona un perfil de diseño del espacio de trabajo y escoge un perfil de teclado. Las preferencias se guardan en local en el contenedor sandbox de la app.</p>
+            <p>Decode BI admite navegación por teclado de macOS, estados de foco y menús nativos. El manual de usuario documenta los atajos y cada vista en la <a href="../../../../docs/bi/es/decode-bi/">documentación de Decode BI</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="next-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="next-heading">Profundiza más</h2>
+          <p>Usa el catálogo interactivo para firmas de funciones, documentación de visuales y detalles de formatos. La referencia para desarrolladores cubre automatización, CLI y MCP por separado.</p>
+        </div>
+        <div class="product-hero__actions">
+          {{BI_STORE_CTA}}
+          <a class="btn btn--secondary" href="../reference/">Explorador interactivo de referencia</a>
+          <a class="btn btn--secondary" href="../download/">Precios y descarga</a>
+          <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/">Manual de usuario</a>
+        </div>
+        <p class="table-note" style="margin-top:14px;">{{BI_AVAILABILITY_NOTE}}</p>
       </div>
     </section>

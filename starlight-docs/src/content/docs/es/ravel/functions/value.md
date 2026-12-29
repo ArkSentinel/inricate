@@ -5,62 +5,84 @@ sidebar:
   label: VALUE
 ---
 
-<p class="fn-lead">Convierte una cadena de texto a Number usando la sintaxis invariante con punto decimal &#x27;.&#x27; de Ravel.</p>
+## 1. Nombre
+`VALUE`
 
-<div class="fn-badges">
-  <span class="fn-badge"><strong>Categoría:</strong> Conversion</span>
-  <span class="fn-badge"><strong>Retorno:</strong> Number</span>
-  <span class="fn-badge fn-badge--warn">Diferencia conocida</span>
-  <span class="fn-badge"><strong>Desde:</strong> 0.4.0-alpha.1</span>
-</div>
+## 2. Categoria
+Conversion
 
-## Sintaxis
+## 3. Descripcion
+Convierte una cadena de texto a Number usando la sintaxis invariante con punto decimal '.' de Ravel.
 
+## 4. Sintaxis exacta
 ```dax
 VALUE(Text)
 ```
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>Parámetros</th><td>Text</td></tr>
-  <tr><th>Opcionales</th><td>Ninguno</td></tr>
-  <tr><th>Tipos admitidos</th><td>Text</td></tr>
-  <tr><th>Tipo de retorno</th><td>Number</td></tr>
-  <tr><th>Disponibilidad</th><td>Diferencia conocida</td></tr>
-</tbody></table>
+## 5. Parametros
+Text
 
-## Ejemplos
+## 6. Parametros opcionales
+Ninguno
 
-### Ejemplo básico
+## 7. Tipos admitidos
+Text
 
+## 8. Tipo de retorno
+Number
+
+## 9. Semantica de evaluacion
+Convierte una cadena de texto a Number usando la sintaxis invariante con punto decimal '.' de Ravel.
+
+## 10. Comportamiento con BLANK
+BLANK devuelve BLANK o error segun la ruta; rechaza tipos no texto.
+
+## 11. Tratamiento de valores nulos o vacios
+Ravel representa los valores nulos o ausentes como BLANK; las cadenas vacias ("") son distintas de BLANK.
+
+## 12. Conversion de tipos
+Los argumentos numericos convierten BLANK a 0 y Boolean TRUE/FALSE a 1/0 cuando aplica coercion numerica; las funciones numericas escalares rechazan texto no numerico.
+
+## 13. Comportamiento ante errores
+Produce EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) o ModelError ante entradas invalidas.
+
+## 14. Interaccion con contextos de evaluacion
+Las funciones escalares se evaluan en el contexto de fila/filtro activo; las funciones de modelo interactuan con la propagacion de filtros y transicion de contexto segun especificacion.
+
+## 15. Restricciones
+Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-01..9999-12-31, Text UTF-8).
+
+## 16. Ejemplo basico
 ```dax
 VALUE("123.45")
 ```
 
-<div class="fn-io-grid">
-  <div class="fn-io-box"><span class="fn-io-label">Entrada</span><code>&quot;123.45&quot;</code></div>
-  <div class="fn-io-box"><span class="fn-io-label">Resultado esperado</span><code>123.45</code></div>
-</div>
-
-### Ejemplo práctico
-
+## 17. Ejemplo practico
 ```dax
 VALUE("1.5E3")
 ```
 
-## Comportamiento y semántica
+## 18. Datos de entrada
+`"123.45"`
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>Con BLANK</th><td>BLANK devuelve BLANK o error segun la ruta; rechaza tipos no texto.</td></tr>
-  <tr><th>Nulos y vacíos</th><td>Los valores vacíos o ausentes se representan como BLANK; una cadena vacía es distinta de BLANK.</td></tr>
-  <tr><th>Conversiones</th><td>BLANK se convierte en 0 y TRUE/FALSE en 1/0 cuando la función espera un número; el texto no numérico devuelve error.</td></tr>
-  <tr><th>Errores</th><td>Devuelve un error si los argumentos no son válidos (número incorrecto de argumentos, tipo incompatible, división por cero o valor no finito).</td></tr>
-  <tr><th>Contexto</th><td>Se evalúa en el contexto de filtro activo; las funciones de modelo propagan filtros y contexto según la semántica DAX.</td></tr>
-  <tr><th>Límites del motor</th><td>Usa los tipos de dato estándar de Decode BI (números, decimales, fechas y texto UTF-8).</td></tr>
-  <tr><th>Casos límite</th><td>En casos límite, la función devuelve BLANK o un error descriptivo según corresponda.</td></tr>
-  <tr><th>Compatibilidad DAX</th><td>Solo decimal &#x27;.&#x27; invariante a la configuracion regional; rechaza formatos regionales, fechas y horas.</td></tr>
-</tbody></table>
+## 19. Resultado esperado
+`123.45`
 
-## Funciones relacionadas
+## 20. Casos limite
+Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento en limites.
 
+## 21. Diferencias conocidas respecto a Microsoft DAX
+Solo decimal '.' invariante a la configuracion regional; rechaza formatos regionales, fechas y horas.
+
+## 22. Funciones relacionadas
 [`CONVERT`](../convert/), [`FORMAT`](../format/)
 
+## 23. Estado de soporte
+`KNOWN_DIVERGENCE` (Estado de implementacion: `implemented`)
+
+## 24. Version de introduccion
+`0.4.0-alpha.1`
+
+## 25. Referencias internas a implementacion y pruebas
+- Codigo fuente: `src/runtime/mod.rs:522, src/runtime/convert.rs:8`
+- Pruebas: `tests/suite/convert.rs`

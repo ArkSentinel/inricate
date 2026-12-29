@@ -1,195 +1,184 @@
 ---
-title: "05. Time Series and DAX Queries"
-description: Advanced tutorial executing DEFINE, MEASURE, VAR, EVALUATE, SUMMARIZECOLUMNS, ORDER BY, DATE, and EOMONTH queries in Ravel over typed Parquet dates.
+title: "05. Time Intelligence with DAX"
+description: Mark a date table, build TOTALYTD and SAMEPERIODLASTYEAR measures, and evaluate monthly DAX queries in Decode BI's Query view.
 sidebar:
-  label: "05. Time Series & DAX Queries"
+  label: "05. Time & DAX (30 min)"
 ---
 
-## Objective
+| Level | Estimated time | Requirements | Final result |
+|---|---|---|---|
+| Advanced | 30 min | Decode BI open; `financial_sample.csv` downloaded | Measures for YTD, prior-year comparison, and margin, plus verified DAX queries run in the Query view |
 
-Write and run multi-statement analytical DAX queries using `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `ORDER BY`, `DATE`, and `EOMONTH` via `ravel --query`, while ensuring CSV date columns preserve their `Date32` type through Parquet ingestion.
+**Prerequisites:** you are comfortable with measures and `CALCULATE` (see [02. Sales Star Schema](../02-sales-star-schema/)).
 
-## Prerequisites
+**What you will build:** a small time-intelligence model on top of six months of 2025 financial data. You will mark a date table, write `TOTALYTD`, `SAMEPERIODLASTYEAR`, and `DIVIDE` measures, and run `EVALUATE` queries from the app's **Query** view.
 
-- Completed [04. Inventory and HR Analytics](../04-inventory-and-hr-analytics/).
-- Built `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) and `ravel` (`./Engines/Ravel/target/debug/ravel`).
-- Scratch directory such as `/tmp/tutorial-05`.
+## Dataset
 
-## Data Used
+Download [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) (12 rows, monthly dates from `2025-01-01` to `2025-06-01`, synthetic data).
 
-This tutorial uses `datasets/financial_sample.csv` (12 monthly rows from `2025-01-01` through `2025-06-01`), converted to Parquet so `Date` is stored as Arrow `Date32` and loaded by Ravel as `DataType::Date`.
+| Column | Type | Example |
+|---|---|---|
+| `Segment` | Text | `Government` |
+| `Country` | Text | `Canada` |
+| `Product` | Text | `Velo` |
+| `Date` | Date | `2025-01-01` |
+| `UnitsSold` | Number | `100` |
+| `GrossSales` | Number | `2000.00` |
+| `COGS` | Number | `1000.00` |
+| `Profit` | Number | `1000.00` |
 
-> **Why convert via Parquet first?** `ravel --add-table` (plain CSV loader) infers unquoted ISO date strings like `2025-01-01` as `Text`, whereas `etl-cli` infers ISO dates as Arrow `Date32` and writes typed Parquet. Loading that Parquet file with `ravel --add-parquet-table` binds `Date` directly to Ravel's native `Date` type, enabling `DATE(...)`, `EOMONTH(...)`, and range predicates (`>=`, `<=`).
+> **Data limit:** the sample covers only January–June 2025. `SAMEPERIODLASTYEAR` therefore returns blank because there are no 2024 dates. The tutorial explains how to verify the measure once prior-year rows exist.
 
-## Step-by-Step Instructions
+## Steps
 
-### Step 1: Convert `financial_sample.csv` to Typed Parquet and Create the Project
+1. [Create the project and import the data](#step-1)
+2. [Mark the date table](#step-2)
+3. [Create base and time-intelligence measures](#step-3)
+4. [Evaluate the measures in the Query view](#step-4)
+5. [Add a report page with cards and a segment table](#step-5)
 
-```sh
-rm -rf /tmp/tutorial-05 && mkdir -p /tmp/tutorial-05
+<a id="step-1"></a>
+### Step 1: Create the project and import the data
 
-./Engines/ETL/target/debug/etl-cli \
-  Documentation/datasets/financial_sample.csv \
-  /tmp/tutorial-05/financials.parquet
+**Goal:** load the financial sample into a new project.
 
-./Engines/Ravel/target/debug/ravel --create-project \
-  Documentation/datasets/sales.csv \
-  Documentation/datasets/products.csv \
-  ProductID ProductID \
-  "Total Revenue" "SUM(Fact[Amount])" \
-  /tmp/tutorial-05/base.rvpm
+1. Choose **File > New Project…** (`⌘N`), name it `Time Intelligence`, and click **Create**.
+2. Use **Home > Get data > CSV** to import `financial_sample.csv` as `Financials`.
+3. Confirm in **Model** that `Financials` has 12 rows and 8 columns.
 
-./Engines/Ravel/target/debug/ravel --add-parquet-table \
-  /tmp/tutorial-05/base.rvpm \
-  /tmp/tutorial-05/financials.parquet \
-  FinPQ \
-  /tmp/tutorial-05/ts.rvpm
-```
+![Model view with the Financials table and Date column](/docs/bi/images/docs/model-en.webp)
 
-### Step 2: Query Quarter Boundaries with `DEFINE VAR`, `DATE`, and `EOMONTH`
+*Figure 1. The `Financials` table is loaded and ready to be marked as a date table.*
 
-Run a `DEFINE ... EVALUATE ROW(...)` query that computes Q1 (`2025-01-01` through `2025-03-31`) vs Q2 (`2025-04-01` through `2025-06-30`) sales and quarter-over-quarter growth:
+**Expected result:** one table, `Financials`, with a `Date` column.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query /tmp/tutorial-05/ts.rvpm '
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Q1 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 1, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 3, 1), 0)
-        )
-    MEASURE FinPQ[Q2 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 4, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 6, 1), 0)
-        )
-    VAR BaselineDate = DATE(2025, 1, 1)
-    VAR Q1End = EOMONTH(BaselineDate, 2)
-EVALUATE
-    ROW(
-        "Q1End", Q1End,
-        "Q1Sales", [Q1 Sales],
-        "Q2Sales", [Q2 Sales],
-        "Growth", DIVIDE([Q2 Sales] - [Q1 Sales], [Q1 Sales])
-    )
-'
-```
+**Common error / undo:** if the `Date` column arrives as text, open **Data** and inspect it, then re-import; DAX date functions need a real date column.
 
-### Step 3: Monthly Time-Series Aggregation with `SUMMARIZECOLUMNS` and `ORDER BY`
+<a id="step-2"></a>
+### Step 2: Mark the date table
 
-Aggregate monthly sales, profit, and margin ordered chronologically:
+**Goal:** enable time intelligence on the `Date` column.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query /tmp/tutorial-05/ts.rvpm '
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Margin] = DIVIDE([Total Profit], [Total Sales])
-EVALUATE
-    SUMMARIZECOLUMNS(
-        FinPQ[Date],
-        "Sales", [Total Sales],
-        "Profit", [Total Profit],
-        "Margin", [Margin]
-    )
-ORDER BY FinPQ[Date] ASC
-'
-```
+1. In **Model**, right-click `Financials[Date]` and choose **Mark as Date Table**.
+2. Confirm the banner “Marked Financials[Date] as the date table.”
 
-### Step 4: Segment Quarter-over-Quarter Comparison Ordered Descending
+**Expected result:** `Financials[Date]` is the active date table for time-intelligence functions.
 
-Run the companion query `../../examples/dax/financial_measures.dax` (`examples/dax/financial_measures.dax`) which summarizes Q1, Q2, and QoQ growth by `FinPQ[Segment]` and sorts descending by `[TotalSales]`:
+**Common error / undo:** if `TOTALYTD` or `SAMEPERIODLASTYEAR` later fails with a date-table message, repeat this step. Marking another date column replaces the mark.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query \
-  /tmp/tutorial-05/ts.rvpm \
-  "$(cat Documentation/examples/dax/financial_measures.dax)"
-```
+> **Best practice:** in production, use a dedicated continuous calendar table (one row per day). The tutorial marks the existing `Date` column because it is the quickest verified path with this sample.
 
-## DAX Expressions
+<a id="step-3"></a>
+### Step 3: Create base and time-intelligence measures
+
+**Goal:** define the measures used in the queries and report.
+
+In **Model**, create each measure with **New measure** and validate it:
 
 ```dax
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Profit Margin] = DIVIDE([Total Profit], [Total Sales])
-    MEASURE FinPQ[Q1 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 1, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 3, 1), 0)
-        )
-    MEASURE FinPQ[Q2 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 4, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 6, 1), 0)
-        )
-    MEASURE FinPQ[QoQ Growth] = DIVIDE([Q2 Sales] - [Q1 Sales], [Q1 Sales])
-EVALUATE
-    SUMMARIZECOLUMNS(
-        FinPQ[Segment],
-        "TotalSales", [Total Sales],
-        "TotalProfit", [Total Profit],
-        "ProfitMargin", [Profit Margin],
-        "Q1Sales", [Q1 Sales],
-        "Q2Sales", [Q2 Sales],
-        "QoQGrowth", [QoQ Growth]
-    )
-ORDER BY [TotalSales] DESC
+Total Sales = SUM('Financials'[GrossSales])
 ```
 
-## Expected Results
-
-### Query 1: `ROW` Summary with `Q1End`, `Q1Sales`, `Q2Sales`, and `Growth`
-
-```text
-Q1End	Q1Sales	Q2Sales	Growth
-2025-03-31	18450	26550	0.43902439024390244
+```dax
+Total Profit = SUM('Financials'[Profit])
 ```
 
-### Query 2: Monthly `SUMMARIZECOLUMNS` Ordered by `FinPQ[Date] ASC`
-
-```text
-Date	Sales	Profit	Margin
-2025-01-01	5000	2500	0.5
-2025-02-01	9250	2250	0.24324324324324326
-2025-03-01	4200	1400	0.3333333333333333
-2025-04-01	9300	2400	0.25806451612903225
-2025-05-01	6100	2500	0.4098360655737705
-2025-06-01	11150	2550	0.22869955156950672
+```dax
+Profit Margin % = DIVIDE([Total Profit], [Total Sales])
 ```
 
-### Query 3: `financial_measures.dax` Ordered by `[TotalSales] DESC`
-
-```text
-Segment	TotalSales	TotalProfit	ProfitMargin	Q1Sales	Q2Sales	QoQGrowth
-Enterprise	22500	4500	0.2	6250	16250	1.6
-Government	9600	4500	0.46875	6800	2800	-0.5882352941176471
-Midmarket	7200	2700	0.375	3000	4200	0.4
-Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
+```dax
+YTD Sales = TOTALYTD([Total Sales], 'Financials'[Date])
 ```
 
-## Explanation of Results
+```dax
+Prior Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Financials'[Date]))
+```
 
-- **`EOMONTH(start_date, months)`**: With `BaselineDate = DATE(2025, 1, 1)` and offset `2`, `EOMONTH` advances two months to March and returns the last calendar day `2025-03-31`. With offset `0`, `EOMONTH(DATE(2025, 6, 1), 0)` returns `2025-06-30`.
-- **Query-scoped `DEFINE` isolation**: Measures and variables declared in `DEFINE` exist only for the duration of that query execution and do not mutate the saved `.rvpm` model.
-- **`SUMMARIZECOLUMNS` + `ORDER BY`**: `SUMMARIZECOLUMNS` builds the grouping domain over `FinPQ[Date]` or `FinPQ[Segment]`, evaluates each named extension column in the resulting row's filter context, and `ORDER BY` sorts the materialized output table before printing. Notice that `Enterprise` grew `+160%` (`6250` -> `16250`), while `Government` contracted `-58.82%` (`6800` -> `2800`).
+```dax
+YoY Growth % = DIVIDE([Total Sales] - [Prior Year Sales], [Prior Year Sales])
+```
 
-## Common Errors
+Formats: `#,##0.00` for sales values, `0.0%` for percentages.
 
-1. **Date filter type mismatch on plain CSV tables**: Running `FinPQ[Date] >= DATE(2025, 1, 1)` on a table imported via `ravel --add-table` (plain CSV) fails with `filter type does not match ...` because plain CSV loads dates as `Text`. Convert to Parquet with `etl-cli` and import via `--add-parquet-table` (or load via `Table::from_csv_typed` in Rust).
-2. **Using `DATESBETWEEN`, `TOTALYTD`, or `SAMEPERIODLASTYEAR` without a marked Date table**: Ravel enforces explicit date-table metadata (`Model::mark_date_table`) for built-in time-intelligence functions; calling them on an unmarked table fails with `time-intelligence functions require a date table marked with Model::mark_date_table`. Use explicit `DATE` / `EOMONTH` bounds in `CALCULATE` for ad-hoc queries, or mark the date table via the Rust API / Decode BI model settings.
-3. **Sorting by an expression alias vs column name**: In `ORDER BY`, reference either an existing grouping column (`FinPQ[Date]`) or an output column alias enclosed in brackets (`[TotalSales]`).
+![Measure sheet with YTD Sales validated](/docs/bi/images/docs/measure-en.webp)
 
-## Additional Exercises
+*Figure 2. Validate each time-intelligence measure before using it in a query or visual.*
 
-1. Modify Query 2 to group by `FinPQ[Country]` instead of `FinPQ[Date]` and sort by `[Margin] DESC`. Verify that `Germany` has `13550` in sales and `4150` in profit (`0.306273...` margin).
-2. Add `DEFINE TABLE Dates = CALENDAR(DATE(2025, 1, 1), DATE(2025, 6, 30))` and evaluate `ROW("CalendarDays", COUNTROWS(Dates))` to verify `181` days in H1 2025.
-3. Combine `DEFINE VAR` with a threshold filter: declare `VAR MinSale = 5000` and evaluate `FILTER(FinPQ, FinPQ[GrossSales] >= MinSale) ORDER BY FinPQ[GrossSales] DESC` (3 rows: `8750`, `7500`, `6250`).
+**Expected result:** `Total Sales` = 45,000.00, `Total Profit` = 13,600.00, `Profit Margin %` = 30.2%, and `YTD Sales` = 45,000.00 at the end of June. `Prior Year Sales` and `YoY Growth %` are blank because the sample has no 2024 rows.
 
-Return to [Tutorials Overview](../).
+**Common error / undo:** if `YTD Sales` returns an error about the date table, return to step 2. If `Prior Year Sales` is blank, that is the expected result for this dataset—do not “fix” it by changing the DAX.
+
+<a id="step-4"></a>
+### Step 4: Evaluate the measures in the Query view
+
+**Goal:** run DAX queries directly in the app.
+
+1. Open **Query** in the left rail.
+2. In the DAX query editor, replace the placeholder with:
+
+   ```dax
+   EVALUATE
+   SUMMARIZECOLUMNS(
+     'Financials'[Segment],
+     "Total Sales", [Total Sales],
+     "YTD Sales", [YTD Sales],
+     "Profit Margin %", [Profit Margin %],
+     "Prior Year Sales", [Prior Year Sales]
+   )
+   ```
+
+3. Click **Run**. The results grid shows one row per segment with the measure columns.
+4. Run a second query to check grand totals:
+
+   ```dax
+   EVALUATE
+   ROW(
+     "Total Sales", [Total Sales],
+     "YTD Sales", [YTD Sales],
+     "Profit Margin %", [Profit Margin %],
+     "YoY Growth %", [YoY Growth %]
+   )
+   ```
+
+![Query view with SUMMARIZECOLUMNS results by segment](/docs/bi/images/docs/workspace-en.webp)
+
+*Figure 3. The Query view runs EVALUATE expressions against the local model and shows a result grid.*
+
+**Expected result:** the segment query returns four rows; the totals row shows `Total Sales` 45,000 and `YTD Sales` 45,000. `Prior Year Sales` and `YoY Growth %` are blank, as explained above.
+
+**Common error / undo:** a DAX error usually points to a measure that was not saved or a misspelled measure name; measure references use `[Measure Name]` without a table prefix. Clear the editor and paste the query again if needed.
+
+<a id="step-5"></a>
+### Step 5: Add a report page with cards and a segment table
+
+**Goal:** present the validated measures in a report.
+
+1. Switch to **Report** and add three **Card** visuals: `Total Sales`, `YTD Sales`, and `Profit Margin %`.
+2. Add a **Table** visual with `Financials[Segment]` and the measures `Total Sales`, `YTD Sales`, and `Profit Margin %`.
+3. Save the project with **File > Save** (`⌘S`).
+
+![Report page with cards for sales, YTD sales, margin, and a segment table](/docs/bi/images/docs/report-en.webp)
+
+*Figure 4. Cards summarize the measures; the table breaks them down by segment.*
+
+**Expected result:** cards show 45,000.00 / 45,000.00 / 30.2%; the table has one row per segment with the same measures.
+
+**Common error / undo:** the `Date` column is not offered as a chart category because visual grouping works on text columns. Use the **Query** view (step 4) or add a text period column in DataPrep if you need a monthly axis. Remove a card with Delete or Undo if you placed the wrong measure.
+
+## Checklist: you made it
+
+- [ ] `Financials[Date]` is marked as the date table.
+- [ ] Six measures are saved, including `YTD Sales`, `Prior Year Sales`, and `YoY Growth %`.
+- [ ] The Query view runs the `SUMMARIZECOLUMNS` query and returns four segment rows.
+- [ ] The report shows cards and a segment table.
+- [ ] You can explain why `Prior Year Sales` is blank with this dataset.
+
+## Optional challenge
+
+Add a 2024 version of the file with the same columns (for example, six monthly rows dated in 2024), append or import it as `Financials2024`, update the `Total Sales` measure to aggregate both tables, and rerun the Query view. `Prior Year Sales` and `YoY Growth %` should now return values for the overlapping months. If you prefer a visual, create a `Month Name` text column in DataPrep with **Date Extract** and use it on a **Line chart**.
+
+## Next tutorial
+
+[06. Operational Reporting Dashboard](../06-operational-reporting-dashboard/) — build a multi-table operations dashboard with SLA and abandon-rate measures.

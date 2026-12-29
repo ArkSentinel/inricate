@@ -1,68 +1,67 @@
 ---
 title: Manual de Usuario de Decode BI
-description: "Qué es Decode BI, qué puedes hacer con tus datos y cómo empezar en macOS y iPad."
+description: Guía de usuario de Decode BI en macOS — qué es la app, para quién sirve, por dónde empezar, requisitos, disponibilidad e índice de tareas frecuentes.
 sidebar:
-  label: Introducción
+  label: Manual de usuario
+  order: 1
 ---
 
-**Decode BI** es una aplicación de inteligencia de negocio **local-first**: importa tus datos, prepáralos, crea un modelo y medidas DAX, diseña informes interactivos y expórtalos, todo en tu dispositivo y sin cuentas en la nube ni telemetría.
+**Decode BI** es la aplicación de inteligencia de negocio local-first de Inricate para macOS. Importas datos desde archivos o bases de datos, los preparas con DataPrep y DTL, relacionas tablas en un modelo semántico, escribes medidas DAX, construyes páginas interactivas y exportas el resultado — todo en tu Mac, sin cuenta, sin servicios en la nube y sin telemetría.
 
-Está disponible para **macOS 14 o posterior** (Apple Silicon) y **iPadOS 18 o posterior**. Puedes empezar con la demo incluida o importar tus propios archivos.
+> **Disponibilidad:** Decode BI **próximamente en Mac App Store a USD 19.99**, pago único, sin suscripción, sin compras integradas y sin prueba. Mientras no esté publicada no hay enlace de descarga; los pasos de instalación de [Primeros pasos](getting-started/) aplican en cuanto esté disponible. Consulta [Licenciamiento](licensing/) para más detalles.
 
-![Torre de control comercial de Decode BI](/assets/images/bi-studio/decode-bi-torre-control-2026.webp)
+## Para quién es
 
-## Qué puedes hacer
+- Analistas, controladores y consultores que quieren informes de escritorio al estilo Power BI sin enviar datos a una cuenta en la nube.
+- Equipos pequeños que trabajan con CSV, Excel, Parquet, SQLite o bases SQL locales y necesitan un camino repetible desde la tabla bruta hasta el informe.
+- Cualquier persona que necesite un informe imprimible, compartible en PDF o PNG, o entregable en archivos Excel, PowerPoint o TMDL/PBIP.
 
-- **Importar datos:** CSV, Excel, Parquet, JSON, SQLite, carpetas locales y datos escritos a mano.
-- **Preparar tablas:** filtrar filas, seleccionar o renombrar columnas, cambiar tipos, agrupar y combinar tablas con el editor visual de pasos.
-- **Modelar:** crear relaciones entre tablas, marcar una tabla de fechas, escribir medidas DAX y parámetros ¿qué pasaría si…?.
-- **Crear informes:** tarjetas KPI, gráficos de líneas, barras, columnas, áreas, tartas, donas, embudos, mapas, tablas, matrices, segmentadores y más.
-- **Interactuar:** filtrar con segmentadores, hacer clic para filtrar otros visuales, usar marcadores y navegar entre páginas.
-- **Exportar:** PNG, PDF, PDF vectorial, SVG, Excel y CSV; también PDF/PPTX desde la interfaz de escritorio.
-- **Trabajar sin conexión:** tus proyectos, datos e historial se guardan en tu equipo.
+## Requisitos de un vistazo
 
-## Cómo empezar
-
-1. **Instala la app** para macOS o iPad desde la tienda correspondiente.
-2. **Abre un proyecto de ejemplo** o crea uno nuevo.
-3. Sigue la guía de [Primeros pasos](./getting-started/) para importar datos, hacer tu primera medida y crear un informe.
-
-La **Torre de control comercial** que ves arriba es una página de demostración con datos sintéticos: cuatro KPIs con objetivo y tendencia, filtros por año, categoría y segmento, y paneles de cumplimiento y lectura ejecutiva.
-
-## La interfaz de un vistazo
-
-| Zona | Para qué sirve |
+| Elemento | Detalle |
 |---|---|
-| **Barra lateral izquierda** | Cambia entre las vistas de **Informe**, **Datos**, **Modelo**, **Consulta DAX** y **Definición de modelo**. |
-| **Barra de herramientas** | Crear proyecto, importar datos, añadir visuales, crear medidas, deshacer/rehacer y exportar. |
-| **Área de trabajo** | Muestra el informe, la tabla de datos o el diagrama del modelo según la vista activa. |
-| **Panel derecho** | Configura las visualizaciones (campos y formato), los filtros y las interacciones. |
-| **Panel de páginas (abajo)** | Cambia de página, crea páginas nuevas o duplica la actual. |
+| Sistema operativo | macOS 14.0 (Sonoma) o posterior |
+| Mac | Cualquier Mac compatible con macOS 14.0 (Sonoma) o posterior |
+| Cuenta | No se necesita cuenta para la app; solo una cuenta de Apple para comprarla en Mac App Store |
+| Red | No es necesaria. Solo se usa para los orígenes que configures (HTTP/API, PostgreSQL, MySQL, SQL Server) o si activas tu propio proveedor de IA en Ajustes |
+| Idiomas | Interfaz en inglés y español; formatos de número y fecha para Sistema, Inglés (Estados Unidos), Inglés (Reino Unido) y Español (España) |
+| Almacenamiento | Los proyectos son carpetas en tu Mac; guárdalos en una ubicación que respaldes |
 
-En el **informe**, cada tarjeta o gráfico se puede seleccionar para cambiar su formato; los **segmentadores** de la izquierda filtran la página y los visuales se actualizan solos.
+## Empieza aquí
 
-## Novedades de la interfaz
+| Si quieres… | Lee |
+|---|---|
+| Instalar la app y crear tu primer informe paso a paso | [Primeros pasos](getting-started/) |
+| Seguir un ejercicio guiado más largo | [Tutoriales](../tutorials/) |
+| Crear, abrir, guardar y recuperar proyectos | [Proyectos y archivos](projects/) |
+| Importar CSV, Excel, Parquet, SQLite o bases de datos | [Importar datos y conectores](connectors/) |
+| Limpiar, filtrar, combinar y remodelar tablas | [Preparar datos con DataPrep y DTL](etl-editor/) |
+| Relacionar tablas y escribir medidas DAX | [Modelo semántico y medidas DAX](semantic-modeling/) |
+| Elegir y dar formato al visual adecuado | [Visualizaciones](visualizations/) |
+| Filtrar, segmentar y resaltar de forma cruzada | [Filtros e interacciones](filtering-interactions/) |
+| Exportar o imprimir una página | [Exportar e imprimir](exporting/) |
+| Intercambiar archivos TMDL, PBIP, OBID, Excel o CSV | [Interoperabilidad y formatos](interoperability/) |
+| Cambiar tema, idioma, guardado automático o el proveedor de IA | [Ajustes](settings/) |
+| Proteger datos, credenciales y exportaciones | [Seguridad y privacidad](security/) |
+| Gestionar roles, RLS, DLP, alertas, pronóstico o auditoría | [Gobernanza para usuarios](governance/) |
+| Deshacer, restaurar una instantánea o crear una rama | [Versiones e historial](versioning/) |
+| Conocer los atajos de teclado | [Atajos de teclado](shortcuts/) |
+| Resolver un mensaje de error | [Solución de problemas](troubleshooting/) |
+| Contactar con soporte o leer las preguntas frecuentes | [Soporte y preguntas frecuentes](support/) |
+| Entender la compra, las actualizaciones y la licencia | [Licenciamiento](licensing/) |
 
-- **KPIs claros:** las tarjetas muestran el valor principal, el objetivo y la variación; si el valor cumple el objetivo se resalta en verde y si no, en rojo.
-- **Filtros táctiles y con teclado:** en iPad toca un valor para seleccionarlo; en macOS haz clic. Con teclado, Cmd/Ctrl+clic añade o quita valores de una selección múltiple.
-- **Temas:** elige un tema claro, oscuro o de alto contraste desde la configuración del informe.
+## Cómo está organizado este manual
 
-## Requisitos
+- Cada página empieza por para qué sirve la función y cuándo usarla, y después da pasos numerados con las etiquetas exactas que ves en la app.
+- Las capturas usan un proyecto de ejemplo sintético; tus datos y nombres de proyecto serán distintos.
+- El manual describe la app para macOS. La app se llama **Decode BI** en todo el texto. Puedes ver “Prisma” en la referencia técnica para nombres internos de motores o formatos de archivo (por ejemplo, el formato de proyecto `.prisma`), nunca como nombre de la app.
+- La referencia vive fuera de este manual: [funciones DAX de Ravel](../ravel/functions/), [funciones ETL](../etl/functions/), [operaciones de transformación](../etl/operations/) y [documentación para desarrolladores](../developers/).
 
-| | macOS | iPad |
-|---|---|---|
-| Sistema | macOS 14 (Sonoma) o posterior | iPadOS 18 o posterior |
-| Procesador | Apple Silicon | iPad compatible con iPadOS 18 |
-| Conexión | No necesaria para trabajar | No necesaria para trabajar |
-| Cuenta | No requerida | No requerida |
+## Un flujo típico
 
-## Más ayuda
-
-- [Primeros pasos](./getting-started/)
-- [Visualizaciones](./visualizations/)
-- [Conectores y fuentes de datos](./connectors/)
-- [Modelado y medidas DAX](./semantic-modeling/)
-- [Preparación de datos (ETL)](./etl-editor/)
-- [Soporte y solución de problemas](./support/)
-- [Compatibilidad DAX](/docs/bi/es/ravel/compatibility/)
-- [Referencia de funciones DAX](/docs/bi/es/ravel/functions/)
+1. **Crear un proyecto** — [Proyectos y archivos](projects/).
+2. **Importar datos** — [Importar datos y conectores](connectors/).
+3. **Prepararlos** — [Preparar datos con DataPrep y DTL](etl-editor/) si las tablas brutas necesitan limpieza o combinación.
+4. **Modelarlos** — añade relaciones, una tabla de fechas y medidas en [Modelo semántico y medidas DAX](semantic-modeling/).
+5. **Construir páginas** — visuales en [Visualizaciones](visualizations/); filtros e interacciones en [Filtros e interacciones](filtering-interactions/).
+6. **Compartirlo** — [Exportar e imprimir](exporting/) o [Interoperabilidad y formatos](interoperability/).

@@ -5,7 +5,7 @@ sidebar:
   label: Overview
 ---
 
-The Inricate / Decode BI ETL subsystem lives in `Engines/ETL/crates/etl-transform` and `Engines/ETL/crates/etl-connectors`, with product integration through `Applications/Prisma/crates/bi-transform`, the standalone `etl-cli` binary, and the native macOS `DataPrepSheet.swift` editor.
+The Inricate / Prisma ETL subsystem lives in `Engines/ETL/crates/etl-transform` and `Engines/ETL/crates/etl-connectors`, with product integration through `Applications/Prisma/crates/bi-transform`, the standalone `etl-cli` binary, and the native macOS `DataPrepSheet.swift` editor.
 
 > **Architecture Boundary:** `etl-transform` exposes **two distinct execution engines** that do not share a general M-to-IR transpiler:
 > 1. **Transform DAG Engine (`TransformEngine` / `TransformSession`)**: Compiles a typed, versioned, serializable Intermediate Representation (`TransformGraph`, `QueryPipeline`, 37 `TransformOp` variants in `ir.rs`) onto Apache DataFusion and Apache Arrow batch passes.
@@ -15,7 +15,7 @@ The Inricate / Decode BI ETL subsystem lives in `Engines/ETL/crates/etl-transfor
 
 ```mermaid
 flowchart TD
-    UI["Decode BI macOS UI (DataPrepSheet.swift: 6 of 37 ops)"] --> BIT["bi-transform (Decode BI adapter + JoinExtensions)"]
+    UI["Prisma macOS UI (DataPrepSheet.swift: 6 of 37 ops)"] --> BIT["bi-transform (Prisma adapter + JoinExtensions)"]
     CLI["etl-cli (3 ops: FilterRows, SelectColumns, GroupAggregate)"] --> ET["TransformEngine (etl-transform/src/compiler.rs)"]
     DSL["Pipeline DSL (lang.rs: select, filter, derive, cast, sort, limit, group)"] --> IR["Versioned IR DAG (TransformGraph / 37 TransformOp)"]
     BIT --> ET
@@ -32,7 +32,7 @@ flowchart TD
 | Surface | Input Model | Execution Backend | Exposed Operations | Source Reference |
 |---|---|---|---|---|
 | `TransformEngine` / `TransformSession` | `TransformGraph` JSON IR or `lang.rs` Pipeline DSL | Apache DataFusion + Arrow batch passes | All 37 `TransformOp` variants | `Engines/ETL/crates/etl-transform/src/compiler.rs` |
-| `bi-transform` | `TransformGraph` + `JoinExtensions` | Delegates to `etl-transform` + staged `Semi`/`Anti`/`Fuzzy` combine | All 37 `TransformOp` variants + Decode BI join extensions | `Applications/Prisma/crates/bi-transform/src/lib.rs` |
+| `bi-transform` | `TransformGraph` + `JoinExtensions` | Delegates to `etl-transform` + staged `Semi`/`Anti`/`Fuzzy` combine | All 37 `TransformOp` variants + Prisma join extensions | `Applications/Prisma/crates/bi-transform/src/lib.rs` |
 | `MContext` | Power Query M expressions and `section` documents | Direct Rust AST interpreter over `MTable`/`MValue` | 93 declared built-ins (83 implemented/partial, 10 stubs) | `Engines/ETL/crates/etl-transform/src/m_eval.rs` |
 | `etl-cli` | CLI flags (`--filter`, `--project`, `--group-by`, `--agg`) | `TransformEngine` | 3 `TransformOp` variants (`FilterRows`, `SelectColumns`, `GroupAggregate`) | `Engines/ETL/crates/etl-cli/src/main.rs` |
 | `DataPrepSheet.swift` | Native macOS Data Prep sheet | `V2SessionClient` FFI -> `bi-transform` | 6 `TransformOp` variants (`SelectColumns`, `FilterRows`, `RenameColumn`, `CastColumn`, `GroupAggregate`, `Join`) | `Applications/Prisma/apps/macos/Sources/Prisma/Views/DataPrepSheet.swift` |
@@ -45,15 +45,15 @@ By contrast, scripts parsed by `m_lang::parse_m_document` and evaluated by `MCon
 
 ## Machine-Readable Catalogs
 
-- [M Built-in Functions Catalog](/assets/data/m-functions.json): Structured inventory of all 93 declared M built-ins with signatures, status, restrictions, and source line references.
-- [ETL Operations Catalog](/assets/data/etl-operations.json): Structured inventory of all 37 `TransformOp` variants, cross-cutting capabilities, and consumer exposure.
+- [M Built-in Functions Catalog](/docs/bi/catalogs/m-functions.json): Structured inventory of all 93 declared M built-ins with signatures, status, restrictions, and source line references.
+- [ETL Operations Catalog](/docs/bi/catalogs/etl-operations.json): Structured inventory of all 37 `TransformOp` variants, cross-cutting capabilities, and consumer exposure.
 
 ## Documentation Map
 
 | Page | Contents |
 |---|---|
-| [M Grammar and Syntax](./fundamentals/grammar-and-syntax/) | Script limits, lexical rules, `let/in`, `section`, closures, operators, and explicitly unimplemented M syntax |
-| [Data Types and Null Semantics](./fundamentals/data-types-and-nulls/) | `MValue` runtime types, exact `Decimal`, Arrow/IR mapping, tri-valued logic, and conversions |
-| [Transform Operations Reference](./operations/) | All 37 `TransformOp` variants, DataFusion vs. Arrow execution paths, and `bi-transform` join extensions |
-| [Profiling, Lineage, Folding, and Limits](./operations/profiling-lineage-folding/) | HLL/Welford profiling, `LineageEdge` tracking, schema drift, query folding gap, streaming, and memory budgets |
-| [Power Query M Compatibility Matrix](./compatibility/) | Parity status, known divergences, and declared stubs |
+| [M Grammar and Syntax](fundamentals/grammar-and-syntax/) | Script limits, lexical rules, `let/in`, `section`, closures, operators, and explicitly unimplemented M syntax |
+| [Data Types and Null Semantics](fundamentals/data-types-and-nulls/) | `MValue` runtime types, exact `Decimal`, Arrow/IR mapping, tri-valued logic, and conversions |
+| [Transform Operations Reference](operations/) | All 37 `TransformOp` variants, DataFusion vs. Arrow execution paths, and `bi-transform` join extensions |
+| [Profiling, Lineage, Folding, and Limits](operations/profiling-lineage-folding/) | HLL/Welford profiling, `LineageEdge` tracking, schema drift, query folding gap, streaming, and memory budgets |
+| [Power Query M Compatibility Matrix](compatibility/) | Parity status, known divergences, and declared stubs |

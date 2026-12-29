@@ -1,187 +1,179 @@
 ---
-title: "03. Preparación de datos con ETL"
-description: Tutorial intermedio sobre tuberías ETL con etl-cli, lenguaje M (let/in, Table.SelectRows, Table.AddColumn, Table.Group) y JSON TransformOp en prisma-cli.
+title: "03. Limpiar y combinar datos con DataPrep"
+description: Agrega orígenes CSV en DataPrep, filtra y cambia tipos, combina ventas con productos, previsualiza el flujo y carga la tabla limpia en el modelo de Decode BI.
 sidebar:
-  label: "03. Preparación ETL"
+  label: "03. DataPrep (25 min)"
 ---
 
-## Objetivo
+| Nivel | Tiempo estimado | Requisitos | Resultado final |
+|---|---|---|---|
+| Intermedio | 20–25 min | Decode BI abierto; ambos CSV descargados | Una consulta de DataPrep reutilizable que filtra ventas de importe alto, cambia tipos, combina datos de producto y carga una tabla limpia al modelo |
 
-Limpiar, filtrar, enriquecer y agregar datos CSV crudos antes del modelado analítico mediante tres herramientas complementarias del ecosistema:
+**Requisitos previos:** manejo básico de tablas y columnas (recomendado: [02. Modelo en estrella de ventas](../02-sales-star-schema/)).
 
-1. Transformación por lotes independiente hacia Parquet con `etl-cli`.
-2. Scripts declarativos en lenguaje M de Power Query (`let ... in ...`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`) soportados por `etl-transform`.
-3. Tuberías tipadas `TransformOp` en JSON aplicadas dentro de un proyecto Decode BI con `prisma-cli transform`.
+**Lo que vas a construir:** un flujo de transformación llamado `SalesClean` que conserva ventas con `Amount >= 300`, añade una columna `NetPerUnit` y combina `products.csv` para que la tabla limpia ya incluya categoría y precio unitario. Los pasos de DataPrep no son destructivos: puedes reordenarlos, editarlos o quitarlos antes de aplicar.
 
-## Prerrequisitos
+## Conjunto de datos
 
-- Haber completado [02. Esquema en estrella de ventas y productos](../02-sales-star-schema/).
-- Binarios compilados `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) y `prisma-cli` (`./Applications/Prisma/target/debug/prisma-cli`).
-- Directorio temporal de trabajo como `/tmp/tutorial-03`.
+Descarga ambos archivos (datos sintéticos):
 
-## Datos utilizados
+- [`sales.csv`](/docs/bi/datasets/sales.csv) (10 filas)
+- [`products.csv`](/docs/bi/datasets/products.csv) (6 filas)
 
-Este tutorial utiliza `datasets/sales.csv` (10 filas, 6 columnas: `SaleID`, `OrderDate`, `ProductID`, `Quantity`, `Discount`, `Amount`).
+| Tabla | Columna | Tipo | Ejemplo |
+|---|---|---|---|
+| `sales` | `SaleID`, `ProductID`, `Quantity` | Número | `101`, `1`, `2` |
+| `sales` | `OrderDate` | Fecha | `2025-01-05` |
+| `sales` | `Discount` | Número | `0.10` |
+| `sales` | `Amount` | Número | `2400.00` |
+| `products` | `ProductID` | Número | `1` |
+| `products` | `ProductName`, `Category` | Texto | `Laptop Pro`, `Electronics` |
+| `products` | `UnitPrice` | Número | `1200.00` |
 
-```mermaid
-flowchart LR
-    CSV["sales.csv<br/>(10 filas)"] --> F["Filter<br/>Amount >= 300<br/>(6 filas)"]
-    F --> P["Proyección y derivación<br/>NetPerUnit = Amount / Quantity"]
-    P --> G["GroupAggregate<br/>SUM(Amount) por ProductID<br/>(4 filas)"]
-    G --> PQ["Parquet / Tabla del modelo"]
-```
+## Pasos
 
-## Instrucciones paso a paso
+1. [Crear el proyecto y abrir DataPrep](#paso-1)
+2. [Agregar ambos orígenes CSV](#paso-2)
+3. [Filtrar filas con Amount >= 300](#paso-3)
+4. [Cambiar el tipo de ProductID](#paso-4)
+5. [Añadir la columna personalizada NetPerUnit](#paso-5)
+6. [Combinar ventas con productos](#paso-6)
+7. [Previsualizar, aplicar y cargar al modelo](#paso-7)
+8. [Opcional: revisar el editor DTL](#paso-8)
 
-### Parte A: Tubería ETL independiente con `etl-cli`
+<a id="paso-1"></a>
+### Paso 1: Crear el proyecto y abrir DataPrep
 
-Crea `/tmp/tutorial-03` y ejecuta `etl-cli` para filtrar pedidos con `Amount >= 300`, proyectar cuatro columnas, agrupar por `ProductID`, sumar `Amount` en `TotalAmount` y escribir el resultado en Parquet:
+**Objetivo:** iniciar un proyecto que alojará la tabla transformada.
 
-```sh
-rm -rf /tmp/tutorial-03 && mkdir -p /tmp/tutorial-03
-./Engines/ETL/target/debug/etl-cli \
-  Documentation/datasets/sales.csv \
-  /tmp/tutorial-03/sales_agg.parquet \
-  --filter Amount ge 300 \
-  --project SaleID,ProductID,Quantity,Amount \
-  --group-by ProductID \
-  --agg sum Amount TotalAmount
-```
+1. Elige **Archivo > Nuevo proyecto…** (`⌘N`), nombra el proyecto `Prep Practice` y pulsa **Crear**.
+2. Elige **Archivo > Data Prep…** (`⇧⌘T`) o pulsa **DataPrep** en la cinta **Inicio**. Se abre la ventana **Preparación de datos** con las pestañas **Inicio**, **Transformar**, **Agregar columna** y **Vista**.
 
-### Parte B: Equivalente en lenguaje M de Power Query
+![Ventana de Preparación de datos con la lista de consultas vacía](/docs/bi/images/docs/dataprep-es.webp)
 
-El script complementario `../../examples/m/sales_cleanup.pq` (`examples/m/sales_cleanup.pq`) expresa la misma lógica de filtrado, columna derivada y agrupación en el subconjunto de lenguaje M evaluado por `etl-transform` (`MContext::eval_script`). Observa que M utiliza enlaces perezosos `let ... in ...` y tipos de columna explícitos (`Int64.Type`, `Decimal.Type`) en `Table.Group`.
+*Figura 1. Preparación de datos empieza sin consultas; las consultas aparecen en el panel izquierdo.*
 
-### Parte C: JSON `TransformOp` tipado con `prisma-cli transform`
+**Resultado esperado:** la ventana de Preparación de datos está abierta y muestra «Aún no hay consultas de transformación.»
 
-Dentro de un proyecto Decode BI, las tuberías de transformación se guardan como pasos tipados de la representación intermedia `TransformOp` (`etl_transform::ir::TransformOp`). Inicializa un proyecto, importa `sales.csv` y aplica tres consultas de transformación independientes:
+**Error común / deshacer:** si la opción de menú está deshabilitada, abre antes un proyecto. Al cerrar DataPrep con cambios sin aplicar, la app pregunta si quieres aplicarlos o descartarlos.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-03/proj --name "ETL Demo"
-./Applications/Prisma/target/debug/prisma-cli import /tmp/tutorial-03/proj csv Documentation/datasets/sales.csv --table sales
+<a id="paso-2"></a>
+### Paso 2: Agregar ambos orígenes CSV
 
-# 1. FilterRows: conservar pedidos con Amount >= 300.0
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj high_sales sales \
-  '{"FilterRows":{"Ge":["Amount",{"Literal":{"Float64":300.0}}]}}' \
-  --json
+**Objetivo:** registrar `sales.csv` y `products.csv` como consultas.
 
-# 2. AddDerivedColumn: calcular NetPerUnit = Amount / Quantity
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj sales_with_net sales \
-  '{"AddDerivedColumn":{"output":{"id":"NetPerUnit","name":"NetPerUnit"},"expr":{"Binary":{"op":"Div","left":{"Column":"Amount"},"right":{"Column":"Quantity"}}}}}' \
-  --json
+1. En la pestaña **Inicio**, pulsa **Agregar origen CSV…** y selecciona `sales.csv`. Nombra la consulta `sales` si el diálogo pide ID/nombre.
+2. Pulsa **Agregar origen CSV…** otra vez y selecciona `products.csv`; nómbrala `products`.
+3. Selecciona la consulta `sales` en el panel izquierdo. El panel **Pasos aplicados** de la derecha muestra el paso inicial de origen.
 
-# 3. GroupAggregate: total de Amount por ProductID
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj sales_by_prod sales \
-  '{"GroupAggregate":{"keys":["ProductID"],"aggs":[{"col":"Amount","func":"Sum","output":{"id":"TotalAmount","name":"TotalAmount"}}]}}' \
-  --json
-```
+**Resultado esperado:** ambas consultas aparecen en la lista y la cuadrícula de vista previa muestra las 10 filas de ventas.
 
-Verifica la tabla transformada `high_sales` con una consulta DAX y exporta las tablas derivadas y agrupadas a CSV:
+**Error común / deshacer:** si un origen tiene un delimitador o columnas incorrectos, quita la consulta de origen y agrégalo de nuevo. Usa **Vista previa** para refrescar la cuadrícula tras cada paso.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-03/proj \
-  --formula "SUM(high_sales[Amount])" \
-  --measure "High Sales Total" \
-  --json
+<a id="paso-3"></a>
+### Paso 3: Filtrar filas con Amount >= 300
 
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-03/proj \
-  --format csv --table sales_with_net --out /tmp/tutorial-03/sales_with_net.csv --overwrite
+**Objetivo:** conservar solo ventas de 300 o más.
 
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-03/proj \
-  --format csv --table sales_by_prod --out /tmp/tutorial-03/sales_by_prod.csv --overwrite
-```
+1. Con `sales` seleccionada, ve a la pestaña **Transformar**.
+2. En el desplegable de operaciones **Agregar paso**, elige **Filtrar filas**.
+3. Completa **Columna** `Amount`, **Operador** `Ge` y **Valor** `300`.
+4. Pulsa **Agregar paso** y luego **Aplicar** o **Vista previa** para ejecutar el paso.
 
-## Expresión en lenguaje M
+![DataPrep con el paso Filtrar filas configurado y la vista previa](/docs/bi/images/docs/dataprep-es.webp)
 
-```powerquery
-let
-    Sales = #table(
-        {"SaleID", "OrderDate", "ProductID", "Quantity", "Discount", "Amount"},
-        {
-            {101, #date(2025, 1, 5), 1, 2, 0.00, 2400.00},
-            {102, #date(2025, 1, 12), 2, 5, 0.10, 112.50},
-            {103, #date(2025, 1, 20), 3, 3, 0.00, 360.00},
-            {104, #date(2025, 2, 3), 4, 1, 0.00, 450.00},
-            {105, #date(2025, 2, 14), 1, 1, 0.05, 1140.00},
-            {106, #date(2025, 2, 22), 5, 4, 0.00, 180.00},
-            {107, #date(2025, 3, 8), 6, 2, 0.10, 1080.00},
-            {108, #date(2025, 3, 15), 2, 10, 0.00, 250.00},
-            {109, #date(2025, 3, 27), 4, 2, 0.05, 855.00},
-            {110, #date(2025, 4, 2), 3, 2, 0.00, 240.00}
-        }
-    ),
-    HighValueSales = Table.SelectRows(Sales, each [Amount] >= 300),
-    WithNetPerUnit = Table.AddColumn(
-        HighValueSales,
-        "NetPerUnit",
-        each [Amount] / [Quantity]
-    ),
-    GroupedByProduct = Table.Group(
-        WithNetPerUnit,
-        {"ProductID"},
-        {
-            {"OrderCount", each List.Count([SaleID]), Int64.Type},
-            {"TotalAmount", each List.Sum([Amount]), Decimal.Type}
-        }
-    ),
-    Sorted = Table.Sort(GroupedByProduct, {{"ProductID", Order.Ascending}})
-in
-    Sorted
-```
+*Figura 2. Filtrar filas conserva 6 de las 10 filas de ventas.*
 
-## Resultados esperados
+**Resultado esperado:** la vista previa muestra 6 filas: SaleID 101, 103, 104, 105, 107 y 109. El paso aparece en **Pasos aplicados**.
 
-### Salida Parquet de `etl-cli` (`sales_agg.parquet`)
+**Error común / deshacer:** si la vista previa queda vacía, comprueba que `Amount` es numérica; escribe `300` sin símbolos de moneda. Selecciona el paso y pulsa **Quitar** (o Deshacer) para borrarlo y probar de nuevo.
 
-```text
-imported 10 rows, 6 columns from Documentation/datasets/sales.csv
-exported 4 rows to /tmp/tutorial-03/sales_agg.parquet
-[Number(1.0), Number(3540.0)]
-[Number(3.0), Number(360.0)]
-[Number(4.0), Number(1305.0)]
-[Number(6.0), Number(1080.0)]
-```
+<a id="paso-4"></a>
+### Paso 4: Cambiar el tipo de ProductID
 
-### Resultados de `prisma-cli transform`
+**Objetivo:** asegurar que `ProductID` sea un entero explícito antes de combinar.
 
-- `high_sales`: `6` filas (`SaleID` 101, 103, 104, 105, 107, 109), `High Sales Total` = `6285`.
-- `sales_with_net`: `10` filas con la columna derivada `NetPerUnit`:
+1. En la pestaña **Transformar**, elige **Cambiar tipo**.
+2. Define **Columna** `ProductID`, **Tipo destino** `Int64` y **En error** `Fail`.
+3. Pulsa **Agregar paso** y luego **Vista previa**.
 
-| `SaleID` | `ProductID` | `Quantity` | `Amount` | `NetPerUnit` |
-|---:|---:|---:|---:|---:|
-| `101` | `1` | `2` | `2400.0` | `1200.0` |
-| `102` | `2` | `5` | `112.5` | `22.5` |
-| `103` | `3` | `3` | `360.0` | `120.0` |
-| `104` | `4` | `1` | `450.0` | `450.0` |
-| `105` | `1` | `1` | `1140.0` | `1140.0` |
-| `106` | `5` | `4` | `180.0` | `45.0` |
-| `107` | `6` | `2` | `1080.0` | `540.0` |
-| `108` | `2` | `10` | `250.0` | `25.0` |
-| `109` | `4` | `2` | `855.0` | `427.5` |
-| `110` | `3` | `2` | `240.0` | `120.0` |
+**Resultado esperado:** el paso se añade y la vista previa sigue mostrando 6 filas con `ProductID` como entero.
 
-- `sales_by_prod`: `6` filas sobre las 10 ventas (`ProductID` `1`=`3540.0`, `2`=`362.5`, `3`=`600.0`, `4`=`1305.0`, `5`=`180.0`, `6`=`1080.0`).
+**Error común / deshacer:** si falla la conversión, usa **En error** `Null` para ver qué filas tienen valores inesperados o quita el paso. El CSV original nunca se modifica.
 
-## Explicación de los resultados
+<a id="paso-5"></a>
+### Paso 5: Añadir la columna personalizada NetPerUnit
 
-- **Por qué `etl-cli` devuelve 4 filas mientras `sales_by_prod` devuelve 6 filas**: En `etl-cli`, `--filter Amount ge 300` se ejecuta antes de `--group-by ProductID`, eliminando los productos `2` y `5` cuyos pedidos individuales son todos inferiores a `300` (`112.5`, `250.0` y `180.0`). En `prisma-cli transform`, `sales_by_prod` lee directamente la tabla `sales` sin filtrar, por lo que aparecen los 6 productos.
-- **Ordenamiento determinista en `GroupAggregate`**: `etl-transform` ordena las claves de salida de `GroupAggregate` de forma determinista (`ProductID` `1` a `6`) con independencia del orden de entrada.
-- **Aritmética decimal exacta en M frente a `Float64` de Arrow en CLI**: En `sales_cleanup.pq`, `Decimal.Type` conserva la precisión decimal de punto fijo, mientras que `etl-cli` analiza columnas decimales CSV con tipos numéricos Arrow/DataFusion y `FilterPredicate` compara literales `Float64` (`{"Literal":{"Float64":300.0}}`).
+**Objetivo:** calcular el importe medio por unidad de cada venta.
 
-## Errores comunes
+1. En la pestaña **Agregar columna** (o en la misma lista de operaciones), elige **Columna personalizada**.
+2. Define **Columna de salida** `NetPerUnit`, **Columna** `Amount`, **Operador (Add/Sub/Mul/Div)** `Div` y **Columna o número derecho** `Quantity`.
+3. Pulsa **Agregar paso** y luego **Vista previa**.
 
-1. **Pasar `--help` a `etl-cli`**: `etl-cli` espera `<INPUT> <OUTPUT.parquet>` directamente; pasar `--help` imprime `unknown option --help` y termina mostrando la sintaxis de uso.
-2. **Mayúsculas/minúsculas incorrectas en enumeraciones JSON de `TransformOp`**: `TransformOp`, `FilterPredicate`, `DerivedExpr`, `AggFunc` y `ScalarValue` se serializan con los nombres de variantes de `serde` en Rust (`FilterRows`, `Ge`, `Float64`, `AddDerivedColumn`, `Binary`, `Div`, `GroupAggregate`, `Sum`). Usar minúsculas (`filter_rows` o `sum`) falla al deserializar el JSON.
-3. **Uso de minúsculas en el identificador de tabla de `prisma-cli transform`**: `prisma-cli import ... --table Sales` guarda el `TableId` en minúsculas (`sales`), por lo que `prisma-cli transform <dir> <qid> sales ...` espera el `table_id` en minúsculas.
+**Resultado esperado:** la vista previa muestra una nueva columna `NetPerUnit`; para SaleID 101 vale `1200`.
 
-## Ejercicios adicionales
+**Error común / deshacer:** si escribiste un nombre de columna con espacios, usa el nombre exacto `Quantity`. Quita el paso si la división no era lo que querías.
 
-1. Vuelve a ejecutar `etl-cli` con `--filter Amount lt 300` y confirma que quedan 4 filas (`SaleID` 102, 106, 108, 110) con un total de `782.5`.
-2. Añade un paso `SortRows` sobre `sales_by_prod` mediante `prisma-cli transform` ordenando de forma descendente por `TotalAmount`:
-   `'{"SortRows":[{"col":"TotalAmount","ascending":false,"nulls_first":false}]}'`
-3. Convierte `Documentation/datasets/financial_sample.csv` a Parquet con `etl-cli` (sin `--filter` ni `--group-by`) e inspecciona el recuento de filas reportado en la salida estándar (`12 rows`).
+<a id="paso-6"></a>
+### Paso 6: Combinar ventas con productos
 
-Siguiente tutorial: [04. Analítica de inventario y recursos humanos](../04-inventory-and-hr-analytics/).
+**Objetivo:** enriquecer cada venta con nombre de producto, categoría y precio unitario.
+
+1. Con `sales` seleccionada en **Transformar**, elige **Combinar consulta**.
+2. Completa **Consulta derecha** `products`, **Clave izquierda** `ProductID`, **Clave derecha** `ProductID`, **Tipo de unión** `Left` y deja **Prefijo derecho** vacío (o escribe `Product_` si quieres prefijar las columnas).
+3. Pulsa **Agregar paso** y luego **Vista previa**. Si se informan claves duplicadas, revisa el aviso antes de continuar.
+
+**Resultado esperado:** la vista previa tiene 6 filas con las columnas de producto (`ProductName`, `Category`, `UnitPrice`) unidas a cada venta. Las 4 filas de importe bajo se filtraron antes de combinar.
+
+**Error común / deshacer:** si la unión devuelve más filas de las esperadas, revisa las claves y si `products` tiene `ProductID` duplicados. Si todo sale nulo, confirma que ambas claves se llaman `ProductID` y se convirtieron de forma coherente.
+
+<a id="paso-7"></a>
+### Paso 7: Previsualizar, aplicar y cargar al modelo
+
+**Objetivo:** enviar el resultado limpio del flujo al modelo del proyecto.
+
+1. En **Propiedades de consulta**, deja marcado **Cargar al modelo**.
+2. Opcionalmente renombra la consulta a `SalesClean` (clic derecho en la consulta y **Cambiar nombre de consulta…**).
+3. Pulsa **Vista previa** una última vez y luego **Aplicar**. Cuando se apliquen los cambios, pulsa **Cerrar y aplicar** para volver a la ventana principal.
+
+![Consulta de DataPrep aplicada y cargada en el modelo](/docs/bi/images/docs/dataprep-es.webp)
+
+*Figura 3. Los pasos aplicados construyen la tabla; Aplicar carga el resultado en el modelo.*
+
+**Resultado esperado:** de vuelta en la vista **Modelo**, aparece la tabla `SalesClean` con 6 filas y las columnas combinadas. Los CSV originales en disco no cambian.
+
+**Error común / deshacer:** si al cerrar avisa de cambios sin aplicar, pulsa **Aplicar** primero (o **Descartar** para conservar el estado anterior). Puedes reabrir DataPrep después para editar pasos; el historial aplicado se conserva.
+
+<a id="paso-8"></a>
+### Paso 8: Opcional — revisar el editor DTL
+
+**Objetivo:** ver la forma textual del mismo flujo.
+
+1. En DataPrep, pulsa **Editor DTL** en la pestaña **Inicio** (compatible con Power Query M).
+2. Pulsa **Cargar desde pasos** para mostrar el script generado por tus pasos aplicados.
+3. Usa **Validar y previsualizar** para comprobarlo. Pulsa **Aplicar a los pasos** solo si cambiaste el script a propósito.
+
+![Editor DTL con un script validado generado desde los pasos](/docs/bi/images/docs/dataprep-es.webp)
+
+*Figura 4. El editor DTL traduce entre pasos aplicados y un script compatible con Power Query M.*
+
+**Resultado esperado:** el editor DTL muestra un script válido con los pasos de origen, filtro, conversión, columna derivada y combinación.
+
+**Error común / deshacer:** si un paso muestra una insignia «DTL parcial» o «DTL no compatible», sigue editando con los pasos visuales. Descarta las ediciones del script no aplicadas al cerrar si no querías cambiar el flujo.
+
+## Lista de comprobación: lo lograste
+
+- [ ] Los orígenes `sales` y `products` se agregaron en DataPrep.
+- [ ] El flujo conserva filas con `Amount >= 300` (6 filas).
+- [ ] `ProductID` está convertido a `Int64`.
+- [ ] `NetPerUnit` equivale a `Amount / Quantity`.
+- [ ] La tabla combinada incluye columnas de producto y se carga en el modelo.
+- [ ] Los archivos CSV originales siguen intactos.
+
+## Reto opcional
+
+Añade un paso **Agrupar por** después de la combinación: agrupa por `Category` y suma `Amount` en `TotalAmount`. Luego crea un **Gráfico de columnas agrupadas** de `TotalAmount` por `Category` en una página nueva del informe.
+
+## Siguiente tutorial
+
+[04. Inventario y RR. HH. con matrices y YTD](../04-inventory-and-hr-analytics/): construye matrices con subtotales y medidas condicionales.

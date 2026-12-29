@@ -3,11 +3,11 @@ body.layout-strata {
   margin: 0;
   font-family: var(--font-strata);
   font-size: 16px;
-  line-height: 1.65;
-  color: #2f3439;
-  background: #ffffff;
+  line-height: 1.62;
+  color: var(--text);
+  background: var(--bg-elevated);
   display: grid;
-  grid-template-columns: minmax(240px, max-content) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 21vw, 260px) minmax(0, 1fr);
   align-items: start;
 }
 
@@ -15,11 +15,12 @@ body.layout-strata {
   position: sticky;
   top: 0;
   height: 100dvh;
-  max-width: 300px;
+  width: clamp(220px, 21vw, 260px);
+  max-width: 260px;
   background-color: var(--strata-bg);
   border-right: 1px solid var(--strata-border);
   color: var(--strata-ink);
-  padding: 24px 28px 28px;
+  padding: 24px 20px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -47,7 +48,7 @@ body.layout-strata {
 }
 
 .strata-brand-back:hover {
-  color: #ffffff;
+  color: var(--strata-ink-strong);
   text-decoration: none;
 }
 
@@ -91,7 +92,7 @@ body.layout-strata {
   .strata-lang-btn:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.45);
-    color: #ffffff;
+    color: var(--strata-ink-strong);
     text-decoration: none;
   }
 }
@@ -119,7 +120,7 @@ body.layout-strata {
 
 .strata-sidebar__inner {
   width: 100%;
-  max-width: 244px;
+  max-width: 100%;
   margin-left: auto;
 }
 
@@ -128,13 +129,6 @@ body.layout-strata {
   height: 84px;
   margin: 0 0 18px auto;
   border-radius: 18px;
-  transition: transform 220ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .strata-app-icon:hover {
-    transform: scale(1.04);
-  }
 }
 
 .strata-title {
@@ -185,21 +179,21 @@ body.layout-strata {
 
 @media (hover: hover) and (pointer: fine) {
   .strata-nav a:hover {
-    color: #f4f6f8;
+    color: var(--strata-ink-strong);
     border-right-color: rgba(255, 255, 255, 0.35);
     text-decoration: none;
   }
 }
 
 .strata-nav a[aria-current="page"] {
-  color: #ffffff;
+  color: var(--strata-ink-strong);
   font-weight: 600;
   border-right-color: var(--strata-accent-on-dark);
 }
 
 .strata-sidebar__footer {
   width: 100%;
-  max-width: 244px;
+  max-width: 100%;
   margin-left: auto;
   padding-top: 20px;
   border-top: 1px solid var(--strata-border);
@@ -223,8 +217,8 @@ body.layout-strata {
 }
 
 .strata-sidebar__footer a:hover {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
+  color: var(--strata-ink-strong);
+  border-bottom-color: var(--strata-ink-strong);
   text-decoration: none;
 }
 
@@ -255,11 +249,11 @@ body.layout-strata .container--prose {
 /* Prominent full-width screenshots inside Strata */
 body.layout-strata .screenshot-frame {
   width: 100%;
-  border: 1px solid #d5dbe3;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   overflow: hidden;
-  background: #f4f6f8;
-  transition: transform 220ms var(--ease-out), border-color 180ms var(--ease-out);
+  background: var(--bg-subtle);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 body.layout-strata .screenshot-frame img {
@@ -270,8 +264,8 @@ body.layout-strata .screenshot-frame img {
 
 @media (hover: hover) and (pointer: fine) {
   body.layout-strata .screenshot-frame:hover {
-    transform: translateY(-2px);
     border-color: var(--strata-accent);
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -286,35 +280,10 @@ body.layout-strata .screenshot-frame img {
   max-width: 780px;
 }
 
-/* Subtle purposeful animations */
-@keyframes inricateRiseIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.strata-main .product-hero {
-  animation: inricateRiseIn 340ms var(--ease-out) both;
-}
-
-.strata-main .product-hero .screenshot-frame {
-  animation: inricateRiseIn 420ms var(--ease-out) 80ms both;
-}
-
+/* Motion is limited to short, purposeful state transitions */
 .js-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
-}
-
-.js-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (min-width: 981px) {
@@ -327,8 +296,8 @@ body.layout-strata .screenshot-frame img {
 body.layout-strata .hero,
 body.layout-strata .hero--compact,
 body.layout-strata .product-hero {
-  padding-block: 56px 40px;
-  border-bottom: 1px solid #e4e7ec;
+  padding-block: 52px 36px;
+  border-bottom: 1px solid var(--border);
 }
 
 body.layout-strata .section {
@@ -336,46 +305,46 @@ body.layout-strata .section {
 }
 
 body.layout-strata .section--bordered {
-  border-top: 1px solid #e4e7ec;
+  border-top: 1px solid var(--border);
 }
 
 body.layout-strata .btn--primary {
   background: var(--strata-accent);
   border-color: var(--strata-accent);
-  color: #f4f6f8;
+  color: var(--strata-accent-text);
   border-radius: var(--radius-md);
 }
 
 body.layout-strata .btn--primary:hover {
   background: var(--strata-accent-hover);
   border-color: var(--strata-accent-hover);
-  color: #f4f6f8;
+  color: var(--strata-accent-text);
 }
 
 body.layout-strata .btn--secondary {
-  background: #ffffff;
-  border: 1px solid #c8cfd8;
-  color: #2f3439;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
   border-radius: var(--radius-md);
 }
 
 body.layout-strata .btn--secondary:hover {
   border-color: var(--strata-accent);
   color: var(--strata-accent);
-  background: #ffffff;
+  background: var(--bg-elevated);
 }
 
 body.layout-strata .strata-main a:not(.btn) {
-  color: var(--strata-accent);
+  color: var(--accent);
 }
 
 body.layout-strata .strata-main a:not(.btn):hover {
-  color: var(--strata-accent-hover);
+  color: var(--accent-hover);
 }
 
 body.layout-strata .site-footer {
-  border-top: 1px solid #e4e7ec;
-  background: #ffffff;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
   padding-block: 32px 20px;
 }
 
@@ -412,7 +381,6 @@ body.layout-strata .site-footer {
   }
   .strata-sidebar.is-open .strata-body {
     display: block;
-    animation: inricateRiseIn 200ms var(--ease-out) both;
   }
   .strata-sidebar__inner,
   .strata-sidebar__footer {
@@ -477,14 +445,6 @@ body.layout-strata .site-footer {
 
 /* Ultrawide / 4K / 5K balance */
 @media (min-width: 1920px) {
-  .strata-sidebar {
-    max-width: 340px;
-    padding: 32px 36px 36px;
-  }
-  .strata-sidebar__inner,
-  .strata-sidebar__footer {
-    max-width: 268px;
-  }
   body.layout-strata .strata-main > main,
   body.layout-strata .strata-main > .site-footer {
     max-width: 1360px;
@@ -563,12 +523,12 @@ body.layout-strata .site-footer {
 
 /* Native Lightbox Dialog */
 dialog.inricate-lightbox {
-  border: 1px solid #d0d4d8;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   padding: 16px;
   max-width: min(1080px, 94vw);
-  background: #f9fafb;
-  color: #2f3439;
+  background: var(--bg-elevated);
+  color: var(--text);
   opacity: 0;
   transform: scale(0.97);
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
@@ -592,9 +552,9 @@ dialog.inricate-lightbox::backdrop {
 }
 
 .inricate-lightbox__close {
-  border: 1px solid #c8cfd8;
-  background: #ffffff;
-  color: #2f3439;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
   border-radius: var(--radius-sm);
   padding: 4px 12px;
   font-family: inherit;
@@ -607,5 +567,5 @@ dialog.inricate-lightbox::backdrop {
   width: 100%;
   height: auto;
   border-radius: var(--radius-md);
-  border: 1px solid #e4e7ec;
+  border: 1px solid var(--border);
 }

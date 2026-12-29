@@ -1,195 +1,184 @@
 ---
-title: "05. Series temporales y consultas DAX"
-description: Tutorial avanzado que ejecuta consultas DEFINE, MEASURE, VAR, EVALUATE, SUMMARIZECOLUMNS, ORDER BY, DATE y EOMONTH en Ravel sobre fechas tipadas en Parquet.
+title: "05. Series de tiempo con DAX"
+description: Marca una tabla de fechas, crea medidas TOTALYTD y SAMEPERIODLASTYEAR, y evalúa consultas DAX mensuales en la vista Consulta de Decode BI.
 sidebar:
-  label: "05. Series temporales y DAX"
+  label: "05. Tiempo y DAX (30 min)"
 ---
 
-## Objetivo
+| Nivel | Tiempo estimado | Requisitos | Resultado final |
+|---|---|---|---|
+| Avanzado | 30 min | Decode BI abierto; `financial_sample.csv` descargado | Medidas de YTD, comparación interanual y margen, más consultas DAX verificadas en la vista Consulta |
 
-Escribir y ejecutar consultas analíticas DAX de múltiples cláusulas usando `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `ORDER BY`, `DATE` y `EOMONTH` mediante `ravel --query`, preservando el tipo `Date32` de las columnas de fecha a través de la ingesta Parquet.
+**Requisitos previos:** manejas medidas y `CALCULATE` (consulta [02. Modelo en estrella de ventas](../02-sales-star-schema/)).
 
-## Prerrequisitos
+**Lo que vas a construir:** un modelo pequeño de inteligencia de tiempo sobre seis meses de datos financieros de 2025. Marcarás una tabla de fechas, escribirás medidas `TOTALYTD`, `SAMEPERIODLASTYEAR` y `DIVIDE`, y ejecutarás consultas `EVALUATE` desde la vista **Consulta** de la app.
 
-- Haber completado [04. Analítica de inventario y recursos humanos](../04-inventory-and-hr-analytics/).
-- Binarios compilados `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) y `ravel` (`./Engines/Ravel/target/debug/ravel`).
-- Directorio temporal de trabajo como `/tmp/tutorial-05`.
+## Conjunto de datos
 
-## Datos utilizados
+Descarga [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) (12 filas, fechas mensuales del `2025-01-01` al `2025-06-01`, datos sintéticos).
 
-Este tutorial utiliza `datasets/financial_sample.csv` (12 filas mensuales desde `2025-01-01` hasta `2025-06-01`), convertido a Parquet para que `Date` se almacene como `Date32` de Arrow y Ravel lo cargue como `DataType::Date`.
+| Columna | Tipo | Ejemplo |
+|---|---|---|
+| `Segment` | Texto | `Government` |
+| `Country` | Texto | `Canada` |
+| `Product` | Texto | `Velo` |
+| `Date` | Fecha | `2025-01-01` |
+| `UnitsSold` | Número | `100` |
+| `GrossSales` | Número | `2000.00` |
+| `COGS` | Número | `1000.00` |
+| `Profit` | Número | `1000.00` |
 
-> **¿Por qué convertir primero a Parquet?** `ravel --add-table` (el cargador CSV simple) infiere fechas ISO sin formato explícito como `2025-01-01` en forma de `Text`, mientras que `etl-cli` infiere las fechas ISO como `Date32` de Arrow y escribe Parquet tipado. Al cargar ese archivo Parquet con `ravel --add-parquet-table`, `Date` queda vinculado al tipo nativo `Date` de Ravel, habilitando `DATE(...)`, `EOMONTH(...)` y predicados de rango (`>=`, `<=`).
+> **Límite de los datos:** la muestra cubre solo de enero a junio de 2025. Por eso `SAMEPERIODLASTYEAR` devuelve vacío: no hay fechas de 2024. El tutorial explica cómo comprobar la medida cuando existan filas del año anterior.
 
-## Instrucciones paso a paso
+## Pasos
 
-### Paso 1: Convertir `financial_sample.csv` a Parquet tipado y crear el proyecto
+1. [Crear el proyecto e importar los datos](#paso-1)
+2. [Marcar la tabla de fechas](#paso-2)
+3. [Crear medidas base y de inteligencia de tiempo](#paso-3)
+4. [Evaluar las medidas en la vista Consulta](#paso-4)
+5. [Añadir una página de informe con tarjetas y tabla por segmento](#paso-5)
 
-```sh
-rm -rf /tmp/tutorial-05 && mkdir -p /tmp/tutorial-05
+<a id="paso-1"></a>
+### Paso 1: Crear el proyecto e importar los datos
 
-./Engines/ETL/target/debug/etl-cli \
-  Documentation/datasets/financial_sample.csv \
-  /tmp/tutorial-05/financials.parquet
+**Objetivo:** cargar la muestra financiera en un proyecto nuevo.
 
-./Engines/Ravel/target/debug/ravel --create-project \
-  Documentation/datasets/sales.csv \
-  Documentation/datasets/products.csv \
-  ProductID ProductID \
-  "Total Revenue" "SUM(Fact[Amount])" \
-  /tmp/tutorial-05/base.rvpm
+1. Elige **Archivo > Nuevo proyecto…** (`⌘N`), nómbralo `Time Intelligence` y pulsa **Crear**.
+2. Usa **Inicio > Obtener datos > CSV** para importar `financial_sample.csv` como `Financials`.
+3. Confirma en **Modelo** que `Financials` tiene 12 filas y 8 columnas.
 
-./Engines/Ravel/target/debug/ravel --add-parquet-table \
-  /tmp/tutorial-05/base.rvpm \
-  /tmp/tutorial-05/financials.parquet \
-  FinPQ \
-  /tmp/tutorial-05/ts.rvpm
-```
+![Vista Modelo con la tabla Financials y la columna Date](/docs/bi/images/docs/model-es.webp)
 
-### Paso 2: Consultar límites trimestrales con `DEFINE VAR`, `DATE` y `EOMONTH`
+*Figura 1. La tabla `Financials` está cargada y lista para marcarla como tabla de fechas.*
 
-Ejecuta una consulta `DEFINE ... EVALUATE ROW(...)` que calcula las ventas del primer trimestre (`2025-01-01` a `2025-03-31`) frente al segundo trimestre (`2025-04-01` a `2025-06-30`) y el crecimiento intertrimestral:
+**Resultado esperado:** una tabla, `Financials`, con una columna `Date`.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query /tmp/tutorial-05/ts.rvpm '
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Q1 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 1, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 3, 1), 0)
-        )
-    MEASURE FinPQ[Q2 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 4, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 6, 1), 0)
-        )
-    VAR BaselineDate = DATE(2025, 1, 1)
-    VAR Q1End = EOMONTH(BaselineDate, 2)
-EVALUATE
-    ROW(
-        "Q1End", Q1End,
-        "Q1Sales", [Q1 Sales],
-        "Q2Sales", [Q2 Sales],
-        "Growth", DIVIDE([Q2 Sales] - [Q1 Sales], [Q1 Sales])
-    )
-'
-```
+**Error común / deshacer:** si la columna `Date` llega como texto, abre **Datos** para revisarla y vuelve a importar; las funciones de fecha DAX necesitan una columna de fecha real.
 
-### Paso 3: Agregación mensual con `SUMMARIZECOLUMNS` y `ORDER BY`
+<a id="paso-2"></a>
+### Paso 2: Marcar la tabla de fechas
 
-Agrega ventas, beneficio y margen mensuales ordenados cronológicamente:
+**Objetivo:** habilitar la inteligencia de tiempo sobre la columna `Date`.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query /tmp/tutorial-05/ts.rvpm '
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Margin] = DIVIDE([Total Profit], [Total Sales])
-EVALUATE
-    SUMMARIZECOLUMNS(
-        FinPQ[Date],
-        "Sales", [Total Sales],
-        "Profit", [Total Profit],
-        "Margin", [Margin]
-    )
-ORDER BY FinPQ[Date] ASC
-'
-```
+1. En **Modelo**, haz clic derecho en `Financials[Date]` y elige **Marcar como tabla de fechas**.
+2. Confirma el aviso «Marcado Financials[Date] como la tabla de fechas.» (o el mensaje equivalente de la app).
 
-### Paso 4: Comparación trimestral por segmento ordenada descendentemente
+**Resultado esperado:** `Financials[Date]` es la tabla de fechas activa para las funciones de inteligencia de tiempo.
 
-Ejecuta la consulta complementaria `../../examples/dax/financial_measures.dax` (`examples/dax/financial_measures.dax`), que resume Q1, Q2 y el crecimiento QoQ por `FinPQ[Segment]` ordenando de forma descendente por `[TotalSales]`:
+**Error común / deshacer:** si `TOTALYTD` o `SAMEPERIODLASTYEAR` falla más adelante con un mensaje sobre la tabla de fechas, repite este paso. Marcar otra columna de fecha sustituye la marca.
 
-```sh
-./Engines/Ravel/target/debug/ravel --query \
-  /tmp/tutorial-05/ts.rvpm \
-  "$(cat Documentation/examples/dax/financial_measures.dax)"
-```
+> **Buena práctica:** en producción usa una tabla de calendario continua dedicada (una fila por día). El tutorial marca la columna `Date` existente porque es la ruta verificada más rápida con esta muestra.
 
-## Expresiones DAX
+<a id="paso-3"></a>
+### Paso 3: Crear medidas base y de inteligencia de tiempo
+
+**Objetivo:** definir las medidas que usarás en consultas e informes.
+
+En **Modelo**, crea cada medida con **Nueva medida** y valídala:
 
 ```dax
-DEFINE
-    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
-    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
-    MEASURE FinPQ[Profit Margin] = DIVIDE([Total Profit], [Total Sales])
-    MEASURE FinPQ[Q1 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 1, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 3, 1), 0)
-        )
-    MEASURE FinPQ[Q2 Sales] =
-        CALCULATE(
-            [Total Sales],
-            FinPQ[Date] >= DATE(2025, 4, 1),
-            FinPQ[Date] <= EOMONTH(DATE(2025, 6, 1), 0)
-        )
-    MEASURE FinPQ[QoQ Growth] = DIVIDE([Q2 Sales] - [Q1 Sales], [Q1 Sales])
-EVALUATE
-    SUMMARIZECOLUMNS(
-        FinPQ[Segment],
-        "TotalSales", [Total Sales],
-        "TotalProfit", [Total Profit],
-        "ProfitMargin", [Profit Margin],
-        "Q1Sales", [Q1 Sales],
-        "Q2Sales", [Q2 Sales],
-        "QoQGrowth", [QoQ Growth]
-    )
-ORDER BY [TotalSales] DESC
+Total Sales = SUM('Financials'[GrossSales])
 ```
 
-## Resultados esperados
-
-### Consulta 1: Resumen `ROW` con `Q1End`, `Q1Sales`, `Q2Sales` y `Growth`
-
-```text
-Q1End	Q1Sales	Q2Sales	Growth
-2025-03-31	18450	26550	0.43902439024390244
+```dax
+Total Profit = SUM('Financials'[Profit])
 ```
 
-### Consulta 2: `SUMMARIZECOLUMNS` mensual ordenado por `FinPQ[Date] ASC`
-
-```text
-Date	Sales	Profit	Margin
-2025-01-01	5000	2500	0.5
-2025-02-01	9250	2250	0.24324324324324326
-2025-03-01	4200	1400	0.3333333333333333
-2025-04-01	9300	2400	0.25806451612903225
-2025-05-01	6100	2500	0.4098360655737705
-2025-06-01	11150	2550	0.22869955156950672
+```dax
+Profit Margin % = DIVIDE([Total Profit], [Total Sales])
 ```
 
-### Consulta 3: `financial_measures.dax` ordenado por `[TotalSales] DESC`
-
-```text
-Segment	TotalSales	TotalProfit	ProfitMargin	Q1Sales	Q2Sales	QoQGrowth
-Enterprise	22500	4500	0.2	6250	16250	1.6
-Government	9600	4500	0.46875	6800	2800	-0.5882352941176471
-Midmarket	7200	2700	0.375	3000	4200	0.4
-Small Business	5700	1900	0.3333333333333333	2400	3300	0.375
+```dax
+YTD Sales = TOTALYTD([Total Sales], 'Financials'[Date])
 ```
 
-## Explicación de los resultados
+```dax
+Prior Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Financials'[Date]))
+```
 
-- **`EOMONTH(start_date, months)`**: Con `BaselineDate = DATE(2025, 1, 1)` y desplazamiento `2`, `EOMONTH` avanza dos meses hasta marzo y devuelve el último día natural `2025-03-31`. Con desplazamiento `0`, `EOMONTH(DATE(2025, 6, 1), 0)` devuelve `2025-06-30`.
-- **Aislamiento de definiciones en `DEFINE`**: Las medidas y variables declaradas en `DEFINE` existen únicamente durante la ejecución de esa consulta y no modifican el modelo guardado en `.rvpm`.
-- **`SUMMARIZECOLUMNS` + `ORDER BY`**: `SUMMARIZECOLUMNS` construye el dominio de agrupación sobre `FinPQ[Date]` o `FinPQ[Segment]`, evalúa cada columna extendida en el contexto de fila resultante y `ORDER BY` ordena la tabla materializada antes de imprimirla. Observa que `Enterprise` creció `+160%` (`6250` -> `16250`), mientras que `Government` se contrajo `-58.82%` (`6800` -> `2800`).
+```dax
+YoY Growth % = DIVIDE([Total Sales] - [Prior Year Sales], [Prior Year Sales])
+```
 
-## Errores comunes
+Formatos: `#,##0.00` para importes y `0.0%` para porcentajes.
 
-1. **Incompatibilidad de tipos en filtros de fecha sobre CSV simples**: Ejecutar `FinPQ[Date] >= DATE(2025, 1, 1)` sobre una tabla importada con `ravel --add-table` (CSV simple) falla con `filter type does not match ...` porque el CSV simple carga las fechas como `Text`. Convierte a Parquet con `etl-cli` e importa mediante `--add-parquet-table` (o usa `Table::from_csv_typed` en Rust).
-2. **Usar `DATESBETWEEN`, `TOTALYTD` o `SAMEPERIODLASTYEAR` sin tabla de fechas marcada**: Ravel exige metadatos explícitos de tabla de fechas (`Model::mark_date_table`) para las funciones integradas de inteligencia temporal; invocarlas sobre una tabla sin marcar falla con `time-intelligence functions require a date table marked with Model::mark_date_table`. Usa límites explícitos `DATE` / `EOMONTH` en `CALCULATE` para consultas ad hoc, o marca la tabla de fechas mediante la API Rust o los ajustes del modelo en Decode BI.
-3. **Ordenar por alias de expresión frente a nombre de columna**: En `ORDER BY`, referencia una columna de agrupación existente (`FinPQ[Date]`) o un alias de columna de salida entre corchetes (`[TotalSales]`).
+![Hoja de medida con YTD Sales validada](/docs/bi/images/docs/measure-es.webp)
 
-## Ejercicios adicionales
+*Figura 2. Valida cada medida de inteligencia de tiempo antes de usarla en una consulta o visual.*
 
-1. Modifica la Consulta 2 para agrupar por `FinPQ[Country]` en lugar de `FinPQ[Date]` y ordena por `[Margin] DESC`. Verifica que `Germany` suma `13550` en ventas y `4150` en beneficio (`0.306273...` de margen).
-2. Añade `DEFINE TABLE Dates = CALENDAR(DATE(2025, 1, 1), DATE(2025, 6, 30))` y evalúa `ROW("CalendarDays", COUNTROWS(Dates))` para comprobar los `181` días del primer semestre de 2025.
-3. Combina `DEFINE VAR` con un filtro por umbral: declara `VAR MinSale = 5000` y evalúa `FILTER(FinPQ, FinPQ[GrossSales] >= MinSale) ORDER BY FinPQ[GrossSales] DESC` (3 filas: `8750`, `7500`, `6250`).
+**Resultado esperado:** `Total Sales` = 45.000,00; `Total Profit` = 13.600,00; `Profit Margin %` = 30,2%; y `YTD Sales` = 45.000,00 al cierre de junio. `Prior Year Sales` y `YoY Growth %` quedan vacías porque la muestra no tiene filas de 2024.
 
-Volver al [Resumen de tutoriales](../).
+**Error común / deshacer:** si `YTD Sales` devuelve un error sobre la tabla de fechas, vuelve al paso 2. Si `Prior Year Sales` está vacía, ese es el resultado esperado con estos datos: no la «arregles» cambiando el DAX.
+
+<a id="paso-4"></a>
+### Paso 4: Evaluar las medidas en la vista Consulta
+
+**Objetivo:** ejecutar consultas DAX directamente en la app.
+
+1. Abre **Consulta** en la barra lateral izquierda.
+2. En el editor de consulta DAX, sustituye el marcador de posición por:
+
+   ```dax
+   EVALUATE
+   SUMMARIZECOLUMNS(
+     'Financials'[Segment],
+     "Total Sales", [Total Sales],
+     "YTD Sales", [YTD Sales],
+     "Profit Margin %", [Profit Margin %],
+     "Prior Year Sales", [Prior Year Sales]
+   )
+   ```
+
+3. Pulsa **Ejecutar**. La cuadrícula de resultados muestra una fila por segmento con las columnas de medidas.
+4. Ejecuta una segunda consulta para comprobar totales generales:
+
+   ```dax
+   EVALUATE
+   ROW(
+     "Total Sales", [Total Sales],
+     "YTD Sales", [YTD Sales],
+     "Profit Margin %", [Profit Margin %],
+     "YoY Growth %", [YoY Growth %]
+   )
+   ```
+
+![Vista Consulta con resultados de SUMMARIZECOLUMNS por segmento](/docs/bi/images/docs/workspace-es.webp)
+
+*Figura 3. La vista Consulta ejecuta expresiones EVALUATE contra el modelo local y muestra una cuadrícula de resultados.*
+
+**Resultado esperado:** la consulta por segmento devuelve cuatro filas; la fila de totales muestra `Total Sales` 45.000 y `YTD Sales` 45.000. `Prior Year Sales` y `YoY Growth %` quedan vacías, como se explicó.
+
+**Error común / deshacer:** un error DAX suele indicar una medida sin guardar o un nombre mal escrito; las referencias a medidas usan `[Nombre de medida]` sin prefijo de tabla. Vacía el editor y pega la consulta de nuevo si hace falta.
+
+<a id="paso-5"></a>
+### Paso 5: Añadir una página de informe con tarjetas y tabla por segmento
+
+**Objetivo:** presentar las medidas validadas en un informe.
+
+1. Cambia a **Informe** y añade tres **Tarjetas**: `Total Sales`, `YTD Sales` y `Profit Margin %`.
+2. Añade una **Tabla** con `Financials[Segment]` y las medidas `Total Sales`, `YTD Sales` y `Profit Margin %`.
+3. Guarda el proyecto con **Archivo > Guardar** (`⌘S`).
+
+![Página de informe con tarjetas de ventas, ventas YTD, margen y tabla por segmento](/docs/bi/images/docs/report-es.webp)
+
+*Figura 4. Las tarjetas resumen las medidas; la tabla las desglosa por segmento.*
+
+**Resultado esperado:** las tarjetas muestran 45.000,00 / 45.000,00 / 30,2%; la tabla tiene una fila por segmento con las mismas medidas.
+
+**Error común / deshacer:** la columna `Date` no se ofrece como categoría de gráfico porque la agrupación de visuales trabaja con columnas de texto. Usa la vista **Consulta** (paso 4) o añade una columna de periodo de texto en DataPrep si necesitas un eje mensual. Quita una tarjeta con Suprimir o Deshacer si colocaste la medida equivocada.
+
+## Lista de comprobación: lo lograste
+
+- [ ] `Financials[Date]` está marcada como tabla de fechas.
+- [ ] Hay seis medidas guardadas, incluidas `YTD Sales`, `Prior Year Sales` y `YoY Growth %`.
+- [ ] La vista Consulta ejecuta `SUMMARIZECOLUMNS` y devuelve cuatro filas de segmento.
+- [ ] El informe muestra tarjetas y una tabla por segmento.
+- [ ] Sabes explicar por qué `Prior Year Sales` queda vacía con estos datos.
+
+## Reto opcional
+
+Añade una versión 2024 del archivo con las mismas columnas (por ejemplo, seis filas mensuales con fechas de 2024), impórtala como `Financials2024` y actualiza la medida `Total Sales` para agregar ambas tablas; vuelve a ejecutar la vista Consulta. `Prior Year Sales` y `YoY Growth %` deberían devolver valores para los meses en común. Si prefieres un visual, crea una columna de texto `Month Name` en DataPrep con **Extraer fecha** y úsala en un **Gráfico de líneas**.
+
+## Siguiente tutorial
+
+[06. Panel operativo (Call Center y SLA)](../06-operational-reporting-dashboard/): construye un panel operativo multitabla con medidas de SLA y tasa de abandono.

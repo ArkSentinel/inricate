@@ -1,63 +1,84 @@
 ---
-title: Progressive Tutorials
-description: Guided, reproducible tutorials from beginner to advanced using Decode BI, Ravel, and ETL with deterministic datasets.
+title: Guided Tutorials
+description: Step-by-step Decode BI tutorials for macOS with practice datasets, exact UI labels, screenshots, and expected results.
 sidebar:
   label: Overview
 ---
 
-This tutorial track takes you from your first single-table `prisma-cli` project to multi-table star schemas, ETL transformation pipelines, operational analytics, and `DEFINE` / `EVALUATE` analytical DAX queries in Ravel.
+These tutorials walk you through building real reports and models in the **Decode BI macOS app**—no terminal or scripting required. Each one lists the level, estimated time, dataset, concrete UI actions, screenshots, expected results, and a final checklist.
 
-Every command, formula, and expected output in these tutorials has been executed against the synthetic datasets in `datasets/README/` and the binaries in this workspace.
+Decode BI is a local-first, paid Mac App Store app (USD 19.99, one-time purchase, no subscription or in-app purchases). It is coming soon to the Mac App Store; when it is available, install it from the App Store and follow these guides in order.
 
-## Learning Path
+![Decode BI report workspace with a finished page](/docs/bi/images/docs/report-en.webp)
+
+*The tutorials take you from an empty project to a shareable report page.*
+
+## Learning path
 
 ```mermaid
 flowchart LR
-    T1["01. First Project<br/>(Beginner)"] --> T2["02. Star Schema<br/>(Intermediate)"]
-    T2 --> T3["03. ETL Preparation<br/>(Intermediate)"]
-    T3 --> T4["04. Inventory & HR<br/>(Intermediate/Advanced)"]
-    T4 --> T5["05. Time Series & DAX Queries<br/>(Advanced)"]
-    T5 --> T6["06. Operational Control<br/>(SLA Dashboard)"]
+    T1["01. First Report"] --> T2["02. Sales Star Schema"]
+    T2 --> T3["03. DataPrep"]
+    T3 --> T4["04. Inventory & HR"]
+    T3 --> T5["05. Time & DAX"]
+    T5 --> T6["06. Operational Dashboard"]
+    T4 --> T7["07. Tabular Reporting"]
+    T6 --> T8["08. Executive Finance"]
+    T7 --> T9["09. Sales Funnel & Territories"]
 ```
 
-| Tutorial | Level | Primary Tools | Core Concepts |
-|---|---|---|---|
-| [01. First Project: Financial Sample](01-first-project-financial/) | Beginner | `prisma-cli` | Project init, CSV import, scalar measures (`SUM`, `DIVIDE`), dimensional queries, CSV/PDF export |
-| [02. Sales & Products Star Schema](02-sales-star-schema/) | Intermediate | `ravel` | 1:N relationships, `RELATED`, `SUMX`, `CALCULATE`, `DIVIDE`, grouped evaluation |
-| [03. ETL Data Preparation](03-etl-data-preparation/) | Intermediate | `etl-cli`, `prisma-cli`, `etl-transform` | CLI Parquet pipelines, Power Query M (`let/in`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`), `TransformOp` JSON |
-| [04. Inventory & HR Analytics](04-inventory-and-hr-analytics/) | Intermediate / Advanced | `prisma-cli` | Conditional alerts (`IF`, `COUNTROWS`, `FILTER`), `BLANK` coercion, `CALCULATE`, `AVERAGEX`, `DATEDIFF` |
-| [05. Time Series & DAX Queries](05-time-series-and-dax-queries/) | Advanced | `etl-cli`, `ravel --query` | Typed Parquet dates, `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `DATE`, `EOMONTH`, `ORDER BY` |
-| [06. Operational Reporting Dashboard (Call Center & SLA)](06-operational-reporting-dashboard/) | Intermediate / Operational | `Decode BI` (GUI) | 3-table Star Schema (`FactCalls`, `DimAgent`, `DimQueue`), KPI cards, hourly SLA column chart, agent performance table, CSAT donut with centered Total |
-| [07. Tabular & Matrix Reporting (P&L and General Ledger)](07-tabular-reporting/) | Intermediate / Finance | `Decode BI` (GUI) | Cost-center matrix, detailed ledger table, A4/Letter paginated setup, vector PDF and Excel export |
-| [08. Executive Finance & Variance BI](08-executive-finance-bi/) | Intermediate / Executive | `Decode BI` (GUI) | KPIs with budget target delta (`↑`), Actual vs Budget columns, monthly trend, and P&L Waterfall bridge |
-| [09. Sales Pipeline, Funnel & Territory Analytics](09-sales-funnel-territory/) | Intermediate / Sales | `Decode BI` (GUI) | 4-table Star Schema, conversion Funnel, product-line Treemap, and regional Bar chart |
+## Getting started
 
-## Datasets Overview
-
-All tutorials use the small, deterministic, synthetic CSV files in `datasets/README/`:
-
-| Dataset | Domain | Rows | Columns | Used In |
+| Tutorial | Level | Time | What you will achieve | Dataset |
 |---|---|---|---|---|
-| `datasets/financial_sample.csv` | Finance | 12 | `Segment`, `Country`, `Product`, `Date`, `UnitsSold`, `GrossSales`, `COGS`, `Profit` | Tutorials 01, 05 |
-| `datasets/products.csv` | Retail | 6 | `ProductID`, `ProductName`, `Category`, `UnitPrice` | Tutorial 02 |
-| `datasets/sales.csv` | Retail | 10 | `SaleID`, `OrderDate`, `ProductID`, `Quantity`, `Discount`, `Amount` | Tutorials 02, 03 |
-| `datasets/inventory.csv` | Operations | 8 | `Warehouse`, `SKU`, `OnHand`, `ReorderPoint`, `UnitCost` | Tutorial 04 |
-| `datasets/hr_employees.csv` | Human Resources | 8 | `EmpID`, `Department`, `HireDate`, `Salary`, `Active` | Tutorial 04 |
+| [01. Your First Report in 15 Minutes](01-first-project-financial/) | Beginner | 15 min | Create a project, import a CSV, add 3 DAX measures, build a card + column chart, save, export PDF | [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) |
+| [02. Sales Star Schema](02-sales-star-schema/) | Beginner–Intermediate | 25 min | Relate two tables `*:1`, mark a date table, write `CALCULATE`/`DIVIDE` measures, add slicers | [`sales.csv`](/docs/bi/datasets/sales.csv), [`products.csv`](/docs/bi/datasets/products.csv) |
+| [03. Clean and Combine Data with DataPrep](03-etl-data-preparation/) | Intermediate | 20–25 min | Filter, cast, add a custom column, join two queries, preview, and load to the model | [`sales.csv`](/docs/bi/datasets/sales.csv), [`products.csv`](/docs/bi/datasets/products.csv) |
 
-## Runnable Companion Examples
+## Reports and dashboards
 
-Ready-to-run scripts and formula files accompanying these tutorials are stored in `../../examples/` (`examples/README/`):
+| Tutorial | Level | Time | What you will achieve | Dataset |
+|---|---|---|---|---|
+| [04. Inventory and HR with Matrices and YTD](04-inventory-and-hr-analytics/) | Intermediate | 30 min | Build a matrix with totals and subtotals, conditional and HR measures, and preview role security | [`inventory.csv`](/docs/bi/datasets/inventory.csv), [`hr_employees.csv`](/docs/bi/datasets/hr_employees.csv) |
+| [06. Operational Reporting Dashboard (Call Center & SLA)](06-operational-reporting-dashboard/) | Intermediate | 35–40 min | Star schema of 3 tables, SLA/abandon measures, KPI cards, agent table, sentiment donut | Three inline CSVs included in the tutorial |
+| [07. Tabular & Matrix Reporting (P&L and General Ledger)](07-tabular-reporting/) | Intermediate | 25–30 min | Actual vs Budget measures, cost-center matrix, account table, Vector PDF and Excel export | Three inline CSVs included in the tutorial |
 
-- `basic_math.dax` (`examples/dax/basic_math.dax`): Standalone scalar DAX expression for `ravel`.
-- `financial_measures.dax` (`examples/dax/financial_measures.dax`): Multi-measure `DEFINE / EVALUATE` query for `ravel --query`.
-- `sales_cleanup.pq` (`examples/m/sales_cleanup.pq`): Power Query M script for the `etl-transform` M evaluator.
-- `prisma_financial_workflow.sh` (`examples/cli/prisma_financial_workflow.sh`): Complete shell workflow for Tutorial 01.
+## Advanced and demo
 
-## Prerequisites Across All Tutorials
+| Tutorial | Level | Time | What you will achieve | Dataset |
+|---|---|---|---|---|
+| [05. Time Intelligence with DAX](05-time-series-and-dax-queries/) | Advanced | 30 min | Mark a date table, write `TOTALYTD` and `SAMEPERIODLASTYEAR` measures, run DAX queries in the Query view | [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) |
+| [08. Executive Finance & Variance BI (Waterfall & Trend)](08-executive-finance-bi/) | Intermediate | 25 min | Revenue/Budget/EBITDA cards, department variance, waterfall bridge, and monthly trend | Three inline CSVs included in the tutorial |
+| [09. Sales Pipeline, Funnel & Territory Analytics](09-sales-funnel-territory/) | Intermediate | 25 min | Four-table star schema, conversion funnel, product treemap, territory bars, and cross-filtering | Four inline CSVs included in the tutorial |
 
-1. Run commands from the workspace root (`inricate/`).
-2. Ensure the workspace CLI binaries are built or available on your `PATH`:
-   - `prisma-cli` (`Applications/Prisma/target/debug/prisma-cli`)
-   - `ravel` (`Engines/Ravel/target/debug/ravel`)
-   - `etl-cli` (`Engines/ETL/target/debug/etl-cli`)
-3. Use a temporary scratch directory (such as `/tmp/prisma-tutorials`) for generated projects, `.rvpm` containers, Parquet files, and exports so the repository stays clean.
+## Practice data
+
+All datasets are small, deterministic, synthetic CSVs with no personal data. Download them before starting:
+
+| Dataset | Domain | Rows | Used in |
+|---|---|---|---|
+| [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) | Finance | 12 | 01, 05 |
+| [`sales.csv`](/docs/bi/datasets/sales.csv) | Retail sales | 10 | 02, 03 |
+| [`products.csv`](/docs/bi/datasets/products.csv) | Product catalog | 6 | 02, 03 |
+| [`inventory.csv`](/docs/bi/datasets/inventory.csv) | Operations | 8 | 04 |
+| [`hr_employees.csv`](/docs/bi/datasets/hr_employees.csv) | Human resources | 8 | 04 |
+
+Tutorials 06–09 embed their smaller practice files directly in the page so you can save them next to the other CSVs.
+
+## What you need
+
+- A Mac with Decode BI installed from the Mac App Store (coming soon; USD 19.99 one-time purchase).
+- The dataset files for the tutorial you want to follow.
+- No account, cloud connection, or internet access is required to work with your data.
+
+## For developers
+
+Looking for command-line automation? The developer CLI tutorials are documented under **Developers**—start with the CLI Automation Tutorials below:
+
+- [CLI Automation Tutorials](../developers/tutorials/)
+- [Developer Reference](../developers/)
+- [Glossary](../glossary/)
+
+## Found a mismatch?
+
+If a button label or result differs from your build, note your Decode BI version and the exact step. Tutorials are tested against the candidate Mac App Store build before each release.

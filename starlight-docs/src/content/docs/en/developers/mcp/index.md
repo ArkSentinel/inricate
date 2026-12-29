@@ -79,6 +79,6 @@ Every `tools/call` invocation appends one JSON line to `journal/mcp-audit.jsonl`
 
 ## Related Pages
 
-- [prisma-mcp Tool Reference](./prisma-mcp/)
+- [prisma-mcp Tool Reference](prisma-mcp/)
 - [Command Registry](../command-registry/)
 - OBID CLI and MCP Server

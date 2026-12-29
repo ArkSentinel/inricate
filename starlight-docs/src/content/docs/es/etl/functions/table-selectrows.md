@@ -36,7 +36,7 @@ Ninguno
 Filtra las filas de una tabla mediante una función predicado por fila.
 
 ## 10. Comportamiento con BLANK / null
-Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun el motor M local.
+Propaga `null` en funciones escalares anulables u omite `null` en agregaciones de lista segun `m_eval.rs`.
 
 ## 11. Tratamiento de valores nulos o vacios
 Las listas y tablas vacias devuelven estructuras vacias o `0`/`null` segun la funcion.
@@ -73,20 +73,23 @@ in
 Valores `MValue` en memoria acordes a la firma de parametros.
 
 ## 19. Resultado esperado
-Value of type `table` 
+Value of type `table` (verified in `m_eval.rs` unit/integration suite)
 
 ## 20. Casos limite
-El comportamiento en casos límite sigue la documentación de compatibilidad M.
+Consulte `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs` y `m_and_session.rs`.
 
 ## 21. Diferencias conocidas respecto a Microsoft Power Query M
-Disponibilidad: `Disponible`. Keeps rows only when `condition(row)` returns `true`; `null` and `false` exclude the row; M error values propagate immediately.
+Estado de compatibilidad: `SUPPORTED_LOCAL_ONLY`. Keeps rows only when `condition(row)` returns `true`; `null` and `false` exclude the row; M error values propagate immediately.
 
 ## 22. Funciones relacionadas
 Consulte el [Indice de funciones M](../).
 
 ## 23. Estado de soporte
-`Disponible`
+`SUPPORTED_LOCAL_ONLY` (Estado de implementacion: `implemented`, Validacion: `TESTED_IN_SUITE`)
 
 ## 24. Version de introduccion
-`0.1.0` (el motor de preparación de datos)
+`0.1.0` (`etl-transform`)
 
+## 25. Referencias internas a implementacion y pruebas
+- Codigo fuente: `Engines/ETL/crates/etl-transform/src/m_eval.rs:1794`
+- Pruebas: `Engines/ETL/crates/etl-transform/tests/m_semantics_and_adversarial.rs`, `m_and_session.rs`

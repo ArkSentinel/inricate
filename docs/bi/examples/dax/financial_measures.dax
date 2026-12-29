@@ -1,0 +1,35 @@
+-- DAX analytical query over the FinPQ table (financial_sample.csv imported via Parquet).
+-- Runnable with:
+--   ravel --query <project.rvpm> "$(cat Documentation/examples/dax/financial_measures.dax)"
+--
+-- See Documentation/examples/README.md for project setup steps.
+
+DEFINE
+    MEASURE FinPQ[Total Sales] = SUM(FinPQ[GrossSales])
+    MEASURE FinPQ[Total COGS] = SUM(FinPQ[COGS])
+    MEASURE FinPQ[Total Profit] = SUM(FinPQ[Profit])
+    MEASURE FinPQ[Profit Margin] = DIVIDE([Total Profit], [Total Sales])
+    MEASURE FinPQ[Q1 Sales] =
+        CALCULATE(
+            [Total Sales],
+            FinPQ[Date] >= DATE(2025, 1, 1),
+            FinPQ[Date] <= EOMONTH(DATE(2025, 3, 1), 0)
+        )
+    MEASURE FinPQ[Q2 Sales] =
+        CALCULATE(
+            [Total Sales],
+            FinPQ[Date] >= DATE(2025, 4, 1),
+            FinPQ[Date] <= EOMONTH(DATE(2025, 6, 1), 0)
+        )
+    MEASURE FinPQ[QoQ Growth] = DIVIDE([Q2 Sales] - [Q1 Sales], [Q1 Sales])
+EVALUATE
+    SUMMARIZECOLUMNS(
+        FinPQ[Segment],
+        "TotalSales", [Total Sales],
+        "TotalProfit", [Total Profit],
+        "ProfitMargin", [Profit Margin],
+        "Q1Sales", [Q1 Sales],
+        "Q2Sales", [Q2 Sales],
+        "QoQGrowth", [QoQ Growth]
+    )
+ORDER BY [TotalSales] DESC

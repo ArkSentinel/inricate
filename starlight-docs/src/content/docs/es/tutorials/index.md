@@ -1,63 +1,84 @@
 ---
-title: Tutoriales progresivos
-description: Tutoriales guiados y reproducibles de nivel principiante a avanzado usando Decode BI, Ravel y ETL con conjuntos de datos deterministas.
+title: Tutoriales guiados
+description: Tutoriales paso a paso de Decode BI para macOS con datos de práctica, etiquetas exactas de la interfaz, capturas y resultados esperados.
 sidebar:
   label: Resumen
 ---
 
-Esta ruta de aprendizaje te lleva desde tu primer proyecto de una sola tabla con `prisma-cli` hasta modelos en esquema de estrella multitabla, tuberías de transformación ETL, analítica operativa y consultas analíticas DAX con `DEFINE` / `EVALUATE` en Ravel.
+Estos tutoriales te acompañan a construir informes y modelos reales en la **app macOS de Decode BI**, sin terminal ni scripts. Cada uno indica nivel, tiempo estimado, conjunto de datos, acciones concretas en la interfaz, capturas, resultados esperados y una lista de comprobación final.
 
-Cada comando, fórmula y resultado esperado de estos tutoriales ha sido ejecutado contra los conjuntos de datos sintéticos en `datasets/README/` y los binarios de este espacio de trabajo.
+Decode BI es una app local-first de pago en Mac App Store (USD 19.99, pago único, sin suscripción ni compras dentro de la app). Próximamente en Mac App Store; cuando esté disponible, instálala desde la App Store y sigue estas guías en orden.
+
+![Espacio de trabajo de Decode BI con una página terminada](/docs/bi/images/docs/report-es.webp)
+
+*Los tutoriales te llevan de un proyecto vacío a una página de informe lista para compartir.*
 
 ## Ruta de aprendizaje
 
 ```mermaid
 flowchart LR
-    T1["01. Primer proyecto<br/>(Principiante)"] --> T2["02. Esquema en estrella<br/>(Intermedio)"]
-    T2 --> T3["03. Preparación ETL<br/>(Intermedio)"]
-    T3 --> T4["04. Inventario y RR. HH.<br/>(Intermedio/Avanzado)"]
-    T4 --> T5["05. Series temporales y DAX<br/>(Avanzado)"]
-    T5 --> T6["06. Control Operacional<br/>(Dashboard SLA)"]
+    T1["01. Primer informe"] --> T2["02. Esquema estrella"]
+    T2 --> T3["03. DataPrep"]
+    T3 --> T4["04. Inventario y RR. HH."]
+    T3 --> T5["05. Tiempo y DAX"]
+    T5 --> T6["06. Panel operativo"]
+    T4 --> T7["07. Informes tabulares"]
+    T6 --> T8["08. Finanzas ejecutivas"]
+    T7 --> T9["09. Embudo y territorios"]
 ```
 
-| Tutorial | Nivel | Herramientas principales | Conceptos clave |
-|---|---|---|---|
-| [01. Primer proyecto: muestra financiera](01-first-project-financial/) | Principiante | `prisma-cli` | Inicialización de proyecto, importación CSV, medidas escalares (`SUM`, `DIVIDE`), consultas por dimensión, exportación CSV/PDF |
-| [02. Esquema en estrella de ventas y productos](02-sales-star-schema/) | Intermedio | `ravel` | Relaciones `1:N`, `RELATED`, `SUMX`, `CALCULATE`, `DIVIDE`, evaluación agrupada |
-| [03. Preparación de datos con ETL](03-etl-data-preparation/) | Intermedio | `etl-cli`, `prisma-cli`, `etl-transform` | Tuberías CLI hacia Parquet, Power Query M (`let/in`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`), JSON `TransformOp` |
-| [04. Analítica de inventario y recursos humanos](04-inventory-and-hr-analytics/) | Intermedio / Avanzado | `prisma-cli` | Alertas condicionales (`IF`, `COUNTROWS`, `FILTER`), coerción de `BLANK`, `CALCULATE`, `AVERAGEX`, `DATEDIFF` |
-| [05. Series temporales y consultas DAX](05-time-series-and-dax-queries/) | Avanzado | `etl-cli`, `ravel --query` | Fechas tipadas en Parquet, `DEFINE`, `MEASURE`, `VAR`, `EVALUATE`, `SUMMARIZECOLUMNS`, `DATE`, `EOMONTH`, `ORDER BY` |
-| [06. Dashboard de Control Operacional (Call Center y SLA)](06-operational-reporting-dashboard/) | Intermedio / Operacional | `Decode BI` (GUI) | Esquema en estrella de 3 tablas (`FactCalls`, `DimAgent`, `DimQueue`), KPIs, cumplimiento SLA por hora, rendimiento por agente, dona CSAT con Total |
-| [07. Informes Tabulares y Matriz Financiera](07-tabular-reporting/) | Intermedio / Financiero | `Decode BI` (GUI) | Matriz por centro de costo, tabla contable detallada, configuración de página A4/Carta, exportación PDF vectorial y Excel |
-| [08. Dashboard Ejecutivo de Finanzas y Varianza](08-executive-finance-bi/) | Intermedio / Ejecutivo | `Decode BI` (GUI) | KPIs con delta vs presupuesto (`↑`), columnas Real vs Presupuesto, tendencia mensual y puente P&L Waterfall |
-| [09. Analítica Comercial: Embudo y Territorio](09-sales-funnel-territory/) | Intermedio / Comercial | `Decode BI` (GUI) | Esquema estrella de 4 tablas, gráfico Funnel de conversión, Treemap por línea de producto y barras por territorio |
+## Primeros pasos
 
-## Resumen de conjuntos de datos
-
-Todos los tutoriales emplean los archivos CSV sintéticos, pequeños y deterministas ubicados en `datasets/README/`:
-
-| Conjunto de datos | Dominio | Filas | Columnas | Usado en |
+| Tutorial | Nivel | Duración | Qué vas a lograr | Conjunto de datos |
 |---|---|---|---|---|
-| `datasets/financial_sample.csv` | Finanzas | 12 | `Segment`, `Country`, `Product`, `Date`, `UnitsSold`, `GrossSales`, `COGS`, `Profit` | Tutoriales 01, 05 |
-| `datasets/products.csv` | Ventas / Catálogo | 6 | `ProductID`, `ProductName`, `Category`, `UnitPrice` | Tutorial 02 |
-| `datasets/sales.csv` | Ventas / Hechos | 10 | `SaleID`, `OrderDate`, `ProductID`, `Quantity`, `Discount`, `Amount` | Tutoriales 02, 03 |
-| `datasets/inventory.csv` | Operaciones | 8 | `Warehouse`, `SKU`, `OnHand`, `ReorderPoint`, `UnitCost` | Tutorial 04 |
-| `datasets/hr_employees.csv` | Recursos humanos | 8 | `EmpID`, `Department`, `HireDate`, `Salary`, `Active` | Tutorial 04 |
+| [01. Tu primer informe en 15 minutos](01-first-project-financial/) | Principiante | 15 min | Crear un proyecto, importar un CSV, añadir 3 medidas DAX, armar tarjeta + gráfico de columnas, guardar y exportar PDF | [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) |
+| [02. Modelo en estrella de ventas](02-sales-star-schema/) | Principiante–Intermedio | 25 min | Relacionar dos tablas `*:1`, marcar tabla de fechas, escribir medidas con `CALCULATE`/`DIVIDE`, añadir segmentadores | [`sales.csv`](/docs/bi/datasets/sales.csv), [`products.csv`](/docs/bi/datasets/products.csv) |
+| [03. Limpiar y combinar datos con DataPrep](03-etl-data-preparation/) | Intermedio | 20–25 min | Filtrar, cambiar tipos, añadir columna personalizada, combinar dos consultas, previsualizar y cargar al modelo | [`sales.csv`](/docs/bi/datasets/sales.csv), [`products.csv`](/docs/bi/datasets/products.csv) |
 
-## Ejemplos ejecutables complementarios
+## Informes y paneles
 
-Los scripts y archivos de fórmulas listos para ejecutar que acompañan a estos tutoriales se encuentran en `../../examples/` (`examples/README/`):
+| Tutorial | Nivel | Duración | Qué vas a lograr | Conjunto de datos |
+|---|---|---|---|---|
+| [04. Inventario y RR. HH. con matrices y YTD](04-inventory-and-hr-analytics/) | Intermedio | 30 min | Construir una matriz con totales y subtotales, medidas condicionales y de RR. HH., y previsualizar seguridad por roles | [`inventory.csv`](/docs/bi/datasets/inventory.csv), [`hr_employees.csv`](/docs/bi/datasets/hr_employees.csv) |
+| [06. Panel operativo (Call Center y SLA)](06-operational-reporting-dashboard/) | Intermedio | 35–40 min | Esquema en estrella de 3 tablas, medidas de SLA/abandono, tarjetas KPI, tabla de agentes y dona de sentimiento | Tres CSV incluidos en el tutorial |
+| [07. Informes tabulares y matriz (P&L y Mayor)](07-tabular-reporting/) | Intermedio | 25–30 min | Medidas Real vs Presupuesto, matriz por centro de costo, tabla por cuenta y exportación a PDF vectorial y Excel | Tres CSV incluidos en el tutorial |
 
-- `basic_math.dax` (`examples/dax/basic_math.dax`): Expresión escalar DAX independiente para `ravel`.
-- `financial_measures.dax` (`examples/dax/financial_measures.dax`): Consulta `DEFINE / EVALUATE` multimedida para `ravel --query`.
-- `sales_cleanup.pq` (`examples/m/sales_cleanup.pq`): Script de Power Query M para el evaluador M de `etl-transform`.
-- `prisma_financial_workflow.sh` (`examples/cli/prisma_financial_workflow.sh`): Flujo de shell completo para el Tutorial 01.
+## Avanzado y demo
 
-## Prerrequisitos generales
+| Tutorial | Nivel | Duración | Qué vas a lograr | Conjunto de datos |
+|---|---|---|---|---|
+| [05. Series de tiempo con DAX](05-time-series-and-dax-queries/) | Avanzado | 30 min | Marcar una tabla de fechas, escribir medidas `TOTALYTD` y `SAMEPERIODLASTYEAR`, y ejecutar consultas DAX en la vista Consulta | [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) |
+| [08. Finanzas ejecutivas y variación (cascada y tendencia)](08-executive-finance-bi/) | Intermedio | 25 min | Tarjetas de Ingresos/Presupuesto/EBITDA, variación por departamento, cascada y tendencia mensual | Tres CSV incluidos en el tutorial |
+| [09. Embudo de ventas, productos y territorios](09-sales-funnel-territory/) | Intermedio | 25 min | Esquema en estrella de cuatro tablas, embudo de conversión, treemap de productos, barras por territorio y filtrado cruzado | Cuatro CSV incluidos en el tutorial |
 
-1. Ejecuta los comandos desde la raíz del espacio de trabajo (`inricate/`).
-2. Asegúrate de que los binarios CLI estén compilados o disponibles en tu `PATH`:
-   - `prisma-cli` (`Applications/Prisma/target/debug/prisma-cli`)
-   - `ravel` (`Engines/Ravel/target/debug/ravel`)
-   - `etl-cli` (`Engines/ETL/target/debug/etl-cli`)
-3. Usa un directorio temporal de trabajo (por ejemplo `/tmp/prisma-tutorials`) para proyectos generados, contenedores `.rvpm`, archivos Parquet y exportaciones con el fin de mantener limpio el repositorio.
+## Datos de práctica
+
+Todos los conjuntos son CSV sintéticos, pequeños y deterministas, sin datos personales. Descárgalos antes de empezar:
+
+| Conjunto de datos | Dominio | Filas | Usado en |
+|---|---|---|---|
+| [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) | Finanzas | 12 | 01, 05 |
+| [`sales.csv`](/docs/bi/datasets/sales.csv) | Ventas | 10 | 02, 03 |
+| [`products.csv`](/docs/bi/datasets/products.csv) | Catálogo de productos | 6 | 02, 03 |
+| [`inventory.csv`](/docs/bi/datasets/inventory.csv) | Operaciones | 8 | 04 |
+| [`hr_employees.csv`](/docs/bi/datasets/hr_employees.csv) | Recursos humanos | 8 | 04 |
+
+Los tutoriales 06–09 incluyen sus archivos de práctica directamente en la página para que los guardes junto al resto de CSV.
+
+## Qué necesitas
+
+- Un Mac con Decode BI instalado desde Mac App Store (próximamente; USD 19.99, pago único).
+- Los archivos del conjunto de datos del tutorial que quieras seguir.
+- No se necesita cuenta, conexión a la nube ni acceso a internet para trabajar con tus datos.
+
+## Para desarrolladores
+
+¿Buscas automatización por línea de comandos? Los tutoriales CLI para desarrolladores están en **Desarrolladores**:
+
+- [Tutoriales de automatización CLI](../developers/tutorials/)
+- [Referencia para Desarrolladores](../developers/)
+- [Glosario](../glossary/)
+
+## ¿Encontraste una diferencia?
+
+Si una etiqueta de botón o un resultado no coincide con tu compilación, anota la versión de Decode BI y el paso exacto. Los tutoriales se prueban contra el build candidato de Mac App Store antes de cada publicación.

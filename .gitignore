@@ -7,3 +7,6 @@ starlight-docs/node_modules/
 starlight-docs/.astro/
 playwright-report/
 test-results/
+
+__pycache__/
+*.pyc

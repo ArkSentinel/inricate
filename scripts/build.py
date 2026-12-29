@@ -9,6 +9,7 @@ and sitemap.xml across the entire site.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import html
 import json
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 PAGES_DIR = CONTENT_DIR / "pages"
 BASE_URL = os.environ.get("SITE_BASE_URL", "https://inricate.xyz").rstrip("/")
-TODAY = "2026-12-20"
+TODAY = "2026-12-29"
 
 UI = {
     "en": {
@@ -97,20 +98,44 @@ UI = {
 
 STRATA_BLURBS = {
     "bi-studio": {
-        "en": ("data analysis and executive reports on your Mac.", "Your spreadsheets and databases stay on your device."),
-        "es": ("análisis de datos e informes ejecutivos en tu Mac.", "Tus hojas de cálculo y bases de datos se quedan siempre en tu equipo."),
+        "en": (
+            "data analysis and executive reports on your Mac.",
+            "Your spreadsheets and databases stay on your device.",
+        ),
+        "es": (
+            "análisis de datos e informes ejecutivos en tu Mac.",
+            "Tus hojas de cálculo y bases de datos se quedan siempre en tu equipo.",
+        ),
     },
     "cadecode": {
-        "en": ("2D technical drawings on Mac and iPad.", "Professional DXF compatibility with a one-time license target."),
-        "es": ("planos técnicos 2D en Mac e iPad.", "Compatibilidad DXF profesional sin suscripciones mensuales."),
+        "en": (
+            "2D technical drawings on Mac and iPad.",
+            "Professional DXF compatibility with a one-time license target.",
+        ),
+        "es": (
+            "planos técnicos 2D en Mac e iPad.",
+            "Compatibilidad DXF profesional sin suscripciones mensuales.",
+        ),
     },
     "archivum": {
-        "en": ("project-focused file management for Mac.", "Tabs, split panes, and fast keyboard navigation."),
-        "es": ("gestión de archivos por proyecto para Mac.", "Pestañas, paneles divididos y navegación rápida con teclado."),
+        "en": (
+            "project-focused file management for Mac.",
+            "Tabs, split panes, and fast keyboard navigation.",
+        ),
+        "es": (
+            "gestión de archivos por proyecto para Mac.",
+            "Pestañas, paneles divididos y navegación rápida con teclado.",
+        ),
     },
     "dateorigin": {
-        "en": ("restore the real date of your photos and videos.", "Preview changes safely before applying them offline."),
-        "es": ("recupera la fecha real de tus fotos y vídeos.", "Revisa cada cambio antes de aplicarlo sin conexión."),
+        "en": (
+            "restore the real date of your photos and videos.",
+            "Preview changes safely before applying them offline.",
+        ),
+        "es": (
+            "recupera la fecha real de tus fotos y vídeos.",
+            "Revisa cada cambio antes de aplicarlo sin conexión.",
+        ),
     },
 }
 
@@ -158,13 +183,15 @@ def render_subnav(app: dict, lang: str, current_route: str, active_section: str)
             target = app_base + suffix
             href = rel_href(current_route, target)
         current_attr = ' aria-current="page"' if key == active_section else ""
-        links_html.append(f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>')
+        links_html.append(
+            f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>'
+        )
 
-    return f"""  <nav class="product-subnav" aria-label="{html.escape(app['name'])}">
+    return f"""  <nav class="product-subnav" aria-label="{html.escape(app["name"])}">
     <div class="container product-subnav__inner">
       <a class="product-subnav__title" href="{rel_href(current_route, app_base)}">
-        <img src="{prefix}{app['icon']}" alt="" width="20" height="20">
-        <span>{html.escape(app['name'])}</span>
+        <img src="{prefix}{app["icon"]}" alt="" width="20" height="20">
+        <span>{html.escape(app["name"])}</span>
       </a>
       <ul class="product-subnav__links">
 {chr(10).join(links_html)}
@@ -181,7 +208,7 @@ def asset_v(rel_path: str) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
 
 
-def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
+def render_page(meta: dict, body_html: str, apps: list[dict], prod_cfg: dict) -> str:
     lang = meta["lang"]
     route = meta["route"]
     alt_route = meta["alt_route"]
@@ -192,7 +219,10 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
     es_url = f"{BASE_URL}/{meta['es_route']}"
     canonical_url = f"{BASE_URL}/{route}"
 
-    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/06-operational-dashboard-dark.webp"
+    og_image_rel = (
+        meta.get("og_image")
+        or "assets/images/bi-studio/06-operational-dashboard-dark.webp"
+    )
     og_image_url = f"{BASE_URL}/{og_image_rel}"
     og_image_tag = f'\n  <meta property="og:image" content="{og_image_url}">'
 
@@ -204,7 +234,9 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         else:
             href = rel_href(route, target)
         current_attr = ' aria-current="page"' if key == meta.get("nav_active") else ""
-        nav_items.append(f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>')
+        nav_items.append(
+            f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>'
+        )
 
     alt_lang = "es" if lang == "en" else "en"
     alt_href = rel_href(route, alt_route)
@@ -231,42 +263,27 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         extra_css = f'\n  <link rel="stylesheet" href="{prefix}assets/css/bi-portal.css?v={asset_v("assets/css/bi-portal.css")}">'
 
     extra_head = ""
-    json_ld = meta.get("json_ld")
-    if not json_ld and route in ("", "es/"):
-        json_ld = {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "Organization",
-                    "name": "Inricate",
-                    "url": f"{BASE_URL}/",
-                    "logo": f"{BASE_URL}/assets/icons/inricate-icon-256.png",
-                    "email": "inricate@gmail.com",
-                },
-                {
-                    "@type": "WebSite",
-                    "name": "Inricate",
-                    "url": f"{BASE_URL}/",
-                    "inLanguage": ["en", "es"],
-                },
-            ],
-        }
+    json_ld = apply_json_ld(meta, prod_cfg, canonical_url)
     if json_ld:
         extra_head = f'\n  <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
 
     extra_scripts = ""
     if meta.get("include_catalog_js"):
-        extra_scripts += f'\n  <script src="{prefix}assets/js/catalog.js" defer></script>'
+        extra_scripts += (
+            f'\n  <script src="{prefix}assets/js/catalog.js" defer></script>'
+        )
     if meta.get("include_reference_browser_js"):
-        extra_scripts += f'\n  <script src="{prefix}assets/js/reference-browser.js" defer></script>'
+        extra_scripts += (
+            f'\n  <script src="{prefix}assets/js/reference-browser.js" defer></script>'
+        )
 
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(meta['title'])}</title>
-  <meta name="description" content="{html.escape(meta['description'])}">
+  <title>{html.escape(meta["title"])}</title>
+  <meta name="description" content="{html.escape(meta["description"])}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f8f8f5">
   <link rel="canonical" href="{canonical_url}">
@@ -275,26 +292,23 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <link rel="alternate" hreflang="x-default" href="{en_url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inricate">
-  <meta property="og:title" content="{html.escape(meta.get('og_title', meta['title']))}">
-  <meta property="og:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta property="og:title" content="{html.escape(meta.get("og_title", meta["title"]))}">
+  <meta property="og:description" content="{html.escape(meta.get("og_description", meta["description"]))}">
   <meta property="og:url" content="{canonical_url}">{og_image_tag}
-  <meta property="og:locale" content="{t['og_locale']}">
-  <meta property="og:locale:alternate" content="{t['og_locale_alt']}">
+  <meta property="og:locale" content="{t["og_locale"]}">
+  <meta property="og:locale:alternate" content="{t["og_locale_alt"]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{html.escape(meta.get('og_title', meta['title']))}">
-  <meta name="twitter:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta name="twitter:title" content="{html.escape(meta.get("og_title", meta["title"]))}">
+  <meta name="twitter:description" content="{html.escape(meta.get("og_description", meta["description"]))}">
   <meta name="twitter:image" content="{og_image_url}">
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="{prefix}assets/icons/inricate-icon-256.png?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v('assets/css/tokens.css')}">
-  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v('assets/css/base.css')}">
-  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v('assets/css/components.css')}">{extra_css}{extra_head}
+  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v("assets/css/tokens.css")}">
+  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v("assets/css/base.css")}">
+  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v("assets/css/components.css")}">{extra_css}{extra_head}
 </head>
 <body>
-  <a class="skip-link" href="#main-content">{html.escape(t['skip'])}</a>
+  <a class="skip-link" href="#main-content">{html.escape(t["skip"])}</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -303,7 +317,7 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         <span>Inricate</span>
       </a>
 
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="{html.escape(t['menu_toggle'])}">
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="{html.escape(t["menu_toggle"])}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -311,12 +325,12 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         </svg>
       </button>
 
-      <nav id="primary-nav" class="site-nav" aria-label="{html.escape(t['nav_label'])}">
+      <nav id="primary-nav" class="site-nav" aria-label="{html.escape(t["nav_label"])}">
         <ul class="nav-links">
 {chr(10).join(nav_items)}
         </ul>
-        <a class="lang-switch" href="{alt_href}" lang="{alt_lang}" hreflang="{alt_lang}" aria-label="{html.escape(t['lang_switch_label'])}">
-          <span>{t['lang_switch_code']}</span>
+        <a class="lang-switch" href="{alt_href}" lang="{alt_lang}" hreflang="{alt_lang}" aria-label="{html.escape(t["lang_switch_label"])}">
+          <span>{t["lang_switch_code"]}</span>
         </a>
       </nav>
     </div>
@@ -331,38 +345,38 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
       <div class="footer-grid">
         <div>
           <p class="footer-title">Inricate</p>
-          <p>{html.escape(t['footer_studio'])}</p>
+          <p>{html.escape(t["footer_studio"])}</p>
           <p><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></p>
         </div>
 
         <div>
-          <p class="footer-title">{html.escape(t['footer_products'])}</p>
+          <p class="footer-title">{html.escape(t["footer_products"])}</p>
           <ul class="footer-links">
 {product_links}
           </ul>
         </div>
 
         <div>
-          <p class="footer-title">{html.escape(t['footer_company'])}</p>
+          <p class="footer-title">{html.escape(t["footer_company"])}</p>
           <ul class="footer-links">
-            <li><a href="{rel_href(route, company_route)}">{html.escape(t['footer_about'])}</a></li>
-            <li><a href="{rel_href(route, legal_route)}">{html.escape(t['footer_legal'])}</a></li>
+            <li><a href="{rel_href(route, company_route)}">{html.escape(t["footer_about"])}</a></li>
+            <li><a href="{rel_href(route, legal_route)}">{html.escape(t["footer_legal"])}</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-title">{html.escape(t['footer_resources'])}</p>
+          <p class="footer-title">{html.escape(t["footer_resources"])}</p>
           <ul class="footer-links">
-            <li><a href="{rel_href(route, docs_route)}">{html.escape(t['footer_docs'])}</a></li>
-            <li><a href="{rel_href(route, support_route)}">{html.escape(t['footer_support'])}</a></li>
-            <li><a href="{alt_href}" lang="{alt_lang}">{html.escape(t['footer_lang'])}</a></li>
+            <li><a href="{rel_href(route, docs_route)}">{html.escape(t["footer_docs"])}</a></li>
+            <li><a href="{rel_href(route, support_route)}">{html.escape(t["footer_support"])}</a></li>
+            <li><a href="{alt_href}" lang="{alt_lang}">{html.escape(t["footer_lang"])}</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Inricate.</span>
-        <span>{html.escape(t['footer_note'])}</span>
+        <span>{html.escape(t["footer_note"])}</span>
       </div>
     </div>
   </footer>
@@ -373,7 +387,9 @@ def render_page(meta: dict, body_html: str, apps: list[dict]) -> str:
 """
 
 
-def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
+def render_strata_page(
+    meta: dict, body_html: str, apps: list[dict], prod_cfg: dict
+) -> str:
     lang = meta["lang"]
     route = meta["route"]
     alt_route = meta["alt_route"]
@@ -398,12 +414,16 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
         else:
             href = rel_href(route, app_base + suffix)
         current_attr = ' aria-current="page"' if key == active_section else ""
-        strata_links.append(f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>')
+        strata_links.append(
+            f'          <li><a href="{href}"{current_attr}>{html.escape(label)}</a></li>'
+        )
 
     en_url = f"{BASE_URL}/{meta['en_route']}"
     es_url = f"{BASE_URL}/{meta['es_route']}"
     canonical_url = f"{BASE_URL}/{route}"
-    og_image_rel = meta.get("og_image") or "assets/images/bi-studio/01-report-light.webp"
+    og_image_rel = (
+        meta.get("og_image") or "assets/images/bi-studio/01-report-light.webp"
+    )
     og_image_url = f"{BASE_URL}/{og_image_rel}"
 
     home_route = "" if lang == "en" else "es/"
@@ -433,13 +453,18 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
     if meta.get("include_reference_browser_js"):
         extra_scripts += f'\n  <script src="{prefix}assets/js/reference-browser.js?v={asset_v("assets/js/reference-browser.js")}" defer></script>'
 
+    extra_head = ""
+    json_ld = apply_json_ld(meta, prod_cfg, canonical_url)
+    if json_ld:
+        extra_head = f'\n  <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
+
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(meta['title'])}</title>
-  <meta name="description" content="{html.escape(meta['description'])}">
+  <title>{html.escape(meta["title"])}</title>
+  <meta name="description" content="{html.escape(meta["description"])}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#18202a">
   <link rel="canonical" href="{canonical_url}">
@@ -448,37 +473,34 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <link rel="alternate" hreflang="x-default" href="{en_url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inricate">
-  <meta property="og:title" content="{html.escape(meta.get('og_title', meta['title']))}">
-  <meta property="og:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta property="og:title" content="{html.escape(meta.get("og_title", meta["title"]))}">
+  <meta property="og:description" content="{html.escape(meta.get("og_description", meta["description"]))}">
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:image" content="{og_image_url}">
-  <meta property="og:locale" content="{t['og_locale']}">
-  <meta property="og:locale:alternate" content="{t['og_locale_alt']}">
+  <meta property="og:locale" content="{t["og_locale"]}">
+  <meta property="og:locale:alternate" content="{t["og_locale_alt"]}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{html.escape(meta.get('og_title', meta['title']))}">
-  <meta name="twitter:description" content="{html.escape(meta.get('og_description', meta['description']))}">
+  <meta name="twitter:title" content="{html.escape(meta.get("og_title", meta["title"]))}">
+  <meta name="twitter:description" content="{html.escape(meta.get("og_description", meta["description"]))}">
   <meta name="twitter:image" content="{og_image_url}">
-  <link rel="icon" type="image/svg+xml" href="{prefix}{app['icon']}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v('assets/css/tokens.css')}">
-  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v('assets/css/base.css')}">
-  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v('assets/css/components.css')}">{extra_css}
-  <link rel="stylesheet" href="{prefix}assets/css/strata.css?v={asset_v('assets/css/strata.css')}">
+  <link rel="icon" type="image/svg+xml" href="{prefix}{app["icon"]}">
+  <link rel="stylesheet" href="{prefix}assets/css/tokens.css?v={asset_v("assets/css/tokens.css")}">
+  <link rel="stylesheet" href="{prefix}assets/css/base.css?v={asset_v("assets/css/base.css")}">
+  <link rel="stylesheet" href="{prefix}assets/css/components.css?v={asset_v("assets/css/components.css")}">{extra_css}{extra_head}
+  <link rel="stylesheet" href="{prefix}assets/css/strata.css?v={asset_v("assets/css/strata.css")}">
 </head>
 <body class="layout-strata">
-  <a class="skip-link" href="#main-content">{html.escape(t['skip'])}</a>
+  <a class="skip-link" href="#main-content">{html.escape(t["skip"])}</a>
 
   <header class="strata-sidebar" id="strata-sidebar">
     <div class="strata-top">
-      <a class="strata-brand-back" href="{home_href}" aria-label="{html.escape(t['footer_back_home'])}">
+      <a class="strata-brand-back" href="{home_href}" aria-label="{html.escape(t["footer_back_home"])}">
         <img src="{prefix}assets/icons/favicon.svg?v=2" alt="" width="20" height="20">
         <span>Inricate</span>
       </a>
       <div class="strata-top-actions">
-        <a class="strata-lang-btn" href="{alt_href}" lang="{alt_lang}" hreflang="{alt_lang}" aria-label="{html.escape(t['lang_switch_label'])}">{t['lang_switch_code']}</a>
-        <button class="strata-menu-toggle" type="button" id="strata-menu-btn" aria-expanded="false" aria-controls="strata-nav-body" aria-label="{html.escape(t['menu_toggle'])}">
+        <a class="strata-lang-btn" href="{alt_href}" lang="{alt_lang}" hreflang="{alt_lang}" aria-label="{html.escape(t["lang_switch_label"])}">{t["lang_switch_code"]}</a>
+        <button class="strata-menu-toggle" type="button" id="strata-menu-btn" aria-expanded="false" aria-controls="strata-nav-body" aria-label="{html.escape(t["menu_toggle"])}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -490,10 +512,10 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
 
     <div class="strata-body" id="strata-nav-body">
       <div class="strata-sidebar__inner">
-        <img class="strata-app-icon" src="{prefix}{app['icon']}" alt="" width="56" height="56">
-        <p class="strata-title"><strong>{html.escape(app['name'])}</strong>, {html.escape(blurb_main)}</p>
+        <img class="strata-app-icon" src="{prefix}{app["icon"]}" alt="" width="56" height="56">
+        <p class="strata-title"><strong>{html.escape(app["name"])}</strong>, {html.escape(blurb_main)}</p>
         <p class="strata-sub">{html.escape(blurb_sub)}</p>
-        <nav aria-label="{html.escape(app['name'])}">
+        <nav aria-label="{html.escape(app["name"])}">
           <ul class="strata-nav">
 {chr(10).join(strata_links)}
           </ul>
@@ -502,8 +524,8 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
 
       <div class="strata-sidebar__footer">
         <div class="strata-sidebar__links">
-          <a href="{support_href}">{html.escape(t['footer_support'])}</a>
-          <a href="{legal_href}">{html.escape(t['footer_privacy'])}</a>
+          <a href="{support_href}">{html.escape(t["footer_support"])}</a>
+          <a href="{legal_href}">{html.escape(t["footer_privacy"])}</a>
           <a href="mailto:inricate@gmail.com">inricate@gmail.com</a>
         </div>
         <div>&copy; 2026 Inricate</div>
@@ -520,27 +542,27 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
       <div class="footer-grid">
         <div>
           <p class="footer-title">Inricate</p>
-          <p>{html.escape(t['footer_studio'])}</p>
-          <p><a href="{home_href}">{html.escape(t['footer_back_home'])}</a></p>
+          <p>{html.escape(t["footer_studio"])}</p>
+          <p><a href="{home_href}">{html.escape(t["footer_back_home"])}</a></p>
         </div>
         <div>
-          <p class="footer-title">{html.escape(t['footer_products'])}</p>
+          <p class="footer-title">{html.escape(t["footer_products"])}</p>
           <ul class="footer-links">
 {other_apps_links}
           </ul>
         </div>
         <div>
-          <p class="footer-title">{html.escape(t['footer_resources'])}</p>
+          <p class="footer-title">{html.escape(t["footer_resources"])}</p>
           <ul class="footer-links">
-            <li><a href="{support_href}">{html.escape(t['footer_support'])}</a></li>
-            <li><a href="{legal_href}">{html.escape(t['footer_legal'])}</a></li>
-            <li><a href="{alt_href}" lang="{alt_lang}">{html.escape(t['footer_lang'])}</a></li>
+            <li><a href="{support_href}">{html.escape(t["footer_support"])}</a></li>
+            <li><a href="{legal_href}">{html.escape(t["footer_legal"])}</a></li>
+            <li><a href="{alt_href}" lang="{alt_lang}">{html.escape(t["footer_lang"])}</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Inricate.</span>
-        <span>{html.escape(t['footer_note'])}</span>
+        <span>{html.escape(t["footer_note"])}</span>
       </div>
     </footer>
   </div>
@@ -548,12 +570,12 @@ def render_strata_page(meta: dict, body_html: str, apps: list[dict]) -> str:
   <dialog class="inricate-lightbox" id="inricate-lightbox">
     <div class="inricate-lightbox__head">
       <strong id="inricate-lightbox-title"></strong>
-      <button class="inricate-lightbox__close" type="button" id="inricate-lightbox-close">{html.escape(t['lightbox_close'])}</button>
+      <button class="inricate-lightbox__close" type="button" id="inricate-lightbox-close">{html.escape(t["lightbox_close"])}</button>
     </div>
-    <img id="inricate-lightbox-img" src="" alt="">
+    <img id="inricate-lightbox-img" src="" alt="" width="1600" height="1000">
   </dialog>
 {extra_scripts}
-  <script src="{prefix}assets/js/main.js?v={asset_v('assets/js/main.js')}" defer></script>
+  <script src="{prefix}assets/js/main.js?v={asset_v("assets/js/main.js")}" defer></script>
 </body>
 </html>
 """
@@ -580,27 +602,150 @@ def build_sitemap(routes_pairs: list[tuple[str, str]]) -> str:
 """
 
 
+def store_state(cfg: dict) -> tuple[str, str | None]:
+    """Return the normalized store state ('pending' | 'live') and URL."""
+    store = cfg.get("store", {})
+    status = store.get("status", "pending")
+    url = store.get("app_store_url") or None
+    if status == "live" and not url:
+        raise ValueError(
+            "product.config.json: store.status is 'live' but store.app_store_url is empty"
+        )
+    if status not in ("pending", "live"):
+        raise ValueError(f"product.config.json: unsupported store.status {status!r}")
+    return status, url
+
+
+def store_cta_html(cfg: dict, lang: str) -> str:
+    status, url = store_state(cfg)
+    store = cfg["store"]
+    label = store["cta_label"][status][lang]
+    if status == "live":
+        return (
+            f'<a class="btn btn--primary" href="{html.escape(url)}" rel="noopener">'
+            f"{html.escape(label)}</a>"
+        )
+    return f'<span class="btn btn--primary" aria-disabled="true">{html.escape(label)}</span>'
+
+
+def apply_json_ld(meta: dict, cfg: dict, canonical_url: str) -> dict | None:
+    lang = meta["lang"]
+    route = meta["route"]
+    json_ld = meta.get("json_ld")
+    if not json_ld and route in ("", "es/"):
+        json_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "name": "Inricate",
+                    "url": f"{BASE_URL}/",
+                    "logo": f"{BASE_URL}/assets/icons/inricate-icon-256.png",
+                    "email": "inricate@gmail.com",
+                },
+                {
+                    "@type": "WebSite",
+                    "name": "Inricate",
+                    "url": f"{BASE_URL}/",
+                    "inLanguage": ["en", "es"],
+                },
+            ],
+        }
+    if not json_ld:
+        return None
+
+    data = copy.deepcopy(json_ld)
+    nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+
+    def patch(node: dict) -> dict:
+        if node.get("@type") == "SoftwareApplication":
+            app_id = meta.get("app_id")
+            if app_id and cfg.get("id") == app_id:
+                status, url = store_state(cfg)
+                node["name"] = cfg["commercial_name"][lang]
+                node["softwareVersion"] = (
+                    f"{cfg['version']} (build {cfg.get('build', '1')})"
+                )
+                node["operatingSystem"] = cfg["platform"][lang]
+                node["processorRequirements"] = cfg["architecture"][lang]
+                node["inLanguage"] = lang
+                node["url"] = canonical_url
+                author = node.setdefault(
+                    "author", {"@type": "Organization", "name": "Inricate"}
+                )
+                author["url"] = f"{BASE_URL}/"
+                if status == "live":
+                    node["offers"] = {
+                        "@type": "Offer",
+                        "price": f"{cfg['store']['price']:.2f}",
+                        "priceCurrency": cfg["store"]["currency"],
+                        "url": url,
+                        "availability": "https://schema.org/InStock",
+                    }
+                else:
+                    node.pop("offers", None)
+            else:
+                node["url"] = canonical_url
+        return node
+
+    data = patch(data) if isinstance(data, dict) else data
+    if isinstance(json_ld, dict) and "@graph" in json_ld:
+        data["@graph"] = [patch(dict(n)) for n in nodes]
+    return data
+
+
 def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
-    dmg_mb = f"{cfg['release_artifact']['dmg_size_bytes'] / (1024 * 1024):.1f} MB"
+    status, app_store_url = store_state(cfg)
+    store = cfg["store"]
+    direct = cfg.get("direct_channel", {})
+    pricing = cfg.get("pricing", {})
+    artifact = cfg.get("release_artifact", {})
+    dmg_mb = ""
+    if artifact.get("dmg_size_bytes"):
+        dmg_mb = f"{artifact['dmg_size_bytes'] / (1024 * 1024):.1f} MB"
+    store_status_label = store["status_label"][status][lang]
+    store_label = f"{store_status_label} · {store['price_display']}"
     repls = {
         "{{BI_NAME}}": html.escape(cfg["commercial_name"][lang]),
         "{{BI_SHORT_NAME}}": html.escape(cfg["short_name"]),
         "{{BI_TAGLINE}}": html.escape(cfg["tagline"][lang]),
         "{{BI_DESC}}": html.escape(cfg["description"][lang]),
         "{{BI_VERSION}}": html.escape(cfg["version"]),
+        "{{BI_BUILD}}": html.escape(str(cfg.get("build", "1"))),
         "{{BI_PLATFORM}}": html.escape(cfg["platform"][lang]),
         "{{BI_ARCH}}": html.escape(cfg["architecture"][lang]),
         "{{BI_AVAILABILITY}}": html.escape(cfg["availability"]["label"][lang]),
         "{{BI_AVAILABILITY_NOTE}}": html.escape(cfg["availability"]["note"][lang]),
-        "{{BI_ACADEMIC_PRICE}}": html.escape(cfg["pricing"]["academic_price"][lang]),
-        "{{BI_PRICING_NOTE}}": html.escape(cfg["pricing"]["note"][lang]),
-        "{{BI_DMG_FILE}}": html.escape(cfg["release_artifact"]["dmg_filename"]),
-        "{{BI_DMG_SIZE}}": html.escape(dmg_mb),
-        "{{BI_DMG_SHA256}}": html.escape(cfg["release_artifact"]["dmg_sha256"]),
-        "{{BI_SIGNING}}": html.escape(cfg["release_artifact"]["signing"]),
-        "{{BI_ENGINE_COMMIT}}": html.escape(cfg["release_artifact"]["engine_commit"]),
-        "{{BI_RAVEL_HEAD}}": html.escape(cfg["release_artifact"]["ravel_head"]),
+        "{{BI_PRICING_NOTE}}": html.escape(pricing.get("note", {}).get(lang, "")),
+        "{{BI_PRICE}}": html.escape(store["price_display"]),
+        "{{BI_PRICE_MODEL}}": html.escape(pricing.get("model", {}).get(lang, "")),
+        "{{BI_STORE_NAME}}": html.escape(store["name"]),
+        "{{BI_STORE_STATUS}}": html.escape(status),
+        "{{BI_STORE_LABEL}}": html.escape(store_label),
+        "{{BI_STORE_STATUS_LABEL}}": html.escape(store_status_label),
+        "{{BI_STORE_CTA}}": store_cta_html(cfg, lang),
+        "{{BI_STORE_NOTE}}": html.escape(store.get("note", {}).get(lang, "")),
+        "{{BI_STORE_PRICE_NOTE}}": html.escape(
+            store.get("price_note", {}).get(lang, "")
+        ),
+        "{{BI_STORE_URL}}": html.escape(app_store_url or ""),
+        "{{BI_DIRECT_LABEL}}": html.escape(direct.get("label", {}).get(lang, "")),
+        "{{BI_DIRECT_NOTE}}": html.escape(direct.get("note", {}).get(lang, "")),
+        "{{BI_DIRECT_STATUS}}": html.escape(direct.get("status", "")),
     }
+    # Legacy direct-download artifact tokens are kept for historical/reference
+    # fragments only; user-facing CTAs must use the store tokens above.
+    if artifact:
+        repls.update(
+            {
+                "{{BI_DMG_FILE}}": html.escape(artifact.get("dmg_filename", "")),
+                "{{BI_DMG_SIZE}}": html.escape(dmg_mb),
+                "{{BI_DMG_SHA256}}": html.escape(artifact.get("dmg_sha256", "")),
+                "{{BI_SIGNING}}": html.escape(artifact.get("signing", "")),
+                "{{BI_ENGINE_COMMIT}}": html.escape(artifact.get("engine_commit", "")),
+                "{{BI_RAVEL_HEAD}}": html.escape(artifact.get("ravel_head", "")),
+            }
+        )
     for k, v in repls.items():
         text = text.replace(k, v)
     return text
@@ -609,18 +754,22 @@ def apply_product_tokens(text: str, cfg: dict, lang: str) -> str:
 def main() -> int:
     apps = json.loads((CONTENT_DIR / "apps.json").read_text(encoding="utf-8"))
     manifest = json.loads((CONTENT_DIR / "manifest.json").read_text(encoding="utf-8"))
-    prod_cfg = json.loads((CONTENT_DIR / "product.config.json").read_text(encoding="utf-8"))
+    prod_cfg = json.loads(
+        (CONTENT_DIR / "product.config.json").read_text(encoding="utf-8")
+    )
 
     routes_pairs = []
     seen_pairs = set()
 
     for page in manifest:
         frag_path = PAGES_DIR / page["fragment"]
-        body_html = apply_product_tokens(frag_path.read_text(encoding="utf-8"), prod_cfg, page["lang"])
+        body_html = apply_product_tokens(
+            frag_path.read_text(encoding="utf-8"), prod_cfg, page["lang"]
+        )
         if page.get("app_id"):
-            rendered = render_strata_page(page, body_html, apps)
+            rendered = render_strata_page(page, body_html, apps, prod_cfg)
         else:
-            rendered = render_page(page, body_html, apps)
+            rendered = render_page(page, body_html, apps, prod_cfg)
 
         out_path = ROOT / page["route"] / "index.html"
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -633,7 +782,9 @@ def main() -> int:
 
     sitemap_path = ROOT / "sitemap.xml"
     sitemap_path.write_text(build_sitemap(routes_pairs), encoding="utf-8")
-    print(f"Built {len(manifest)} pages and updated sitemap.xml ({len(routes_pairs) * 2} URLs).")
+    print(
+        f"Built {len(manifest)} pages and updated sitemap.xml ({len(routes_pairs) * 2} URLs)."
+    )
     return 0
 
 

@@ -3,8 +3,8 @@
   --sl-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --sl-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sl-color-accent-low: #e8effc;
-  --sl-color-accent: #1d53c2;
-  --sl-color-accent-high: #143a8a;
+  --sl-color-accent: #0f4c81;
+  --sl-color-accent-high: #0b3a63;
   --sl-content-width: 56rem;
 }
 
@@ -56,9 +56,15 @@
 }
 
 /* Compact, full-width specification tables */
+.sl-markdown-content {
+  overflow-wrap: anywhere;
+}
+
 .sl-markdown-content table {
-  display: table;
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -66,7 +72,19 @@
   font-variant-numeric: tabular-nums;
   border: 1px solid var(--sl-color-gray-5);
   border-radius: 8px;
-  overflow: hidden;
+}
+
+.sl-markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 8px;
+  margin-block: 0.75rem;
+}
+
+.sl-markdown-content :focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
 }
 
 .sl-markdown-content table th,
@@ -75,6 +93,12 @@
   border-bottom: 1px solid var(--sl-color-gray-5);
   vertical-align: top;
   text-align: left;
+  min-width: 6.5rem;
+}
+
+.sl-markdown-content table th:first-child,
+.sl-markdown-content table td:first-child {
+  min-width: 7.5rem;
 }
 
 .sl-markdown-content table th {
@@ -255,4 +279,9 @@
 .back-to-app-link:hover {
   border-color: var(--sl-color-accent);
   color: var(--sl-color-accent-high);
+}
+
+.sl-markdown-content table:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical Capabilities | Decode BI | Inricate</title>
-  <meta name="description" content="Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.">
+  <title>Capabilities | Decode BI | Inricate</title>
+  <meta name="description" content="What you can do with Decode BI: import data, prepare tables, model with DAX, build reports with 27 visual types, export to PDF/Excel, and keep data private.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#18202a">
   <link rel="canonical" href="https://inricate.xyz/products/decode-bi/features/">
@@ -13,25 +13,22 @@
   <link rel="alternate" hreflang="x-default" href="https://inricate.xyz/products/decode-bi/features/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inricate">
-  <meta property="og:title" content="Technical Capabilities | Decode BI | Inricate">
-  <meta property="og:description" content="Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.">
+  <meta property="og:title" content="Capabilities | Decode BI | Inricate">
+  <meta property="og:description" content="What you can do with Decode BI: import data, prepare tables, model with DAX, build reports with 27 visual types, export to PDF/Excel, and keep data private.">
   <meta property="og:url" content="https://inricate.xyz/products/decode-bi/features/">
-  <meta property="og:image" content="https://inricate.xyz/assets/images/bi-studio/01-report-light.webp">
+  <meta property="og:image" content="https://inricate.xyz/assets/images/bi-studio/visuals-en.webp">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Technical Capabilities | Decode BI | Inricate">
-  <meta name="twitter:description" content="Verified breakdown of 13 ETL connectors, DirectQuery, 37 TransformOps, 93 M subset built-ins, 352 Ravel DAX functions, 27 VisualKinds, AES-256-GCM security, and formats.">
-  <meta name="twitter:image" content="https://inricate.xyz/assets/images/bi-studio/01-report-light.webp">
+  <meta name="twitter:title" content="Capabilities | Decode BI | Inricate">
+  <meta name="twitter:description" content="What you can do with Decode BI: import data, prepare tables, model with DAX, build reports with 27 visual types, export to PDF/Excel, and keep data private.">
+  <meta name="twitter:image" content="https://inricate.xyz/assets/images/bi-studio/visuals-en.webp">
   <link rel="icon" type="image/svg+xml" href="../../../assets/icons/bi-studio-mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="../../../assets/css/tokens.css?v=d344361d">
-  <link rel="stylesheet" href="../../../assets/css/base.css?v=d7aa5fc9">
-  <link rel="stylesheet" href="../../../assets/css/components.css?v=c36b7ef8">
-  <link rel="stylesheet" href="../../../assets/css/bi-portal.css?v=d71993c1">
-  <link rel="stylesheet" href="../../../assets/css/strata.css?v=bae553b7">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css?v=c87787ad">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=317dc01e">
+  <link rel="stylesheet" href="../../../assets/css/components.css?v=d2bb283a">
+  <link rel="stylesheet" href="../../../assets/css/bi-portal.css?v=daed94c1">
+  <link rel="stylesheet" href="../../../assets/css/strata.css?v=79951771">
 </head>
 <body class="layout-strata">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -66,7 +63,8 @@
           <li><a href="../../../products/decode-bi/reference/">Technical Reference</a></li>
           <li><a href="../../../products/decode-bi/licensing/">Licensing</a></li>
           <li><a href="../../../products/decode-bi/privacy/">Privacy</a></li>
-          <li><a href="../../../products/decode-bi/download/">Download</a></li>
+          <li><a href="../../../products/decode-bi/download/">Pricing &amp; download</a></li>
+          <li><a href="../../../products/decode-bi/changelog/">What&#x27;s new</a></li>
           <li><a href="../../../docs/bi/en/">Documentation</a></li>
           </ul>
         </nav>
@@ -98,214 +96,388 @@
         </nav>
 
         <p class="eyebrow">Decode BI &middot; 1.0.0</p>
-        <h1>Technical Capabilities</h1>
+        <h1>Capabilities</h1>
         <p class="hero-lead">
-          Verified specification of connectors, ETL transformation operators, standalone M subset evaluation, Ravel DAX functions, visualization primitives, document cryptography, versioning, and format boundaries.
+          What you can do with Decode BI, organized the way you work: import your data, prepare it, model and measure, build reports, export results, and keep everything private on your Mac.
         </p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="connectors-heading">
-      <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="connectors-heading">1. Data Ingestion: 13 Connectors, DirectQuery &amp; Enter Data</h2>
-          <p>
-            Ingestion runs independently of the semantic engine, streaming datasets in 65,536-row Arrow <code>RecordBatch</code> units within explicit <code>MemoryBudget</code> limits (512 MiB per table, 1 GiB per session, 1,000,000 rows, 1,024 columns, 8,000,000 cells).
-          </p>
-        </div>
-
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th scope="col">Surface</th>
-                <th scope="col">Supported Mechanisms</th>
-                <th scope="col">Constraints &amp; Security Controls</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><code>etl-connectors</code> (13 Built-ins)</th>
-                <td><code>csv</code>, <code>tsv</code>, <code>xlsx</code>, <code>parquet</code>, <code>sqlite</code>, <code>json</code> (NDJSON), <code>folder</code>, <code>arrow-ipc</code>, <code>http</code>, <code>postgres</code>, <code>mysql</code>, <code>mariadb</code>, <code>sqlserver</code></td>
-                <td>Mixed-type columns are rejected rather than silently coerced. Remote connectors require opaque <code>credential_ref</code> handles resolved via OS Keychain and enforce TLS (<code>rustls</code> / <code>SslMode::Require</code> / <code>EncryptionLevel::Required</code>).</td>
-              </tr>
-              <tr>
-                <th scope="row">Local SQLite DirectQuery</th>
-                <td>Read-only AST-parsed <code>SELECT</code> queries against a single local SQLite table (<code>Data &gt; DirectQuery...</code>)</td>
-                <td>Enforces <code>mode=ro</code> and <code>PRAGMA query_only</code>, parameterized <code>?</code>/<code>?N</code> bindings, 65,536 rows/window, 8 MiB/window, 1,000,000 total rows, and 30-second deadline. Refuses joins, CTEs, subqueries, and DDL/DML.</td>
-              </tr>
-              <tr>
-                <th scope="row">Inline Enter Data</th>
-                <td>Typed grid editor for <code>text</code>, <code>number</code>, <code>integer</code>, <code>date</code>, and <code>boolean</code> (<code>File &gt; Enter Data...</code>)</td>
-                <td>Capped at 10,000 rows, 256 columns, 64 KiB/cell, and 8 MiB total TSV. Spreadsheet formulas starting with <code>=</code> or <code>@</code> are never evaluated.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="etl-heading">
+    <section class="section" id="import" aria-labelledby="import-heading">
       <div class="container container--wide">
         <div class="editorial-split">
           <div>
-            <h2 id="etl-heading">2. ETL Transformation Pipeline (37 IR Ops vs. 6 macOS UI Steps)</h2>
-            <p>
-              <code>etl-transform</code> and <code>bi-transform</code> compile typed transformation graphs (<code>transforms.json</code>) into Apache DataFusion physical plans with schema validation, column profiling, lineage tracking, and predicate/projection pushdown.
-            </p>
-            <p>
-              While all <code>37</code> <code>TransformOp</code> variants execute in <code>bi-transform</code> and can be submitted through <code>prisma-cli transform</code>, the macOS Data Preparation sheet (<code>DataPrepSheet.swift</code>) intentionally exposes <code>6</code> interactive step kinds plus Semi/Anti/Fuzzy join extensions.
-            </p>
+            <h2 id="import-heading">1. Import your data</h2>
+            <p>Bring in the files you already have, type small tables directly, or connect to a local or remote source you configure. Ingestion checks types and memory limits before loading data, rather than silently dropping values.</p>
+            <p>Import limits protect your Mac: up to 512 MiB and 1,000,000 rows per table, 1,024 columns and 8,000,000 cells per table, and 1 GiB per session.</p>
+            <p><a href="../../../docs/bi/en/decode-bi/connectors/">Connection manual &rarr;</a></p>
           </div>
-
-          <div class="spec-table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th scope="col">Layer</th>
-                  <th scope="col">Exposed Count</th>
-                  <th scope="col">Scope</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><code>etl-transform</code> / <code>bi-transform</code> IR</th>
-                  <td>37 <code>TransformOp</code> variants</td>
-                  <td>Projection, culture-aware casting, text/derived columns, filtering/sorting, null cleaning, temporal ops, aggregation, unpivot/pivot, list/record expansion, and joins.</td>
-                </tr>
-                <tr>
-                  <th scope="row">macOS <code>DataPrepSheet</code></th>
-                  <td>6 step kinds</td>
-                  <td><code>selectColumns</code>, <code>filterRows</code>, <code>renameColumn</code>, <code>castColumn</code>, <code>groupAggregate</code>, and <code>join</code> (including Semi/Anti/Fuzzy join modes).</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>etl-cli</code> Standalone</th>
-                  <td>3 pipeline flags</td>
-                  <td><code>--filter</code>, <code>--project</code>, and <code>--group-by</code> / <code>--agg</code> with 128 MiB budget and 32 MiB spill.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="m-heading">
-      <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="m-heading">3. Standalone Power Query M Evaluator (93 Declared Built-ins)</h2>
-          <p>
-            <code>etl-transform</code> includes a standalone M-subset parser and evaluator (<code>m_lang.rs</code>, <code>m_eval.rs</code>). M-to-TransformGraph import translation at the Decode BI project boundary (<code>REQ-INT-05</code>) is not implemented in V1.0.
-          </p>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/import-data-en.webp" alt="Decode BI import window with a file preview, inferred column types, and table name" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Preview the inferred schema and leading rows before importing a file.
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spec-table-wrap">
           <table class="spec-table">
+            <caption>Data formats and sources you can import or connect to</caption>
             <thead>
               <tr>
-                <th scope="col">Family</th>
-                <th scope="col">Declared</th>
-                <th scope="col">Implemented / Partial</th>
-                <th scope="col">Stubs</th>
-                <th scope="col">Known Divergences</th>
+                <th scope="col">Source or format</th>
+                <th scope="col">What it is good for</th>
+                <th scope="col">Good to know</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>Table</code></th><td>38</td><td>30</td><td>8</td><td>3 (<code>Table.FromRows</code>, <code>Table.Join</code>, <code>Table.NestedJoin</code>)</td></tr>
-              <tr><th scope="row"><code>List</code></th><td>13</td><td>13</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Text</code></th><td>14</td><td>14</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Number/Decimal/Int64</code></th><td>8</td><td>8</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Date/DateTime</code></th><td>9</td><td>9</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><code>Record</code></th><td>6</td><td>6</td><td>0</td><td>1 (<code>Record.Field</code>)</td></tr>
-              <tr><th scope="row"><code>Splitter/Combiner/Replacer/Error</code></th><td>5</td><td>3</td><td>2</td><td>0</td></tr>
-              <tr><th scope="row">Total</th><td>93</td><td>83 (81 implemented, 2 partial)</td><td>10</td><td>4</td></tr>
+              <tr>
+                <th scope="row">CSV and TSV</th>
+                <td>Exports from spreadsheets, ERP/CRM systems, and other tools.</td>
+                <td>Delimited text (configurable for TSV). Mixed numbers and text in one column are rejected instead of silently coerced.</td>
+              </tr>
+              <tr>
+                <th scope="row">Excel (.xlsx)</th>
+                <td>Workbooks where you want to pick a specific worksheet.</td>
+                <td>Imports cached formula values; formulas without a cached result import as blank. Workbooks are limited to 64 sheets and 1 GiB decompressed.</td>
+              </tr>
+              <tr>
+                <th scope="row">Apache Parquet</th>
+                <td>Large columnar datasets and repeatable local pipelines.</td>
+                <td>Supports snappy, gzip, brotli, lz4, and zstd compression. Nested types unsupported by the model are rejected.</td>
+              </tr>
+              <tr>
+                <th scope="row">JSON / NDJSON</th>
+                <td>Flat exports from APIs and scripts.</td>
+                <td>Flat records only; nested structures are rejected rather than flattened silently.</td>
+              </tr>
+              <tr>
+                <th scope="row">SQLite</th>
+                <td>Import a table or view, or query a local SQLite table in read-only DirectQuery mode.</td>
+                <td>Read-only. DirectQuery accepts a single-table SELECT (no joins, CTEs, subqueries, or changes), up to 1,000,000 rows and a 30-second deadline.</td>
+              </tr>
+              <tr>
+                <th scope="row">Local folder</th>
+                <td>Combine matching CSV or Parquet files from a folder.</td>
+                <td>Scans deterministically and adds a column with the source file name. Symbolic links that escape the folder are rejected.</td>
+              </tr>
+              <tr>
+                <th scope="row">Enter Data</th>
+                <td>Small lookup tables, targets, or adjustments typed or pasted directly.</td>
+                <td>Typed grid (text, number, integer, date, boolean), up to 10,000 rows and 256 columns. Formulas starting with <code>=</code> or <code>@</code> are never evaluated.</td>
+              </tr>
+              <tr>
+                <th scope="row">PostgreSQL, MySQL/MariaDB, SQL Server</th>
+                <td>Read-only connections to databases you already run.</td>
+                <td>Encrypted connections are required. Passwords and tokens are stored in the macOS Keychain and never inside project files.</td>
+              </tr>
+              <tr>
+                <th scope="row">HTTP (NDJSON or JSON array)</th>
+                <td>Pull data from an HTTP endpoint you configure.</td>
+                <td>Optional bearer token stored in the Keychain, bounded response size and row count, and Link-header pagination support.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">The Mac App Store build of Decode BI does not include ODBC drivers. ODBC is outside the 1.0.0 Mac App Store build.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="prepare" aria-labelledby="prepare-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/dataprep-en.webp" alt="Decode BI Data Prep window with query steps, preview rows, and column profile" width="1400" height="880" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Data Prep: build repeatable steps, preview the result, then apply it to the model.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="prepare-heading">2. Prepare and combine data</h2>
+            <p>Data Prep is a visual step builder backed by a reproducible transformation pipeline. Add steps, preview the result at any point, inspect column statistics, and apply the query to the model in one transaction.</p>
+            <p>Advanced transformation operations are available for automation and developer workflows; the interactive app exposes the six core steps below plus join extensions. See the <a href="../../../docs/bi/en/decode-bi/etl-editor/">Data Prep manual</a> and the <a href="../reference/">technical reference</a> for details.</p>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Data Prep steps available in the app</caption>
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Select columns</th><td>Keeps only the columns you need, in the order you choose.</td><td>Drop unused columns early to reduce table size.</td></tr>
+              <tr><th scope="row">Filter rows</th><td>Keeps rows that match a condition.</td><td>Remove test transactions, cancelled orders, or out-of-period rows.</td></tr>
+              <tr><th scope="row">Rename column</th><td>Gives a column a clearer or consistent name.</td><td>Standardize names across imported files before joining.</td></tr>
+              <tr><th scope="row">Cast column</th><td>Changes a column to the right data type.</td><td>Convert text dates or numeric codes into usable types.</td></tr>
+              <tr><th scope="row">Group aggregate</th><td>Groups rows and calculates sums, counts, averages, or other aggregates.</td><td>Summarize daily transactions by month and category.</td></tr>
+              <tr><th scope="row">Join</th><td>Combines two tables on a matching key, including semi, anti, and fuzzy join modes.</td><td>Look up product categories or keep only matching customers.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="ravel-heading">
+    <section class="section section--bordered" id="model" aria-labelledby="model-heading">
       <div class="container container--wide">
         <div class="section-header">
-          <h2 id="ravel-heading"><img src="../../../assets/icons/ravel-mark.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:10px;transform:translateY(-2px);">4. Local DAX Engine (352 Functions)</h2>
-          <p>
-            Ravel evaluates DAX measures, filter-context transitions, many-to-one / many-to-many / one-to-one relationships, time intelligence, calculation groups, and <code>DEFINE</code> / <code>EVALUATE</code> queries.
-          </p>
+          <h2 id="model-heading">3. Model, measure, and analyze</h2>
+          <p>Define the relationships between tables and write DAX measures that respond to the filters on each report page.</p>
+        </div>
+        <div class="figure-grid figure-grid--two">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/model-en.webp" alt="Decode BI model view showing tables and relationships between a fact table and dimension tables" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Model view: add many-to-one relationships between fact and lookup tables.
+            </figcaption>
+          </figure>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/measure-en.webp" alt="Decode BI measure editor with a DAX formula and validation result" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Measure editor: write DAX and validate it before saving.
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="notice-box" style="margin-bottom:24px;">
-          <strong>Practical compatibility:</strong> the 352 functions cover everyday aggregation, logical, text, date, statistical, financial, and filter-context operations. Some advanced functions have partial support or documented differences; check the availability label and examples in the <a href="../reference/">interactive reference</a> or the <a href="../../../docs/bi/en/ravel/functions/">DAX reference</a>.
-        </div>
-
-        <p>
-          Explore every function signature, family, return type, and compatibility note in the <a href="../reference/">Interactive Reference Browser</a> or the <a href="../../../docs/bi/en/ravel/">Ravel DAX Reference</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="section section--bordered" aria-labelledby="visuals-security-heading">
-      <div class="container container--wide">
         <div class="feature-columns">
           <div class="feature-block">
-            <h2 id="visuals-security-heading" style="margin-bottom:12px;">5. 27 VisualKinds &amp; Rendering</h2>
-            <p>
-              All 27 <code>VisualKind</code> variants shape data via <code>bi-visuals</code> into a deterministic <code>graphics-scene</code> display list rendered identically on screen and in static exports:
-            </p>
+            <h3>Model and measure</h3>
             <ul>
-              <li><strong>Charts &amp; Distributions:</strong> <code>bar</code>, <code>stacked_bar</code>, <code>stacked_column</code>, <code>line</code>, <code>area</code>, <code>combo_dual_axis</code>, <code>scatter</code>, <code>pie</code>, <code>donut</code>, <code>gauge</code>, <code>funnel</code>, <code>waterfall</code>, <code>treemap</code>, <code>histogram</code>, <code>boxplot</code>, <code>sparkline</code>, <code>small_multiples</code>, <code>map</code>.</li>
-              <li><strong>Tables, KPI &amp; Controls:</strong> <code>table</code>, <code>matrix</code>, <code>kpi</code>, <code>slicer</code>, <code>text</code>, <code>shape</code>, <code>image</code>, <code>button</code>, <code>page_navigator</code>.</li>
-              <li><strong>Export Backends:</strong> PNG (<code>tiny-skia</code>, 64M pixel cap), raster PDF, selectable-text vector PDF (WinAnsi + <code>/ToUnicode</code> CMap), SVG (<code>bi-render</code> library), XLSX, PPTX, and CSV.</li>
+              <li><strong>Relationships:</strong> create many-to-one links between a fact table and lookup tables; at most one active relationship per table pair, and cyclic paths are rejected.</li>
+              <li><strong>Date tables and hierarchies:</strong> mark a date table for time intelligence and organize fields into drill hierarchies.</li>
+              <li><strong>What-if parameters:</strong> add adjustable parameters for scenarios.</li>
+              <li><strong>Measures:</strong> write DAX in the measure editor with <strong>Validate</strong>, or start from Quick Measure templates (sum, average, row count, distinct count, ratio with <code>DIVIDE</code>, year-to-date, and previous-year difference).</li>
+              <li><strong>DAX catalog:</strong> 352 DAX and extension functions with an availability label in the <a href="../reference/">reference browser</a>; some advanced functions have partial support or documented differences. The engine is a clean-room local implementation, not a Power BI runtime.</li>
             </ul>
           </div>
-
           <div class="feature-block">
-            <h2 style="margin-bottom:12px;">6. Cryptography, Hardening &amp; CAS</h2>
-            <p>
-              Security and versioning guarantees implemented in <code>inricate-security</code> and <code>bi-project</code>:
-            </p>
+            <h3>Current limits in 1.0.0</h3>
             <ul>
-              <li><strong>AES-256-GCM &amp; Argon2id:</strong> 64 KiB chunked AEAD streams with canonical AAD binding and Argon2id key wrapping (64 MiB, 3 passes, 1 lane).</li>
-              <li><strong>OS Keychain &amp; Ed25519:</strong> Source secrets and optional DEK wrappers remain in macOS Keychain; detached multi-signer Ed25519 signatures (<code>CryptographicOnlyNotLegallyQualified</code>) verify byte integrity.</li>
-              <li><strong>Archive Hardening:</strong> ZIP pre-checks reject path traversal, symlinks, entries above 2 GiB, archives above 8 GiB, and compression ratios above 100.0.</li>
-              <li><strong>CAS &amp; History:</strong> Deduplicated SHA-256 object store, semantic diffs, local branches, 64-frame <code>PersistedHistoryV1</code>, and atomic crash recovery.</li>
+              <li>One-to-one (1:1) and many-to-many (N:N) relationships are not available yet.</li>
+              <li>Field parameters and authoring of calculated columns, calculated tables, and calculation groups are Post-V1.</li>
+              <li>Interactive query-time row-level and object-level security (RLS/OLS) are Post-V1; restricted exports are supported through export policies.</li>
+              <li>Power Query M scripts cannot be imported or translated in 1.0.0.</li>
             </ul>
+            <p><a href="../../../docs/bi/en/decode-bi/semantic-modeling/">Modeling and DAX manual &rarr;</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="formats-heading">
+    <section class="section section--bordered" id="visualize" aria-labelledby="visualize-heading">
       <div class="container container--wide">
-        <div class="section-header">
-          <h2 id="formats-heading">7. Interoperability Formats</h2>
-          <p>
-            Summary of container, semantic metadata, tabular, and export formats supported in V1.0.
-          </p>
+        <div class="editorial-split">
+          <div>
+            <h2 id="visualize-heading">4. Visualize and interact</h2>
+            <p>Build report pages from 27 visual types, bind dimensions and measures, and format them for the question you need to answer. Slicers filter the page, clicking a visual cross-filters or highlights related visuals, and bookmarks and multiple pages help you present a story.</p>
+            <p>Visual formatting and options are covered in the <a href="../../../docs/bi/en/decode-bi/visualizations/">Visualizations manual</a> and each visual page in the documentation.</p>
+          </div>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/visuals-en.webp" alt="Decode BI report page with KPI cards, charts, a table, and slicers" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Combine KPIs, charts, tables, and slicers on the same page.
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spec-table-wrap">
           <table class="spec-table">
+            <caption>Visual catalog by the question you want to answer (27 visual types)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Question you want to answer</th>
+                <th scope="col">Visuals to use</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">How do values compare?</th>
+                <td>Bar chart, Stacked bar chart, Stacked column chart, Combo (dual axis), Waterfall chart</td>
+                <td>Stacked variants compare parts within a category; Waterfall shows positive and negative contributions.</td>
+              </tr>
+              <tr>
+                <th scope="row">How does a value change over time?</th>
+                <td>Line chart, Area chart, Sparkline, Small multiples</td>
+                <td>Sparklines and small multiples pack several trends into a compact space.</td>
+              </tr>
+              <tr>
+                <th scope="row">What are the parts of a whole?</th>
+                <td>Pie chart, Donut chart, Funnel chart, Treemap</td>
+                <td>Funnel is suited to stage conversion; Treemap compares many categories by area.</td>
+              </tr>
+              <tr>
+                <th scope="row">How is the data distributed or related?</th>
+                <td>Histogram, Boxplot, Scatter chart</td>
+                <td>Scatter uses two measures to show correlation between dimensions.</td>
+              </tr>
+              <tr>
+                <th scope="row">What are the exact rows and totals?</th>
+                <td>Table, Matrix</td>
+                <td>Matrices support row and column hierarchies and subtotals; tables show detailed rows.</td>
+              </tr>
+              <tr>
+                <th scope="row">How are we doing against a target?</th>
+                <td>Card, Gauge</td>
+                <td>Cards highlight one or more measures; Gauge compares a value to a target range.</td>
+              </tr>
+              <tr>
+                <th scope="row">Where is it happening?</th>
+                <td>Map</td>
+                <td>Plots a measure over a single geographic dimension.</td>
+              </tr>
+              <tr>
+                <th scope="row">How will the reader filter or move around?</th>
+                <td>Slicer, Page navigator</td>
+                <td>Slicers filter the page; page navigators move between report pages.</td>
+              </tr>
+              <tr>
+                <th scope="row">How do I lay out the page?</th>
+                <td>Text, Shape, Image, Button</td>
+                <td>Static elements for titles, annotations, logos, and interactivity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="screenshot-frame feature-figure" style="margin-top:24px;">
+          <img src="../../../assets/images/bi-studio/06-operational-dashboard-dark.webp" alt="Operational Reporting Dashboard in Decode BI showing operational KPI cards, hourly SLA compliance chart, agent performance table, and CSAT donut chart" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption class="screenshot-caption">
+            Example: Operational Reporting Dashboard built in Decode BI over three tables.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="export" aria-labelledby="export-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/export-en.webp" alt="Decode BI export options for a report page and table" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Export a report page, visual, or table in the format that fits the destination.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="export-heading">5. Export and share</h2>
+            <p>Export report pages for review or print, or export tabular data for further analysis. Exports run locally on your Mac.</p>
+            <p>Native project files and open formats let you keep a backup or move models between tools, with clear boundaries on what round-trips cleanly.</p>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Export formats for reports and data</caption>
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">What you can export</th>
+                <th scope="col">Notes and limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">PNG</th><td>Report page or visual snapshot.</td><td>High-resolution raster, capped at 64,000,000 output pixels.</td></tr>
+              <tr><th scope="row">PDF (raster)</th><td>Report page.</td><td>One page per export invocation.</td></tr>
+              <tr><th scope="row">Vector PDF</th><td>Report page with selectable text and vector paths.</td><td>Text uses WinAnsi encoding; some non-ASCII glyphs have recorded limitations.</td></tr>
+              <tr><th scope="row">XLSX</th><td>Table, visual, or report page tabular data.</td><td>Exports values; formulas and charts are not recreated.</td></tr>
+              <tr><th scope="row">PPTX</th><td>Report page as a presentation slide.</td><td>Export-only; cannot be imported back into Decode BI.</td></tr>
+              <tr><th scope="row">CSV</th><td>Table or visual query results.</td><td>Plain tabular values, delimited text.</td></tr>
+              <tr><th scope="row">SVG</th><td>Deterministic vector rendering of a scene.</td><td>Available through the rendering library; not exposed by the command-line exporter in 1.0.0.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:32px;">Project files and model interchange</h3>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Project, template, and semantic model formats</caption>
             <thead>
               <tr>
                 <th scope="col">Format</th>
                 <th scope="col">Import</th>
                 <th scope="col">Export</th>
-                <th scope="col">Roundtrip &amp; Notes</th>
+                <th scope="col">What to expect</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>.prisma</code></th><td>Yes</td><td>Yes</td><td>Lossless native project directory or ZIP container (<code>prisma.json</code> v4 + Parquet).</td></tr>
-              <tr><th scope="row"><code>.prismat</code></th><td>Yes</td><td>Yes</td><td>Lossless schema, measures, relationships, layout, and transform DAG without data rows.</td></tr>
-              <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Yes</td><td>Yes</td><td>Lossless for core tables, coarse column types, measures, and M:1 relationships (internal tests only).</td></tr>
-              <tr><th scope="row">PBIP / PBIR</th><td>Partial</td><td>Yes</td><td>Deterministic Git-friendly PBIP/TMDL export; imported PBIR visuals fall back to <code>VisualKind::Table</code>.</td></tr>
-              <tr><th scope="row"><code>.pbit</code></th><td>Partial</td><td>Yes</td><td>Imports <code>DataModelSchema</code> BIM only; <code>Report/Layout</code> and <code>DataMashup</code> are ignored.</td></tr>
-              <tr><th scope="row">CSV / XLSX / Parquet</th><td>Yes</td><td>Yes</td><td>Exact tabular values within <code>MemoryBudget</code>; XLSX imports cached formula values only.</td></tr>
-              <tr><th scope="row">PPTX / PNG / PDF / SVG</th><td>No</td><td>Yes</td><td>Report page and visual snapshot outputs.</td></tr>
-              <tr><th scope="row"><code>.pbix</code> / M Translation</th><td>No</td><td>No</td><td>Not implemented in V1.0 (<code>REQ-INT-04</code>, <code>REQ-INT-05</code>).</td></tr>
+              <tr><th scope="row"><code>.prisma</code></th><td>Yes</td><td>Yes</td><td>Native project directory or ZIP container. Can be sealed with encryption.</td></tr>
+              <tr><th scope="row"><code>.prismat</code></th><td>Yes</td><td>Yes</td><td>Portable template with schema, measures, relationships, layout, and transformations but no data rows.</td></tr>
+              <tr><th scope="row">TMDL / <code>model.bim</code></th><td>Yes</td><td>Yes</td><td>Core tables, coarse column types, measures, and many-to-one relationships; internal tests only, not externally certified.</td></tr>
+              <tr><th scope="row">PBIP / PBIR</th><td>Partial</td><td>Yes</td><td>Deterministic Git-friendly export. Imported PBIR visuals fall back to a Table visual.</td></tr>
+              <tr><th scope="row"><code>.pbit</code></th><td>Partial</td><td>Yes</td><td>Imports the data model schema only; report layout and mashup are ignored.</td></tr>
+              <tr><th scope="row"><code>.obid</code> (draft)</th><td>Yes</td><td>Yes</td><td>Local-only draft specification (0.1.0-draft), not an externally ratified standard.</td></tr>
+              <tr><th scope="row"><code>.pbix</code></th><td>No</td><td>No</td><td>Not implemented in 1.0.0. Export to PBIP/TMDL, model.bim, or CSV/Parquet from the source tool first.</td></tr>
+              <tr><th scope="row">Power Query M scripts</th><td>No</td><td>No</td><td>M-to-pipeline translation is not implemented in 1.0.0; pipelines are stored as typed transformation graphs.</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="table-note">External compatibility with Power BI Desktop, SSAS, or other vendor runtimes is not claimed where it has not been tested.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="govern" aria-labelledby="govern-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="govern-heading">6. Keep data private and organized</h2>
+            <p>Privacy and document integrity are part of the app, not an add-on. Projects live on your Mac, credentials stay in the macOS Keychain, and optional encryption protects files at rest.</p>
+            <ul class="check-list">
+              <li><strong>Encrypted projects:</strong> seal a <code>.prisma</code> container with a password (AES-256-GCM with Argon2id key derivation). If you lose the password and have no Keychain copy, the container cannot be recovered.</li>
+              <li><strong>Credentials:</strong> database passwords and tokens are stored in the macOS Keychain, never in project files or logs.</li>
+              <li><strong>Version history:</strong> snapshot revisions, review semantic differences, keep local branches, and recover from interrupted saves.</li>
+              <li><strong>Restricted exports:</strong> apply row filters and hide tables or columns when exporting, with an audit log of each export.</li>
+              <li><strong>App Sandbox and privacy manifest:</strong> access only to files you choose, with <code>PrivacyInfo.xcprivacy</code> declaring no tracking and no collected data.</li>
+              <li><strong>Support bundle:</strong> creates a small redacted ZIP with versions and log lines, without cell values, formulas, filters, or full paths.</li>
+              <li><strong>Mac App Store build:</strong> no account, no cloud, no telemetry, no own update checker, and no ODBC drivers.</li>
+            </ul>
+            <p>Technical details are in the <a href="../../../docs/bi/en/decode-bi/security/">Document Security manual</a>, <a href="../../../docs/bi/en/decode-bi/versioning/">Versioning manual</a>, and <a href="../privacy/">Privacy page</a>.</p>
+          </div>
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/governance-en.webp" alt="Decode BI security and governance controls for document protection and access" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Document protection and governance controls stay local to the app.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="table-note">Cryptographic signatures in Decode BI verify technical byte integrity only; they are not legally qualified electronic signatures.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="settings" aria-labelledby="settings-heading">
+      <div class="container container--wide">
+        <div class="editorial-split editorial-split--reverse">
+          <figure class="screenshot-frame feature-figure">
+            <img src="../../../assets/images/bi-studio/settings-en.webp" alt="Decode BI Settings window with appearance and workspace preferences" width="1504" height="940" loading="lazy" decoding="async">
+            <figcaption class="screenshot-caption">
+              Appearance, workspace layout, and keyboard preferences are stored locally.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="settings-heading">7. Make it comfortable to use</h2>
+            <p>Choose a light, dark, or high-contrast theme, pick a workspace layout preset, and select a keyboard profile. Preferences are stored locally in the app's sandbox container.</p>
+            <p>Decode BI supports macOS keyboard navigation, focus states, and native menus. The user manual documents shortcuts and every view in the <a href="../../../docs/bi/en/decode-bi/">Decode BI documentation</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="next-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="next-heading">Go deeper</h2>
+          <p>Use the interactive catalog for function signatures, visual documentation, and format details. The developer reference covers automation, CLI, and MCP separately.</p>
+        </div>
+        <div class="product-hero__actions">
+          <span class="btn btn--primary" aria-disabled="true">Coming soon to the Mac App Store · USD 19.99</span>
+          <a class="btn btn--secondary" href="../reference/">Interactive reference browser</a>
+          <a class="btn btn--secondary" href="../download/">Pricing &amp; download</a>
+          <a class="btn btn--secondary" href="../../../docs/bi/en/decode-bi/">User manual</a>
+        </div>
+        <p class="table-note" style="margin-top:14px;">Decode BI 1.0.0 is not published on the Mac App Store yet. It will be a one-time paid app (USD 19.99), with no subscription, no in-app purchases, and no trial. There is no public download or purchase link until Apple approves the release.</p>
       </div>
     </section>
     </main>
@@ -347,9 +519,9 @@
       <strong id="inricate-lightbox-title"></strong>
       <button class="inricate-lightbox__close" type="button" id="inricate-lightbox-close">Close</button>
     </div>
-    <img id="inricate-lightbox-img" src="" alt="">
+    <img id="inricate-lightbox-img" src="" alt="" width="1600" height="1000">
   </dialog>
 
-  <script src="../../../assets/js/main.js?v=e6d25c03" defer></script>
+  <script src="../../../assets/js/main.js?v=439037ba" defer></script>
 </body>
 </html>

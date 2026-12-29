@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": {
+    "prisma_mcp": {
+      "source": "Applications/Prisma/apps/mcp/src/main.rs",
+      "registry_source": "Applications/Prisma/crates/bi-application/src/registry.rs",
+      "commit": "6cd68d9f71d1088fdf8051f39677cee3503b263b"
+    },
+    "obid_mcp": {
+      "source": "Libraries/obid/crates/obid-mcp/src/main.rs",
+      "status": "draft"
+    }
+  },
+  "servers": [
+    {
+      "name": "prisma-mcp",
+      "package": "prisma-mcp",
+      "version": "0.1.0",
+      "source": "Applications/Prisma/apps/mcp/src/main.rs",
+      "transport": {
+        "kind": "stdio",
+        "framing": "newline-delimited JSON-RPC 2.0",
+        "protocol_version": "2024-11-05",
+        "max_stdin_line_bytes": 4194304,
+        "network_ports": "none (never opens TCP ports)",
+        "implementation_note": "Implements its own stdio JSON-RPC loop directly over command-registry and bi-application, separate from Libraries/Agent/crates/mcp-framework."
+      },
+      "cli_flags": [
+        {
+          "flag": "--enable",
+          "required": true,
+          "default": false,
+          "description": "Opt-in gate required to start the server; without --enable the process exits immediately with code 2."
+        },
+        {
+          "flag": "--read-write",
+          "required": false,
+          "default": false,
+          "description": "Switch policy from McpPolicy::ReadOnly (default) to McpPolicy::ReadWrite."
+        },
+        {
+          "flag": "--audit-log",
+          "value": "<path>",
+          "required": false,
+          "default": "journal/mcp-audit.jsonl",
+          "description": "JSONL audit log destination. Home-prefixed paths in project and reason fields are redacted via bi_observability::redact."
+        },
+        {
+          "flag": "--root",
+          "value": "<dir>",
+          "required": false,
+          "default": null,
+          "description": "Workspace root directory confining project_dir, import path, and export out paths; rejects '..' and escapes."
+        }
+      ],
+      "policies": {
+        "default": "McpPolicy::ReadOnly",
+        "variants": [
+          {
+            "name": "McpPolicy::ReadOnly",
+            "wire_name": "read_only",
+            "access": "Access::read_only()",
+            "behavior": "Permits read tools only. Write tools and export_csv with `out` fail with JSON-RPC error -32001 (ERR_POLICY_DENIED)."
+          },
+          {
+            "name": "McpPolicy::ReadWrite",
+            "wire_name": "read_write",
+            "access": "Access::read_write()",
+            "behavior": "Permits read and write tools up to Permission::Write (does not grant Permission::Admin or Confirmation::Required)."
+          }
+        ]
+      },
+      "error_codes": [
+        {
+          "code": -32001,
+          "constant": "ERR_POLICY_DENIED",
+          "meaning": "Denied by McpPolicy::ReadOnly, PermissionDenied, or ConfirmationRequired."
+        },
+        {
+          "code": -32601,
+          "meaning": "JSON-RPC method not found (supported methods: initialize, tools/list, tools/call)."
+        },
+        {
+          "code": -32602,
+          "constant": "ERR_INVALID_PARAMS",
+          "meaning": "Unknown tool, missing/invalid/unknown parameter, path confinement rejection, or domain execution/semantic error."
+        },
+        {
+          "code": -32700,
+          "constant": "ERR_PARSE",
+          "meaning": "Malformed JSON, oversized line (> 4 MiB), or invalid UTF-8."
+        }
+      ],
+      "tools": [
+        {
+          "name": "project_info",
+          "aliases": ["project.info"],
+          "command_id": "project.info",
+          "access": "read",
+          "read_only_hint": true,
+          "confirmation": false,
+          "description": "Inspect project metadata, tables, measures, pages, and dataset readability.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir"],
+            "properties": {
+              "project_dir": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "id": "string",
+            "name": "string",
+            "tables": ["string"],
+            "measures": ["string"],
+            "pages": ["string"],
+            "document_digest": "string",
+            "table_status": [
+              {
+                "table": "string",
+                "source": "string | null",
+                "sidecar": "boolean",
+                "readable": "boolean",
+                "reason": "string (optional)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "query_model",
+          "aliases": ["query.evaluate"],
+          "command_id": "query.evaluate",
+          "access": "read",
+          "read_only_hint": true,
+          "confirmation": false,
+          "description": "Evaluate a measure or ad-hoc formula, optionally grouped by a dimension.",
+          "implementation_note": "In the current prisma-mcp dispatch_tool handler, only `measure` is executed (scalar evaluation with dimension: None); omitting `measure` returns ERR_INVALID_PARAMS ('missing `measure`').",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "measure": { "type": "string" },
+              "formula": { "type": "string" },
+              "dimension": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "rows": [
+              {
+                "values": ["string"]
+              }
+            ]
+          }
+        },
+        {
+          "name": "export_csv",
+          "aliases": ["export.csv"],
+          "command_id": "export.csv",
+          "access": "read; write when `out` is supplied",
+          "read_only_hint": true,
+          "confirmation": false,
+          "policy_note": "Allowed under McpPolicy::ReadOnly when `out` is omitted (returns inline CSV); denied with -32001 under McpPolicy::ReadOnly when `out` is supplied.",
+          "description": "Export a table or visual query result as CSV text or to an output file.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "table": { "type": "string" },
+              "visual": { "type": "string" },
+              "page": { "type": "string" },
+              "out": { "type": "string" },
+              "overwrite": { "type": "boolean" }
+            }
+          },
+          "output_shape": {
+            "inline_table": { "table": "string", "csv": "string", "rows": "integer" },
+            "file_table": { "table": "string", "out": "string", "rows": "integer" },
+            "inline_visual": { "visual": "string", "csv": "string", "rows": "integer" },
+            "file_visual": { "visual": "string", "out": "string", "rows": "integer" }
+          }
+        },
+        {
+          "name": "import_csv",
+          "aliases": ["table.import (with explicit format)"],
+          "command_id": "table.import",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Import a CSV file as a table in the semantic model.",
+          "parameter_note": "tools/list publishes the underlying table.import schema (which lists `format`), but calling `import_csv` injects `format: \"csv\"` and rejects a caller-supplied `format` key.",
+          "input_schema_published": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "format", "path", "table"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "format": { "type": "string", "enum": ["csv", "parquet", "json"] },
+              "path": { "type": "string" },
+              "table": { "type": "string" }
+            }
+          },
+          "input_schema_effective": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "path", "table"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "path": { "type": "string" },
+              "table": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "table": "string",
+            "rows": "integer"
+          }
+        },
+        {
+          "name": "import_json",
+          "aliases": ["table.import (with explicit format)"],
+          "command_id": "table.import",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Import a JSON/NDJSON file as a table in the semantic model.",
+          "parameter_note": "tools/list publishes the underlying table.import schema (which lists `format`), but calling `import_json` injects `format: \"json\"` and rejects a caller-supplied `format` key.",
+          "input_schema_published": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "format", "path", "table"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "format": { "type": "string", "enum": ["csv", "parquet", "json"] },
+              "path": { "type": "string" },
+              "table": { "type": "string" }
+            }
+          },
+          "input_schema_effective": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "path", "table"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "path": { "type": "string" },
+              "table": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "table": "string",
+            "rows": "integer"
+          }
+        },
+        {
+          "name": "add_measure",
+          "aliases": ["measure.add"],
+          "command_id": "measure.add",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Add a DAX measure to the semantic model.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "name", "formula"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "name": { "type": "string" },
+              "formula": { "type": "string" },
+              "home_table": { "type": "string" },
+              "format": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "measure": "string"
+          }
+        },
+        {
+          "name": "snapshot",
+          "aliases": ["project.snapshot"],
+          "command_id": "project.snapshot",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Commit an incremental deduplicated CAS snapshot of the project.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "timestamp": { "type": "string" },
+              "message": { "type": "string" }
+            }
+          },
+          "output_shape": "Serialized bi_project::CasRevision JSON object"
+        },
+        {
+          "name": "restore_snapshot",
+          "aliases": ["project.restore_snapshot"],
+          "command_id": "project.restore_snapshot",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Non-destructively restore a prior CAS revision.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "revision_id"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "revision_id": { "type": "string" },
+              "timestamp": { "type": "string" }
+            }
+          },
+          "output_shape": "Serialized bi_project::CasRevision JSON object"
+        },
+        {
+          "name": "export_obid",
+          "aliases": ["interop.export_obid"],
+          "command_id": "interop.export_obid",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Export project to a self-contained .obid container with semantic and report parts.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "out"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "out": { "type": "string" },
+              "timestamp": { "type": "string" }
+            }
+          },
+          "output_shape": "Serialized bi_project OBID export report JSON object"
+        },
+        {
+          "name": "export_pbip",
+          "aliases": ["interop.export_pbip"],
+          "command_id": "interop.export_pbip",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Export project as PBIP + PBIR + TMDL directory.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "out"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "out": { "type": "string" }
+            }
+          },
+          "output_shape": "Serialized bi_project PBIP export report JSON object"
+        },
+        {
+          "name": "export_pbit",
+          "aliases": ["interop.export_pbit"],
+          "command_id": "interop.export_pbit",
+          "access": "write",
+          "read_only_hint": false,
+          "confirmation": false,
+          "description": "Export project schema and layout as a zero-data .pbit template.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["project_dir", "out"],
+            "properties": {
+              "project_dir": { "type": "string" },
+              "out": { "type": "string" }
+            }
+          },
+          "output_shape": "Serialized bi_project PBIT export report JSON object"
+        }
+      ]
+    },
+    {
+      "name": "obid-mcp",
+      "package": "obid-mcp",
+      "version": "0.1.0",
+      "status": "draft",
+      "source": "Libraries/obid/crates/obid-mcp/src/main.rs",
+      "transport": {
+        "kind": "stdio",
+        "framing": "newline-delimited JSON-RPC 2.0",
+        "protocol_version": "2024-11-05"
+      },
+      "cli_flags": [],
+      "error_codes": [
+        {
+          "code": -32000,
+          "meaning": "Document loading error (missing file/manifest, ZIP error, JSON parse error, unsafe path, unsupported major version, or ContainerLimits exceeded)."
+        },
+        {
+          "code": -32601,
+          "meaning": "Unknown tool name or unknown JSON-RPC method."
+        }
+      ],
+      "tools": [
+        {
+          "name": "obid.validate",
+          "access": "read",
+          "description": "Validate an OBID .obid archive or unpacked directory",
+          "input_schema": {
+            "type": "object",
+            "required": ["path"],
+            "properties": {
+              "path": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Pretty-printed obid_validator::ValidationReport JSON"
+              }
+            ]
+          }
+        },
+        {
+          "name": "obid.inspect",
+          "access": "read",
+          "description": "Inspect the manifest of an OBID document",
+          "input_schema": {
+            "type": "object",
+            "required": ["path"],
+            "properties": {
+              "path": { "type": "string" }
+            }
+          },
+          "output_shape": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Pretty-printed obid_core::ObidManifest JSON"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,58 +5,84 @@ sidebar:
   label: TIME
 ---
 
-<p class="fn-lead">Construye una fraccion de hora sobre la epoca 1899-12-30.</p>
+## 1. Nombre
+`TIME`
 
-<div class="fn-badges">
-  <span class="fn-badge"><strong>Categoría:</strong> Date &amp; Time</span>
-  <span class="fn-badge"><strong>Retorno:</strong> DateTime</span>
-  <span class="fn-badge fn-badge--verified">Disponible</span>
-  <span class="fn-badge"><strong>Desde:</strong> 0.4.0-alpha.1</span>
-</div>
+## 2. Categoria
+Date & Time
 
-## Sintaxis
+## 3. Descripcion
+Construye una fraccion de hora sobre la epoca 1899-12-30.
 
+## 4. Sintaxis exacta
 ```dax
 TIME(Hour, Minute, Second)
 ```
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>Parámetros</th><td>Hour, Minute, Second</td></tr>
-  <tr><th>Opcionales</th><td>Ninguno</td></tr>
-  <tr><th>Tipos admitidos</th><td>Number</td></tr>
-  <tr><th>Tipo de retorno</th><td>DateTime</td></tr>
-  <tr><th>Disponibilidad</th><td>Disponible</td></tr>
-</tbody></table>
+## 5. Parametros
+Hour, Minute, Second
 
-## Ejemplos
+## 6. Parametros opcionales
+Ninguno
 
-### Ejemplo básico
+## 7. Tipos admitidos
+Number
 
+## 8. Tipo de retorno
+DateTime
+
+## 9. Semantica de evaluacion
+Construye una fraccion de hora sobre la epoca 1899-12-30.
+
+## 10. Comportamiento con BLANK
+BLANK se convierte a 0.
+
+## 11. Tratamiento de valores nulos o vacios
+Ravel representa los valores nulos o ausentes como BLANK; las cadenas vacias ("") son distintas de BLANK.
+
+## 12. Conversion de tipos
+Los argumentos numericos convierten BLANK a 0 y Boolean TRUE/FALSE a 1/0 cuando aplica coercion numerica; las funciones numericas escalares rechazan texto no numerico.
+
+## 13. Comportamiento ante errores
+Produce EvalError (Arity, TypeMismatch, Domain, NonFinite, DivisionByZero) o ModelError ante entradas invalidas.
+
+## 14. Interaccion con contextos de evaluacion
+Las funciones escalares se evaluan en el contexto de fila/filtro activo; las funciones de modelo interactuan con la propagacion de filtros y transicion de contexto segun especificacion.
+
+## 15. Restricciones
+Sujeto al perfil de tipos de Ravel (Number f64, Decimal escala 4, Date 1900-03-01..9999-12-31, Text UTF-8).
+
+## 16. Ejemplo basico
 ```dax
 HOUR(TIME(14, 30, 0))
 ```
 
-<div class="fn-io-grid">
-  <div class="fn-io-box"><span class="fn-io-label">Entrada</span><code>14, 30, 0</code></div>
-  <div class="fn-io-box"><span class="fn-io-label">Resultado esperado</span><code>14</code></div>
-</div>
-
-### Ejemplo práctico
-
+## 17. Ejemplo practico
 ```dax
 MINUTE(TIME(14, 30, 0))
 ```
 
-## Comportamiento y semántica
+## 18. Datos de entrada
+`14, 30, 0`
 
-<table class="fn-kv-table"><tbody>
-  <tr><th>Con BLANK</th><td>BLANK se convierte a 0.</td></tr>
-  <tr><th>Nulos y vacíos</th><td>Los valores vacíos o ausentes se representan como BLANK; una cadena vacía es distinta de BLANK.</td></tr>
-  <tr><th>Conversiones</th><td>BLANK se convierte en 0 y TRUE/FALSE en 1/0 cuando la función espera un número; el texto no numérico devuelve error.</td></tr>
-  <tr><th>Errores</th><td>Devuelve un error si los argumentos no son válidos (número incorrecto de argumentos, tipo incompatible, división por cero o valor no finito).</td></tr>
-  <tr><th>Contexto</th><td>Se evalúa en el contexto de filtro activo; las funciones de modelo propagan filtros y contexto según la semántica DAX.</td></tr>
-  <tr><th>Límites del motor</th><td>Usa los tipos de dato estándar de Decode BI (números, decimales, fechas y texto UTF-8).</td></tr>
-  <tr><th>Casos límite</th><td>En casos límite, la función devuelve BLANK o un error descriptivo según corresponda.</td></tr>
-  <tr><th>Compatibilidad DAX</th><td>Sin certificacion en vivo contra Power BI/SSAS; comportamiento verificado mediante pruebas de Ravel y especificaciones DAX documentadas.</td></tr>
-</tbody></table>
+## 19. Resultado esperado
+`14`
 
+## 20. Casos limite
+Consulte las pruebas unitarias y de integracion de Ravel para el comportamiento en limites.
+
+## 21. Diferencias conocidas respecto a Microsoft DAX
+Sin certificacion en vivo contra Power BI/SSAS; comportamiento verificado mediante pruebas de Ravel y especificaciones DAX documentadas.
+
+## 22. Funciones relacionadas
+Ninguna
+
+## 23. Estado de soporte
+`SUPPORTED_VERIFIED` (Estado de implementacion: `implemented`)
+
+## 24. Version de introduccion
+`0.4.0-alpha.1`
+
+## 25. Referencias internas a implementacion y pruebas
+- Codigo fuente: `src/runtime/mod.rs:494`
+- Pruebas: `tests/suite/time_function.rs`

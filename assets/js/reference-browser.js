@@ -23,11 +23,14 @@
       items: 'entries',
       loading: 'Loading catalog...',
       error: 'Failed to load catalog.',
+      yes: 'Yes',
+      no: 'No',
+      partial: 'Partial',
       cols: {
         dax: ['Name', 'Family', 'Return Type', 'Availability', 'Signature'],
         m: ['Name', 'Family', 'Return Type', 'Availability', 'Compatibility'],
         etl: ['Operation', 'Category', 'Engine', 'macOS UI', 'Notes'],
-        visuals: ['Visual', 'Wire ID', 'Category', 'Measures / Dims'],
+        visuals: ['Visual', 'ID', 'Category', 'Measures / Dims'],
         cli: ['Binary', 'Command / Mode', 'Description'],
         mcp: ['Server', 'Tool', 'Access', 'Description'],
         errors: ['Scope', 'Code / Kind', 'Description'],
@@ -42,6 +45,9 @@
       items: 'elementos',
       loading: 'Cargando catálogo...',
       error: 'Error al cargar el catálogo.',
+      yes: 'Sí',
+      no: 'No',
+      partial: 'Parcial',
       cols: {
         dax: ['Nombre', 'Familia', 'Retorno', 'Disponibilidad', 'Sintaxis'],
         m: ['Nombre', 'Familia', 'Retorno', 'Disponibilidad', 'Compatibilidad'],
@@ -84,6 +90,21 @@
     return STATUS_LABELS[code] || code || (lang === 'es' ? 'No disponible' : 'Not available');
   }
 
+  function yesNo(value) {
+    if (value === true) return LABELS.yes;
+    if (value === 'partial') return LABELS.partial;
+    return value ? LABELS.yes : LABELS.no;
+  }
+
+  function docSlug(name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/^#/, 'hash-')
+      .replace(/\./g, '-')
+      .replace(/[^a-z0-9-]/g, '-')
+      .replace(/-+/g, '-');
+  }
+
   const cache = {};
   let currentRows = [];
 
@@ -91,6 +112,13 @@
     return String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+  }
+
+  function bounds(obj) {
+    if (!obj) return '0+';
+    const min = obj.min ?? 0;
+    const max = obj.max === null || obj.max === undefined ? '∞' : obj.max;
+    return min === max ? String(min) : `${min}-${max}`;
   }
 
   function normalizeCatalog(kind, json) {
@@ -101,58 +129,61 @@
         status: availabilityLabel(f.compatibility_status || 'UNVERIFIED'),
         returnType: f.return_type || 'Any',
         sig: f.signature || '',
-        href: docsBase + 'ravel/functions/' + f.slug + '/',
+        href: docsBase + 'ravel/functions/' + (f.slug || docSlug(f.name)) + '/',
         search: `${f.name} ${f.family} ${f.signature} ${f.compatibility_status} ${availabilityLabel(f.compatibility_status)} ${f.return_type}`.toLowerCase()
       }));
     }
     if (kind === 'm') {
-      return (json.functions || []).map((f) => {
-        const slug = f.name === '#table' ? 'hash-table' : f.name.toLowerCase().replace(/\./g, '-');
-        return {
-          name: f.name,
-          family: f.family || 'Other',
-          status: availabilityLabel(f.compatibility_status || 'PARTIAL'),
-          impl: availabilityLabel(f.implementation_status || 'implemented'),
-          returnType: f.return_type || 'any',
-          href: docsBase + 'etl/functions/' + slug + '/',
-          search: `${f.name} ${f.family} ${f.implementation_status} ${f.compatibility_status}`.toLowerCase()
-        };
-      });
+      return (json.functions || []).map((f) => ({
+        name: f.name,
+        family: f.family || 'Other',
+        status: availabilityLabel(f.compatibility_status || 'PARTIAL'),
+        impl: availabilityLabel(f.implementation_status || 'implemented'),
+        returnType: f.return_type || 'any',
+        href: docsBase + 'etl/functions/' + docSlug(f.name) + '/',
+        search: `${f.name} ${f.family} ${f.implementation_status} ${f.compatibility_status}`.toLowerCase()
+      }));
     }
     if (kind === 'etl') {
       return (json.operations || []).map((o) => ({
-        name: o.name,
+        name: o.variant || o.id,
         family: o.category || 'Transform',
-        status: o.exposed_in_macos_ui ? 'UI + IR' : 'IR / Engine',
+        status: o.exposure && o.exposure.macos_ui ? 'UI + engine' : 'Engine / automation',
         engine: o.execution_backend || 'DataFusion / Arrow',
-        ui: o.exposed_in_macos_ui ? 'Yes' : 'No',
-        notes: (lang === 'es' ? o.description_es : o.description_en) || o.notes || '',
-        search: `${o.name} ${o.category} ${o.execution_backend || ''}`.toLowerCase()
+        ui: o.exposure && o.exposure.macos_ui ? LABELS.yes : LABELS.no,
+        notes: (lang === 'es' ? o.doc_es : o.doc_en) || o.notes || '',
+        search: `${o.id} ${o.variant} ${o.category} ${o.execution_backend || ''}`.toLowerCase()
       }));
     }
     if (kind === 'visuals') {
-      return (json.visualizations || []).map((v) => ({
-        name: v.display_name || v.kind,
-        family: v.is_static ? 'Static Chrome' : (v.is_categorical ? 'Categorical' : 'Scalar / KPI'),
-        status: v.is_queryable ? 'Queryable' : 'Static',
-        wire: v.wire_name || v.kind,
-        reqs: `M: ${v.measure_constraint || '0+'} | D: ${v.dimension_constraint || '0+'}`,
-        href: docsBase + 'prisma/visualizations/' + (v.wire_name || v.kind).replace(/_/g, '-') + '/',
-        search: `${v.kind} ${v.wire_name} ${v.display_name || ''}`.toLowerCase()
-      }));
+      return (json.visualizations || []).map((v) => {
+        const display = typeof v.display_name === 'object' && v.display_name
+          ? (v.display_name[lang] || v.display_name.en)
+          : (v.display_name || v.wire_name);
+        const slug = v.slug || v.wire_name || v.kind;
+        return {
+          name: display,
+          family: v.is_static ? 'Static chrome' : (v.is_categorical ? 'Categorical' : 'Scalar / KPI'),
+          status: v.is_queryable ? 'Queryable' : 'Static',
+          wire: v.wire_name || v.slug || v.kind,
+          reqs: `M: ${bounds(v.measures)} | D: ${bounds(v.dimension_columns)}`,
+          href: docsBase + 'decode-bi/visualizations/' + slug + '/',
+          search: `${v.wire_name || ''} ${slug} ${display} ${v.category || ''}`.toLowerCase()
+        };
+      });
     }
     if (kind === 'cli') {
       const rows = [];
       (json.binaries || []).forEach((b) => {
-        if (b.binary === 'obid') return;
-        const list = b.commands || b.modes || [{ name: b.binary, description: b.description || '' }];
-        list.forEach((c) => {
+        const binaryName = b.name || b.binary || b.package || '';
+        if (binaryName === 'obid') return;
+        (b.commands || []).forEach((c) => {
           rows.push({
-            name: c.name || c.command || c.flag || b.binary,
-            family: b.binary,
-            status: 'CLI',
-            desc: c.description || c.summary || '',
-            search: `${b.binary} ${c.name || c.command || ''} ${c.description || ''}`.toLowerCase()
+            name: c.syntax || c.id || c.name || binaryName,
+            family: binaryName,
+            status: c.effect || 'CLI',
+            desc: c.description || '',
+            search: `${binaryName} ${c.id || ''} ${c.syntax || ''} ${c.description || ''}`.toLowerCase()
           });
         });
       });
@@ -161,14 +192,15 @@
     if (kind === 'mcp') {
       const rows = [];
       (json.servers || []).forEach((s) => {
-        if (s.server === 'obid-mcp') return;
+        const serverName = s.name || s.server || '';
+        if (serverName.startsWith('obid')) return;
         (s.tools || []).forEach((t) => {
           rows.push({
             name: t.name,
-            family: s.server,
-            status: t.read_only ? 'ReadOnly' : 'ReadWrite',
+            family: serverName,
+            status: t.access || 'read',
             desc: t.description || '',
-            search: `${s.server} ${t.name} ${t.description || ''}`.toLowerCase()
+            search: `${serverName} ${t.name} ${t.description || ''}`.toLowerCase()
           });
         });
       });
@@ -176,34 +208,48 @@
     }
     if (kind === 'errors') {
       const rows = [];
-      (json.ravel_eval_errors || []).forEach((e) => rows.push({
-        name: e.kind, family: 'Ravel EvalError', status: 'EvalError', desc: e.meaning || e.description || '',
-        search: `ravel eval ${e.kind} ${e.meaning || ''}`.toLowerCase()
+      const evalKind = json.ravel_eval_error_kind;
+      if (evalKind && Array.isArray(evalKind.variants)) {
+        evalKind.variants.forEach((e) => rows.push({
+          name: e.variant, family: 'Ravel EvalError', status: 'EvalError', desc: e.description || '',
+          search: `ravel eval ${e.variant} ${e.description || ''}`.toLowerCase()
+        }));
+      }
+      const modelKind = json.ravel_model_error_kind;
+      if (modelKind && Array.isArray(modelKind.variants)) {
+        modelKind.variants.forEach((e) => rows.push({
+          name: e.variant, family: 'Ravel ModelError', status: 'ModelError', desc: e.description || '',
+          search: `ravel model ${e.variant} ${e.description || ''}`.toLowerCase()
+        }));
+      }
+      (json.prisma_cli_exit_codes || []).forEach((e) => rows.push({
+        name: `${e.code} (${e.symbol || 'exit'})`, family: 'CLI exit code', status: 'CLI', desc: e.meaning || '',
+        search: `cli exit ${e.code} ${e.meaning || ''}`.toLowerCase()
       }));
-      (json.ravel_model_errors || []).forEach((e) => rows.push({
-        name: e.kind, family: 'Ravel ModelError', status: 'ModelError', desc: e.meaning || e.description || '',
-        search: `ravel model ${e.kind} ${e.meaning || ''}`.toLowerCase()
+      (json.prisma_mcp_json_rpc_errors || []).forEach((e) => rows.push({
+        name: `${e.code} (${e.symbol || 'error'})`, family: 'MCP JSON-RPC', status: 'MCP', desc: e.meaning || '',
+        search: `mcp ${e.code} ${e.meaning || ''}`.toLowerCase()
       }));
       return rows;
     }
     if (kind === 'formats') {
-      return (json.formats || []).filter((f) => f.format !== '.obid').map((f) => ({
-        name: f.format,
+      return (json.formats || []).map((f) => ({
+        name: f.name || (f.extensions && f.extensions.join(', ')) || f.id,
         family: f.category || 'Format',
-        status: f.roundtrip ? 'Roundtrip' : (f.export ? 'Export' : 'Import'),
-        imp: f.import ? 'Yes' : 'No',
-        exp: f.export ? 'Yes' : 'No',
-        rt: f.roundtrip ? 'Yes' : 'No',
-        notes: f.limitations || '',
-        search: `${f.format} ${f.limitations || ''}`.toLowerCase()
+        status: f.roundtrip && f.roundtrip.supported ? 'Roundtrip' : (f.export && f.export.supported ? 'Export' : 'Import'),
+        imp: yesNo(f.import && f.import.supported),
+        exp: yesNo(f.export && f.export.supported),
+        rt: yesNo(f.roundtrip && f.roundtrip.supported),
+        notes: (f.limitations || []).join(' '),
+        search: `${f.name || ''} ${f.id || ''} ${(f.limitations || []).join(' ')}`.toLowerCase()
       }));
     }
     return [];
   }
 
   function populateFilters(rows) {
-    const families = Array.from(new Set(rows.map((r) => r.family))).sort();
-    const statuses = Array.from(new Set(rows.map((r) => r.status))).sort();
+    const families = Array.from(new Set(rows.map((r) => r.family))).filter(Boolean).sort();
+    const statuses = Array.from(new Set(rows.map((r) => r.status))).filter(Boolean).sort();
     familySelect.innerHTML = `<option value="">${LABELS.allFamilies}</option>` +
       families.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
     statusSelect.innerHTML = `<option value="">${LABELS.allStatuses}</option>` +
@@ -224,7 +270,7 @@
 
     summaryEl.textContent = `${LABELS.showing} ${filtered.length} ${LABELS.of} ${currentRows.length} ${LABELS.items}`;
     const cols = LABELS.cols[kind] || [];
-    headEl.innerHTML = `<tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join('')}</tr>`;
+    headEl.innerHTML = `<tr>${cols.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr>`;
 
     const slice = filtered.slice(0, 250);
     bodyEl.innerHTML = slice.map((r) => {

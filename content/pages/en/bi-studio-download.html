@@ -6,14 +6,14 @@
             <li aria-hidden="true">/</li>
             <li><a href="../">{{BI_SHORT_NAME}}</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">Download</li>
+            <li aria-current="page">Pricing &amp; download</li>
           </ol>
         </nav>
 
-        <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}}</p>
-        <h1>Download &amp; Artifact Verification</h1>
+        <p class="eyebrow">{{BI_NAME}} &middot; {{BI_VERSION}} (build {{BI_BUILD}})</p>
+        <h1>Pricing &amp; download</h1>
         <p class="hero-lead">
-          Release artifact metadata, cryptographic checksums, platform requirements, and installation verification for macOS 14.0+ on Apple Silicon.
+          Decode BI will be sold as a one-time purchase on the Mac App Store for USD 19.99. The app is not published yet; this page explains the price, requirements, and how installation will work.
         </p>
       </div>
     </section>
@@ -21,98 +21,154 @@
     <section class="section" aria-labelledby="availability-heading">
       <div class="container container--wide">
         <div class="notice-box" style="margin-bottom:28px;">
-          <strong id="availability-heading">{{BI_AVAILABILITY}}:</strong> {{BI_AVAILABILITY_NOTE}}
+          <strong id="availability-heading">{{BI_STORE_LABEL}}:</strong> {{BI_AVAILABILITY_NOTE}}
         </div>
 
-        <div class="product-hero__actions" style="margin-bottom:32px;">
-          <a class="btn btn--primary" href="https://inricate.gumroad.com/l/decode-bi" target="_blank" rel="noopener">Buy Decode BI 1.0 on Gumroad</a>
-          <a class="btn btn--secondary" href="../../../docs/bi/en/decode-bi/getting-started/">Getting Started Guide</a>
-          <a class="btn btn--secondary" href="../licensing/">Licensing Model</a>
+        <div class="store-panel">
+          <div class="store-panel__price">
+            <span class="store-panel__amount">{{BI_PRICE}}</span>
+            <span class="store-panel__label">{{BI_STORE_STATUS_LABEL}} &middot; {{BI_PRICE_MODEL}}</span>
+            <p class="store-panel__meta">{{BI_STORE_PRICE_NOTE}}</p>
+            <div class="product-hero__actions" style="margin-top:18px;">
+              {{BI_STORE_CTA}}
+            </div>
+          </div>
+          <div class="store-panel__price">
+            <span class="store-panel__label">What the purchase includes</span>
+            <ul class="check-list" style="margin-top:14px;">
+              <li>Full Decode BI 1.0.0 for macOS on Apple Silicon.</li>
+              <li>No subscription, no in-app purchases, and no trial.</li>
+              <li>Receipt and purchase handled by Apple through the Mac App Store.</li>
+              <li>Updates delivered through the Mac App Store.</li>
+            </ul>
+          </div>
         </div>
+        <p class="table-note">{{BI_STORE_NOTE}}</p>
+      </div>
+    </section>
 
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th scope="col">Release Artifact Property</th>
-                <th scope="col">Verified Build Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Application Name</th>
-                <td>{{BI_NAME}}</td>
-              </tr>
-              <tr>
-                <th scope="row">Version</th>
-                <td>{{BI_VERSION}}</td>
-              </tr>
-              <tr>
-                <th scope="row">Target Operating System</th>
-                <td>{{BI_PLATFORM}}</td>
-              </tr>
-              <tr>
-                <th scope="row">Target Architecture</th>
-                <td>{{BI_ARCH}}</td>
-              </tr>
-              <tr>
-                <th scope="row">Disk Image Filename</th>
-                <td><code>{{BI_DMG_FILE}}</code></td>
-              </tr>
-              <tr>
-                <th scope="row">Artifact Size</th>
-                <td>{{BI_DMG_SIZE}}</td>
-              </tr>
-              <tr>
-                <th scope="row">SHA-256 Digest</th>
-                <td><code>{{BI_DMG_SHA256}}</code></td>
-              </tr>
-              <tr>
-                <th scope="row">Code Signing Status</th>
-                <td><code>{{BI_SIGNING}}</code></td>
-              </tr>
-              <tr>
-                <th scope="row">Engine Commit (Prisma)</th>
-                <td><code>{{BI_ENGINE_COMMIT}}</code></td>
-              </tr>
-              <tr>
-                <th scope="row">Ravel Engine Commit</th>
-                <td><code>{{BI_RAVEL_HEAD}}</code></td>
-              </tr>
-            </tbody>
-          </table>
+    <section class="section section--bordered" aria-labelledby="requirements-heading">
+      <div class="container container--wide">
+        <div class="editorial-split">
+          <div>
+            <h2 id="requirements-heading">System requirements</h2>
+            <p>Decode BI is a native Mac app. It does not require an internet connection, an account, or a cloud service for local files.</p>
+            <p><a href="../changelog/">What’s new in 1.0.0 &rarr;</a> &middot; <a href="../.">Back to overview</a></p>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <caption>Requirements for Decode BI 1.0.0 on Mac</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Requirement</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Operating system</th><td>{{BI_PLATFORM}}</td></tr>
+                <tr><th scope="row">Processor</th><td>{{BI_ARCH}}</td></tr>
+                <tr><th scope="row">Version</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td></tr>
+                <tr><th scope="row">Memory</th><td>8 GB RAM minimum; 16 GB or more recommended for large models.</td></tr>
+                <tr><th scope="row">Disk space</th><td>About 250 MB for the application, plus space for your projects and local data.</td></tr>
+                <tr><th scope="row">Network &amp; account</th><td>Not required for local work. Optional network connections are made only to data sources you configure.</td></tr>
+                <tr><th scope="row">Distribution</th><td>Mac App Store (pending release), one-time purchase of {{BI_PRICE}}.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section section--bordered" aria-labelledby="install-heading">
       <div class="container container--wide">
-        <div class="editorial-split">
-          <div>
-            <h2 id="install-heading">Verification &amp; Installation Procedure</h2>
-            <p>
-              Local release candidate builds packaged via <code>tooling/package-macos.sh</code> bundle <code>Decode BI.app</code> (containing the native Swift 6 / AppKit executable, localization resources, <code>libbi_ui_ffi.dylib</code>, and <code>Contents/Resources/build.json</code>).
-            </p>
-            <ol>
-              <li>Verify the disk image SHA-256 digest before mounting:
-                <br><code>shasum -a 256 {{BI_DMG_FILE}}</code>
-              </li>
-              <li>Confirm the output matches <code>{{BI_DMG_SHA256}}</code>.</li>
-              <li>Mount <code>{{BI_DMG_FILE}}</code> and copy <code>Decode BI.app</code> into <code>/Applications</code>.</li>
-              <li>On local ad-hoc builds prior to Developer ID notarization, macOS Gatekeeper blocks initial launch on secondary hosts; authorize explicitly via <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</li>
-            </ol>
-          </div>
+        <div class="section-header">
+          <h2 id="install-heading">How installation will work</h2>
+          <p>Decode BI is not available for download yet. Once it is published on the Mac App Store, installation will follow the standard Mac App Store flow:</p>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <h3>Open the Mac App Store</h3>
+            <p>Search for Decode BI or use the official link that will appear on this site once the app is live.</p>
+          </li>
+          <li>
+            <h3>Buy once</h3>
+            <p>Purchase the app for {{BI_PRICE}} with your Apple ID. There is no subscription and no in-app purchase.</p>
+          </li>
+          <li>
+            <h3>Install and open</h3>
+            <p>Click Install in the Mac App Store, then open Decode BI from Launchpad, Applications, or Spotlight.</p>
+          </li>
+          <li>
+            <h3>Start a project</h3>
+            <p>Create a new project, import a file, or open the sample project, then follow the getting-started guide.</p>
+          </li>
+        </ol>
+        <div class="notice-box" style="margin-top:24px;">
+          <strong>No public download today:</strong> while the app is pending release there is no public disk image (DMG), installer, license key, or purchase link. Any link claiming to sell Decode BI before the Mac App Store release is not from Inricate.
+        </div>
+      </div>
+    </section>
 
-          <div>
-            <h2 style="margin-bottom:12px;">Headless Binaries &amp; Source Builds</h2>
-            <p>
-              Source builds require Rust <code>1.90+</code> (edition <code>2024</code>) and Swift <code>6.0</code> on macOS 14.0+. The workspace also builds headless automation binaries sharing the identical Rust core:
-            </p>
+    <section class="section section--bordered" aria-labelledby="channels-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="channels-heading">Mac App Store vs. direct channel</h2>
+          <p>Decode BI is planned for the Mac App Store first. The direct-download channel is deferred and not active.</p>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <caption>Comparison of distribution channels for Decode BI</caption>
+            <thead>
+              <tr>
+                <th scope="col">Channel</th>
+                <th scope="col">Status</th>
+                <th scope="col">Price</th>
+                <th scope="col">How you get it</th>
+                <th scope="col">Updates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Mac App Store</th>
+                <td>Coming soon (pending Apple release)</td>
+                <td>{{BI_PRICE}}, one-time purchase</td>
+                <td>Buy and install through the Mac App Store; receipt from Apple.</td>
+                <td>Delivered through the Mac App Store; no separate updater.</td>
+              </tr>
+              <tr>
+                <th scope="row">Direct download (Gumroad)</th>
+                <td>Deferred, not available now</td>
+                <td>Not offered</td>
+                <td>No public DMG or license key is sold or distributed at this time.</td>
+                <td>Not applicable while the channel is deferred.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">An earlier direct-download build from a previous distribution plan is kept only as a legacy historical record. It is not on sale and is not offered for public download.</p>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="more-heading">
+      <div class="container container--wide">
+        <h2 id="more-heading" style="margin-bottom:16px;">Before you install</h2>
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h3>Learn and prepare</h3>
             <ul>
-              <li><code>prisma-cli</code> &mdash; Project management, ETL, DAX evaluation, model validation, measure testing, CAS snapshots, and exports.</li>
-              <li><code>prisma-mcp</code> &mdash; Opt-in local <code>stdio</code> JSON-RPC 2.0 server with <code>McpPolicy::ReadOnly</code> default.</li>
-              <li><code>etl-cli</code> &mdash; Standalone Arrow/DataFusion CSV/JSON/SQLite-to-Parquet pipeline runner.</li>
-              <li><code>ravel</code> &mdash; Standalone local DAX formula evaluator and <code>.rvpm</code> query CLI.</li>
+              <li><a href="../../../docs/bi/en/decode-bi/getting-started/">Getting started guide</a></li>
+              <li><a href="../../../docs/bi/en/tutorials/">Guided tutorials</a></li>
+              <li><a href="../changelog/">What’s new in 1.0.0</a></li>
+              <li><a href="../features/">Capabilities</a></li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Privacy, licensing, and help</h3>
+            <ul>
+              <li><a href="../privacy/">Privacy</a> &middot; <a href="../licensing/">Licensing explained</a></li>
+              <li><a href="../../../docs/bi/en/decode-bi/support/">Support and troubleshooting</a></li>
+              <li><a href="../../../support/">Inricate Support Center</a></li>
+              <li><a href="mailto:inricate@gmail.com">inricate@gmail.com</a></li>
             </ul>
           </div>
         </div>

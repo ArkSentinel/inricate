@@ -1,0 +1,13 @@
+Segment,Country,Product,Date,UnitsSold,GrossSales,COGS,Profit
+Government,Canada,Velo,2025-01-01,100,2000.00,1000.00,1000.00
+Government,Germany,Velo,2025-01-01,150,3000.00,1500.00,1500.00
+Midmarket,France,Paseo,2025-02-01,200,3000.00,2000.00,1000.00
+Enterprise,Canada,Amarilla,2025-02-01,50,6250.00,5000.00,1250.00
+Small Business,Mexico,Carretera,2025-03-01,80,2400.00,1600.00,800.00
+Government,Canada,Paseo,2025-03-01,120,1800.00,1200.00,600.00
+Midmarket,Germany,Velo,2025-04-01,90,1800.00,900.00,900.00
+Enterprise,France,Amarilla,2025-04-01,60,7500.00,6000.00,1500.00
+Small Business,Canada,Carretera,2025-05-01,110,3300.00,2200.00,1100.00
+Government,Mexico,Velo,2025-05-01,140,2800.00,1400.00,1400.00
+Midmarket,Canada,Paseo,2025-06-01,160,2400.00,1600.00,800.00
+Enterprise,Germany,Amarilla,2025-06-01,70,8750.00,7000.00,1750.00

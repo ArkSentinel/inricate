@@ -1,0 +1,9 @@
+Warehouse,SKU,OnHand,ReorderPoint,UnitCost
+North,SKU-100,45,20,12.50
+North,SKU-200,12,15,40.00
+North,SKU-300,0,10,85.00
+South,SKU-100,30,20,12.50
+South,SKU-200,25,15,40.00
+South,SKU-400,60,25,8.00
+West,SKU-300,18,10,85.00
+West,SKU-400,5,25,8.00

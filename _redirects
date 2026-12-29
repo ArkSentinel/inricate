@@ -10,3 +10,7 @@
 /es/products/bi-studio /es/products/decode-bi/ 301
 /es/products/bi-studio/ /es/products/decode-bi/ 301
 /es/products/bi-studio/* /es/products/decode-bi/:splat 301
+/docs/bi/en/decode-flow/ /docs/bi/en/decode-bi/ 301
+/docs/bi/en/decode-flow/* /docs/bi/en/decode-bi/ 301
+/docs/bi/es/decode-flow/ /docs/bi/es/decode-bi/ 301
+/docs/bi/es/decode-flow/* /docs/bi/es/decode-bi/ 301

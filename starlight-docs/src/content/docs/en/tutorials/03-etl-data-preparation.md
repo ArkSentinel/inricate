@@ -1,187 +1,179 @@
 ---
-title: "03. ETL Data Preparation"
-description: Intermediate tutorial building ETL pipelines with etl-cli, Power Query M (let/in, Table.SelectRows, Table.AddColumn, Table.Group), and TransformOp JSON in prisma-cli.
+title: "03. Clean and Combine Data with DataPrep"
+description: Add CSV sources in DataPrep, filter and cast rows, join sales with products, preview the pipeline, and load the clean table into the Decode BI model.
 sidebar:
-  label: "03. ETL Data Preparation"
+  label: "03. DataPrep (25 min)"
 ---
 
-## Objective
+| Level | Estimated time | Requirements | Final result |
+|---|---|---|---|
+| Intermediate | 20–25 min | Decode BI open; both CSV files downloaded | A reusable DataPrep query that filters high-value sales, casts types, joins product data, and loads a clean table into the model |
 
-Clean, filter, enrich, and aggregate raw CSV data before analytical modeling using three complementary tools in the ecosystem:
+**Prerequisites:** basic familiarity with tables and columns (recommended: [02. Sales Star Schema](../02-sales-star-schema/)).
 
-1. Standalone batch transformation to Parquet with `etl-cli`.
-2. Declarative Power Query M scripts (`let ... in ...`, `Table.SelectRows`, `Table.AddColumn`, `Table.Group`) supported by `etl-transform`.
-3. Typed `TransformOp` JSON pipelines applied inside a Decode BI project with `prisma-cli transform`.
+**What you will build:** a transformation pipeline named `SalesClean` that keeps sales with `Amount >= 300`, adds a `NetPerUnit` column, and joins `products.csv` so the clean table already carries category and unit price. DataPrep steps are non-destructive: you can reorder, edit, or remove them before applying.
 
-## Prerequisites
+## Dataset
 
-- Completed [02. Sales and Products Star Schema](../02-sales-star-schema/).
-- Built `etl-cli` (`./Engines/ETL/target/debug/etl-cli`) and `prisma-cli` (`./Applications/Prisma/target/debug/prisma-cli`).
-- Scratch directory such as `/tmp/tutorial-03`.
+Download both files (synthetic data):
 
-## Data Used
+- [`sales.csv`](/docs/bi/datasets/sales.csv) (10 rows)
+- [`products.csv`](/docs/bi/datasets/products.csv) (6 rows)
 
-This tutorial uses `datasets/sales.csv` (10 rows, 6 columns: `SaleID`, `OrderDate`, `ProductID`, `Quantity`, `Discount`, `Amount`).
+| Table | Column | Type | Example |
+|---|---|---|---|
+| `sales` | `SaleID`, `ProductID`, `Quantity` | Number | `101`, `1`, `2` |
+| `sales` | `OrderDate` | Date | `2025-01-05` |
+| `sales` | `Discount` | Number | `0.10` |
+| `sales` | `Amount` | Number | `2400.00` |
+| `products` | `ProductID` | Number | `1` |
+| `products` | `ProductName`, `Category` | Text | `Laptop Pro`, `Electronics` |
+| `products` | `UnitPrice` | Number | `1200.00` |
 
-```mermaid
-flowchart LR
-    CSV["sales.csv<br/>(10 rows)"] --> F["Filter<br/>Amount >= 300<br/>(6 rows)"]
-    F --> P["Project & Derive<br/>NetPerUnit = Amount / Quantity"]
-    P --> G["GroupAggregate<br/>SUM(Amount) by ProductID<br/>(4 rows)"]
-    G --> PQ["Parquet / Model Table"]
-```
+## Steps
 
-## Step-by-Step Instructions
+1. [Create the project and open DataPrep](#step-1)
+2. [Add both CSV sources](#step-2)
+3. [Filter rows with Amount >= 300](#step-3)
+4. [Cast the ProductID type](#step-4)
+5. [Add a custom column NetPerUnit](#step-5)
+6. [Join sales with products](#step-6)
+7. [Preview, apply, and load to the model](#step-7)
+8. [Optional: inspect the DTL editor](#step-8)
 
-### Part A: Standalone ETL Pipeline with `etl-cli`
+<a id="step-1"></a>
+### Step 1: Create the project and open DataPrep
 
-Create `/tmp/tutorial-03` and run `etl-cli` to filter orders where `Amount >= 300`, project four columns, group by `ProductID`, sum `Amount` into `TotalAmount`, and write the result as Parquet:
+**Goal:** start a project that will host the transformed table.
 
-```sh
-rm -rf /tmp/tutorial-03 && mkdir -p /tmp/tutorial-03
-./Engines/ETL/target/debug/etl-cli \
-  Documentation/datasets/sales.csv \
-  /tmp/tutorial-03/sales_agg.parquet \
-  --filter Amount ge 300 \
-  --project SaleID,ProductID,Quantity,Amount \
-  --group-by ProductID \
-  --agg sum Amount TotalAmount
-```
+1. Choose **File > New Project…** (`⌘N`), name the project `Prep Practice`, and click **Create**.
+2. Choose **File > Data Prep…** (`⇧⌘T`) or click **DataPrep** in the **Home** ribbon. The **Data Preparation** window opens with the **Home**, **Transform**, **Add Column**, and **View** ribbon tabs.
 
-### Part B: Power Query M Equivalent
+![Data Preparation window with an empty query list](/docs/bi/images/docs/dataprep-en.webp)
 
-The companion script `../../examples/m/sales_cleanup.pq` (`examples/m/sales_cleanup.pq`) expresses the same filtering, derived-column enrichment, and grouping logic in the Power Query M subset evaluated by `etl-transform` (`MContext::eval_script`). Note that M uses lazy `let ... in ...` bindings and explicit column types (`Int64.Type`, `Decimal.Type`) in `Table.Group`.
+*Figure 1. Data Preparation starts with no queries; queries appear in the left pane.*
 
-### Part C: Typed `TransformOp` JSON with `prisma-cli transform`
+**Expected result:** the Data Preparation window is open and shows “No transform queries yet.”
 
-Inside a Decode BI project, transform pipelines are persisted as typed `TransformOp` IR steps (`etl_transform::ir::TransformOp`). Initialize a project, import `sales.csv`, and apply three separate transform queries:
+**Common error / undo:** if the menu item is disabled, open a project first. Closing DataPrep with unapplied changes asks whether to apply or discard them.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-03/proj --name "ETL Demo"
-./Applications/Prisma/target/debug/prisma-cli import /tmp/tutorial-03/proj csv Documentation/datasets/sales.csv --table sales
+<a id="step-2"></a>
+### Step 2: Add both CSV sources
 
-# 1. FilterRows: keep orders with Amount >= 300.0
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj high_sales sales \
-  '{"FilterRows":{"Ge":["Amount",{"Literal":{"Float64":300.0}}]}}' \
-  --json
+**Goal:** register `sales.csv` and `products.csv` as queries.
 
-# 2. AddDerivedColumn: compute NetPerUnit = Amount / Quantity
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj sales_with_net sales \
-  '{"AddDerivedColumn":{"output":{"id":"NetPerUnit","name":"NetPerUnit"},"expr":{"Binary":{"op":"Div","left":{"Column":"Amount"},"right":{"Column":"Quantity"}}}}}' \
-  --json
+1. In the **Home** tab, click **Add CSV Source…** and select `sales.csv`. Name the query `sales` if the dialog asks for an ID/name.
+2. Click **Add CSV Source…** again and select `products.csv`; name it `products`.
+3. Select the `sales` query in the left pane. The **Applied Steps** pane on the right shows the initial source step.
 
-# 3. GroupAggregate: total Amount by ProductID
-./Applications/Prisma/target/debug/prisma-cli transform \
-  /tmp/tutorial-03/proj sales_by_prod sales \
-  '{"GroupAggregate":{"keys":["ProductID"],"aggs":[{"col":"Amount","func":"Sum","output":{"id":"TotalAmount","name":"TotalAmount"}}]}}' \
-  --json
-```
+**Expected result:** both queries appear in the query list and the preview grid shows 10 sales rows.
 
-Verify the transformed `high_sales` table with a DAX query and export the derived/grouped tables to CSV:
+**Common error / undo:** if a source has the wrong delimiter or columns, remove the source query and add it again. Use **Preview** to refresh the grid after any step.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-03/proj \
-  --formula "SUM(high_sales[Amount])" \
-  --measure "High Sales Total" \
-  --json
+<a id="step-3"></a>
+### Step 3: Filter rows with Amount >= 300
 
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-03/proj \
-  --format csv --table sales_with_net --out /tmp/tutorial-03/sales_with_net.csv --overwrite
+**Goal:** keep only sales of 300 or more.
 
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-03/proj \
-  --format csv --table sales_by_prod --out /tmp/tutorial-03/sales_by_prod.csv --overwrite
-```
+1. With `sales` selected, go to the **Transform** tab.
+2. In the **Add Step** operation popup choose **Filter Rows**.
+3. Fill **Column** `Amount`, **Operator** `Ge`, **Value** `300`.
+4. Click **Add Step**, then **Apply** or **Preview** to run the step.
 
-## M Language Expression
+![DataPrep with Filter Rows step configured and preview rows](/docs/bi/images/docs/dataprep-en.webp)
 
-```powerquery
-let
-    Sales = #table(
-        {"SaleID", "OrderDate", "ProductID", "Quantity", "Discount", "Amount"},
-        {
-            {101, #date(2025, 1, 5), 1, 2, 0.00, 2400.00},
-            {102, #date(2025, 1, 12), 2, 5, 0.10, 112.50},
-            {103, #date(2025, 1, 20), 3, 3, 0.00, 360.00},
-            {104, #date(2025, 2, 3), 4, 1, 0.00, 450.00},
-            {105, #date(2025, 2, 14), 1, 1, 0.05, 1140.00},
-            {106, #date(2025, 2, 22), 5, 4, 0.00, 180.00},
-            {107, #date(2025, 3, 8), 6, 2, 0.10, 1080.00},
-            {108, #date(2025, 3, 15), 2, 10, 0.00, 250.00},
-            {109, #date(2025, 3, 27), 4, 2, 0.05, 855.00},
-            {110, #date(2025, 4, 2), 3, 2, 0.00, 240.00}
-        }
-    ),
-    HighValueSales = Table.SelectRows(Sales, each [Amount] >= 300),
-    WithNetPerUnit = Table.AddColumn(
-        HighValueSales,
-        "NetPerUnit",
-        each [Amount] / [Quantity]
-    ),
-    GroupedByProduct = Table.Group(
-        WithNetPerUnit,
-        {"ProductID"},
-        {
-            {"OrderCount", each List.Count([SaleID]), Int64.Type},
-            {"TotalAmount", each List.Sum([Amount]), Decimal.Type}
-        }
-    ),
-    Sorted = Table.Sort(GroupedByProduct, {{"ProductID", Order.Ascending}})
-in
-    Sorted
-```
+*Figure 2. Filter Rows keeps 6 of the 10 sales rows.*
 
-## Expected Results
+**Expected result:** the preview shows 6 rows: SaleID 101, 103, 104, 105, 107, and 109. The step appears in **Applied Steps**.
 
-### `etl-cli` Parquet Output (`sales_agg.parquet`)
+**Common error / undo:** if the preview is empty, check that `Amount` is numeric; enter `300` without currency symbols. Select the step and click **Remove** (or Undo) to delete it and try again.
 
-```text
-imported 10 rows, 6 columns from Documentation/datasets/sales.csv
-exported 4 rows to /tmp/tutorial-03/sales_agg.parquet
-[Number(1.0), Number(3540.0)]
-[Number(3.0), Number(360.0)]
-[Number(4.0), Number(1305.0)]
-[Number(6.0), Number(1080.0)]
-```
+<a id="step-4"></a>
+### Step 4: Cast the ProductID type
 
-### `prisma-cli transform` Results
+**Goal:** make `ProductID` an explicit integer before joining.
 
-- `high_sales`: `6` rows (`SaleID` 101, 103, 104, 105, 107, 109), `High Sales Total` = `6285`.
-- `sales_with_net`: `10` rows with derived `NetPerUnit`:
+1. In the **Transform** tab, choose **Cast Type**.
+2. Set **Column** `ProductID`, **Target type** `Int64`, and **On error** `Fail`.
+3. Click **Add Step**, then **Preview**.
 
-| `SaleID` | `ProductID` | `Quantity` | `Amount` | `NetPerUnit` |
-|---:|---:|---:|---:|---:|
-| `101` | `1` | `2` | `2400.0` | `1200.0` |
-| `102` | `2` | `5` | `112.5` | `22.5` |
-| `103` | `3` | `3` | `360.0` | `120.0` |
-| `104` | `4` | `1` | `450.0` | `450.0` |
-| `105` | `1` | `1` | `1140.0` | `1140.0` |
-| `106` | `5` | `4` | `180.0` | `45.0` |
-| `107` | `6` | `2` | `1080.0` | `540.0` |
-| `108` | `2` | `10` | `250.0` | `25.0` |
-| `109` | `4` | `2` | `855.0` | `427.5` |
-| `110` | `3` | `2` | `240.0` | `120.0` |
+**Expected result:** the step is added and the preview still shows 6 rows with `ProductID` as an integer.
 
-- `sales_by_prod`: `6` rows across all 10 sales (`ProductID` `1`=`3540.0`, `2`=`362.5`, `3`=`600.0`, `4`=`1305.0`, `5`=`180.0`, `6`=`1080.0`).
+**Common error / undo:** if casting fails, use **On error** `Null` to see which rows have unexpected values, or remove the step. The original CSV is never modified.
 
-## Explanation of Results
+<a id="step-5"></a>
+### Step 5: Add a custom column NetPerUnit
 
-- **Why `etl-cli` outputs 4 rows while `sales_by_prod` outputs 6 rows**: In `etl-cli`, `--filter Amount ge 300` runs before `--group-by ProductID`, removing products `2` and `5` whose individual orders are all under `300` (`112.5`, `250.0`, and `180.0`). In `prisma-cli transform`, `sales_by_prod` reads directly from the unfiltered `sales` table, so all 6 products appear.
-- **Deterministic sorting in `GroupAggregate`**: `etl-transform` sorts `GroupAggregate` output keys deterministically (`ProductID` `1` through `6`) regardless of input row order.
-- **Exact decimal arithmetic in M vs Arrow `Float64` in CLI**: In `sales_cleanup.pq`, `Decimal.Type` preserves fixed-point decimal precision, whereas `etl-cli` parses CSV decimal columns using Arrow/DataFusion numeric types and `FilterPredicate` compares `Float64` literals (`{"Literal":{"Float64":300.0}}`).
+**Goal:** calculate the average amount per unit for each sale.
 
-## Common Errors
+1. In the **Add Column** tab (or the same operation list), choose **Custom Column**.
+2. Set **Output column** `NetPerUnit`, **Column** `Amount`, **Operator (Add/Sub/Mul/Div)** `Div`, and **Right column or number** `Quantity`.
+3. Click **Add Step**, then **Preview**.
 
-1. **Passing `--help` to `etl-cli`**: `etl-cli` expects `<INPUT> <OUTPUT.parquet>` directly; passing `--help` prints `unknown option --help` and exits with usage instructions.
-2. **Invalid `TransformOp` JSON enum casing**: `TransformOp`, `FilterPredicate`, `DerivedExpr`, `AggFunc`, and `ScalarValue` serialize using Rust `serde` externally tagged enum names (`FilterRows`, `Ge`, `Float64`, `AddDerivedColumn`, `Binary`, `Div`, `GroupAggregate`, `Sum`). Using lowercase (`filter_rows` or `sum`) fails JSON deserialization.
-3. **Table identifier casing in `prisma-cli transform`**: `prisma-cli import ... --table Sales` stores the `TableId` in lowercase (`sales`), so `prisma-cli transform <dir> <qid> sales ...` expects the lowercase `table_id`.
+**Expected result:** the preview shows a new `NetPerUnit` column; for SaleID 101 it is `1200`.
 
-## Additional Exercises
+**Common error / undo:** if you typed a column name with spaces, use the exact name `Quantity`. Remove the step if the division is not what you wanted.
 
-1. Re-run `etl-cli` with `--filter Amount lt 300` and confirm that 4 rows remain (`SaleID` 102, 106, 108, 110) totaling `782.5`.
-2. Add a `SortRows` transform step to `sales_by_prod` via `prisma-cli transform` sorting descending by `TotalAmount`:
-   `'{"SortRows":[{"col":"TotalAmount","ascending":false,"nulls_first":false}]}'`
-3. Convert `Documentation/datasets/financial_sample.csv` to Parquet with `etl-cli` (no `--filter` or `--group-by`) and inspect the row count reported on stdout (`12 rows`).
+<a id="step-6"></a>
+### Step 6: Join sales with products
 
-Next tutorial: [04. Inventory and HR Analytics](../04-inventory-and-hr-analytics/).
+**Goal:** enrich each sale with its product name, category, and unit price.
+
+1. With `sales` selected in **Transform**, choose **Join Query**.
+2. Fill **Right query** `products`, **Left key** `ProductID`, **Right key** `ProductID`, **Join kind** `Left`, and leave **Right prefix** empty (or set `Product_` if you want prefixed column names).
+3. Click **Add Step**, then **Preview**. If duplicate keys are reported, review the warning before continuing.
+
+**Expected result:** the preview now has 6 rows with the product columns (`ProductName`, `Category`, `UnitPrice`) joined to each sale. The 4 low-value rows were filtered out before the join.
+
+**Common error / undo:** if the join returns more rows than expected, check the keys and whether `products` has duplicate `ProductID` values. If the join returns only nulls, confirm both keys are named `ProductID` and were cast consistently.
+
+<a id="step-7"></a>
+### Step 7: Preview, apply, and load to the model
+
+**Goal:** send the clean pipeline result to the project model.
+
+1. In **Query Properties**, keep **Load to model** checked.
+2. Optionally rename the query to `SalesClean` (right-click the query and choose **Rename Query…**).
+3. Click **Preview** one last time, then click **Apply**. When the changes are applied, click **Close & Apply** to return to the main window.
+
+![DataPrep query applied and loaded into the model](/docs/bi/images/docs/dataprep-en.webp)
+
+*Figure 3. Applied steps build the table; Apply loads the result into the model.*
+
+**Expected result:** back in **Model** view, the `SalesClean` table appears with 6 rows and the joined columns. The original CSVs on disk are unchanged.
+
+**Common error / undo:** if closing warns about unapplied changes, click **Apply** first (or **Discard** to keep the previous state). You can reopen DataPrep later to edit steps; the applied history is preserved.
+
+<a id="step-8"></a>
+### Step 8: Optional — inspect the DTL editor
+
+**Goal:** see the text form of the same pipeline.
+
+1. In DataPrep, click **DTL Editor** in the **Home** tab (Power Query M compatible).
+2. Click **Load from Steps** to display the script generated by your applied steps.
+3. Use **Validate & Preview** to check it. Only click **Apply to Steps** if you intentionally changed the script.
+
+![DTL Editor showing a validated script generated from steps](/docs/bi/images/docs/dataprep-en.webp)
+
+*Figure 4. The DTL editor translates between applied steps and a Power Query M–compatible script.*
+
+**Expected result:** the DTL editor shows a valid script with the source, filter, cast, derived column, and join steps.
+
+**Common error / undo:** if a step shows a “DTL partial” or “DTL unsupported” badge, keep editing with the visual steps instead. Discard unapplied script edits when closing if you did not mean to change the pipeline.
+
+## Checklist: you made it
+
+- [ ] `sales` and `products` sources were added in DataPrep.
+- [ ] The pipeline keeps rows with `Amount >= 300` (6 rows).
+- [ ] `ProductID` is cast to `Int64`.
+- [ ] `NetPerUnit` equals `Amount / Quantity`.
+- [ ] The joined table includes product columns and loads into the model.
+- [ ] The original CSV files remain unchanged.
+
+## Optional challenge
+
+Add a **Group By** step after the join: group by `Category` and sum `Amount` into `TotalAmount`. Then create a **Clustered column chart** of `TotalAmount` by `Category` in a new report page.
+
+## Next tutorial
+
+[04. Inventory and HR with Matrices and YTD](../04-inventory-and-hr-analytics/) — build matrices with subtotals and conditional measures.

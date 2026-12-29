@@ -1,11 +1,11 @@
 ---
 title: Developer Reference
-description: Automation surfaces, CLIs, MCP servers, shared command registry, and Rust/C ABI crate boundaries across the Decode BI ecosystem.
+description: Automation surfaces, CLIs, MCP servers, shared command registry, and Rust/C ABI crate boundaries across the Prisma V1.0 ecosystem.
 sidebar:
   label: Overview
 ---
 
-The Decode BI ecosystem exposes headless command-line tools, local stdio Model Context Protocol (MCP) servers, a unified typed command catalog, and explicit Rust and C ABI integration boundaries. Every automation surface delegates domain validation and query execution to the core libraries rather than re-implementing business rules.
+The Prisma V1.0 ecosystem exposes headless command-line tools, local stdio Model Context Protocol (MCP) servers, a unified typed command catalog, and explicit Rust and C ABI integration boundaries. Every automation surface delegates domain validation and query execution to the core libraries rather than re-implementing business rules.
 
 ```mermaid
 flowchart TB
@@ -22,10 +22,16 @@ flowchart TB
 
 | Surface | Entry Point | Scope | Reference |
 |---|---|---|---|
-| Command-Line Interfaces | `prisma-cli`, `etl-cli`, `ravel`, `obid` (draft) | Headless project workflows, standalone ETL pipelines, DAX/model evaluation, and OBID container tools | [CLI Overview](./cli/) |
-| Model Context Protocol | `prisma-mcp`, `obid-mcp` (draft) | Local stdio JSON-RPC 2.0 (`2024-11-05`) tool servers with opt-in activation and audit logging | [MCP Overview](./mcp/) |
-| Shared Command Catalog | `CommandRegistry<S>`, `prisma_command_registry()` | Single schema, parameter validator, and 3-gate access policy shared across surfaces | [Command Registry](./command-registry/) |
-| Public Crates and C ABI | `bi-domain`, `bi-visuals`, `graphics-scene`, `bi-ui-ffi` | Publicly versioned Rust crates (`publish = true`) versus internal workspace crates (`publish = false`) and C ABI | [APIs and SDK](./apis-and-sdk/) |
+| Command-Line Interfaces | `prisma-cli`, `etl-cli`, `ravel`, `obid` (draft) | Headless project workflows, standalone ETL pipelines, DAX/model evaluation, and OBID container tools | [CLI Overview](cli/) |
+| Model Context Protocol | `prisma-mcp`, `obid-mcp` (draft) | Local stdio JSON-RPC 2.0 (`2024-11-05`) tool servers with opt-in activation and audit logging | [MCP Overview](mcp/) |
+| Shared Command Catalog | `CommandRegistry<S>`, `prisma_command_registry()` | Single schema, parameter validator, and 3-gate access policy shared across surfaces | [Command Registry](command-registry/) |
+| Public Crates and C ABI | `bi-domain`, `bi-visuals`, `graphics-scene`, `bi-ui-ffi` | Publicly versioned Rust crates (`publish = true`) versus internal workspace crates (`publish = false`) and C ABI | [APIs and SDK](apis-and-sdk/) |
+
+## Hands-On CLI Tutorials
+
+Step-by-step command-line tutorials for `prisma-cli`, `ravel`, and `etl-cli` live in [CLI Automation Tutorials](tutorials/). They cover project initialization, CSV import, star schemas, ETL pipelines, inventory/HR analytics, and time-intelligence DAX queries.
+
+> For end-user guides built around the Decode BI macOS app, see the [user tutorials](../tutorials/).
 
 ## Machine-Readable Catalogs
 

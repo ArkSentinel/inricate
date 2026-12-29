@@ -1,144 +1,166 @@
     <section class="ed-hero">
       <div class="container">
-        <h1>Precise tools for focused work on your Mac.</h1>
-        <p class="ed-hero__lead">Fast, private desktop applications without unnecessary subscriptions. Your documents, reports, and projects always stay under your control.</p>
+        <p class="eyebrow">Inricate · Local-first Mac apps</p>
+        <h1>Clear answers from your own data, on your Mac.</h1>
+        <p class="ed-hero__lead">Inricate builds focused desktop software for analysis, drafting, file organization, and photo archiving. Decode BI, our local-first BI app, is coming soon to the Mac App Store as a one-time purchase.</p>
         <div class="ed-hero__actions">
-          <a class="btn btn--primary" href="#products-heading">Explore applications</a>
-          <a class="btn btn--secondary" href="company/">How we protect your data</a>
+          <a class="btn btn--primary" href="products/decode-bi/">Explore Decode BI</a>
+          <a class="btn btn--secondary" href="#applications">See all applications</a>
         </div>
+        <p class="ed-hero__status"><span class="badge badge--accent">{{BI_NAME}}: {{BI_STORE_LABEL}}</span></p>
 
         <div class="ed-hero__media">
-          <img src="assets/images/bi-studio/01-report-light.webp" alt="Decode BI overview showing KPI cards, performance charts, and tables" width="1420" height="880" loading="eager" fetchpriority="high">
+          <picture>
+            <source srcset="assets/images/bi-studio/hero-report-en-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+            <img src="assets/images/bi-studio/hero-report-en-light.webp" alt="Decode BI report view in light mode with KPI cards, a monthly trend chart, and a category breakdown" width="1504" height="940" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
         </div>
         <div class="ed-hero__caption">
-          <span>Decode BI: data analysis and executive reports directly on your Mac.</span>
-          <a href="products/decode-bi/" style="font-weight: 600;">Explore Decode BI</a>
+          <span>Decode BI 1.0.0 · Report page on macOS. Pricing: {{BI_PRICE}}, one-time purchase.</span>
+          <a href="products/decode-bi/">Decode BI overview</a>
         </div>
       </div>
     </section>
 
-    <section class="ed-promises" aria-label="Inricate guarantees">
-      <div class="container ed-promises__grid">
-        <div class="ed-promise">
-          <h2>Everything stays on your device</h2>
-          <p>Work offline without uploading confidential files to external servers. No required accounts and no usage tracking.</p>
-        </div>
-        <div class="ed-promise">
-          <h2>Built to last</h2>
-          <p>Restrained interfaces, consistent shortcuts, and instant responsiveness on Mac and iPad so you can focus without distractions.</p>
-        </div>
-        <div class="ed-promise">
-          <h2>Transparent terms</h2>
-          <p>Clear licensing via direct download or the Mac App Store, backed by plain-language guides and direct email support.</p>
+    <section class="section" aria-labelledby="evidence-heading">
+      <div class="container">
+        <div class="editorial-split">
+          <div>
+            <p class="eyebrow">Verified product demo</p>
+            <h2 id="evidence-heading">A retail control tower built in Decode BI 1.0.0.</h2>
+            <p>The demo uses 5,000 synthetic sales, 9 data tables, 8 relationships, 35 DAX measures, and 43 visuals on one page. The left rail filters year, category, and segment; every KPI card shows actual, target, prior year, and a 12-point monthly trend.</p>
+            <div class="stat-strip">
+              <div class="stat-tile">
+                <div class="stat-tile__value">$1,332,775</div>
+                <div class="stat-tile__label">2026 net revenue vs. $1.4M target (-4.8%)</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__value">$737</div>
+                <div class="stat-tile__label">Average ticket (+2.4% vs. $720)</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__value">5,460</div>
+                <div class="stat-tile__label">Units sold (+3.0% vs. 5,300)</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile__value">493</div>
+                <div class="stat-tile__label">Active customers (+3.8% vs. 475)</div>
+              </div>
+            </div>
+            <div class="product-card__links" style="margin-top:18px;">
+              <a class="btn btn--primary" href="products/decode-bi/">Decode BI overview</a>
+              <a class="btn btn--secondary" href="docs/bi/en/decode-bi/getting-started/">Getting started guide</a>
+              <a class="btn btn--secondary" href="products/decode-bi/download/">Pricing &amp; availability</a>
+            </div>
+            <p class="table-note">Synthetic USD data with no personal or real customer information. See the <a href="docs/bi/en/tutorials/06-operational-reporting-dashboard/">operational reporting tutorial</a> for the workflow.</p>
+          </div>
+          <figure class="screenshot-frame feature-figure">
+            <a href="assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" aria-label="Enlarge the real Decode BI app capture">
+              <img src="assets/images/bi-studio/decode-bi-torre-control-app-2026.webp" alt="Real Decode BI 1.0.0 window showing the Commercial Control Tower with year, category, and segment filters, four KPI cards, and a monthly chart comparing actual, target, and prior year" width="1600" height="813" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="screenshot-caption">The real Decode BI 1.0.0 window with the Commercial Control Tower project open.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="ed-catalog" aria-labelledby="products-heading">
+    <section class="section section--bordered" id="applications" aria-labelledby="products-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="products-heading">Our applications</h2>
-          <p>Four focused tools designed to solve real tasks in analysis, 2D drafting, file organization, and photo archiving.</p>
+          <h2 id="products-heading">Applications</h2>
+          <p>Three focused Mac tools alongside Decode BI, each designed to work on your own files.</p>
         </div>
-
-        <article class="ed-row" id="decode-bi">
-          <div>
-            <div class="ed-row__head">
-              <img src="assets/icons/bi-studio-mark.svg" alt="" width="48" height="48">
-              <div>
-                <h3>Decode BI</h3>
-                <p class="ed-row__platform">macOS · Direct download</p>
+        <div class="utilities-grid">
+          <article class="utility-panel">
+            <div>
+              <div class="hub-card__head">
+                <img src="assets/icons/cadecode-icon-256.png" alt="" width="48" height="48" decoding="async">
+                <div>
+                  <h3>CADecode</h3>
+                  <p class="ed-row__platform">macOS &amp; iPadOS · Pre-Release (USD&nbsp;29.99 target)</p>
+                </div>
               </div>
+              <p>Draw, dimension, and review 2D technical plans on Mac and iPad, with standard DXF interchange and no monthly subscription.</p>
             </div>
-            <p>Turn spreadsheets and databases into clear interactive dashboards ready to review or export to PDF and Excel without relying on cloud services.</p>
-            <ul class="ed-row__points">
-              <li>Import local data and inspect results immediately</li>
-              <li>Clean charts crafted for leadership reports</li>
-              <li>Encrypted project files that never leave your Mac</li>
-            </ul>
-            <div class="product-card__links">
-              <a class="btn btn--primary" href="products/decode-bi/">View Decode BI</a>
-              <a class="btn btn--secondary" href="docs/bi/en/">User guide</a>
+            <div class="utility-panel__media">
+              <img src="assets/images/cadecode/02-macos-workspace-light.webp" alt="CADecode workspace in light mode with layers and drawing tools" width="1440" height="945" loading="lazy" decoding="async">
             </div>
-          </div>
-          <div class="ed-row__media">
-            <img src="assets/images/bi-studio/01-report-light.webp" alt="Decode BI report view in light mode" width="1420" height="880" loading="lazy">
-          </div>
-        </article>
-
-        <article class="ed-row ed-row--reverse" id="cadecode">
-          <div>
-            <div class="ed-row__head">
-              <img src="assets/icons/cadecode-icon-256.png" alt="" width="48" height="48">
-              <div>
-                <h3>CADecode</h3>
-                <p class="ed-row__platform">macOS &amp; iPadOS · Pre-Release (one-time license)</p>
-              </div>
-            </div>
-            <p>Draw, dimension, and review 2D technical plans smoothly on Mac and iPad. Open and exchange standard DXF files without monthly fees.</p>
-            <ul class="ed-row__points">
-              <li>Focused workspace with layers, blocks, and precise dimensions</li>
-              <li>Compatible with professional DXF files</li>
-              <li>Target one-time price of USD&nbsp;29.99 with no subscription</li>
-            </ul>
             <div class="product-card__links">
               <a class="btn btn--primary" href="products/cadecode/">View CADecode</a>
               <a class="btn btn--secondary" href="docs/cad/en/">User guide</a>
             </div>
-          </div>
-          <div class="ed-row__media">
-            <img src="assets/images/cadecode/02-macos-workspace-light.webp" alt="CADecode workspace in light mode" width="1440" height="945" loading="lazy">
-          </div>
-        </article>
+          </article>
 
-        <article class="ed-row" id="archivum">
-          <div>
-            <div class="ed-row__head">
-              <img src="assets/icons/archivum-icon.webp" alt="" width="48" height="48">
-              <div>
-                <h3>Archivum</h3>
-                <p class="ed-row__platform">macOS · Mac App Store (pending release)</p>
+          <article class="utility-panel">
+            <div>
+              <div class="hub-card__head">
+                <img src="assets/icons/archivum-icon.webp" alt="" width="48" height="48" decoding="async">
+                <div>
+                  <h3>Archivum</h3>
+                  <p class="ed-row__platform">macOS 14.0+ · Mac App Store (pending release)</p>
+                </div>
               </div>
+              <p>A file manager organized around project workspaces, with native tabs, an editable path bar, and split panes when you need them.</p>
             </div>
-            <p>A fast file manager organized around project workspaces. Open tabs, split panes when needed, and move around without leaving your keyboard.</p>
-            <ul class="ed-row__points">
-              <li>Dedicated workspaces for every client or project</li>
-              <li>Multi-pane view to move files quickly</li>
-              <li>100&nbsp;% local with no background services</li>
-            </ul>
+            <div class="utility-panel__media">
+              <img src="assets/images/archivum/01-explore-light.webp" alt="Archivum showing project workspaces and folders in light mode" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
             <div class="product-card__links">
               <a class="btn btn--primary" href="archivum/">View Archivum</a>
               <a class="btn btn--secondary" href="archivum/docs/">User guide</a>
             </div>
-          </div>
-          <div class="ed-row__media">
-            <img src="assets/images/archivum/01-explore-light.webp" alt="Archivum showing project workspaces and folders in light mode" width="1440" height="900" loading="lazy">
-          </div>
-        </article>
+          </article>
 
-        <article class="ed-row ed-row--reverse" id="dateorigin">
-          <div>
-            <div class="ed-row__head">
-              <img src="assets/icons/dateorigin-icon-256.png" alt="" width="48" height="48">
-              <div>
-                <h3>DateOrigin</h3>
-                <p class="ed-row__platform">macOS · Mac App Store (pending release)</p>
+          <article class="utility-panel">
+            <div>
+              <div class="hub-card__head">
+                <img src="assets/icons/dateorigin-icon-256.png" alt="" width="48" height="48" decoding="async">
+                <div>
+                  <h3>DateOrigin</h3>
+                  <p class="ed-row__platform">macOS 26.0+ · Mac App Store (pending release)</p>
+                </div>
               </div>
+              <p>Restore the real capture date of photos and videos after library migrations or Google Takeout, with a preview before anything changes.</p>
             </div>
-            <p>Restore the real capture date of your photos and videos after migrating libraries or downloading Google Takeout, without altering file quality or contents.</p>
-            <ul class="ed-row__points">
-              <li>Clear preview before applying any change</li>
-              <li>Copy-mode option for complete peace of mind</li>
-              <li>Works completely offline</li>
-            </ul>
+            <div class="utility-panel__media">
+              <img src="assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin showing detected photo dates in light mode" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
             <div class="product-card__links">
               <a class="btn btn--primary" href="dateorigin/">View DateOrigin</a>
               <a class="btn btn--secondary" href="dateorigin/docs/">User guide</a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-label="How Inricate builds software">
+      <div class="container">
+        <div class="principles-split">
+          <div>
+            <h2>Local-first by default, with plain terms.</h2>
+            <p>Our apps run on your device without required accounts or background telemetry. Decode BI is planned as a one-time Mac App Store purchase with no subscription, no in-app purchases, and no trial.</p>
           </div>
-          <div class="ed-row__media">
-            <img src="assets/images/dateorigin/01-revision-claro.png" alt="DateOrigin showing detected photo dates in light mode" width="1440" height="900" loading="lazy">
+          <div class="principles-list">
+            <div class="principle-row">
+              <div>
+                <h3>Your files stay on your Mac</h3>
+                <p>Projects, imported data, and exports remain in local storage. Network connections happen only to sources you configure.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <div>
+                <h3>Clear purchase terms</h3>
+                <p>Decode BI will cost {{BI_PRICE}} once on the Mac App Store. No subscription, no in-app purchases, no trial.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <div>
+                <h3>Honest status</h3>
+                <p>Decode BI is not published yet. The site shows “Coming soon” with no purchase link until Apple approves the release.</p>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>

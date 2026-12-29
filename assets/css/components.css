@@ -737,11 +737,11 @@
   color: var(--text);
 }
 
-.btn--disabled {
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  border-color: var(--border);
-  cursor: default;
+.btn--disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.68;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* Product Showcase Card */
@@ -1159,26 +1159,11 @@
   background: var(--bg-elevated);
   padding: 8px;
   border-radius: var(--radius-md);
-  animation: edFadeUp 420ms var(--ease-out) 90ms both;
 }
 
-@keyframes edFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ed-hero h1 {
-  animation: edFadeUp 320ms var(--ease-out) both;
-}
-
+.ed-hero h1,
 .ed-hero__lead {
-  animation: edFadeUp 360ms var(--ease-out) 40ms both;
+  animation: none;
 }
 
 .ed-hero__media img {
@@ -1270,13 +1255,6 @@
   height: 64px;
   border-radius: 14px;
   flex-shrink: 0;
-  transition: transform 220ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ed-row:hover .ed-row__head img {
-    transform: scale(1.04);
-  }
 }
 
 .ed-row__head h3 {
@@ -1312,13 +1290,13 @@
   background: var(--bg-elevated);
   padding: 8px;
   border-radius: var(--radius-md);
-  transition: transform 220ms var(--ease-out), border-color 180ms var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ed-row__media:hover {
-    transform: translateY(-2px);
     border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -1655,5 +1633,26 @@
 @media (max-width: 720px) {
   .hub-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Home status + single-column principle rows (no icon column) */
+.ed-hero__status {
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.principles-list .principle-row {
+  grid-template-columns: 1fr;
+}
+
+/* Respect reduced motion for any remaining transform-based transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

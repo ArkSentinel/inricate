@@ -51,9 +51,24 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+/* Dark surfaces (Strata sidebar, dark code, dark footer) need a light focus ring */
+body.layout-strata .strata-sidebar :focus-visible,
+body.layout-strata .strata-sidebar a:focus-visible,
+body.layout-strata .strata-sidebar button:focus-visible,
+body.layout-strata .strata-sidebar .strata-lang-btn:focus-visible,
+body.layout-strata .strata-sidebar .strata-menu-toggle:focus-visible {
+  outline: 2px solid var(--focus-on-dark);
+  outline-offset: 3px;
+}
+
+body.layout-strata .strata-main :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* Skip link for keyboard navigation */
@@ -119,7 +134,25 @@ h3 {
 p {
   margin: 0 0 1rem;
   color: var(--text-secondary);
+  max-width: 68ch;
   text-wrap: pretty;
+}
+
+li {
+  text-wrap: pretty;
+}
+
+/* Long-form prose: readable measure without constraining tables or screenshots */
+.prose p,
+.prose li,
+.prose ul,
+.prose ol {
+  max-width: 68ch;
+}
+
+.prose table,
+.prose .spec-table-wrap {
+  max-width: none;
 }
 
 @view-transition {
@@ -133,14 +166,8 @@ p {
 }
 
 .js-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
-}
-
-.js-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,6 +185,7 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

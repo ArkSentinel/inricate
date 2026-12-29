@@ -11,12 +11,12 @@
     },
     "icon": "assets/icons/bi-studio-mark.svg",
     "status": {
-      "en": "Gumroad build (Developer ID signed)",
-      "es": "build de Gumroad (firma Developer ID)"
+      "en": "Coming soon to the Mac App Store · USD 19.99",
+      "es": "Próximamente en Mac App Store · USD 19.99"
     },
     "summary": {
-      "en": "Local-first Business Intelligence for macOS with a local DAX engine, Arrow/DataFusion ETL preparation, 27 chart primitives, and encrypted project storage.",
-      "es": "Business Intelligence local-first para macOS con motor DAX local, preparación ETL sobre Arrow/DataFusion, 27 visualizaciones y almacenamiento cifrado."
+      "en": "Local-first business intelligence for Mac. Import your data, prepare it, model with DAX, build interactive reports, and export to PDF or Excel — all on your Mac, without an account or cloud.",
+      "es": "Business intelligence local-first para Mac. Importa tus datos, prepáralos, modela con DAX, crea informes interactivos y exporta a PDF o Excel, todo en tu Mac y sin cuenta ni nube."
     },
     "subnav": {
       "en": [
@@ -47,8 +47,13 @@
         },
         {
           "key": "download",
-          "label": "Download",
+          "label": "Pricing & download",
           "suffix": "download/"
+        },
+        {
+          "key": "changelog",
+          "label": "What's new",
+          "suffix": "changelog/"
         },
         {
           "key": "docs",
@@ -84,8 +89,13 @@
         },
         {
           "key": "download",
-          "label": "Descarga",
+          "label": "Precios y descarga",
           "suffix": "download/"
+        },
+        {
+          "key": "changelog",
+          "label": "Novedades",
+          "suffix": "changelog/"
         },
         {
           "key": "docs",

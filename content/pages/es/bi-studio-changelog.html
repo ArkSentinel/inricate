@@ -1,0 +1,149 @@
+    <section class="hero hero--compact">
+      <div class="container container--wide">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb">
+            <li><a href="../../../../">Inricate</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../">{{BI_SHORT_NAME}}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Novedades</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">{{BI_NAME}} &middot; Notas de versión</p>
+        <h1>Novedades de Decode BI</h1>
+        <p class="hero-lead">
+          Decode BI {{BI_VERSION}} (build {{BI_BUILD}}) es la primera versión de la app para Mac local-first de preparación de datos, modelado, informes interactivos y exportación.
+        </p>
+        <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="release-heading">
+      <div class="container container--wide">
+        <div class="notice-box" style="margin-bottom:28px;">
+          <strong id="release-heading">Estado de la versión:</strong> {{BI_AVAILABILITY_NOTE}}
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <h2>Versión 1.0.0 (build 1)</h2>
+            <p>Esta versión se centra en un flujo de análisis completo que puedes ejecutar sin cuenta, sin servicio en la nube y sin telemetría.</p>
+            <ul class="check-list">
+              <li><strong>App nativa para Mac:</strong> funciona en macOS 14.0+ con Apple Silicon (arm64).</li>
+              <li><strong>Proyectos local-first:</strong> los proyectos, los datos importados y las exportaciones permanecen en tu Mac.</li>
+              <li><strong>Pago único en la Mac App Store:</strong> {{BI_PRICE}} previsto, sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
+              <li><strong>Actualizaciones a través de la Mac App Store:</strong> sin actualizador propio, sin comprobador de actualizaciones y sin controladores ODBC en esta compilación.</li>
+            </ul>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <caption>Detalles de la versión 1.0.0 de Decode BI</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Elemento</th>
+                  <th scope="col">Detalles</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Versión</th><td>{{BI_VERSION}} (build {{BI_BUILD}})</td></tr>
+                <tr><th scope="row">Estado</th><td>{{BI_STORE_STATUS_LABEL}} (pendiente de publicación en la Mac App Store)</td></tr>
+                <tr><th scope="row">Precio</th><td>{{BI_PRICE}}, pago único</td></tr>
+                <tr><th scope="row">Plataforma</th><td>{{BI_PLATFORM}} &middot; {{BI_ARCH}}</td></tr>
+                <tr><th scope="row">Distribución</th><td>{{BI_STORE_NAME}}</td></tr>
+                <tr><th scope="row">Actualizaciones</th><td>Entregadas a través de la Mac App Store</td></tr>
+                <tr><th scope="row">Manifiesto de privacidad</th><td><code>PrivacyInfo.xcprivacy</code> incluido (sin seguimiento, sin datos recopilados)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="highlights-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="highlights-heading">Novedades destacadas en 1.0.0</h2>
+        </div>
+        <div class="feature-columns">
+          <div class="feature-block">
+            <h3>Importar y preparar datos</h3>
+            <ul>
+              <li>Importa CSV/TSV, Excel (.xlsx), Parquet, JSON/NDJSON plano, SQLite y carpetas locales; escribe tablas pequeñas con Enter Data.</li>
+              <li>Conecta en solo lectura a PostgreSQL, MySQL/MariaDB, SQL Server y endpoints HTTP, con credenciales en el Llavero de macOS.</li>
+              <li>Pasos visuales de preparación: seleccionar columnas, filtrar filas, renombrar, cambiar tipo, agrupar y agregar, y unir (incluidas uniones semi, anti y fuzzy).</li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Modelar y medir</h3>
+            <ul>
+              <li>Relaciones varios-a-uno, tablas de fechas, parámetros what-if y jerarquías de exploración.</li>
+              <li>Editor de medidas con validación en línea y plantillas de medida rápida.</li>
+              <li>Motor DAX local con un catálogo de 352 funciones y etiquetas de disponibilidad; algunas funciones avanzadas tienen límites documentados.</li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Informes y visuales</h3>
+            <ul>
+              <li>27 tipos de visualización, segmentadores, filtrado cruzado, marcadores, varias páginas y temas.</li>
+              <li>Tarjetas KPI con metas y tendencias, tablas, matrices, cascadas, embudos, mapas y más.</li>
+              <li>Ejemplos de informes operativos y financieros, incluida la demo sintética Torre de control comercial.</li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Exportación e intercambio</h3>
+            <ul>
+              <li>Exporta páginas de informe y datos a PNG, PDF raster, PDF vectorial con texto seleccionable, XLSX, PPTX y CSV.</li>
+              <li>Proyectos nativos (<code>.prisma</code>), plantillas portables (<code>.prismat</code>) e intercambio de modelos mediante TMDL, model.bim, PBIP/PBIR y .pbit con límites documentados.</li>
+              <li>La importación y exportación del borrador <code>.obid</code> está disponible como formato local en borrador.</li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Privacidad y seguridad documental</h3>
+            <ul>
+              <li>Contenedores <code>.prisma</code> cifrados con contraseña (AES-256-GCM y Argon2id).</li>
+              <li>Historial de versiones con instantáneas, diferencias semánticas, ramas locales y recuperación ante fallos.</li>
+              <li>Exportaciones restringidas con filtros de filas, tablas o columnas ocultas y registro de auditoría; paquetes de soporte redactados.</li>
+            </ul>
+          </div>
+          <div class="feature-block">
+            <h3>Edición Mac App Store</h3>
+            <ul>
+              <li>Pago único de {{BI_PRICE}}; sin suscripción, sin compras dentro de la app y sin prueba gratuita.</li>
+              <li>App Sandbox con acceso a archivos elegidos por el usuario y marcadores de seguridad con ámbito de aplicación.</li>
+              <li>Sin cuenta, sin nube, sin telemetría, sin comprobador de actualizaciones propio y sin controladores ODBC.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="limits-heading">
+      <div class="container container--wide">
+        <div class="section-header">
+          <h2 id="limits-heading">Límites conocidos en 1.0.0</h2>
+          <p>Preferimos explicar los límites con claridad antes de que compres.</p>
+        </div>
+        <ul class="check-list">
+          <li>Solo macOS 14.0+ en Apple Silicon. No se ofrecen compilaciones de escritorio para Windows ni Linux.</li>
+          <li>Sin importación de <code>.pbix</code> ni traducción de scripts Power Query M.</li>
+          <li>La preparación de datos expone seis tipos de paso interactivos más extensiones de unión; el motor tiene operaciones adicionales disponibles para herramientas de desarrollo.</li>
+          <li>Las relaciones uno-a-uno y varios-a-varios, los parámetros de campo, las columnas y tablas calculadas, la creación de grupos de cálculo y la seguridad RLS/OLS interactiva en tiempo de consulta son Post-V1.</li>
+          <li>La importación PBIR convierte los visuales en un visual de tabla; la importación de <code>.pbit</code> lee solo el esquema del modelo.</li>
+          <li>El PDF vectorial usa codificación de texto WinAnsi, con limitaciones documentadas para algunos glifos no ASCII.</li>
+          <li>El canal de descarga directa está diferido; la Mac App Store es el único canal de compra previsto para 1.0.0.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="next-heading">
+      <div class="container container--wide">
+        <div class="product-hero__actions">
+          {{BI_STORE_CTA}}
+          <a class="btn btn--secondary" href="../">Volver a la descripción</a>
+          <a class="btn btn--secondary" href="../../../../docs/bi/es/decode-bi/getting-started/">Guía de primeros pasos</a>
+          <a class="btn btn--secondary" href="../features/">Capacidades</a>
+          <a class="btn btn--secondary" href="../download/">Precios y descarga</a>
+        </div>
+      </div>
+    </section>

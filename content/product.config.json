@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "id": "bi-studio",
   "internal_codename": "Prisma",
   "commercial_name": {
@@ -12,11 +12,12 @@
     "es": "BI nativo para Mac. Tus datos se quedan en tu Mac."
   },
   "description": {
-    "en": "Import data, model with DAX, and build interactive reports in a native macOS app: 100% local, no cloud account, no telemetry. Built on the Ravel clean-room DAX engine and an Arrow/DataFusion core.",
-    "es": "Importa datos, modela con DAX y crea reportes interactivos en una app nativa para macOS: 100% local, sin cuenta en la nube y sin telemetría. Construida sobre el motor DAX clean-room Ravel y un núcleo Arrow/DataFusion."
+    "en": "Import your data, prepare it, model with DAX, and build interactive reports in a native macOS app. Everything runs locally: no account, no cloud, no telemetry.",
+    "es": "Importa tus datos, prepáralos, modela con DAX y crea informes interactivos en una app nativa para macOS. Todo se ejecuta en local: sin cuenta, sin nube y sin telemetría."
   },
   "logo": "assets/icons/bi-studio-mark.svg",
   "version": "1.0.0",
+  "build": "1",
   "platform": {
     "en": "macOS 14.0+ (Sonoma or later)",
     "es": "macOS 14.0+ (Sonoma o posterior)"
@@ -26,50 +27,115 @@
     "es": "Apple Silicon (arm64)"
   },
   "availability": {
-    "status": "NOTARIZED",
-    "public_download_enabled": true,
+    "status": "pending_app_store",
+    "public_download_enabled": false,
     "label": {
-      "en": "Gumroad build (Developer ID signed)",
-      "es": "Build de Gumroad (firma Developer ID)"
+      "en": "Coming soon to the Mac App Store · USD 19.99",
+      "es": "Próximamente en Mac App Store · USD 19.99"
     },
     "note": {
-      "en": "Decode BI 1.0.0 is signed with Developer ID and Apple-notarized (Decode BI.dmg) for Apple Silicon Macs, available directly on Gumroad.",
-      "es": "Decode BI 1.0.0 está firmada con Developer ID y notarizada por Apple (Decode BI.dmg) para Mac con Apple Silicon, disponible directamente en Gumroad."
+      "en": "Decode BI 1.0.0 is not published on the Mac App Store yet. It will be a one-time paid app (USD 19.99), with no subscription, no in-app purchases, and no trial. There is no public download or purchase link until Apple approves the release.",
+      "es": "Decode BI 1.0.0 aún no está publicada en la Mac App Store. Será una app de pago único (USD 19.99), sin suscripción, sin compras dentro de la app y sin prueba gratuita. No hay enlace público de descarga ni de compra hasta que Apple apruebe la publicación."
+    }
+  },
+  "store": {
+    "name": "Mac App Store",
+    "status": "pending",
+    "price": 19.99,
+    "price_display": "USD 19.99",
+    "currency": "USD",
+    "pricing_model": "paid_upfront",
+    "one_time_purchase": true,
+    "subscription": false,
+    "iap": false,
+    "trial": false,
+    "restore_purchases": false,
+    "app_store_url": null,
+    "status_label": {
+      "pending": {
+        "en": "Coming soon to the Mac App Store",
+        "es": "Próximamente en Mac App Store"
+      },
+      "live": {
+        "en": "Available on the Mac App Store",
+        "es": "Disponible en la Mac App Store"
+      }
+    },
+    "cta_label": {
+      "pending": {
+        "en": "Coming soon to the Mac App Store · USD 19.99",
+        "es": "Próximamente en Mac App Store · USD 19.99"
+      },
+      "live": {
+        "en": "Download on the Mac App Store",
+        "es": "Descargar en la Mac App Store"
+      }
+    },
+    "price_note": {
+      "en": "One-time purchase of USD 19.99 on the Mac App Store. No subscription, no in-app purchases, no trial, and no separate license key.",
+      "es": "Pago único de USD 19.99 en la Mac App Store. Sin suscripción, sin compras dentro de la app, sin prueba gratuita y sin clave de licencia independiente."
+    },
+    "note": {
+      "en": "When Decode BI is available on the Mac App Store, Apple will process the purchase and provide the receipt. Updates are delivered through the Mac App Store; the app includes no separate updater.",
+      "es": "Cuando Decode BI esté disponible en la Mac App Store, Apple procesará la compra y emitirá el recibo. Las actualizaciones se entregan a través de la Mac App Store; la app no incluye un actualizador propio."
+    }
+  },
+  "direct_channel": {
+    "status": "deferred",
+    "label": {
+      "en": "Direct download (Gumroad): deferred",
+      "es": "Descarga directa (Gumroad): diferida"
+    },
+    "url": null,
+    "note": {
+      "en": "A direct-download/Gumroad channel is deferred and not available now. There is no public DMG, no license key purchase, and no download link on this site.",
+      "es": "El canal de descarga directa/Gumroad está diferido y no está disponible ahora. No hay DMG público, ni compra de claves de licencia, ni enlace de descarga en este sitio."
     }
   },
   "pricing": {
-    "status": "ACTIVE",
+    "status": "announced",
     "currency": "USD",
-    "commercial_price": null,
-    "academic_price": {
-      "en": "Free (1-year renewable term)",
-      "es": "Gratuita (vigencia renovable de 1 año)"
+    "commercial_price": 19.99,
+    "price_display": "USD 19.99",
+    "model": {
+      "en": "One-time purchase",
+      "es": "Pago único"
     },
     "note": {
-      "en": "Available now on Gumroad with a license key for manual updates. Expired temporary licenses preserve ReadAndExportOnly access.",
-      "es": "Disponible ahora en Gumroad con clave de licencia para actualizaciones manuales. Al expirar una licencia temporal, el modo ReadAndExportOnly conserva la apertura, lectura y exportación de datos."
+      "en": "Decode BI will be sold as a one-time purchase on the Mac App Store for USD 19.99, with no subscription, no in-app purchases, and no trial. The app is not published yet.",
+      "es": "Decode BI se venderá como pago único en la Mac App Store por USD 19.99, sin suscripción, sin compras dentro de la app y sin prueba gratuita. La app aún no está publicada."
     }
   },
   "urls": {
-    "download": "https://inricate.gumroad.com/l/decode-bi",
-    "purchase": "https://inricate.gumroad.com/l/decode-bi",
+    "app_store": null,
+    "direct": null,
     "docs_en": "../../docs/bi/en/",
     "docs_es": "../../../docs/bi/es/",
+    "getting_started_en": "../../docs/bi/en/decode-bi/getting-started/",
+    "getting_started_es": "../../../docs/bi/es/decode-bi/getting-started/",
+    "tutorials_en": "../../docs/bi/en/tutorials/",
+    "tutorials_es": "../../../docs/bi/es/tutorials/",
     "support_en": "../../support/",
     "support_es": "../../../es/support/"
   },
   "system_requirements": {
     "os": "macOS 14.0+",
     "arch": "Apple Silicon (arm64)",
-    "ram_min": "8 GB (16 GB recommended for large Arrow/Parquet models)",
+    "ram_min": "8 GB (16 GB recommended for large models)",
     "disk_min": "250 MB application + local project storage",
-    "network": "Not required (100% local-first; optional for remote DB/HTTP connectors)"
+    "network": "Not required for local work (100% local-first; optional for remote database/HTTP sources you configure)"
   },
   "release_artifact": {
+    "legacy": true,
+    "status": "legacy_archived",
+    "note": {
+      "en": "Legacy direct-download candidate from an earlier distribution plan, retained only as a historical record. It is not on sale or publicly distributed.",
+      "es": "Candidato de descarga directa de un plan de distribución anterior, conservado solo como registro histórico. No está a la venta ni se distribuye públicamente."
+    },
     "dmg_filename": "Decode BI.dmg",
     "dmg_size_bytes": 62224559,
     "dmg_sha256": "41afd68480d39b4e8f5617d93a3058e3528d81a4e052f1708e8c351bd715250f",
-    "signing": "Developer ID Application (Gumroad build)",
+    "signing": "Developer ID Application (legacy Gumroad build)",
     "engine_commit": "2fb85666ad5f36061ef051319c41b93823e4269d",
     "ravel_head": "c7de256c16ad081c35158f66790b78a23032ffbb"
   }

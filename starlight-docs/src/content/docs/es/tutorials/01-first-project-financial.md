@@ -1,178 +1,170 @@
 ---
-title: "01. Primer proyecto: muestra financiera"
-description: Tutorial para principiantes que crea un proyecto Decode BI desde financial_sample.csv, añade medidas DAX, consulta por segmento y exporta CSV y PDF.
+title: "01. Tu primer informe en 15 minutos"
+description: Crea un proyecto de Decode BI, importa financial_sample.csv, añade tres medidas DAX, arma una tarjeta y un gráfico de columnas, guarda el proyecto y exporta un PDF.
 sidebar:
-  label: "01. Primer proyecto (Finanzas)"
+  label: "01. Primer informe (15 min)"
 ---
 
-## Objetivo
+| Nivel | Tiempo estimado | Requisitos | Resultado final |
+|---|---|---|---|
+| Principiante | 15 min | macOS con Decode BI instalado (disponible en Mac App Store cuando se publique) | Un proyecto guardado con una tarjeta, un gráfico de columnas y una exportación a PDF |
 
-Crear tu primer proyecto de Decode BI desde la línea de comandos usando `prisma-cli`, importar un conjunto de datos CSV, definir medidas DAX financieras fundamentales (`Total Sales`, `Total Profit`, `Profit Margin`), evaluar dichas medidas de forma global y por segmento de negocio, y exportar los resultados a CSV y PDF.
+**Requisitos previos:** no necesitas experiencia en BI. Descarga primero el conjunto de datos y guárdalo en una carpeta que encuentres fácilmente, por ejemplo `Documentos/Decode BI práctica/`.
 
-## Prerrequisitos
+**Lo que vas a construir:** una página financiera con ventas brutas totales, beneficio total y margen de beneficio, desglosados por segmento de negocio.
 
-- Directorio de trabajo situado en la raíz del espacio de trabajo (`inricate/`).
-- Binario `prisma-cli` compilado en `./Applications/Prisma/target/debug/prisma-cli` (o disponible en `PATH`).
-- Permiso de escritura en un directorio temporal como `/tmp/tutorial-01`.
+## Conjunto de datos
 
-## Datos utilizados
+Descarga [`financial_sample.csv`](/docs/bi/datasets/financial_sample.csv) (12 filas, datos sintéticos, enero–junio de 2025).
 
-Este tutorial utiliza `datasets/financial_sample.csv` (12 filas, 8 columnas que cubren de enero a junio de 2025 entre cuatro segmentos y cuatro países):
-
-| Columna | Tipo | Valor de ejemplo |
+| Columna | Tipo | Ejemplo |
 |---|---|---|
 | `Segment` | Texto | `Government` |
 | `Country` | Texto | `Canada` |
 | `Product` | Texto | `Velo` |
 | `Date` | Fecha | `2025-01-01` |
-| `UnitsSold` | Numérico | `100` |
-| `GrossSales` | Numérico | `2000.00` |
-| `COGS` | Numérico | `1000.00` |
-| `Profit` | Numérico | `1000.00` |
+| `UnitsSold` | Número | `100` |
+| `GrossSales` | Número | `2000.00` |
+| `COGS` | Número | `1000.00` |
+| `Profit` | Número | `1000.00` |
 
-## Instrucciones paso a paso
+## Pasos
 
-### Paso 1: Inicializar el proyecto
+1. [Crear el proyecto](#paso-1)
+2. [Importar el CSV](#paso-2)
+3. [Crear tres medidas DAX](#paso-3)
+4. [Armar la página del informe](#paso-4)
+5. [Guardar el proyecto](#paso-5)
+6. [Exportar a PDF](#paso-6)
 
-Crea un espacio de trabajo limpio e inicializa un nuevo paquete de proyecto Decode BI:
+<a id="paso-1"></a>
+### Paso 1: Crear el proyecto
 
-```sh
-rm -rf /tmp/tutorial-01 && mkdir -p /tmp/tutorial-01
-./Applications/Prisma/target/debug/prisma-cli project init /tmp/tutorial-01/fin_proj --name "Financial Analysis"
-```
+**Objetivo:** iniciar un proyecto local nuevo.
 
-Salida esperada:
+1. Abre Decode BI. Si aparece la ventana de bienvenida, elige **Proyecto nuevo…**; si no, elige **Archivo > Nuevo proyecto…** (`⌘N`).
+2. En el panel de guardado, elige una carpeta tuya y escribe el nombre `Financial Intro`.
+3. Pulsa **Crear**.
 
-```text
-initialized /tmp/tutorial-01/fin_proj
-```
+![Diálogo de proyecto nuevo con el campo de nombre](/docs/bi/images/docs/launcher-es.webp)
 
-### Paso 2: Importar el conjunto de datos CSV
+*Figura 1. El panel de proyecto nuevo pide una carpeta y un nombre. Nada sale de tu Mac.*
 
-Importa `financial_sample.csv` en una tabla llamada `Financials`:
+**Resultado esperado:** se abre la ventana principal con una página de informe vacía y el proyecto `Financial Intro`.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli import /tmp/tutorial-01/fin_proj csv Documentation/datasets/financial_sample.csv --table Financials
-```
+**Error común / deshacer:** si el nombre está vacío verás «Escribe un nombre para el proyecto.». Escribe uno y pulsa **Crear** de nuevo. Si eliges una carpeta de proyecto existente, vuelve atrás y elige otro nombre.
 
-Salida esperada:
+<a id="paso-2"></a>
+### Paso 2: Importar el CSV
 
-```text
-imported Financials (12 rows)
-```
+**Objetivo:** cargar `financial_sample.csv` como la tabla `Financials`.
 
-### Paso 3: Definir y evaluar las medidas principales
+1. En la cinta **Inicio**, pulsa **Obtener datos**. Si se abre la galería de conectores, elige **CSV** (o pulsa **Usar importación rápida**).
+2. Pulsa **Elegir…** y selecciona `financial_sample.csv`.
+3. Escribe `Financials` en **Nombre de la tabla**.
+4. Pulsa **Previsualizar** para revisar columnas y filas y luego **Importar**.
 
-`prisma-cli query` acepta `--formula` junto con `--measure`. Cuando la medida nombrada aún no existe en el modelo semántico, `prisma-cli` la registra, guarda el proyecto y la evalúa de inmediato.
+![Hoja de importación con la vista previa de financial_sample.csv](/docs/bi/images/docs/import-data-es.webp)
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-01/fin_proj \
-  --formula "SUM(Financials[GrossSales])" \
-  --measure "Total Sales" \
-  --json
+*Figura 2. Revisa las 12 filas y 8 columnas antes de importar. La tabla se llama `Financials`.*
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-01/fin_proj \
-  --formula "SUM(Financials[Profit])" \
-  --measure "Total Profit" \
-  --json
+**Resultado esperado:** un aviso confirma «Se importó `Financials` con 12.». La tabla aparece en **Modelo** y en la lista de campos.
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-01/fin_proj \
-  --formula "DIVIDE([Total Profit], [Total Sales])" \
-  --measure "Profit Margin" \
-  --json
-```
+**Error común / deshacer:** si la fila de cabeceras se ve desplazada, comprueba que el archivo es el CSV descargado y no una copia de Excel. Si escribiste mal el nombre de la tabla, importa de nuevo con el nombre correcto o quita la tabla en **Modelo** y repite la importación.
 
-### Paso 4: Segmentar las medidas por `Segment`
+<a id="paso-3"></a>
+### Paso 3: Crear tres medidas DAX
 
-Una vez guardadas las medidas en el modelo, evalúalas por `Financials[Segment]` mediante `--dimension`:
+**Objetivo:** definir cálculos reutilizables para el informe.
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-01/fin_proj \
-  --measure "Total Sales" \
-  --dimension "Financials[Segment]" \
-  --json
+1. Abre la vista **Modelo** en la barra lateral izquierda.
+2. Pulsa **Nueva medida** en la cinta (o haz clic derecho en el encabezado **Medidas** y elige **Nueva medida…**).
+3. En la hoja **Nueva medida**, escribe **Nombre** `Total Sales`, **Formato** `#,##0.00` y esta **Fórmula**:
 
-./Applications/Prisma/target/debug/prisma-cli query /tmp/tutorial-01/fin_proj \
-  --measure "Profit Margin" \
-  --dimension "Financials[Segment]" \
-  --json
-```
+   ```dax
+   Total Sales = SUM('Financials'[GrossSales])
+   ```
 
-### Paso 5: Exportar datos de tabla (CSV) y página del informe (PDF)
+4. Pulsa **Validar**. Cuando veas «La fórmula es válida.», pulsa **Guardar**.
+5. Repite para una segunda medida llamada `Total Profit`, con formato `#,##0.00`:
 
-Exporta la tabla `Financials` a CSV y renderiza la página predeterminada del informe (`page-1`) a PDF:
+   ```dax
+   Total Profit = SUM('Financials'[Profit])
+   ```
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-01/fin_proj \
-  --format csv \
-  --table Financials \
-  --out /tmp/tutorial-01/financials_out.csv
+6. Repite para una tercera medida llamada `Profit Margin %`, con formato `0.0%`:
 
-./Applications/Prisma/target/debug/prisma-cli export /tmp/tutorial-01/fin_proj \
-  --format pdf \
-  --out /tmp/tutorial-01/report.pdf
-```
+   ```dax
+   Profit Margin % = DIVIDE([Total Profit], [Total Sales])
+   ```
 
-También puedes inspeccionar los metadatos resultantes del proyecto en cualquier momento:
+![Editor de medidas con una fórmula DAX validada](/docs/bi/images/docs/measure-es.webp)
 
-```sh
-./Applications/Prisma/target/debug/prisma-cli project info /tmp/tutorial-01/fin_proj --json
-```
+*Figura 3. Usa Validar antes de Guardar para detectar errores de escritura en tablas o columnas.*
 
-Para ejecutar una versión automatizada en un solo script de estos pasos, ejecuta `../../examples/cli/prisma_financial_workflow.sh` (`examples/cli/prisma_financial_workflow.sh`).
+**Resultado esperado:** la lista **Medidas** muestra las tres medidas. `Total Sales` devuelve 45.000,00; `Total Profit`, 13.600,00; y `Profit Margin %`, 30,2%.
 
-## Expresiones DAX
+**Error común / deshacer:** un error de validación suele indicar que el nombre de tabla o columna no coincide exactamente con el modelo (`Financials[GrossSales]`). Edita la fórmula y valida otra vez. Para quitar una medida, haz clic derecho y elige **Eliminar**.
 
-```dax
-Total Sales = SUM(Financials[GrossSales])
+<a id="paso-4"></a>
+### Paso 4: Armar la página del informe
 
-Total Profit = SUM(Financials[Profit])
+**Objetivo:** añadir una tarjeta KPI y un gráfico de columnas.
 
-Profit Margin = DIVIDE([Total Profit], [Total Sales])
-```
+1. Cambia a la vista **Informe** en la barra lateral izquierda.
+2. En el panel **Visualizaciones** de la derecha, pulsa **Tarjeta** (tarjeta KPI). En la hoja de configuración elige la medida `Total Sales` y pulsa **Colocar visual**.
+3. Pulsa **Nuevo visual** en la cinta y elige **Gráfico de columnas agrupadas** en la galería. Define **Categoría** como `Financials[Segment]` y **Medida** como `Total Sales`; pulsa **Colocar visual**.
+4. Arrastra los visuales en el lienzo para dejar la tarjeta arriba y el gráfico debajo.
 
-## Resultados esperados
+![Lienzo del informe con una tarjeta y un gráfico de columnas por segmento](/docs/bi/images/docs/report-es.webp)
 
-### Totales globales
+*Figura 4. Página de informe con la tarjeta de ventas totales y las ventas por segmento.*
 
-| Medida | Valor JSON | Con formato |
-|---|---|---|
-| `Total Sales` | `45000` | `45,000.00` |
-| `Total Profit` | `13600` | `13,600.00` |
-| `Profit Margin` | `0.3022222222222222` | `30.22%` |
+**Resultado esperado:** la tarjeta muestra 45.000,00 y el gráfico muestra cuatro barras, una por segmento (Government, Midmarket, Enterprise, Small Business).
 
-### Desglose por `Financials[Segment]`
+**Error común / deshacer:** si no ves `Financials[Segment]` en la lista de categorías, estás añadiendo el visual antes de terminar la importación o en el proyecto equivocado. Usa **Deshacer** (`⌘Z`) para quitar un visual que no quieras o selecciónalo y pulsa Suprimir.
 
-| Segment | `Total Sales` | `Total Profit` | `Profit Margin` |
-|---|---:|---:|---:|
-| `Enterprise` | `22500` | `4500` | `0.2` (20.00%) |
-| `Government` | `9600` | `4500` | `0.46875` (46.88%) |
-| `Midmarket` | `7200` | `2700` | `0.375` (37.50%) |
-| `Small Business` | `5700` | `1900` | `0.3333333333333333` (33.33%) |
+<a id="paso-5"></a>
+### Paso 5: Guardar el proyecto
 
-### Archivos exportados
+**Objetivo:** conservar el proyecto en disco.
 
-- `/tmp/tutorial-01/financials_out.csv` contiene las 12 filas de `Financials`.
-- `/tmp/tutorial-01/report.pdf` se genera para la página predeterminada `page-1` del proyecto.
+1. Elige **Archivo > Guardar** (`⌘S`).
+2. Confirma la carpeta del proyecto; Decode BI muestra «Guardado» en la barra de estado.
 
-## Explicación de los resultados
+**Resultado esperado:** la barra de título ya no muestra «sin guardar» y el proyecto se puede reabrir desde **Archivo > Abrir reciente**.
 
-- `SUM(Financials[GrossSales])` agrega las 12 filas (`2000 + 3000 + 3000 + 6250 + 2400 + 1800 + 1800 + 7500 + 3300 + 2800 + 2400 + 8750 = 45000`).
-- `SUM(Financials[Profit])` agrega el beneficio de esas mismas 12 filas (`13600`).
-- `DIVIDE([Total Profit], [Total Sales])` divide de forma segura el beneficio entre las ventas (`13600 / 45000 = 0.302222...`) y devuelve `BLANK()` en lugar de un error si el denominador llegara a ser cero.
-- Cuando se pasa `--dimension "Financials[Segment]"`, Ravel crea un contexto de filtro para cada valor distinto del segmento antes de evaluar `[Total Sales]` y `[Profit Margin]`. Observa que `Enterprise` genera la mitad de los ingresos totales (`22500` de `45000`), mientras que `Government` ofrece el mayor margen de beneficio (`46.875%`).
+**Error común / deshacer:** si falla el guardado, comprueba que la carpeta admite escritura (no es un volumen de solo lectura). Usa **Archivo > Guardar como…** (`⇧⌘S`) para guardar una copia en otra carpeta.
 
-## Errores comunes
+<a id="paso-6"></a>
+### Paso 6: Exportar a PDF
 
-1. **Sobrescribir una exportación existente sin `--overwrite`**: Ejecutar `prisma-cli export` hacia una ruta que ya existe falla con `output file ... already exists; pass --overwrite to replace it`. Añade `--overwrite` al repetir exportaciones.
-2. **Omitir `--table` al exportar CSV**: Ejecutar `prisma-cli export ... --format csv --out file.csv` sin `--table <name>` o `--visual <id>` falla con `csv export requires --table <name> or --visual <id>`.
-3. **Referenciar una medida antes de crearla**: Usar `--measure "Profit Margin"` sin haberla creado previamente con `--formula` falla con `unknown measure`.
-4. **Sintaxis de dimensión mal formada**: `--dimension` exige el formato `Table[Column]` (por ejemplo `Financials[Segment]`). Pasar únicamente `Segment` falla con `dimension must be Table[Column]`.
+**Objetivo:** generar un PDF compartible de la página.
 
-## Ejercicios adicionales
+1. Asegúrate de no tener ningún visual seleccionado y de estar en la vista **Informe**.
+2. Elige **Archivo > Exportar página como PDF…** (`⌘⌥E`). Si quieres texto seleccionable, elige **Archivo > Exportar página como PDF vectorial…**.
+3. En el diálogo **Exportar página**, elige la **Ruta del archivo**, mantén la resolución por defecto y pulsa **Exportar**.
 
-1. Segmenta `Total Sales` y `Total Profit` por `Financials[Country]` usando `--dimension "Financials[Country]"`. Verifica que `Canada` suma `15750` en ventas y `4750` en beneficio.
-2. Añade la medida `Total COGS = SUM(Financials[COGS])` y verifica que `[Total Sales] - [Total COGS]` equivale a `[Total Profit]` (`31400` de COGS).
-3. Crea una instantánea (snapshot) CAS del proyecto con `prisma-cli snapshot /tmp/tutorial-01/fin_proj --message "Baseline financial model" --json`.
+![Diálogo de exportación con formato PDF y ruta del archivo](/docs/bi/images/docs/export-es.webp)
 
-Siguiente tutorial: [02. Esquema en estrella de ventas y productos](../02-sales-star-schema/).
+*Figura 5. Exportar página como PDF incrusta la página como imagen; el PDF vectorial conserva el texto seleccionable.*
+
+**Resultado esperado:** aparece la confirmación «Exportado …» y el PDF se abre con la tarjeta y el gráfico.
+
+**Error común / deshacer:** si la exportación avisa de que no hay página, vuelve a la vista **Informe** y selecciona la página del informe. El PDF normal es una imagen; vuelve a exportar con **Exportar página como PDF vectorial…** cuando necesites texto buscable.
+
+## Lista de comprobación: lo lograste
+
+- [ ] El proyecto `Financial Intro` existe en disco.
+- [ ] La tabla `Financials` tiene 12 filas y 8 columnas.
+- [ ] Las medidas `Total Sales` (45.000,00), `Total Profit` (13.600,00) y `Profit Margin %` (30,2%) están guardadas.
+- [ ] La página tiene una **Tarjeta** y un **Gráfico de columnas agrupadas**.
+- [ ] Exportaste el PDF.
+
+## Reto opcional
+
+Añade un **Gráfico de líneas** con `Financials[Date]` como categoría y `Total Sales` como medida; luego pulsa una barra de segmento para comprobar que la línea se filtra cruzadamente a ese segmento. Añade un **Segmentador** sobre `Financials[Country]` y prueba la presentación «Desplegable con búsqueda».
+
+## Siguiente tutorial
+
+[02. Modelo en estrella de ventas](../02-sales-star-schema/): relaciona dos tablas y escribe medidas con `CALCULATE` y `DIVIDE`.
