@@ -103,9 +103,9 @@ body.layout-strata .strata-main :focus-visible {
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   color: var(--text);
   text-wrap: balance;
 }
@@ -239,18 +239,5 @@ hr {
 @media (max-width: 640px) {
   .container {
     padding-inline: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

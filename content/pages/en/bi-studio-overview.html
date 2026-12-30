@@ -2,19 +2,29 @@
       <div class="container container--wide">
         <div class="strata-hero-stack">
           <div class="strata-hero-stack__copy">
-            <p class="product-hero__kicker">Decode BI · macOS 14.0+ (Apple Silicon) · Windows 10/11 x64 (Microsoft Store, coming soon)</p>
-            <p><span class="badge badge--accent">{{BI_STORE_LABEL}}</span> <span class="badge badge--accent">{{BI_MS_STORE_LABEL}}</span></p>
+            <p class="home-section-kicker">Decode BI 1.0.0</p>
             <h1 class="product-hero__title">Turn your data into clear reports without sending files to the cloud.</h1>
             <p class="product-hero__lead">
-              Decode BI is a local-first desktop app for analysts, finance teams, and professionals who need to import data, prepare it, model with DAX measures, build interactive reports, and export results to PDF or Excel. Decode BI 1.0.0 is coming soon to the Mac App Store for macOS 14.0+ (Apple Silicon) and Microsoft Store for Windows 10 (build 19041)+ / Windows 11 x64. Screenshots and the step-by-step manual on this site are from the macOS app; the Windows build uses the cross-platform desktop shell with Windows Credential Manager and its own shortcut set.
+              A local-first desktop app for importing data, preparing tables, modeling with DAX measures, building interactive reports, and exporting to PDF or Excel. Store builds use native macOS and Windows system integration; screenshots on this site are from macOS.
             </p>
             <div class="product-hero__actions">
-              {{BI_STORE_CTA}}
-              {{BI_MS_STORE_CTA}}
-              <a class="btn btn--secondary" href="../../docs/bi/en/decode-bi/getting-started/">Start with the guide</a>
+              <a class="btn btn--primary" href="../../docs/bi/en/decode-bi/getting-started/">Start with the guide</a>
               <a class="btn btn--secondary" href="download/">Pricing &amp; availability</a>
             </div>
-            <p class="table-note">{{BI_STORE_PRICE_NOTE}} {{BI_MS_STORE_PRICE_NOTE}} {{BI_AVAILABILITY_NOTE}}</p>
+            <div class="bi-terms-strip" role="list" aria-label="Availability and licensing summary">
+              <div class="bi-terms-strip__cell" role="listitem">
+                <span class="bi-terms-strip__label">Mac App Store</span>
+                <span class="bi-terms-strip__value">{{BI_STORE_LABEL}}</span>
+              </div>
+              <div class="bi-terms-strip__cell" role="listitem">
+                <span class="bi-terms-strip__label">Microsoft Store</span>
+                <span class="bi-terms-strip__value">{{BI_MS_STORE_LABEL}}</span>
+              </div>
+              <div class="bi-terms-strip__cell" role="listitem">
+                <span class="bi-terms-strip__label">License terms</span>
+                <span class="bi-terms-strip__value">One-time purchase. No subscription or trial.</span>
+              </div>
+            </div>
           </div>
 
           <figure class="screenshot-frame">

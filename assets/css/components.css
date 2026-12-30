@@ -452,35 +452,55 @@
   display: block;
 }
 
-/* Focused Desktop Utilities Grid (2-Column Architectural) */
+/* Focused Desktop Utilities Grid (3-Column Architectural, zero orphan) */
 .utilities-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .utility-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px;
-  background: var(--bg-subtle);
+  padding: 24px;
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.utility-panel:hover {
+  border-color: var(--border-strong);
+}
+
+.utility-panel p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
 .utility-panel__media {
-  margin-top: 20px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
   overflow: hidden;
+  aspect-ratio: 16 / 10;
 }
 
 .utility-panel__media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   display: block;
+}
+
+@media (max-width: 1024px) {
+  .utilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Institutional Bottom Band */
@@ -1654,5 +1674,362 @@
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Swiss Technical Editorial Homepage & Decode BI Terms Strip
+   ========================================================================== */
+
+.home-hero {
+  padding-block: 56px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 48px;
+  align-items: end;
+}
+
+.home-hero__kicker {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.home-hero__title {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.home-hero__lead {
+  margin: 20px 0 0;
+  max-width: 56ch;
+  font-size: 1.09375rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.home-hero__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.home-hero__ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--rule-ink);
+}
+
+.home-hero__ledger li {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 3px;
+}
+
+.home-hero__ledger-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.home-hero__ledger-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.home-hero__ledger-note {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.home-showcase {
+  margin: 44px 0 0;
+}
+
+.home-showcase__frame {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-showcase__frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.home-showcase__caption {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.home-showcase__caption a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Full-width 4-column KPI ledger (no orphans, no gray box soup) */
+.kpi-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 2px solid var(--rule-ink);
+  border-bottom: 1px solid var(--border);
+  margin: 28px 0 32px;
+}
+
+.kpi-ledger__item {
+  padding: 18px 20px 18px 0;
+  border-right: 1px solid var(--border);
+}
+
+.kpi-ledger__item:not(:first-child) {
+  padding-left: 20px;
+}
+
+.kpi-ledger__item:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.kpi-ledger__value {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-ledger__label {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.kpi-ledger__delta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 32px;
+}
+
+.demo-header__copy {
+  max-width: 64ch;
+}
+
+.demo-header__copy p:last-child {
+  margin-bottom: 0;
+}
+
+.demo-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.demo-figure {
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.demo-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.demo-figure figcaption {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.section-header.section-header--ruled {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 32px;
+  max-width: none;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--rule-ink);
+}
+
+.section-header--ruled p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.975rem;
+}
+
+.principles-list .principle-row {
+  grid-template-columns: 1fr;
+  padding-block: 20px;
+}
+
+.principles-list .principle-row h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.principles-list .principle-row p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Clean availability & terms strip for Decode BI hero (replaces duplicate disclaimer wall) */
+.bi-terms-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 22px 0 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+}
+
+.bi-terms-strip__cell {
+  padding: 12px 16px 12px 0;
+  border-right: 1px solid var(--border);
+}
+
+.bi-terms-strip__cell:not(:first-child) {
+  padding-left: 16px;
+}
+
+.bi-terms-strip__cell:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.bi-terms-strip__label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bi-terms-strip__value {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.home-section-kicker {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .home-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .kpi-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-ledger__item {
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi-ledger__item:nth-child(even) {
+    border-right: 0;
+    padding-left: 16px;
+    padding-right: 0;
+  }
+  .kpi-ledger__item:nth-child(odd) {
+    padding-left: 0;
+  }
+  .kpi-ledger__item:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+  .bi-terms-strip {
+    grid-template-columns: 1fr;
+  }
+  .bi-terms-strip__cell {
+    padding: 10px 0 !important;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bi-terms-strip__cell:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-hero {
+    padding-block: 36px 32px;
+  }
+  .home-hero__actions .btn,
+  .demo-header__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .kpi-ledger {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-showcase {
+    margin-top: 28px;
   }
 }

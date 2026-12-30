@@ -373,7 +373,10 @@
   flex-wrap: wrap;
 }
 
-main a:not(.btn) {
+main p a:not(.btn),
+main li a:not(.btn),
+main td a:not(.btn),
+main figcaption a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
